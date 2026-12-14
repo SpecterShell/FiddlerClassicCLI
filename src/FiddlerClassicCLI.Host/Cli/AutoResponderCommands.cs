@@ -1,7 +1,7 @@
 // Builds AutoResponder configuration, rule management, ordering, and FARX CLI commands.
 using System.CommandLine;
+using FiddlerClassicCLI.Localization;
 using System.CommandLine.Parsing;
-using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Cli;
@@ -15,7 +15,7 @@ internal static class AutoResponderCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     public static Command Create(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("autoresponder", "Configure Fiddler AutoResponder and manage ordered rules.");
+        var command = new Command("autoresponder", ResourceText.Current("CliAutomation.AutoResponderCommands.ConfigureFiddlerAutoResponderAndManageOrderedRules"));
         command.Subcommands.Add(CreateStatus(actions, jsonOption));
         command.Subcommands.Add(CreateConfigure(actions, jsonOption));
         command.Subcommands.Add(CreateRules(actions, jsonOption));
@@ -24,7 +24,7 @@ internal static class AutoResponderCommands
 
     private static Command CreateStatus(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("status", "Show AutoResponder switches and rule state.");
+        var command = new Command("status", ResourceText.Current("CliAutomation.AutoResponderCommands.ShowAutoResponderSwitchesAndRuleState"));
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.GetAutoResponder(cancellationToken),
             parseResult.GetValue(jsonOption),
@@ -39,15 +39,15 @@ internal static class AutoResponderCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateConfigure(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("configure", "Update AutoResponder behavior switches.");
-        var enable = Flag("--enable", "Enable AutoResponder rule evaluation.");
-        var disable = Flag("--disable", "Disable AutoResponder rule evaluation.");
-        var permitFallthrough = Flag("--permit-fallthrough", "Send unmatched requests to the network.");
-        var blockUnmatched = Flag("--block-unmatched", "Block unmatched requests.");
-        var acceptConnects = Flag("--accept-connects", "Allow unmatched CONNECT tunnels.");
-        var rejectConnects = Flag("--reject-connects", "Reject unmatched CONNECT tunnels.");
-        var useLatency = Flag("--use-latency", "Apply per-rule latency values.");
-        var ignoreLatency = Flag("--ignore-latency", "Ignore per-rule latency values.");
+        var command = new Command("configure", ResourceText.Current("CliAutomation.AutoResponderCommands.UpdateAutoResponderBehaviorSwitches"));
+        var enable = Flag("--enable", ResourceText.Current("CliAutomation.AutoResponderCommands.EnableAutoResponderRuleEvaluation"));
+        var disable = Flag("--disable", ResourceText.Current("CliAutomation.AutoResponderCommands.DisableAutoResponderRuleEvaluation"));
+        var permitFallthrough = Flag("--permit-fallthrough", ResourceText.Current("CliAutomation.AutoResponderCommands.SendUnmatchedRequestsToTheNetwork"));
+        var blockUnmatched = Flag("--block-unmatched", ResourceText.Current("CliAutomation.AutoResponderCommands.BlockUnmatchedRequests"));
+        var acceptConnects = Flag("--accept-connects", ResourceText.Current("CliAutomation.AutoResponderCommands.AllowUnmatchedCONNECTTunnels"));
+        var rejectConnects = Flag("--reject-connects", ResourceText.Current("CliAutomation.AutoResponderCommands.RejectUnmatchedCONNECTTunnels"));
+        var useLatency = Flag("--use-latency", ResourceText.Current("CliAutomation.AutoResponderCommands.ApplyPerRuleLatencyValues"));
+        var ignoreLatency = Flag("--ignore-latency", ResourceText.Current("CliAutomation.AutoResponderCommands.IgnorePerRuleLatencyValues"));
         AddOptions(command, enable, disable, permitFallthrough, blockUnmatched, acceptConnects, rejectConnects, useLatency, ignoreLatency);
         command.Validators.Add(result =>
         {
@@ -58,7 +58,7 @@ internal static class AutoResponderCommands
             if (!new[] { enable, disable, permitFallthrough, blockUnmatched, acceptConnects, rejectConnects, useLatency, ignoreLatency }
                 .Any(option => result.GetValue(option)))
             {
-                result.AddError("Select at least one AutoResponder setting.");
+                result.AddError(ResourceText.Current("CliAutomation.AutoResponderCommands.SelectAtLeastOneAutoResponderSetting"));
             }
         });
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
@@ -78,7 +78,7 @@ internal static class AutoResponderCommands
 
     private static Command CreateRules(CliActions actions, Option<bool> jsonOption)
     {
-        var rules = new Command("rules", "List, add, update, order, remove, import, and export rules.");
+        var rules = new Command("rules", ResourceText.Current("CliAutomation.AutoResponderCommands.ListAddUpdateOrderRemoveImportAnd"));
         rules.Subcommands.Add(CreateList(actions, jsonOption));
         rules.Subcommands.Add(CreateAdd(actions, jsonOption));
         rules.Subcommands.Add(CreateUpdate(actions, jsonOption));
@@ -92,7 +92,7 @@ internal static class AutoResponderCommands
 
     private static Command CreateList(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("list", "List AutoResponder rules in evaluation order.");
+        var command = new Command("list", ResourceText.Current("CliAutomation.AutoResponderCommands.ListAutoResponderRulesInEvaluationOrder"));
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.ListAutoResponderRules(cancellationToken),
             parseResult.GetValue(jsonOption),
@@ -102,13 +102,13 @@ internal static class AutoResponderCommands
 
     private static Command CreateAdd(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("add", "Append one AutoResponder match/action rule.");
-        var match = new Argument<string>("match") { Description = "Fiddler AutoResponder match expression." };
-        var action = new Argument<string>("action") { Description = "Fiddler AutoResponder action string." };
-        var disabled = Flag("--disabled", "Create the rule disabled.");
-        var comment = new Option<string?>("--comment") { Description = "Optional single-line comment." };
-        var disableOnMatch = Flag("--disable-on-match", "Disable the rule after its first match.");
-        var latency = new Option<int>("--latency-ms") { Description = "Rule latency in milliseconds.", DefaultValueFactory = _ => 0 };
+        var command = new Command("add", ResourceText.Current("CliAutomation.AutoResponderCommands.AppendOneAutoResponderMatchActionRule"));
+        var match = new Argument<string>("match") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.FiddlerAutoResponderMatchExpression") };
+        var action = new Argument<string>("action") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.FiddlerAutoResponderActionString") };
+        var disabled = Flag("--disabled", ResourceText.Current("CliAutomation.AutoResponderCommands.CreateTheRuleDisabled"));
+        var comment = new Option<string?>("--comment") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.OptionalSingleLineComment") };
+        var disableOnMatch = Flag("--disable-on-match", ResourceText.Current("CliAutomation.AutoResponderCommands.DisableTheRuleAfterItsFirstMatch"));
+        var latency = new Option<int>("--latency-ms") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.RuleLatencyInMilliseconds"), DefaultValueFactory = _ => 0 };
         CommandHelpers.AddRangeValidator(latency, 0, ProtocolConstants.MaxBreakpointHoldMilliseconds, "Latency");
         command.Arguments.Add(match);
         command.Arguments.Add(action);
@@ -137,17 +137,17 @@ internal static class AutoResponderCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateUpdate(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("update", "Update selected fields on one AutoResponder rule.");
-        var ruleId = new Argument<string>("rule-id") { Description = "Rule ID returned by rules list." };
-        var match = new Option<string?>("--match") { Description = "Replacement match expression." };
-        var action = new Option<string?>("--action") { Description = "Replacement action string." };
-        var enable = Flag("--enable", "Enable the rule.");
-        var disable = Flag("--disable", "Disable the rule.");
-        var comment = new Option<string?>("--comment") { Description = "Replacement single-line comment." };
-        var clearComment = Flag("--clear-comment", "Clear the current comment.");
-        var disableOnMatch = Flag("--disable-on-match", "Disable the rule after its first match.");
-        var keepEnabled = Flag("--keep-enabled", "Keep the rule enabled after a match.");
-        var latency = new Option<int?>("--latency-ms") { Description = "Replacement latency in milliseconds." };
+        var command = new Command("update", ResourceText.Current("CliAutomation.AutoResponderCommands.UpdateSelectedFieldsOnOneAutoResponderRule"));
+        var ruleId = new Argument<string>("rule-id") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.RuleIDReturnedByRulesList") };
+        var match = new Option<string?>("--match") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.ReplacementMatchExpression") };
+        var action = new Option<string?>("--action") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.ReplacementActionString") };
+        var enable = Flag("--enable", ResourceText.Current("CliAutomation.AutoResponderCommands.EnableTheRule"));
+        var disable = Flag("--disable", ResourceText.Current("CliAutomation.AutoResponderCommands.DisableTheRule"));
+        var comment = new Option<string?>("--comment") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.ReplacementSingleLineComment") };
+        var clearComment = Flag("--clear-comment", ResourceText.Current("CliAutomation.AutoResponderCommands.ClearTheCurrentComment"));
+        var disableOnMatch = Flag("--disable-on-match", ResourceText.Current("CliAutomation.AutoResponderCommands.DisableTheRuleAfterItsFirstMatch"));
+        var keepEnabled = Flag("--keep-enabled", ResourceText.Current("CliAutomation.AutoResponderCommands.KeepTheRuleEnabledAfterAMatch"));
+        var latency = new Option<int?>("--latency-ms") { Description = ResourceText.Current("CliAutomation.AutoResponderCommands.ReplacementLatencyInMilliseconds") };
         CommandHelpers.AddRangeValidator(latency, 0, ProtocolConstants.MaxBreakpointHoldMilliseconds, "Latency");
         command.Arguments.Add(ruleId);
         AddOptions(command, match, action, enable, disable, comment, clearComment, disableOnMatch, keepEnabled, latency);
@@ -157,7 +157,7 @@ internal static class AutoResponderCommands
             ValidatePair(result, disableOnMatch, keepEnabled);
             if (result.GetResult(comment) is { Implicit: false } && result.GetValue(clearComment))
             {
-                result.AddError("--comment and --clear-comment cannot be combined.");
+                result.AddError(ResourceText.Current("CliAutomation.AutoResponderCommands.CommentAndClearCommentCannotBeCombined"));
             }
 
             if (result.GetResult(match) is not { Implicit: false }
@@ -170,7 +170,7 @@ internal static class AutoResponderCommands
                 && !result.GetValue(keepEnabled)
                 && result.GetResult(latency) is not { Implicit: false })
             {
-                result.AddError("Select at least one rule field to update.");
+                result.AddError(ResourceText.Current("CliAutomation.AutoResponderCommands.SelectAtLeastOneRuleFieldTo"));
             }
         });
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
@@ -194,7 +194,7 @@ internal static class AutoResponderCommands
 
     private static Command CreateMove(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("move", "Move a rule to a zero-based evaluation index.");
+        var command = new Command("move", ResourceText.Current("CliAutomation.AutoResponderCommands.MoveARuleToAZeroBased"));
         var ruleId = new Argument<string>("rule-id");
         var index = new Argument<int>("index");
         command.Arguments.Add(ruleId);
@@ -214,17 +214,17 @@ internal static class AutoResponderCommands
 
     private static Command CreateRemove(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("remove", "Remove one AutoResponder rule.");
+        var command = new Command("remove", ResourceText.Current("CliAutomation.AutoResponderCommands.RemoveOneAutoResponderRule"));
         var ruleId = new Argument<string>("rule-id");
-        var yes = Flag("--yes", "Confirm removal without prompting.", "-y");
+        var yes = Flag("--yes", ResourceText.Current("CliAutomation.AutoResponderCommands.ConfirmRemovalWithoutPrompting"), "-y");
         command.Arguments.Add(ruleId);
         command.Options.Add(yes);
         command.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
-            if (!CliOutput.Confirm($"Remove AutoResponder rule '{parseResult.GetRequiredValue(ruleId)}'?", parseResult.GetValue(yes)))
+            if (!CliOutput.Confirm(ResourceText.Current("CliAutomation.AutoResponderCommands.RemoveAutoResponderRule", parseResult.GetRequiredValue(ruleId)), parseResult.GetValue(yes)))
             {
-                return Task.FromResult(ConfirmationRequired(json));
+                return Task.FromResult(CommandHelpers.ConfirmationRequired(json));
             }
 
             return CliOutput.RunAsync(
@@ -237,15 +237,15 @@ internal static class AutoResponderCommands
 
     private static Command CreateClear(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("clear", "Remove every AutoResponder rule.");
-        var yes = Flag("--yes", "Confirm clearing without prompting.", "-y");
+        var command = new Command("clear", ResourceText.Current("CliAutomation.AutoResponderCommands.RemoveEveryAutoResponderRule"));
+        var yes = Flag("--yes", ResourceText.Current("CliAutomation.AutoResponderCommands.ConfirmClearingWithoutPrompting"), "-y");
         command.Options.Add(yes);
         command.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
-            if (!CliOutput.Confirm("Clear all AutoResponder rules?", parseResult.GetValue(yes)))
+            if (!CliOutput.Confirm(ResourceText.Current("CliAutomation.AutoResponderCommands.ClearAllAutoResponderRules"), parseResult.GetValue(yes)))
             {
-                return Task.FromResult(ConfirmationRequired(json));
+                return Task.FromResult(CommandHelpers.ConfirmationRequired(json));
             }
 
             return CliOutput.RunAsync(() => actions.ClearAutoResponderRules(cancellationToken), json, WriteMutation);
@@ -255,10 +255,10 @@ internal static class AutoResponderCommands
 
     private static Command CreateSave(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("save", "Save all AutoResponder rules to an absolute FARX path.");
+        var command = new Command("save", ResourceText.Current("CliAutomation.AutoResponderCommands.SaveAllAutoResponderRulesToAnAbsolute"));
         var path = new Argument<string>("path");
-        var overwrite = Flag("--overwrite", "Allow replacement of an existing FARX file.");
-        var yes = Flag("--yes", "Confirm replacement without prompting.", "-y");
+        var overwrite = Flag("--overwrite", ResourceText.Current("CliAutomation.AutoResponderCommands.AllowReplacementOfAnExistingFARXFile"));
+        var yes = Flag("--yes", ResourceText.Current("Cli.ConfirmReplacementWithoutPrompting"), "-y");
         command.Arguments.Add(path);
         AddOptions(command, overwrite, yes);
         command.SetAction((parseResult, cancellationToken) =>
@@ -266,71 +266,77 @@ internal static class AutoResponderCommands
             var json = parseResult.GetValue(jsonOption);
             var destination = parseResult.GetRequiredValue(path);
             var allowOverwrite = parseResult.GetValue(overwrite);
-            var confirmed = !File.Exists(destination)
-                || (allowOverwrite && CliOutput.Confirm($"Replace AutoResponder file '{destination}'?", parseResult.GetValue(yes)));
-            if (File.Exists(destination) && !confirmed && allowOverwrite)
+            var yesFlag = parseResult.GetValue(yes);
+            var exists = File.Exists(destination);
+            // Derive replacement consent only from --yes or an affirmative prompt, never from file absence.
+            var confirmed = yesFlag;
+            if (exists && allowOverwrite)
             {
-                return Task.FromResult(ConfirmationRequired(json));
+                confirmed = CliOutput.Confirm(ResourceText.Current("CliAutomation.AutoResponderCommands.ReplaceAutoResponderFile", destination), yesFlag);
+                if (!confirmed)
+                {
+                    return Task.FromResult(CommandHelpers.ConfirmationRequired(json));
+                }
             }
 
             return CliOutput.RunAsync(
                 () => actions.SaveAutoResponderRules(destination, allowOverwrite, confirmed, cancellationToken),
                 json,
-                result => Console.WriteLine($"Saved {result.RuleCount} rule(s) to {result.Path}"));
+                result => Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.SavedRuleSTo", result.RuleCount, result.Path)));
         });
         return command;
     }
 
     private static Command CreateLoad(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("load", "Import a FARX file or replace the current rule list.");
+        var command = new Command("load", ResourceText.Current("CliAutomation.AutoResponderCommands.ImportAFARXFileOrReplaceThe"));
         var path = new Argument<string>("path");
-        var replace = Flag("--replace", "Replace the complete current rule list.");
-        var yes = Flag("--yes", "Confirm replacement without prompting.", "-y");
+        var replace = Flag("--replace", ResourceText.Current("CliAutomation.AutoResponderCommands.ReplaceTheCompleteCurrentRuleList"));
+        var yes = Flag("--yes", ResourceText.Current("Cli.ConfirmReplacementWithoutPrompting"), "-y");
         command.Arguments.Add(path);
         AddOptions(command, replace, yes);
         command.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
             var replacing = parseResult.GetValue(replace);
-            if (replacing && !CliOutput.Confirm("Replace all AutoResponder rules from this FARX file?", parseResult.GetValue(yes)))
+            if (replacing && !CliOutput.Confirm(ResourceText.Current("CliAutomation.AutoResponderCommands.ReplaceAllAutoResponderRulesFromThisFARX"), parseResult.GetValue(yes)))
             {
-                return Task.FromResult(ConfirmationRequired(json));
+                return Task.FromResult(CommandHelpers.ConfirmationRequired(json));
             }
 
             return CliOutput.RunAsync(
                 () => actions.LoadAutoResponderRules(parseResult.GetRequiredValue(path), replacing, cancellationToken),
                 json,
-                result => Console.WriteLine($"Loaded {result.RuleCount} total rule(s) from {result.Path}"));
+                result => Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.LoadedTotalRuleSFrom", result.RuleCount, result.Path)));
         });
         return command;
     }
 
     private static void WriteStatus(AutoResponderStatusResponse result)
     {
-        Console.WriteLine($"Enabled:             {result.IsEnabled}");
-        Console.WriteLine($"Permit fallthrough:  {result.PermitFallthrough}");
-        Console.WriteLine($"Accept CONNECTs:     {result.AcceptAllConnects}");
-        Console.WriteLine($"Use latency:         {result.UseLatency}");
-        Console.WriteLine($"Rules:               {result.RuleCount}");
-        Console.WriteLine($"Unsaved changes:     {result.IsRuleListDirty}");
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.Enabled", result.IsEnabled));
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.PermitFallthrough", result.PermitFallthrough));
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.AcceptCONNECTs", result.AcceptAllConnects));
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.UseLatency", result.UseLatency));
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.Rules", result.RuleCount));
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.UnsavedChanges", result.IsRuleListDirty));
     }
 
     private static void WriteRules(ListAutoResponderRulesResponse result)
     {
-        Console.WriteLine($"Rules: {result.Rules.Count}");
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.Rules2", result.Rules.Count));
         foreach (var rule in result.Rules)
         {
-            Console.WriteLine($"{rule.Index,4} {(rule.IsEnabled ? "on " : "off")} {rule.RuleId} {rule.Match} -> {rule.Action}");
+            Console.WriteLine($"{rule.Index,4} {(rule.IsEnabled ? ResourceText.Current("CliAutomation.On") : ResourceText.Current("CliAutomation.Off"))} {CliTerminalText.Sanitize(rule.RuleId)} {CliTerminalText.Sanitize(rule.Match)} -> {CliTerminalText.Sanitize(rule.Action)}");
         }
     }
 
     private static void WriteMutation(AutoResponderMutationResponse result)
     {
-        Console.WriteLine($"Affected rules: {result.AffectedCount}");
+        Console.WriteLine(ResourceText.Current("CliAutomation.AutoResponderCommands.AffectedRules", result.AffectedCount));
         if (result.Rule != null)
         {
-            Console.WriteLine($"{result.Rule.Index}: {result.Rule.RuleId} {result.Rule.Match} -> {result.Rule.Action}");
+            Console.WriteLine($"{result.Rule.Index}: {CliTerminalText.Sanitize(result.Rule.RuleId)} {CliTerminalText.Sanitize(result.Rule.Match)} -> {CliTerminalText.Sanitize(result.Rule.Action)}");
         }
     }
 
@@ -351,19 +357,12 @@ internal static class AutoResponderCommands
     {
         if (result.GetValue(positive) && result.GetValue(negative))
         {
-            result.AddError($"{positive.Name} and {negative.Name} cannot be combined.");
+            result.AddError(ResourceText.Current("CliAutomation.AutoResponderCommands.AndCannotBeCombined", positive.Name, negative.Name));
         }
     }
 
     private static bool? SelectedPair(ParseResult result, Option<bool> positive, Option<bool> negative)
     {
         return result.GetValue(positive) ? true : result.GetValue(negative) ? false : null;
-    }
-
-    private static int ConfirmationRequired(bool json)
-    {
-        return CliOutput.Error(
-            new BridgeClientException(ErrorCodes.ConfirmationRequired, "Confirmation is required. Use --yes in non-interactive use."),
-            json);
     }
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} 只能包含字母、数字、句点、下划线和连字符。</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>帧长度 {0} 超出允许范围。</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>帧负载不是有效的 UTF-8。</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>帧长度 {0} 超出允许范围。</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>出站帧负载无法编码为有效的 UTF-8。</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>数据流在帧接收完整之前已结束。</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME 只能包含字母、数字、句点、下划线和连字符。</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>归档路径必须为绝对路径。</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>归档路径无效。</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>归档路径必须使用 .saz 扩展名。</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>未找到归档：{0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>未找到归档目录：{0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>AutoResponder 路径必须为绝对路径。</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>AutoResponder 路径无效。</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>AutoResponder 路径必须使用 .farx 扩展名。</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>未找到 AutoResponder 文件：{0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>未找到 AutoResponder 目录：{0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>标头名称“{0}”无效。</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>标头“{0}”包含换行符。</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>标头“{0}”包含不允许的控制字符。</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>正文不是有效的 base64。</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>正文最多可包含 {0} 字节。</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>必须提供请求。</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>HTTP 方法无效。</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>URL 必须为绝对 HTTP 或 HTTPS URL。</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding 由桥接保留使用。</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>请求正文不是有效的 base64。</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>请求正文最多可包含 {0} 字节。</value></data>
+</root>

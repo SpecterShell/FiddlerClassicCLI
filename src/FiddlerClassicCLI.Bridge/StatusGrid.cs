@@ -1,4 +1,5 @@
 // Updates read-only operational rows by stable ID with native sorting and buffered painting.
+using FiddlerClassicCLI.Localization;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,6 +7,11 @@ namespace FiddlerClassicCLI.Bridge;
 
 internal sealed class StatusGrid : DataGridView
 {
+    private const int SampleCharacterCount = 8;
+    private readonly Dictionary<string, int> _columnMinChars = new Dictionary<string, int>(StringComparer.Ordinal);
+    private Font? _measuredFont;
+    private int _measuredSampleWidth;
+
     /// <summary>Creates a read-only native grid with buffered painting and Windows selection colors.</summary>
     internal StatusGrid()
     {
@@ -38,7 +44,7 @@ internal sealed class StatusGrid : DataGridView
         {
             if (values.Length != Columns.Count || values[0] is not string id || string.IsNullOrEmpty(id)
                 || incoming.ContainsKey(id))
-                throw new ArgumentException("Status rows require unique IDs and one value per column.", nameof(snapshot));
+                throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("BridgeErrors.StatusGrid.UpdateRows.StatusRowsRequireUniqueIDsAnd"), nameof(snapshot)), "BridgeErrors.StatusGrid.UpdateRows.StatusRowsRequireUniqueIDsAnd");
             incoming.Add(id, values);
         }
         var existing = Rows.Cast<DataGridViewRow>().ToDictionary(row => (string)row.Tag, StringComparer.Ordinal);
@@ -70,6 +76,24 @@ internal sealed class StatusGrid : DataGridView
         finally { ResumeLayout(performLayout: true); }
     }
 
+    /// <summary>
+    /// Adds a read-only column with initial fill weight and a font-relative minimum width so narrow panes scroll horizontally instead of clipping.
+    /// </summary>
+    /// <param name="name">The stable column name.</param>
+    /// <param name="headerText">The initial localized column heading.</param>
+    /// <param name="resourceKey">The panel localization key stored in <see cref="DataGridViewColumn.Tag"/>.</param>
+    /// <param name="fillWeight">The proportional fill weight when horizontal space exceeds minimum widths.</param>
+    /// <param name="minimumCharacters">The approximate character count used to compute font-scaled minimum width.</param>
+    internal void AddSizedColumn(string name, string headerText, string resourceKey, float fillWeight, int minimumCharacters)
+    {
+        var index = Columns.Add(name, headerText);
+        var column = Columns[index];
+        column.Tag = resourceKey;
+        column.FillWeight = fillWeight;
+        _columnMinChars[name] = minimumCharacters;
+        ApplyColumnMinimumWidth(column, minimumCharacters);
+    }
+
     protected override void OnSystemColorsChanged(EventArgs e)
     {
         base.OnSystemColorsChanged(e);
@@ -79,13 +103,69 @@ internal sealed class StatusGrid : DataGridView
     protected override void OnFontChanged(EventArgs e)
     {
         base.OnFontChanged(e);
+        _measuredFont = null;
         UpdateRowHeight();
+        UpdateColumnMinimumWidths();
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        _measuredFont = null;
+        UpdateColumnMinimumWidths();
     }
 
     private void UpdateRowHeight()
     {
         RowTemplate.Height = Font.Height + 8;
         foreach (DataGridViewRow row in Rows) row.Height = RowTemplate.Height;
+    }
+
+    private void UpdateColumnMinimumWidths()
+    {
+        if (Columns.Count == 0 || _columnMinChars.Count == 0) return;
+        SuspendLayout();
+        try
+        {
+            foreach (DataGridViewColumn column in Columns)
+            {
+                if (_columnMinChars.TryGetValue(column.Name, out var minChars))
+                {
+                    ApplyColumnMinimumWidth(column, minChars);
+                }
+            }
+        }
+        finally
+        {
+            ResumeLayout(performLayout: false);
+        }
+    }
+
+    private void ApplyColumnMinimumWidth(DataGridViewColumn column, int minimumCharacters)
+    {
+        var sampleWidth = MeasureSampleWidth(Font);
+        var measured = (int)Math.Ceiling(sampleWidth * (Math.Max(2, minimumCharacters) / (double)SampleCharacterCount));
+        var target = Math.Max(36, measured + DefaultCellStyle.Padding.Horizontal + 12);
+        if (column.MinimumWidth != target)
+        {
+            column.MinimumWidth = target;
+        }
+    }
+
+    private int MeasureSampleWidth(Font font)
+    {
+        if (ReferenceEquals(_measuredFont, font))
+        {
+            return _measuredSampleWidth;
+        }
+
+        _measuredSampleWidth = TextRenderer.MeasureText(
+            new string('0', SampleCharacterCount),
+            font,
+            Size.Empty,
+            TextFormatFlags.SingleLine).Width;
+        _measuredFont = font;
+        return _measuredSampleWidth;
     }
 
     private void ApplyColors()

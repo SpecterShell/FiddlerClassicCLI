@@ -1,4 +1,5 @@
 // Handles explicit management actions with confirmation and captured user intent.
+using System.Globalization;
 using System.Windows.Forms;
 using FiddlerClassicCLI.Protocol;
 
@@ -9,10 +10,22 @@ internal sealed partial class BridgeControlPanel
     /// <summary>Captures action inputs on the UI thread before asynchronous refresh coordination.</summary>
     private void WireEvents()
     {
+        WireDaemonEvents();
         _bindMode.SelectedIndexChanged += (_, _) => SettingsChanged();
         _port.ValueChanged += (_, _) => SettingsChanged();
         _port.TextChanged += (_, _) => SettingsChanged();
         _interfaces.SelectionEdited += (_, _) => SettingsChanged();
+        _interfaces.SelectionCountChanged += (_, count) =>
+        {
+            _selectedInterfaceCount = count;
+            _interfaceLimitReached = false;
+            UpdateInterfaceSelectionCount();
+        };
+        _interfaces.SelectionLimitReached += (_, _) =>
+        {
+            _interfaceLimitReached = true;
+            UpdateInterfaceSelectionCount();
+        };
         _startup.SelectedIndexChanged += (_, _) =>
         {
             if (!_updatingSettings) _startupDirty = true;
@@ -25,7 +38,15 @@ internal sealed partial class BridgeControlPanel
         };
         _clients.SelectionChanged += (_, _) => SetActionButtons(!_busy);
         _connections.SelectionChanged += (_, _) => SetActionButtons(!_busy);
-        _refreshTimer.Tick += async (_, _) => await RefreshAsync(RefreshCoreAsync);
+        _refreshTimer.Tick += async (_, _) =>
+        {
+            if (!Visible)
+            {
+                UpdatePollingTimer();
+                return;
+            }
+            await RefreshAsync(RefreshCoreAsync);
+        };
         _refresh.Click += async (_, _) => await RefreshAsync(RefreshCoreAsync, showErrors: true);
         _apply.Click += async (_, _) =>
         {
@@ -44,6 +65,7 @@ internal sealed partial class BridgeControlPanel
                 await RefreshCoreAsync();
             });
         };
+        _discardListener.Click += (_, _) => DiscardListenerEdits();
         _applyPreferences.Click += async (_, _) =>
         {
             var request = new ConfigureHttpServiceRequest
@@ -61,6 +83,7 @@ internal sealed partial class BridgeControlPanel
                 await RefreshCoreAsync();
             });
         };
+        _discardPreferences.Click += (_, _) => DiscardPreferencesEdits();
         _enabled.CheckedChanged += async (_, _) =>
         {
             if (_updatingSettings || _pendingEnabledChange) return;
@@ -95,7 +118,54 @@ internal sealed partial class BridgeControlPanel
             _settingsDirty = true;
             SetActionButtons(!_busy);
         }
+        var showInterfaces = _bindMode.SelectedItem?.ToString() == HttpBindModes.Selected;
+        _interfaces.Visible = showInterfaces;
+        UpdateInterfaceSelectionCount();
+    }
+
+    private void DiscardListenerEdits()
+    {
+        if (_lastService is null) return;
+        _updatingSettings = true;
+        try
+        {
+            _bindMode.SelectedItem = _lastService.BindMode;
+            _port.Value = Math.Max(_port.Minimum, Math.Min(_port.Maximum, _lastService.Port));
+            _port.Text = _port.Value.ToString(CultureInfo.CurrentCulture);
+            _interfaces.UpdateAddresses(_lastService.AvailableInterfaces, _lastService.BindAddresses);
+            _settingsDirty = false;
+            _interfaceLimitReached = false;
+        }
+        finally { _updatingSettings = false; }
         _interfaces.Visible = _bindMode.SelectedItem?.ToString() == HttpBindModes.Selected;
+        UpdateInterfaceSelectionCount();
+        SetActionButtons(!_busy);
+    }
+
+    private void DiscardPreferencesEdits()
+    {
+        if (_lastService is null) return;
+        _updatingSettings = true;
+        try
+        {
+            _startup.SelectedItem = _lastService.StartupMode;
+            _authenticationMode.SelectedItem = _authenticationMode.Items.Cast<AuthenticationChoice>()
+                .FirstOrDefault(choice => choice.Mode == _lastService.AuthenticationMode);
+            _startupDirty = false;
+            _authenticationDirty = false;
+        }
+        finally { _updatingSettings = false; }
+        SetActionButtons(!_busy);
+    }
+
+    private void UpdateInterfaceSelectionCount()
+    {
+        var visible = _bindMode.SelectedItem?.ToString() == HttpBindModes.Selected;
+        _interfaceSelectionCount.Visible = visible;
+        _interfaceSelectionCount.Text = visible
+            ? T(_interfaceLimitReached ? "SelectedIpv4LimitReached" : "SelectedIpv4Count",
+                _selectedInterfaceCount, HttpListenerLimits.MaximumSelectedAddresses)
+            : string.Empty;
     }
 
     /// <summary>Applies the requested state with the existing plaintext and disconnect confirmations.</summary>
@@ -106,8 +176,8 @@ internal sealed partial class BridgeControlPanel
         if (!enable)
         {
             var confirm = service.ActiveConnectionCount == 0 || _confirm(
-                "Disabling MCP HTTP will disconnect active clients. An operation already dispatched may have completed.",
-                "Disable MCP HTTP");
+                T("DisableDisconnect"),
+                T("DisableHttpTitle"));
             if (!confirm)
             {
                 return;
@@ -117,7 +187,7 @@ internal sealed partial class BridgeControlPanel
         }
         else
         {
-            if (!ConfirmAccess(service.AuthenticationMode, IsRemote(service.BindMode, service.BindAddresses), "Enable MCP HTTP", out var confirmed)) return;
+            if (!ConfirmAccess(service.AuthenticationMode, IsRemote(service.BindMode, service.BindAddresses), T("EnableHttpTitle"), out var confirmed)) return;
             _lastService = await _client.EnableServiceAsync(confirmed, _lifetime.Token);
         }
 
@@ -127,31 +197,25 @@ internal sealed partial class BridgeControlPanel
     private async Task AuthorizeClientAsync()
     {
         if (_lastService is null || _lastService.AuthenticationMode == HttpAuthenticationModes.None) return;
-        var name = TextPromptDialog.Ask(this, "Authorize MCP HTTP client", "Client name (1 to 64 characters)");
+        var name = TextPromptDialog.Ask(this, _catalog, T("AuthorizeTitle"), T("ClientNamePrompt"));
         if (string.IsNullOrWhiteSpace(name))
         {
             return;
         }
 
         var result = await _client.AuthorizeClientAsync(name!, _lifetime.Token);
-        TextPromptDialog.ShowSecret(this, result.Client.Name, result.Token);
+        TextPromptDialog.ShowSecret(this, _catalog, result.Client.Name, result.Token);
         await RefreshCoreAsync();
     }
 
     private async Task DeauthorizeClientAsync(string? clientId)
     {
-        if (_lastService is null || _lastService.AuthenticationMode == HttpAuthenticationModes.None) return;
-        if (clientId is null)
-        {
-            MessageBox.Show(this, "Select an authorized client first.", "MCP HTTP", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
+        if (_lastService is null || _lastService.AuthenticationMode == HttpAuthenticationModes.None || clientId is null) return;
 
         var message = clientId == "default"
-            ? "Rotate the default CLI token and disconnect its active connections?"
-            : $"Deauthorize client '{clientId}' and disconnect its active connections? An operation already dispatched may have completed.";
-        if (MessageBox.Show(this, message, "Deauthorize MCP HTTP client", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning)
-            != DialogResult.OK)
+            ? T("RotateDefaultConfirm")
+            : T("DeauthorizeConfirm", clientId);
+        if (!_confirm(message, T("DeauthorizeTitle")))
         {
             return;
         }
@@ -162,18 +226,9 @@ internal sealed partial class BridgeControlPanel
 
     private async Task DisconnectAsync(string? connectionId)
     {
-        if (connectionId is null)
-        {
-            MessageBox.Show(this, "Select an active connection first.", "MCP HTTP", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
+        if (connectionId is null) return;
 
-        if (MessageBox.Show(
-                this,
-                $"Disconnect MCP HTTP connection '{connectionId}'? An operation already dispatched may have completed.",
-                "Disconnect MCP HTTP client",
-                MessageBoxButtons.OKCancel,
-                MessageBoxIcon.Warning) != DialogResult.OK)
+        if (!_confirm(T("DisconnectConfirm", connectionId), T("DisconnectTitle")))
         {
             return;
         }
@@ -185,12 +240,7 @@ internal sealed partial class BridgeControlPanel
     private async Task RotateDefaultTokenAsync()
     {
         if (_lastService is null || _lastService.AuthenticationMode == HttpAuthenticationModes.None) return;
-        if (MessageBox.Show(
-                this,
-                "Rotate the default CLI token and disconnect its active connections? An operation already dispatched may have completed.",
-                "Rotate default CLI token",
-                MessageBoxButtons.OKCancel,
-                MessageBoxIcon.Warning) != DialogResult.OK)
+        if (!_confirm(T("RotateDefaultConfirm"), T("RotateDefaultTitle")))
         {
             return;
         }

@@ -22,6 +22,8 @@ public sealed class DaemonDiscoveryTests : IDisposable
     [InlineData("clients")]
     [InlineData("connections")]
     [InlineData("disconnect")]
+    [InlineData("shutdown-configure")]
+    [InlineData("shutdown-status")]
     public async Task ConnectedButSilentDaemonNeverFallsBackToConfiguration(string operation)
     {
         var store = new ConfigStore(_directory);
@@ -33,6 +35,8 @@ public sealed class DaemonDiscoveryTests : IDisposable
         var administration = new HttpAdminClient(CreateClient(), store);
         var action = operation switch
         {
+            "shutdown-configure" => CreateClient().ConfigureShutdownAsync(store, new ConfigureDaemonShutdownRequest { Mode = DaemonShutdownModes.Idle }, deadline.Token),
+            "shutdown-status" => CreateClient().GetStatusAsync(store, deadline.Token),
             "status" => administration.GetServiceStatusAsync(deadline.Token),
             "configure" => administration.ConfigureServiceAsync(new ConfigureHttpServiceRequest { BindMode = HttpBindModes.Loopback, Port = 9001 }, deadline.Token),
             "enable" => administration.EnableServiceAsync(true, deadline.Token),
@@ -61,6 +65,28 @@ public sealed class DaemonDiscoveryTests : IDisposable
     }
 
     [Fact]
+    public async Task OldDaemonCannotSilentlyIgnoreShutdownPreferences()
+    {
+        var store = new ConfigStore(_directory);
+        store.GetOrCreate();
+        using var server = CreateServer();
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var configure = CreateClient().ConfigureShutdownAsync(store,
+            new ConfigureDaemonShutdownRequest { Mode = DaemonShutdownModes.Idle }, deadline.Token);
+        await server.WaitForConnectionAsync(deadline.Token);
+        var request = JsonSerializer.Deserialize<DaemonRequest>((await FrameCodec.ReadAsync(server, deadline.Token))!,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+        await FrameCodec.WriteAsync(server, JsonSerializer.Serialize(new DaemonResponse
+        {
+            RequestId = request.RequestId, Success = true,
+            PayloadJson = JsonSerializer.Serialize(new DaemonStatus { Running = true })
+        }), deadline.Token);
+        var error = await Assert.ThrowsAsync<DaemonClientException>(() => configure);
+        Assert.Equal(ErrorCodes.ProtocolMismatch, error.Code);
+        Assert.Equal(DaemonShutdownModes.Never, store.GetDaemonShutdown().Mode);
+    }
+
+    [Fact]
     public async Task ConfirmsAbsenceAndKeepsOwnershipDuringOfflineAccess()
     {
         var client = CreateClient();
@@ -77,7 +103,7 @@ public sealed class DaemonDiscoveryTests : IDisposable
     }
 
     [Theory]
-    [InlineData("{", ErrorCodes.Unavailable)]
+    [InlineData("{", ErrorCodes.InvalidRequest)]
     [InlineData("", ErrorCodes.Unavailable)]
     [InlineData("error", ErrorCodes.Timeout)]
     public async Task MalformedOrRejectedStatusIsNotAbsence(string payload, string expectedCode)

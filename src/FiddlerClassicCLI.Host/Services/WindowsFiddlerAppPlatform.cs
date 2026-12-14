@@ -1,10 +1,13 @@
 // Uses current-user Windows process handles and normal window-close requests for explicit Fiddler lifecycle commands.
+using FiddlerClassicCLI.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.Principal;
+using Windows.Win32;
+using Windows.Win32.Security;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Protocol;
 using Microsoft.Win32.SafeHandles;
@@ -42,14 +45,14 @@ internal sealed class WindowsFiddlerAppPlatform : IFiddlerAppPlatform
                     var path = process.MainModule?.FileName;
                     if (path is null || !Path.GetFileName(path).Equals("Fiddler.exe", StringComparison.OrdinalIgnoreCase))
                     {
-                        throw new Win32Exception("The Fiddler executable path could not be verified.");
+                        throw ResourceErrors.Attach(new Win32Exception(ResourceText.English("HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot")), "HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot");
                     }
 
                     var version = _environment.GetInstalledVersion(path);
                     result.Add(new WindowsAppProcess(process,
                         new(process.Id, path, version, FiddlerEnvironment.IsSupportedVersion(version))));
                 }
-                catch (InvalidOperationException) when (process.HasExited)
+                catch (Exception exception) when (exception is InvalidOperationException or Win32Exception && TryHasExited(process))
                 {
                     // A process that exited during discovery is not a target.
                 }
@@ -64,8 +67,8 @@ internal sealed class WindowsFiddlerAppPlatform : IFiddlerAppPlatform
                 lease.Dispose();
             }
             result.Clear();
-            throw new BridgeClientException(ErrorCodes.Unavailable,
-                "Cannot verify access to a Fiddler process. Use the same Windows user and permission level as Fiddler.", exception);
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Unavailable,
+                ResourceText.English("HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler"), exception), "HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler");
         }
         catch
         {
@@ -100,15 +103,15 @@ internal sealed class WindowsFiddlerAppPlatform : IFiddlerAppPlatform
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            throw new BridgeClientException(ErrorCodes.Conflict,
-                "Another Fiddler app command is in progress, or its ownership pipe is inaccessible. Retry after it finishes.", exception);
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Conflict,
+                ResourceText.English("HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn"), exception), "HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn");
         }
     }
 
     public int Start(string executablePath)
     {
         using var process = Process.Start(CreateStartInfo(executablePath))
-            ?? throw new BridgeClientException(ErrorCodes.Unavailable, "Windows did not return a Fiddler process handle.");
+            ?? throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Unavailable, ResourceText.English("HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler")), "HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler");
         return process.Id;
     }
 
@@ -128,7 +131,12 @@ internal sealed class WindowsFiddlerAppPlatform : IFiddlerAppPlatform
     /// <param name="process">A local process whose handle remains owned by the caller.</param>
     internal static bool IsOwnedByCurrentUser(Process process)
     {
-        if (!OpenProcessToken(process.SafeHandle, 0x0008 /* TOKEN_QUERY */, out var token))
+        if (!OperatingSystem.IsWindowsVersionAtLeast(5, 1, 2600))
+        {
+            throw new PlatformNotSupportedException();
+        }
+
+        if (!PInvoke.OpenProcessToken(process.SafeHandle, TOKEN_ACCESS_MASK.TOKEN_QUERY, out var token))
         {
             throw new Win32Exception(Marshal.GetLastWin32Error());
         }
@@ -136,15 +144,23 @@ internal sealed class WindowsFiddlerAppPlatform : IFiddlerAppPlatform
         using (var owner = new WindowsIdentity(token.DangerousGetHandle()))
         using (var current = WindowsIdentity.GetCurrent())
         {
-            var currentSid = current.User ?? throw new Win32Exception("The current Windows user SID is unavailable.");
-            var ownerSid = owner.User ?? throw new Win32Exception("The process owner SID is unavailable.");
+            var currentSid = current.User ?? throw ResourceErrors.Attach(new Win32Exception(ResourceText.English("HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs")), "HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs");
+            var ownerSid = owner.User ?? throw ResourceErrors.Attach(new Win32Exception(ResourceText.English("HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable")), "HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable");
             return ownerSid.Equals(currentSid);
         }
     }
 
-    [DllImport("advapi32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool OpenProcessToken(SafeProcessHandle processHandle, uint desiredAccess, out SafeAccessTokenHandle tokenHandle);
+    private static bool TryHasExited(Process process)
+    {
+        try
+        {
+            return process.HasExited;
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or Win32Exception)
+        {
+            return false;
+        }
+    }
 
     private sealed class WindowsAppProcess(Process process, FiddlerAppProcessInfo info) : IFiddlerAppProcess
     {

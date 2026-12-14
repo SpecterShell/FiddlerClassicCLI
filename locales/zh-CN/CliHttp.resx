@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliHttp.McpCommands.RunTheFiddlerClassicMCPServer" xml:space="preserve"><value>运行 Fiddler Classic MCP 服务器。</value></data>
+  <data name="CliHttp.McpCommands.RunMCPOverStandardInputOutput" xml:space="preserve"><value>通过标准输入/输出运行 MCP。</value></data>
+  <data name="CliHttp.McpCommands.RunStatelessStreamableHTTPMCPOnLoopback" xml:space="preserve"><value>在环回地址运行无状态的 Streamable HTTP MCP。</value></data>
+  <data name="CliHttp.McpCommands.LoopbackTCPPortDefaultsToTheConfigured" xml:space="preserve"><value>环回 TCP 端口。默认使用配置端口 (8877)。</value></data>
+  <data name="CliHttp.McpCommands.MCPHTTPCouldNotBindTo127" xml:space="preserve"><value>MCP HTTP 无法绑定到 127.0.0.1:{0}。其他监听器 (包括托管 MCP HTTP 服务) 可能已占用该端口。{1}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP" xml:space="preserve"><value>管理由守护进程持有的持久 MCP HTTP 监听器。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener" xml:space="preserve"><value>显示保存的配置和当前 MCP HTTP 监听器状态。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP" xml:space="preserve"><value>启用并启动持久 MCP HTTP 监听器。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess" xml:space="preserve"><value>直接确认远程明文 HTTP 或未经身份验证的访问风险，不显示提示。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener" xml:space="preserve"><value>禁用持久 MCP HTTP 监听器。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting" xml:space="preserve"><value>直接确认断开活跃客户端，不显示提示。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable" xml:space="preserve"><value>断开活跃的 MCP HTTP 客户端并禁用服务？</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore" xml:space="preserve"><value>配置 MCP HTTP。更改绑定地址、端口或身份验证方式前，请先禁用服务。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4" xml:space="preserve"><value>绑定模式：loopback、all 或 selected IPv4 地址。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp" xml:space="preserve"><value>监听的本地 IPv4 地址 (最多 {0} 个)。可重复指定。使用 --bind selected 或已保存的 selected 模式。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues" xml:space="preserve"><value>最多指定 {0} 个 --address 值。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast" xml:space="preserve"><value>每个 --address 必须为点分十进制格式的 IPv4 单播地址。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535" xml:space="preserve"><value>TCP 端口，范围为 1 到 65535。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState" xml:space="preserve"><value>启动策略：enabled、disabled 或 last-state。在守护进程启动或 Fiddler 打开时生效。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients" xml:space="preserve"><value>身份验证：required (所有客户端均需 bearer 令牌)、non-loopback (非环回客户端需 bearer 令牌) 或 none (需确认)。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.OptionRequiresAValue" xml:space="preserve"><value>选项 '{0}' 必须提供值。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup" xml:space="preserve"><value>直接确认未经身份验证的访问或远程自动启动风险，不显示提示。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication" xml:space="preserve"><value>请指定 --bind、--address、--port、--startup 或 --authentication。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode" xml:space="preserve"><value>--address 要求使用 selected 绑定模式。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress" xml:space="preserve"><value>--bind selected 要求至少提供一个 --address。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients" xml:space="preserve"><value>授权或撤销 MCP HTTP 客户端授权。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial" xml:space="preserve"><value>列出已授权客户端，不显示令牌。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts" xml:space="preserve"><value>授权指定名称的客户端，并仅显示一次 bearer 令牌。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters" xml:space="preserve"><value>唯一的客户端名称，长度为 1 到 64 个字符。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authorized" xml:space="preserve"><value>已授权 {0} ({1})。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe" xml:space="preserve"><value>请立即复制此令牌。之后无法再次显示。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe" xml:space="preserve"><value>撤销指定客户端的授权，或轮换默认令牌。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList" xml:space="preserve"><value>'mcp clients list' 返回的客户端 ID。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready" xml:space="preserve"><value>撤销此客户端的授权？活跃请求可能已经完成。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected" xml:space="preserve"><value>已轮换默认 CLI 令牌，并断开使用该令牌的活跃连接。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS" xml:space="preserve"><value>已撤销 {0} 的授权，并断开 {1} 个连接。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports" xml:space="preserve"><value>检查或断开活跃的 MCP HTTP 传输连接。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections" xml:space="preserve"><value>列出活跃的 MCP HTTP 连接。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection" xml:space="preserve"><value>中止一个活跃的 MCP HTTP 连接。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList" xml:space="preserve"><value>'mcp connections list' 返回的连接 ID。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive" xml:space="preserve"><value>断开此 MCP HTTP 连接？活跃操作可能已经完成。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Disconnected" xml:space="preserve"><value>已断开 {0}。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPEnabled" xml:space="preserve"><value>MCP HTTP 已启用：     {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPRunning" xml:space="preserve"><value>MCP HTTP 正在运行：   {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicy" xml:space="preserve"><value>启动策略：            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients" xml:space="preserve"><value>required (所有客户端均需 bearer 令牌)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback" xml:space="preserve"><value>non-loopback (环回地址以外需 bearer 令牌)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess" xml:space="preserve"><value>none (未经身份验证的访问)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authentication" xml:space="preserve"><value>身份验证：            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Bind" xml:space="preserve"><value>绑定：                {0}:{1} ({2})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListenerEndpoint" xml:space="preserve"><value>监听端点：            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LoopbackEndpoint" xml:space="preserve"><value>环回端点：            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANEndpointHint" xml:space="preserve"><value>局域网端点提示：      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck" xml:space="preserve"><value>局域网提示列出的是本地网卡地址。请从客户端检查远程可达性。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AvailableInterface" xml:space="preserve"><value>可用接口：            {0} ({1})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections" xml:space="preserve"><value>活跃连接：            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LastError" xml:space="preserve"><value>最近错误：            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizedClients" xml:space="preserve"><value>已授权客户端：{0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections2" xml:space="preserve"><value>活跃连接：{0}</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousPrompt" xml:space="preserve"><value>禁用身份验证后，任何能访问 MCP HTTP 的客户端都可以无需令牌控制 Fiddler。 继续？</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousConfirmation" xml:space="preserve"><value>禁用身份验证后，任何能访问 MCP HTTP 的客户端都可以无需令牌控制 Fiddler。 非交互式调用请使用 --yes 确认。</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupPrompt" xml:space="preserve"><value>禁用身份验证后，任何能访问 MCP HTTP 的客户端都可以无需令牌控制 Fiddler。 MCP HTTP 将在启动时自动启用。 继续？</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupConfirmation" xml:space="preserve"><value>禁用身份验证后，任何能访问 MCP HTTP 的客户端都可以无需令牌控制 Fiddler。 MCP HTTP 将在启动时自动启用。 非交互式调用请使用 --yes 确认。</value></data>
+  <data name="CliHttp.ListenerRisk.RemotePrompt" xml:space="preserve"><value>远程 MCP HTTP 会以明文传输 bearer 凭据。任何看到凭据的人都可以重复使用它。 继续？</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteConfirmation" xml:space="preserve"><value>远程 MCP HTTP 会以明文传输 bearer 凭据。任何看到凭据的人都可以重复使用它。 非交互式调用请使用 --yes 确认。</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupPrompt" xml:space="preserve"><value>远程 MCP HTTP 会以明文传输 bearer 凭据。任何看到凭据的人都可以重复使用它。 MCP HTTP 将在启动时自动启用。 继续？</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupConfirmation" xml:space="preserve"><value>远程 MCP HTTP 会以明文传输 bearer 凭据。任何看到凭据的人都可以重复使用它。 MCP HTTP 将在启动时自动启用。 非交互式调用请使用 --yes 确认。</value></data>
+</root>

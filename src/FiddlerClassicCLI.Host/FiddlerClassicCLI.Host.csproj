@@ -17,16 +17,21 @@
                       ReferenceOutputAssembly="false" PrivateAssets="all"
                       SkipGetTargetFrameworkProperties="true"
                       GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;PublishSingleFile;PublishTrimmed;PublishProfile" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+    <PackageReference Include="Spectre.Console" />
     <PackageReference Include="System.CommandLine" />
     <PackageReference Include="ModelContextProtocol" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Exclude CsWin32 config from Web SDK Content globs so single-file publish emits only the executable. -->
+    <Content Remove="NativeMethods.json" />
     <AssemblyMetadata Include="FiddlerClassicCLI.SingleFile" Value="$(PublishSingleFile)" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="FiddlerClassicCLI.Distribution.LICENSE" />
-    <EmbeddedResource Include="../FiddlerClassicCLI.Bridge/bin/$(Configuration)/net462/FiddlerClassicCLI.Bridge.dll"
+    <EmbeddedResource Include="../FiddlerClassicCLI.Bridge/bin/$(Configuration)/net48/FiddlerClassicCLI.Bridge.dll"
                       LogicalName="FiddlerClassicCLI.Distribution.FiddlerClassicCLI.Bridge.dll" />
-    <EmbeddedResource Include="../FiddlerClassicCLI.Bridge/bin/$(Configuration)/net462/FiddlerClassicCLI.Protocol.dll"
+    <EmbeddedResource Include="../FiddlerClassicCLI.Bridge/bin/$(Configuration)/net48/FiddlerClassicCLI.Protocol.dll"
                       LogicalName="FiddlerClassicCLI.Distribution.FiddlerClassicCLI.Protocol.dll" />
   </ItemGroup>
+  <Import Project="../Shared/Localization/Localization.props" />
 </Project>

@@ -1,6 +1,6 @@
 // Exposes safety-annotated Fiddler AutoResponder configuration and rule operations as MCP tools.
-using System.ComponentModel;
 using FiddlerClassicCLI.Host.Bridge;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 using ModelContextProtocol.Server;
 
@@ -21,7 +21,7 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "get_autoresponder_status", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Get Fiddler AutoResponder switches, rule count, and unsaved-change state.")]
+    [ResourceDescription("Mcp.AutoResponderTools.GetFiddlerAutoResponderSwitchesRuleCountAnd")]
     public Task<AutoResponderStatusResponse> GetStatus(CancellationToken cancellationToken)
     {
         return _bridgeClient.SendAsync<EmptyRequest, AutoResponderStatusResponse>(
@@ -39,12 +39,12 @@ internal sealed class AutoResponderTools
     /// <param name="useLatency">Whether per-rule latency is applied.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "configure_autoresponder", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Update supplied AutoResponder switches. This can change how future network traffic is handled.")]
+    [ResourceDescription("Mcp.AutoResponderTools.UpdateSuppliedAutoResponderSwitchesThisCanChange")]
     public Task<AutoResponderStatusResponse> Configure(
-        [Description("Enable or disable AutoResponder. Omit to preserve the current value.")] bool? isEnabled = null,
-        [Description("Permit unmatched requests to reach the network. Omit to preserve the current value.")] bool? permitFallthrough = null,
-        [Description("Accept unmatched CONNECT tunnels. Omit to preserve the current value.")] bool? acceptAllConnects = null,
-        [Description("Apply per-rule latency. Omit to preserve the current value.")] bool? useLatency = null,
+        [ResourceDescription("Mcp.AutoResponderTools.EnableOrDisableAutoResponderOmitToPreserve")] bool? isEnabled = null,
+        [ResourceDescription("Mcp.AutoResponderTools.PermitUnmatchedRequestsToReachTheNetwork")] bool? permitFallthrough = null,
+        [ResourceDescription("Mcp.AutoResponderTools.AcceptUnmatchedCONNECTTunnelsOmitToPreserve")] bool? acceptAllConnects = null,
+        [ResourceDescription("Mcp.AutoResponderTools.ApplyPerRuleLatencyOmitToPreserve")] bool? useLatency = null,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<ConfigureAutoResponderRequest, AutoResponderStatusResponse>(
@@ -60,7 +60,7 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "list_autoresponder_rules", ReadOnly = true, UseStructuredContent = true)]
-    [Description("List every AutoResponder rule in evaluation order with a runtime-stable rule ID.")]
+    [ResourceDescription("Mcp.AutoResponderTools.ListEveryAutoResponderRuleInEvaluationOrder")]
     public Task<ListAutoResponderRulesResponse> ListRules(CancellationToken cancellationToken)
     {
         return _bridgeClient.SendAsync<EmptyRequest, ListAutoResponderRulesResponse>(
@@ -80,14 +80,14 @@ internal sealed class AutoResponderTools
     /// <param name="latencyMs">The optional rule latency.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "add_autoresponder_rule", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Append a raw Fiddler AutoResponder rule. Actions may read local files, redirect, synthesize, delay, drop, or otherwise change network traffic.")]
+    [ResourceDescription("Mcp.AutoResponderTools.AppendARawFiddlerAutoResponderRuleActions")]
     public Task<AutoResponderMutationResponse> AddRule(
-        [Description("Fiddler AutoResponder match expression.")] string match,
-        [Description("Fiddler AutoResponder action string.")] string action,
-        [Description("Create the rule enabled.")] bool isEnabled = true,
-        [Description("Optional single-line rule comment.")] string? comment = null,
-        [Description("Disable the rule after its first match.")] bool disableOnMatch = false,
-        [Description("Rule latency in milliseconds, from 0 through 300000.")] int latencyMs = 0,
+        [ResourceDescription("Mcp.AutoResponderTools.FiddlerAutoResponderMatchExpression")] string match,
+        [ResourceDescription("Mcp.AutoResponderTools.FiddlerAutoResponderActionString")] string action,
+        [ResourceDescription("Mcp.AutoResponderTools.CreateTheRuleEnabled")] bool isEnabled = true,
+        [ResourceDescription("Mcp.AutoResponderTools.OptionalSingleLineRuleComment")] string? comment = null,
+        [ResourceDescription("Mcp.AutoResponderTools.DisableTheRuleAfterItsFirstMatch")] bool disableOnMatch = false,
+        [ResourceDescription("Mcp.AutoResponderTools.RuleLatencyInMillisecondsFrom0Through")] int latencyMs = 0,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<AddAutoResponderRuleRequest, AutoResponderMutationResponse>(
@@ -117,16 +117,16 @@ internal sealed class AutoResponderTools
     /// <param name="latencyMs">The optional replacement latency.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "update_autoresponder_rule", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Update selected fields on one AutoResponder rule. Changed actions affect future matching network traffic.")]
+    [ResourceDescription("Mcp.AutoResponderTools.UpdateSelectedFieldsOnOneAutoResponderRule")]
     public Task<AutoResponderMutationResponse> UpdateRule(
-        [Description("Rule ID returned by list_autoresponder_rules.")] string ruleId,
-        [Description("Replacement match expression. Omit to preserve.")] string? match = null,
-        [Description("Replacement action string. Omit to preserve.")] string? action = null,
-        [Description("Replacement enabled state. Omit to preserve.")] bool? isEnabled = null,
-        [Description("Replacement comment. Use setComment=true with null to clear.")] string? comment = null,
-        [Description("Apply the comment argument, including null to clear it.")] bool setComment = false,
-        [Description("Replacement disable-after-match state. Omit to preserve.")] bool? disableOnMatch = null,
-        [Description("Replacement latency in milliseconds. Omit to preserve.")] int? latencyMs = null,
+        [ResourceDescription("Mcp.AutoResponderTools.RuleIDReturnedByListAutoresponderRules")] string ruleId,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplacementMatchExpressionOmitToPreserve")] string? match = null,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplacementActionStringOmitToPreserve")] string? action = null,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplacementEnabledStateOmitToPreserve")] bool? isEnabled = null,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplacementCommentUseSetCommentTrueWithNull")] string? comment = null,
+        [ResourceDescription("Mcp.AutoResponderTools.ApplyTheCommentArgumentIncludingNullTo")] bool setComment = false,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplacementDisableAfterMatchStateOmitTo")] bool? disableOnMatch = null,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplacementLatencyInMillisecondsOmitToPreserve")] int? latencyMs = null,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<UpdateAutoResponderRuleRequest, AutoResponderMutationResponse>(
@@ -146,10 +146,10 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "move_autoresponder_rule", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Move one AutoResponder rule to a zero-based evaluation index. Rule order changes which action handles matching traffic.")]
+    [ResourceDescription("Mcp.AutoResponderTools.MoveOneAutoResponderRuleToAZero")]
     public Task<AutoResponderMutationResponse> MoveRule(
-        [Description("Rule ID returned by list_autoresponder_rules.")] string ruleId,
-        [Description("Zero-based destination index.")] int index,
+        [ResourceDescription("Mcp.AutoResponderTools.RuleIDReturnedByListAutoresponderRules")] string ruleId,
+        [ResourceDescription("Mcp.AutoResponderTools.ZeroBasedDestinationIndex")] int index,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<MoveAutoResponderRuleRequest, AutoResponderMutationResponse>(
@@ -159,10 +159,10 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "remove_autoresponder_rule", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Permanently remove one AutoResponder rule. Requires confirm=true.")]
+    [ResourceDescription("Mcp.AutoResponderTools.PermanentlyRemoveOneAutoResponderRuleRequiresConfirm")]
     public Task<AutoResponderMutationResponse> RemoveRule(
-        [Description("Rule ID returned by list_autoresponder_rules.")] string ruleId,
-        [Description("Must be true to confirm rule removal.")] bool confirm,
+        [ResourceDescription("Mcp.AutoResponderTools.RuleIDReturnedByListAutoresponderRules")] string ruleId,
+        [ResourceDescription("Mcp.AutoResponderTools.MustBeTrueToConfirmRuleRemoval")] bool confirm,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<RemoveAutoResponderRuleRequest, AutoResponderMutationResponse>(
@@ -172,9 +172,9 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "clear_autoresponder_rules", ReadOnly = false, Destructive = true, Idempotent = true, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Permanently remove every AutoResponder rule. Requires confirm=true.")]
+    [ResourceDescription("Mcp.AutoResponderTools.PermanentlyRemoveEveryAutoResponderRuleRequiresConfirm")]
     public Task<AutoResponderMutationResponse> ClearRules(
-        [Description("Must be true to confirm clearing every rule.")] bool confirm,
+        [ResourceDescription("Mcp.AutoResponderTools.MustBeTrueToConfirmClearingEvery")] bool confirm,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<ClearAutoResponderRulesRequest, AutoResponderMutationResponse>(
@@ -184,11 +184,11 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "save_autoresponder_rules", ReadOnly = false, Destructive = true, Idempotent = false, UseStructuredContent = true)]
-    [Description("Save every rule to an absolute .farx path. Existing files require overwrite=true and confirmOverwrite=true.")]
+    [ResourceDescription("Mcp.AutoResponderTools.SaveEveryRuleToAnAbsoluteFarx")]
     public Task<AutoResponderRulesFileResponse> SaveRules(
-        [Description("Absolute destination path ending in .farx.")] string path,
-        [Description("Allow replacement of an existing file.")] bool overwrite = false,
-        [Description("Explicitly confirm replacement of an existing file.")] bool confirmOverwrite = false,
+        [ResourceDescription("Mcp.AutoResponderTools.AbsoluteDestinationPathEndingInFarx")] string path,
+        [ResourceDescription("Mcp.AutoResponderTools.AllowReplacementOfAnExistingFile")] bool overwrite = false,
+        [ResourceDescription("Mcp.AutoResponderTools.ExplicitlyConfirmReplacementOfAnExistingFile")] bool confirmOverwrite = false,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<SaveAutoResponderRulesRequest, AutoResponderRulesFileResponse>(
@@ -203,11 +203,11 @@ internal sealed class AutoResponderTools
     }
 
     [McpServerTool(Name = "load_autoresponder_rules", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Import an absolute .farx file, or replace every current rule when replace=true and confirmReplace=true.")]
+    [ResourceDescription("Mcp.AutoResponderTools.ImportAnAbsoluteFarxFileOrReplace")]
     public Task<AutoResponderRulesFileResponse> LoadRules(
-        [Description("Absolute source path ending in .farx.")] string path,
-        [Description("Replace all current rules when true. False imports into the current rules.")] bool replace = false,
-        [Description("Must be true when replace=true.")] bool confirmReplace = false,
+        [ResourceDescription("Mcp.AutoResponderTools.AbsoluteSourcePathEndingInFarx")] string path,
+        [ResourceDescription("Mcp.AutoResponderTools.ReplaceAllCurrentRulesWhenTrueFalse")] bool replace = false,
+        [ResourceDescription("Mcp.AutoResponderTools.MustBeTrueWhenReplaceTrue")] bool confirmReplace = false,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<LoadAutoResponderRulesRequest, AutoResponderRulesFileResponse>(

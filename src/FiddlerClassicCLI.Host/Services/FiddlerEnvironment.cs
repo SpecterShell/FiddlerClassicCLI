@@ -1,4 +1,5 @@
 // Discovers the local Fiddler installation, process, version, and bridge files.
+using FiddlerClassicCLI.Localization;
 using System.Diagnostics;
 using System.Security;
 using Microsoft.Win32;
@@ -10,13 +11,26 @@ internal sealed class FiddlerEnvironment
     public const string BridgeAssemblyName = "FiddlerClassicCLI.Bridge.dll";
     public const string ProtocolAssemblyName = "FiddlerClassicCLI.Protocol.dll";
 
-    public string ConfigDirectory => Path.Combine(
+    private readonly string? _scriptsDirectoryOverride;
+    private readonly string? _configDirectoryOverride;
+
+    public FiddlerEnvironment()
+    {
+    }
+
+    internal FiddlerEnvironment(string? scriptsDirectory, string? configDirectory)
+    {
+        _scriptsDirectoryOverride = scriptsDirectory;
+        _configDirectoryOverride = configDirectory;
+    }
+
+    public string ConfigDirectory => _configDirectoryOverride ?? Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "FiddlerClassicCLI");
 
     public string HostLaunchRecordPath => Path.Combine(ConfigDirectory, "bridge-host.json");
 
-    public string ScriptsDirectory => Path.Combine(
+    public string ScriptsDirectory => _scriptsDirectoryOverride ?? Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
         "Fiddler2",
         "Scripts");
@@ -104,14 +118,19 @@ internal sealed class FiddlerEnvironment
     }
 
     /// <summary>
-    /// Validates an executable file path without resolving relative paths against the working directory.
+    /// Validates a drive-qualified executable file path without resolving relative paths against the working directory.
+    /// Rejects UNC network paths and Windows device prefixes (<c>\\?\</c>, <c>\\.\</c>).
     /// </summary>
-    /// <param name="explicitPath">The absolute path to normalize.</param>
+    /// <param name="explicitPath">The absolute drive-qualified path to normalize.</param>
     /// <returns>The normalized absolute Fiddler.exe path.</returns>
-    /// <exception cref="ArgumentException">The path is malformed or names a different file.</exception>
+    /// <exception cref="ArgumentException">The path is malformed, uses UNC/device syntax, or names a different file.</exception>
     internal static string NormalizeExecutablePath(string explicitPath)
     {
         if (string.IsNullOrWhiteSpace(explicitPath)
+            || explicitPath.Length < 3
+            || !char.IsAsciiLetter(explicitPath[0])
+            || explicitPath[1] != ':'
+            || (explicitPath[2] != '\\' && explicitPath[2] != '/')
             || !Path.IsPathFullyQualified(explicitPath)
             || explicitPath.IndexOfAny(Path.GetInvalidPathChars()) >= 0
             || !string.Equals(Path.GetFileName(explicitPath), "Fiddler.exe", StringComparison.OrdinalIgnoreCase)
@@ -119,7 +138,7 @@ internal sealed class FiddlerEnvironment
                 .Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
                 .Any(part => part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
         {
-            throw new ArgumentException("The path must be an absolute file path named Fiddler.exe.", nameof(explicitPath));
+            throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute"), nameof(explicitPath)), "HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute");
         }
 
         return Path.GetFullPath(explicitPath);
@@ -182,9 +201,57 @@ internal sealed class FiddlerEnvironment
         }
     }
 
+    /// <summary>
+    /// Finds the lowest-PID running Fiddler process in the current Windows session owned by the current user,
+    /// disposing all non-selected process handles.
+    /// </summary>
     public Process? FindRunningProcess()
     {
-        return Process.GetProcessesByName("Fiddler").OrderBy(process => process.Id).FirstOrDefault();
+        using var current = Process.GetCurrentProcess();
+        var processes = Process.GetProcessesByName("Fiddler");
+        Process? selected = null;
+        try
+        {
+            foreach (var process in processes.OrderBy(candidate => candidate.Id))
+            {
+                if (selected is not null)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    if (process.SessionId != current.SessionId)
+                    {
+                        continue;
+                    }
+
+                    if (OperatingSystem.IsWindows() && !WindowsFiddlerAppPlatform.IsOwnedByCurrentUser(process))
+                    {
+                        continue;
+                    }
+
+                    selected = process;
+                }
+                catch (Exception exception) when (exception is System.ComponentModel.Win32Exception
+                    or InvalidOperationException or UnauthorizedAccessException)
+                {
+                    // Skip exited or inaccessible cross-user processes so offline status/doctor stay resilient.
+                }
+            }
+
+            return selected;
+        }
+        finally
+        {
+            foreach (var process in processes)
+            {
+                if (!ReferenceEquals(process, selected))
+                {
+                    process.Dispose();
+                }
+            }
+        }
     }
 
     /// <summary>

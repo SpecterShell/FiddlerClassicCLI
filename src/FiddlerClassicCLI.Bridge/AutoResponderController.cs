@@ -1,4 +1,5 @@
 // Manages Fiddler Classic AutoResponder configuration, ordered rules, and FARX persistence.
+using FiddlerClassicCLI.Localization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Fiddler;
@@ -8,22 +9,20 @@ namespace FiddlerClassicCLI.Bridge;
 
 internal sealed class AutoResponderController
 {
-    private static readonly PropertyInfo RuleEnabledProperty = GetRuleProperty("IsEnabled");
-    private static readonly PropertyInfo RuleMatchProperty = GetRuleProperty("sMatch");
-    private static readonly PropertyInfo RuleActionProperty = GetRuleProperty("sAction");
-    private static readonly PropertyInfo RuleImportedResponseProperty = GetRuleProperty("HasImportedResponse");
-    private static readonly MethodInfo PromoteRuleMethod = GetAutoResponderMethod("PromoteRule", typeof(ResponderRule));
-    private static readonly MethodInfo DemoteRuleMethod = GetAutoResponderMethod("DemoteRule", typeof(ResponderRule));
-    private static readonly MethodInfo ImportFarxMethod = typeof(AutoResponder).GetMethod(
-        "ImportFARX",
-        BindingFlags.Instance | BindingFlags.NonPublic,
-        binder: null,
-        types: new[] { typeof(string) },
-        modifiers: null)
-        ?? throw new MissingMethodException(typeof(AutoResponder).FullName, "ImportFARX");
+    private static class NativeMembers
+    {
+        public static readonly PropertyInfo? RuleEnabledProperty = TryGetRuleProperty("IsEnabled");
+        public static readonly PropertyInfo? RuleMatchProperty = TryGetRuleProperty("sMatch");
+        public static readonly PropertyInfo? RuleActionProperty = TryGetRuleProperty("sAction");
+        public static readonly PropertyInfo? RuleImportedResponseProperty = TryGetRuleProperty("HasImportedResponse");
+        public static readonly MethodInfo? PromoteRuleMethod = TryGetAutoResponderMethod("PromoteRule", typeof(ResponderRule));
+        public static readonly MethodInfo? DemoteRuleMethod = TryGetAutoResponderMethod("DemoteRule", typeof(ResponderRule));
+        public static readonly MethodInfo? ImportFarxMethod = TryGetAutoResponderMethod("ImportFARX", typeof(string));
+    }
 
-    private readonly Dictionary<ResponderRule, string> _ruleIds =
-        new Dictionary<ResponderRule, string>(ReferenceEqualityComparer<ResponderRule>.Instance);
+    // Use weak-key mapping so runtime rule IDs never extend removed Fiddler ResponderRule lifetimes.
+    private readonly ConditionalWeakTable<ResponderRule, string> _ruleIds =
+        new ConditionalWeakTable<ResponderRule, string>();
 
     /// <summary>
     /// Returns the live AutoResponder switches and current rule count.
@@ -56,7 +55,7 @@ internal sealed class AutoResponderController
             && !request.AcceptAllConnects.HasValue
             && !request.UseLatency.HasValue)
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "At least one AutoResponder setting is required.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.AutoResponderController.Configure.AtLeastOneAutoResponderSettingIs")), "BridgeErrors.AutoResponderController.Configure.AtLeastOneAutoResponderSettingIs");
         }
 
         return FiddlerThread.Invoke(() =>
@@ -102,7 +101,6 @@ internal sealed class AutoResponderController
         return FiddlerThread.Invoke(() =>
         {
             var responder = GetResponder();
-            SynchronizeRuleIds(responder.Rules);
             return new ListAutoResponderRulesResponse
             {
                 Rules = responder.Rules.Select((rule, index) => ToDto(rule, index)).ToList()
@@ -126,18 +124,20 @@ internal sealed class AutoResponderController
             var responder = GetResponder();
             if (responder.Rules.Count >= ProtocolConstants.MaxAutoResponderRules)
             {
-                throw new BridgeOperationException(
+                throw ResourceErrors.Attach(new BridgeOperationException(
                     ErrorCodes.Conflict,
-                    $"AutoResponder is limited to {ProtocolConstants.MaxAutoResponderRules} rules through this bridge.");
+                    ResourceText.English("BridgeErrors.AutoResponderController.AddRule.AutoResponderIsLimitedToRulesThrough", ProtocolConstants.MaxAutoResponderRules)), "BridgeErrors.AutoResponderController.AddRule.AutoResponderIsLimitedToRulesThrough", ProtocolConstants.MaxAutoResponderRules);
             }
 
+            // Preflight projection getters before mutating Fiddler's live rule list.
+            PreflightDtoAccessors();
+
             var rule = responder.AddRule(request.Match, request.Action, request.IsEnabled)
-                ?? throw new BridgeOperationException(ErrorCodes.Internal, "Fiddler did not create the AutoResponder rule.");
+                ?? throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Internal, ResourceText.English("BridgeErrors.AutoResponderController.AddRule.FiddlerDidNotCreateTheAutoResponder")), "BridgeErrors.AutoResponderController.AddRule.FiddlerDidNotCreateTheAutoResponder");
             rule.sComment = request.Comment ?? string.Empty;
             rule.bDisableOnMatch = request.DisableOnMatch;
             rule.iLatency = request.LatencyMilliseconds;
             responder.IsRuleListDirty = true;
-            SynchronizeRuleIds(responder.Rules);
             return new AutoResponderMutationResponse
             {
                 AffectedCount = 1,
@@ -180,26 +180,32 @@ internal sealed class AutoResponderController
             && !request.DisableOnMatch.HasValue
             && !request.LatencyMilliseconds.HasValue)
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "At least one AutoResponder rule field is required.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.AutoResponderController.UpdateRule.AtLeastOneAutoResponderRuleField")), "BridgeErrors.AutoResponderController.UpdateRule.AtLeastOneAutoResponderRuleField");
         }
 
         return FiddlerThread.Invoke(() =>
         {
             var responder = GetResponder();
             var rule = FindRule(responder, request.RuleId);
-            if (request.Match != null)
+            // Resolve and verify every reflective getter/setter before mutating any field on the live rule.
+            var matchProperty = request.Match != null ? RequireWritableProperty(NativeMembers.RuleMatchProperty, "ResponderRule.sMatch") : null;
+            var actionProperty = request.Action != null ? RequireWritableProperty(NativeMembers.RuleActionProperty, "ResponderRule.sAction") : null;
+            var enabledProperty = request.IsEnabled.HasValue ? RequireWritableProperty(NativeMembers.RuleEnabledProperty, "ResponderRule.IsEnabled") : null;
+            PreflightDtoAccessors();
+
+            if (matchProperty != null)
             {
-                RuleMatchProperty.SetValue(rule, request.Match, index: null);
+                matchProperty.SetValue(rule, request.Match, index: null);
             }
 
-            if (request.Action != null)
+            if (actionProperty != null)
             {
-                RuleActionProperty.SetValue(rule, request.Action, index: null);
+                actionProperty.SetValue(rule, request.Action, index: null);
             }
 
-            if (request.IsEnabled.HasValue)
+            if (enabledProperty != null)
             {
-                RuleEnabledProperty.SetValue(rule, request.IsEnabled.Value, index: null);
+                enabledProperty.SetValue(rule, request.IsEnabled!.Value, index: null);
             }
 
             if (request.SetComment)
@@ -238,12 +244,14 @@ internal sealed class AutoResponderController
             var responder = GetResponder();
             if (request.Index < 0 || request.Index >= responder.Rules.Count)
             {
-                throw new BridgeOperationException(
+                throw ResourceErrors.Attach(new BridgeOperationException(
                     ErrorCodes.InvalidRequest,
-                    $"Rule index must be between 0 and {Math.Max(0, responder.Rules.Count - 1)}.");
+                    ResourceText.English("BridgeErrors.AutoResponderController.MoveRule.RuleIndexMustBeBetweenAnd", Math.Max(0, responder.Rules.Count - 1))), "BridgeErrors.AutoResponderController.MoveRule.RuleIndexMustBeBetweenAnd", Math.Max(0, responder.Rules.Count - 1));
             }
 
             var rule = FindRule(responder, request.RuleId);
+            // Preflight DTO projection getters before changing native rule priority.
+            PreflightDtoAccessors();
             MoveRuleUsingFiddler(responder, rule, request.Index);
             responder.IsRuleListDirty = true;
             return new AutoResponderMutationResponse
@@ -260,7 +268,7 @@ internal sealed class AutoResponderController
     /// <param name="request">The rule ID and destructive confirmation.</param>
     public AutoResponderMutationResponse RemoveRule(RemoveAutoResponderRuleRequest request)
     {
-        RequireConfirmation(request.Confirm, "Removing an AutoResponder rule requires confirmation.");
+        RequireConfirmation(request.Confirm, "BridgeErrors.RemoveRuleConfirmation");
         ValidateRuleId(request.RuleId);
         return FiddlerThread.Invoke(() =>
         {
@@ -268,7 +276,7 @@ internal sealed class AutoResponderController
             var rule = FindRule(responder, request.RuleId);
             if (!responder.RemoveRule(rule))
             {
-                throw new BridgeOperationException(ErrorCodes.Internal, "Fiddler did not remove the AutoResponder rule.");
+                throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Internal, ResourceText.English("BridgeErrors.AutoResponderController.RemoveRule.FiddlerDidNotRemoveTheAutoResponder")), "BridgeErrors.AutoResponderController.RemoveRule.FiddlerDidNotRemoveTheAutoResponder");
             }
 
             _ruleIds.Remove(rule);
@@ -283,14 +291,18 @@ internal sealed class AutoResponderController
     /// <param name="request">The destructive confirmation.</param>
     public AutoResponderMutationResponse ClearRules(ClearAutoResponderRulesRequest request)
     {
-        RequireConfirmation(request.Confirm, "Clearing AutoResponder rules requires confirmation.");
+        RequireConfirmation(request.Confirm, "BridgeErrors.ClearRulesConfirmation");
         return FiddlerThread.Invoke(() =>
         {
             var responder = GetResponder();
             var count = responder.Rules.Count;
+            foreach (var rule in responder.Rules)
+            {
+                _ruleIds.Remove(rule);
+            }
+
             responder.ClearRules();
             responder.IsRuleListDirty = true;
-            _ruleIds.Clear();
             return new AutoResponderMutationResponse { AffectedCount = count };
         });
     }
@@ -306,34 +318,30 @@ internal sealed class AutoResponderController
         {
             if (!request.Overwrite)
             {
-                throw new BridgeOperationException(ErrorCodes.Conflict, $"AutoResponder file already exists: {path}");
+                throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Conflict, ResourceText.English("BridgeErrors.AutoResponderController.SaveRules.AutoResponderFileAlreadyExists", path)), "BridgeErrors.AutoResponderController.SaveRules.AutoResponderFileAlreadyExists", path);
             }
 
-            RequireConfirmation(request.ConfirmOverwrite, "Replacing an AutoResponder file requires confirmation.");
+            RequireConfirmation(request.ConfirmOverwrite, "BridgeErrors.ReplaceRulesFileConfirmation");
         }
 
         return FiddlerThread.Invoke(() =>
         {
             var responder = GetResponder();
-            var temporaryPath = Path.Combine(
-                Path.GetDirectoryName(path)!,
-                $".{Path.GetFileNameWithoutExtension(path)}.{Guid.NewGuid():N}.farx");
-            try
+            using (var staging = StagedFilePublisher.CreateStagingWorkspace(path, ".farx"))
             {
-                if (!responder.SaveRules(temporaryPath))
+                if (!responder.SaveRules(staging.StagedPath))
                 {
-                    throw new BridgeOperationException(ErrorCodes.Internal, "Fiddler did not save the AutoResponder rules.");
+                    throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Internal, ResourceText.English("BridgeErrors.AutoResponderController.SaveRules.FiddlerDidNotSaveTheAutoResponder")), "BridgeErrors.AutoResponderController.SaveRules.FiddlerDidNotSaveTheAutoResponder");
                 }
 
-                File.Copy(temporaryPath, path, overwrite: request.Overwrite);
+                StagedFilePublisher.Publish(
+                    staging,
+                    path,
+                    request.Overwrite,
+                    request.ConfirmOverwrite,
+                    "BridgeErrors.AutoResponderController.SaveRules.AutoResponderFileAlreadyExists",
+                    "BridgeErrors.ReplaceRulesFileConfirmation");
                 responder.IsRuleListDirty = false;
-            }
-            finally
-            {
-                if (File.Exists(temporaryPath))
-                {
-                    File.Delete(temporaryPath);
-                }
             }
 
             return new AutoResponderRulesFileResponse { Path = path, RuleCount = responder.Rules.Count };
@@ -349,23 +357,36 @@ internal sealed class AutoResponderController
         var path = ValidatePath(request.Path, mustExist: true);
         if (request.Replace)
         {
-            RequireConfirmation(request.ConfirmReplace, "Replacing all AutoResponder rules requires confirmation.");
+            RequireConfirmation(request.ConfirmReplace, "BridgeErrors.ReplaceAllRulesConfirmation");
         }
+
+        var importMethod = request.Replace
+            ? null
+            : RequireMember(NativeMembers.ImportFarxMethod, "AutoResponder.ImportFARX");
 
         return FiddlerThread.Invoke(() =>
         {
             var responder = GetResponder();
             var originalDirty = responder.IsRuleListDirty;
+            var rollbackDirectory = UserFileSecurity.EnsureCurrentUserDirectory(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "FiddlerClassicCLI",
+                "rollback"));
             var rollbackPath = Path.Combine(
-                Path.GetTempPath(),
-                $"fiddler-classic-cli-autoresponder-rollback-{Guid.NewGuid():N}.farx");
-            if (!responder.SaveRules(rollbackPath))
-            {
-                throw new BridgeOperationException(ErrorCodes.Internal, "Fiddler could not snapshot the current AutoResponder rules.");
-            }
-
+                rollbackDirectory,
+                $"autoresponder-rollback-{Guid.NewGuid():N}.farx");
+            var snapshotSaved = false;
+            var retainRollback = false;
             try
             {
+                if (!responder.SaveRules(rollbackPath))
+                {
+                    throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Internal, ResourceText.English("BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotSnapshotTheCurrent")), "BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotSnapshotTheCurrent");
+                }
+
+                UserFileSecurity.ApplyCurrentUserFileAcl(rollbackPath);
+                snapshotSaved = true;
+
                 if (request.Replace)
                 {
                     responder.ClearRules();
@@ -373,41 +394,64 @@ internal sealed class AutoResponderController
 
                 var loaded = request.Replace
                     ? responder.LoadRules(path, false)
-                    : (bool)(ImportFarxMethod.Invoke(responder, new object[] { path }) ?? false);
+                    : (bool)(importMethod!.Invoke(responder, new object[] { path }) ?? false);
                 if (!loaded)
                 {
-                    throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Fiddler could not load the FARX file.");
+                    throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotLoadTheFARX")), "BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotLoadTheFARX");
                 }
 
                 if (responder.Rules.Count > ProtocolConstants.MaxAutoResponderRules)
                 {
-                    throw new BridgeOperationException(
+                    throw ResourceErrors.Attach(new BridgeOperationException(
                         ErrorCodes.Conflict,
-                        $"The loaded rule list exceeds {ProtocolConstants.MaxAutoResponderRules} rules.");
+                        ResourceText.English("BridgeErrors.AutoResponderController.LoadRules.TheLoadedRuleListExceedsRules", ProtocolConstants.MaxAutoResponderRules)), "BridgeErrors.AutoResponderController.LoadRules.TheLoadedRuleListExceedsRules", ProtocolConstants.MaxAutoResponderRules);
                 }
             }
             catch
             {
-                responder.ClearRules();
-                if (!responder.LoadRules(rollbackPath, false))
+                if (snapshotSaved)
                 {
-                    FiddlerApplication.Log.LogString("[FiddlerClassicCLI] Failed to restore AutoResponder rules after a FARX load error.");
+                    var restored = false;
+                    try
+                    {
+                        responder.ClearRules();
+                        restored = responder.LoadRules(rollbackPath, false);
+                    }
+                    catch (Exception restoreException)
+                    {
+                        FiddlerApplication.Log.LogString(
+                            $"[FiddlerClassicCLI] AutoResponder rollback threw {restoreException.GetType().FullName} (0x{restoreException.HResult:X8}). Retained private rollback snapshot.");
+                    }
+
+                    if (restored)
+                    {
+                        responder.IsRuleListDirty = originalDirty;
+                    }
+                    else
+                    {
+                        retainRollback = true;
+                        responder.IsRuleListDirty = true;
+                        FiddlerApplication.Log.LogString("[FiddlerClassicCLI] Failed to restore AutoResponder rules after a FARX load error. Retained private rollback snapshot.");
+                        throw ResourceErrors.Attach(
+                            new BridgeOperationException(
+                                ErrorCodes.Internal,
+                                ResourceText.English("BridgeErrors.AutoResponderController.LoadRules.RollbackFailedRetained", rollbackPath)),
+                            "BridgeErrors.AutoResponderController.LoadRules.RollbackFailedRetained",
+                            rollbackPath);
+                    }
                 }
 
-                responder.IsRuleListDirty = originalDirty;
-                SynchronizeRuleIds(responder.Rules);
                 throw;
             }
             finally
             {
-                if (File.Exists(rollbackPath))
+                if (!retainRollback)
                 {
-                    File.Delete(rollbackPath);
+                    TryDeleteRollbackSnapshot(rollbackPath);
                 }
             }
 
             responder.IsRuleListDirty = true;
-            SynchronizeRuleIds(responder.Rules);
             return new AutoResponderRulesFileResponse { Path = path, RuleCount = responder.Rules.Count };
         });
     }
@@ -415,53 +459,114 @@ internal sealed class AutoResponderController
     private static AutoResponder GetResponder()
     {
         return FiddlerApplication.oAutoResponder
-            ?? throw new BridgeOperationException(ErrorCodes.Unavailable, "Fiddler's AutoResponder is not available.");
+            ?? throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Unavailable, ResourceText.English("BridgeErrors.AutoResponderController.GetResponder.FiddlerSAutoResponderIsNotAvailable")), "BridgeErrors.AutoResponderController.GetResponder.FiddlerSAutoResponderIsNotAvailable");
     }
 
-    private ResponderRule FindRule(AutoResponder responder, string ruleId)
+    internal static void TryDeleteRollbackSnapshot(string rollbackPath, Action<string>? log = null)
     {
-        SynchronizeRuleIds(responder.Rules);
-        return _ruleIds.FirstOrDefault(pair => string.Equals(pair.Value, ruleId, StringComparison.Ordinal)).Key
-            ?? throw new BridgeOperationException(ErrorCodes.NotFound, $"AutoResponder rule '{ruleId}' was not found.");
-    }
-
-    private void SynchronizeRuleIds(IReadOnlyCollection<ResponderRule> rules)
-    {
-        var current = new HashSet<ResponderRule>(rules, ReferenceEqualityComparer<ResponderRule>.Instance);
-        foreach (var stale in _ruleIds.Keys.Where(rule => !current.Contains(rule)).ToArray())
+        try
         {
-            _ruleIds.Remove(stale);
-        }
-
-        foreach (var rule in rules)
-        {
-            if (!_ruleIds.ContainsKey(rule))
+            if (File.Exists(rollbackPath))
             {
-                _ruleIds.Add(rule, Guid.NewGuid().ToString("N"));
+                File.Delete(rollbackPath);
+            }
+        }
+        catch (Exception cleanupException)
+        {
+            try
+            {
+                var message = $"[FiddlerClassicCLI] Could not delete temporary AutoResponder rollback snapshot: {cleanupException.GetType().FullName} (0x{cleanupException.HResult:X8}).";
+                if (log != null)
+                {
+                    log(message);
+                }
+                else
+                {
+                    WriteFiddlerLog(message);
+                }
+            }
+            catch
+            {
+                // Never allow rollback cleanup logging to mask the primary load or rollback outcome.
             }
         }
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void WriteFiddlerLog(string message)
+    {
+        FiddlerApplication.Log.LogString(message);
+    }
+
+    private ResponderRule FindRule(AutoResponder responder, string ruleId)
+    {
+        foreach (var rule in responder.Rules)
+        {
+            if (string.Equals(GetOrCreateRuleId(rule), ruleId, StringComparison.Ordinal))
+            {
+                return rule;
+            }
+        }
+
+        throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.NotFound, ResourceText.English("BridgeErrors.AutoResponderController.FindRule.AutoResponderRuleWasNotFound", ruleId)), "BridgeErrors.AutoResponderController.FindRule.AutoResponderRuleWasNotFound", ruleId);
+    }
+
+    private string GetOrCreateRuleId(ResponderRule rule)
+    {
+        return _ruleIds.GetValue(rule, _ => Guid.NewGuid().ToString("N"));
+    }
+
     private AutoResponderRuleDto ToDto(ResponderRule rule, int index)
     {
+        var enabledProperty = RequireReadableProperty(NativeMembers.RuleEnabledProperty, "ResponderRule.IsEnabled");
+        var importedResponseProperty = RequireReadableProperty(NativeMembers.RuleImportedResponseProperty, "ResponderRule.HasImportedResponse");
         return new AutoResponderRuleDto
         {
-            RuleId = _ruleIds[rule],
+            RuleId = GetOrCreateRuleId(rule),
             Index = index,
             Match = rule.sMatch,
             Action = rule.sAction,
-            IsEnabled = (bool)(RuleEnabledProperty.GetValue(rule, index: null) ?? false),
+            IsEnabled = (bool)(enabledProperty.GetValue(rule, index: null) ?? false),
             Comment = string.IsNullOrEmpty(rule.sComment) ? null : rule.sComment,
             DisableOnMatch = rule.bDisableOnMatch,
             LatencyMilliseconds = rule.iLatency,
-            HasImportedResponse = (bool)(RuleImportedResponseProperty.GetValue(rule, index: null) ?? false)
+            HasImportedResponse = (bool)(importedResponseProperty.GetValue(rule, index: null) ?? false)
         };
     }
 
-    private static PropertyInfo GetRuleProperty(string name)
+    private static void PreflightDtoAccessors()
     {
-        return typeof(ResponderRule).GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            ?? throw new MissingMemberException(typeof(ResponderRule).FullName, name);
+        RequireReadableProperty(NativeMembers.RuleEnabledProperty, "ResponderRule.IsEnabled");
+        RequireReadableProperty(NativeMembers.RuleImportedResponseProperty, "ResponderRule.HasImportedResponse");
+    }
+
+    private static PropertyInfo RequireReadableProperty(PropertyInfo? property, string memberName)
+    {
+        return property != null && property.CanRead
+            ? property
+            : throw UnavailableMember(memberName);
+    }
+
+    private static PropertyInfo RequireWritableProperty(PropertyInfo? property, string memberName)
+    {
+        return property != null && property.CanWrite
+            ? property
+            : throw UnavailableMember(memberName);
+    }
+
+    private static BridgeOperationException UnavailableMember(string memberName)
+    {
+        return ResourceErrors.Attach(
+            new BridgeOperationException(
+                ErrorCodes.Unavailable,
+                ResourceText.English("BridgeErrors.FiddlerInternalMemberUnavailable", memberName)),
+            "BridgeErrors.FiddlerInternalMemberUnavailable",
+            memberName);
+    }
+
+    private static PropertyInfo? TryGetRuleProperty(string name)
+    {
+        return typeof(ResponderRule).GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
     }
 
     /// <summary>
@@ -473,20 +578,35 @@ internal sealed class AutoResponderController
     private static void MoveRuleUsingFiddler(AutoResponder responder, ResponderRule rule, int targetIndex)
     {
         var currentIndex = responder.Rules.IndexOf(rule);
+        if (currentIndex == targetIndex)
+        {
+            return;
+        }
+
+        // Resolve the required native reorder method before changing rule priority.
+        var movingEarlier = currentIndex > targetIndex;
+        var method = movingEarlier
+            ? RequireMember(NativeMembers.PromoteRuleMethod, "AutoResponder.PromoteRule")
+            : RequireMember(NativeMembers.DemoteRuleMethod, "AutoResponder.DemoteRule");
+
         while (currentIndex != targetIndex)
         {
-            var movingEarlier = currentIndex > targetIndex;
-            var method = movingEarlier ? PromoteRuleMethod : DemoteRuleMethod;
-            var moved = (bool)(method.Invoke(responder, new object[] { rule }) ?? false);
+            var stepEarlier = currentIndex > targetIndex;
+            var stepMethod = stepEarlier == movingEarlier
+                ? method
+                : stepEarlier
+                    ? RequireMember(NativeMembers.PromoteRuleMethod, "AutoResponder.PromoteRule")
+                    : RequireMember(NativeMembers.DemoteRuleMethod, "AutoResponder.DemoteRule");
+            var moved = (bool)(stepMethod.Invoke(responder, new object[] { rule }) ?? false);
             var nextIndex = responder.Rules.IndexOf(rule);
             if (!moved
                 || nextIndex < 0
-                || (movingEarlier && nextIndex >= currentIndex)
-                || (!movingEarlier && nextIndex <= currentIndex))
+                || (stepEarlier && nextIndex >= currentIndex)
+                || (!stepEarlier && nextIndex <= currentIndex))
             {
-                throw new BridgeOperationException(
+                throw ResourceErrors.Attach(new BridgeOperationException(
                     ErrorCodes.Conflict,
-                    $"Fiddler could not move the AutoResponder rule to index {targetIndex}.");
+                    ResourceText.English("BridgeErrors.AutoResponderController.MoveRuleUsingFiddler.FiddlerCouldNotMoveTheAutoResponder", targetIndex)), "BridgeErrors.AutoResponderController.MoveRuleUsingFiddler.FiddlerCouldNotMoveTheAutoResponder", targetIndex);
             }
 
             currentIndex = nextIndex;
@@ -498,22 +618,32 @@ internal sealed class AutoResponderController
     /// </summary>
     /// <param name="name">The runtime method name.</param>
     /// <param name="parameterTypes">The exact method parameter types.</param>
-    private static MethodInfo GetAutoResponderMethod(string name, params Type[] parameterTypes)
+    private static MethodInfo? TryGetAutoResponderMethod(string name, params Type[] parameterTypes)
     {
         return typeof(AutoResponder).GetMethod(
             name,
             BindingFlags.Instance | BindingFlags.NonPublic,
             binder: null,
             types: parameterTypes,
-            modifiers: null)
-            ?? throw new MissingMethodException(typeof(AutoResponder).FullName, name);
+            modifiers: null);
+    }
+
+    private static T RequireMember<T>(T? member, string memberName)
+        where T : class
+    {
+        return member ?? throw ResourceErrors.Attach(
+            new BridgeOperationException(
+                ErrorCodes.Unavailable,
+                ResourceText.English("BridgeErrors.FiddlerInternalMemberUnavailable", memberName)),
+            "BridgeErrors.FiddlerInternalMemberUnavailable",
+            memberName);
     }
 
     private static void ValidateRuleId(string ruleId)
     {
         if (string.IsNullOrWhiteSpace(ruleId) || ruleId.Length > 64)
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "The AutoResponder rule ID is invalid.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.AutoResponderController.ValidateRuleId.TheAutoResponderRuleIDIsInvalid")), "BridgeErrors.AutoResponderController.ValidateRuleId.TheAutoResponderRuleIDIsInvalid");
         }
     }
 
@@ -523,9 +653,9 @@ internal sealed class AutoResponderController
             || value.Length > ProtocolConstants.MaxAutoResponderTextLength
             || value.IndexOfAny(new[] { '\r', '\n' }) >= 0)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"AutoResponder {field} must be non-empty, single-line text no longer than {ProtocolConstants.MaxAutoResponderTextLength} characters.");
+                ResourceText.English("BridgeErrors.AutoResponderController.ValidateRuleText.AutoResponderMustBeNonEmptySingle", field, ProtocolConstants.MaxAutoResponderTextLength)), "BridgeErrors.AutoResponderController.ValidateRuleText.AutoResponderMustBeNonEmptySingle", field, ProtocolConstants.MaxAutoResponderTextLength);
         }
     }
 
@@ -535,9 +665,9 @@ internal sealed class AutoResponderController
             && (comment.Length > ProtocolConstants.MaxAutoResponderTextLength
                 || comment.IndexOfAny(new[] { '\r', '\n' }) >= 0))
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"AutoResponder comments must be single-line text no longer than {ProtocolConstants.MaxAutoResponderTextLength} characters.");
+                ResourceText.English("BridgeErrors.AutoResponderController.ValidateComment.AutoResponderCommentsMustBeSingleLine", ProtocolConstants.MaxAutoResponderTextLength)), "BridgeErrors.AutoResponderController.ValidateComment.AutoResponderCommentsMustBeSingleLine", ProtocolConstants.MaxAutoResponderTextLength);
         }
     }
 
@@ -545,43 +675,28 @@ internal sealed class AutoResponderController
     {
         if (latencyMilliseconds < 0 || latencyMilliseconds > ProtocolConstants.MaxBreakpointHoldMilliseconds)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"Rule latency must be between 0 and {ProtocolConstants.MaxBreakpointHoldMilliseconds} milliseconds.");
+                ResourceText.English("BridgeErrors.AutoResponderController.ValidateLatency.RuleLatencyMustBeBetweenAnd", ProtocolConstants.MaxBreakpointHoldMilliseconds)), "BridgeErrors.AutoResponderController.ValidateLatency.RuleLatencyMustBeBetweenAnd", ProtocolConstants.MaxBreakpointHoldMilliseconds);
         }
     }
 
     private static string ValidatePath(string path, bool mustExist)
     {
-        if (!AutoResponderPaths.TryValidate(path, mustExist, out var fullPath, out var errorCode, out var errorMessage))
+        var failure = new BridgeError();
+        if (!AutoResponderPaths.TryValidate(path, mustExist, out var fullPath, out var errorCode, out var errorMessage, failure))
         {
-            throw new BridgeOperationException(errorCode, errorMessage);
+            throw ResourceErrors.From(failure, new BridgeOperationException(errorCode, errorMessage));
         }
 
         return fullPath;
     }
 
-    private static void RequireConfirmation(bool confirmed, string message)
+    private static void RequireConfirmation(bool confirmed, string key)
     {
         if (!confirmed)
         {
-            throw new BridgeOperationException(ErrorCodes.ConfirmationRequired, message);
-        }
-    }
-
-    private sealed class ReferenceEqualityComparer<T> : IEqualityComparer<T>
-        where T : class
-    {
-        public static readonly ReferenceEqualityComparer<T> Instance = new ReferenceEqualityComparer<T>();
-
-        public bool Equals(T? x, T? y)
-        {
-            return ReferenceEquals(x, y);
-        }
-
-        public int GetHashCode(T obj)
-        {
-            return RuntimeHelpers.GetHashCode(obj);
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.ConfirmationRequired, ResourceText.English(key)), key);
         }
     }
 }

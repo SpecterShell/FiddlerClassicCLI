@@ -13,8 +13,22 @@ internal static class DaemonOwnership
     {
         try
         {
+            var ownershipPipeName = DaemonPipeNames.OwnershipPipeName(pipeName);
+            if (OperatingSystem.IsWindows())
+            {
+                return NamedPipeServerStreamAcl.Create(
+                    ownershipPipeName,
+                    PipeDirection.InOut,
+                    1,
+                    PipeTransmissionMode.Byte,
+                    PipeOptions.FirstPipeInstance,
+                    0,
+                    0,
+                    DaemonServer.CreateCurrentUserPipeSecurity());
+            }
+
             return new NamedPipeServerStream(
-                DaemonPipeNames.OwnershipPipeName(pipeName),
+                ownershipPipeName,
                 PipeDirection.InOut,
                 1,
                 PipeTransmissionMode.Byte,

@@ -1,4 +1,5 @@
 // Serializes configuration transactions across processes and Windows sessions for the current user.
+using FiddlerClassicCLI.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using FiddlerClassicCLI.Protocol;
@@ -8,6 +9,7 @@ namespace FiddlerClassicCLI.Host.Services;
 internal sealed class ConfigFileLock : IDisposable
 {
     private readonly Mutex _mutex;
+    private int _disposed;
 
     private ConfigFileLock(Mutex mutex) => _mutex = mutex;
 
@@ -37,9 +39,9 @@ internal sealed class ConfigFileLock : IDisposable
             {
                 if (!mutex.WaitOne(timeout ?? TimeSpan.FromSeconds(5)))
                 {
-                    throw new HttpAdministrationException(
+                    throw ResourceErrors.Attach(new HttpAdministrationException(
                         ErrorCodes.Timeout,
-                        "Timed out waiting for another CLI or daemon configuration update. Retry the operation.");
+                        ResourceText.English("HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI")), "HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI");
                 }
             }
             catch (AbandonedMutexException)
@@ -58,7 +60,18 @@ internal sealed class ConfigFileLock : IDisposable
 
     public void Dispose()
     {
-        _mutex.ReleaseMutex();
-        _mutex.Dispose();
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+        {
+            return;
+        }
+
+        try
+        {
+            _mutex.ReleaseMutex();
+        }
+        finally
+        {
+            _mutex.Dispose();
+        }
     }
 }

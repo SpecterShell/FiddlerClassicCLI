@@ -1,11 +1,15 @@
 // Shares capture command guidance across CLI help and MCP tool descriptions.
+using FiddlerClassicCLI.Localization;
+
 namespace FiddlerClassicCLI.Host.Services;
 
 internal static class CaptureGuidance
 {
-    private const string Details = " A running Fiddler proxy keeps receiving traffic explicitly sent to its port regardless of attachment.";
+    public const string GroupKey = "Cli.CaptureGroup";
+    public const string StartKey = "Cli.CaptureStart";
+    public const string StopKey = "Cli.CaptureStop";
 
-    public const string Group = "Attach or detach Fiddler Classic as the host Windows system proxy only." + Details;
-    public const string Start = "Attach Fiddler Classic as the host Windows system proxy only." + Details;
-    public const string Stop = "Detach Fiddler Classic from the host Windows system proxy only." + Details;
+    public static string Group => ResourceText.Current(GroupKey);
+    public static string Start => ResourceText.Current(StartKey);
+    public static string Stop => ResourceText.Current(StopKey);
 }

@@ -1,16 +1,37 @@
 // Shares CLI option validation, confirmation errors, and queued-request output.
 using System.CommandLine;
 using System.Globalization;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Cli;
 
 internal static class CommandHelpers
 {
+    /// <summary>Preserves resource metadata when a local validation failure becomes a bridge-shaped error.</summary>
+    /// <param name="error">The original exception with canonical message and optional resource metadata.</param>
+    internal static Bridge.BridgeClientException InvalidRequest(Exception error)
+    {
+        var wrapped = new Bridge.BridgeClientException(ErrorCodes.InvalidRequest, error.Message);
+        ResourceErrors.Copy(error, wrapped);
+        return wrapped;
+    }
+
+    /// <summary>Preserves resource metadata when a missing caller-supplied input file becomes a bridge-shaped error.</summary>
+    /// <param name="error">The original missing-file exception with optional resource metadata.</param>
+    internal static Bridge.BridgeClientException NotFound(Exception error)
+    {
+        var wrapped = new Bridge.BridgeClientException(ErrorCodes.NotFound, error.Message);
+        ResourceErrors.Copy(error, wrapped);
+        return wrapped;
+    }
+
     public static int ConfirmationRequired(bool json)
     {
         return CliOutput.Error(
-            new Bridge.BridgeClientException(ErrorCodes.ConfirmationRequired, "Confirmation is required. Use --yes in non-interactive use."),
+            ResourceErrors.Attach(new Bridge.BridgeClientException(ErrorCodes.ConfirmationRequired,
+                ResourceText.English("Cli.ConfirmationRequired")),
+                "Cli.ConfirmationRequired"),
             json);
     }
 
@@ -31,7 +52,7 @@ internal static class CommandHelpers
     {
         var option = new Option<int>("--timeout")
         {
-            Description = "Wait or inactivity timeout in seconds (1-60).",
+            Description = ResourceText.Current("Cli.WaitTimeout"),
             DefaultValueFactory = _ => ProtocolConstants.DefaultWaitMilliseconds / 1000
         };
         AddRangeValidator(option, 1, ProtocolConstants.MaxWaitMilliseconds / 1000, "Timeout", "seconds");
@@ -75,7 +96,9 @@ internal static class CommandHelpers
             }
             if (value < minimum || value > maximum)
             {
-                result.AddError($"{label} must be between {minimum} and {maximum}{(unit is null ? string.Empty : " " + unit)}.");
+                result.AddError(ResourceText.Current(unit is null ? "Cli.Range" : "Cli.RangeWithUnit",
+                    ResourceText.Current("Cli.RangeLabel." + label), minimum, maximum,
+                    unit is null ? string.Empty : ResourceText.Current("Cli.Unit." + unit)));
             }
         });
     }
@@ -86,14 +109,20 @@ internal static class CommandHelpers
     /// <param name="result">The queued request and any captured-session or timeout result.</param>
     public static void WriteQueuedResult(CliQueuedResult result)
     {
-        Console.WriteLine(result.Queued.Message);
+        Console.WriteLine(CliTerminalText.Sanitize(ResourceErrors.Localize(new BridgeError
+        {
+            Message = result.Queued.Message,
+            ResourceKey = result.Queued.ResourceKey,
+            MessageArguments = result.Queued.MessageArguments
+        }, ResourceText.Locale)));
         if (result.CapturedSession != null)
         {
-            Console.WriteLine($"Captured as session {result.CapturedSession.Id}: {result.CapturedSession.StatusCode} {result.CapturedSession.Url}");
+            Console.WriteLine(ResourceText.Current("CliSession.CapturedSession", result.CapturedSession.Id,
+                result.CapturedSession.StatusCode, CliTerminalText.Sanitize(result.CapturedSession.Url)));
         }
         else if (result.TimedOut)
         {
-            Console.WriteLine("The request was accepted. Waiting for a matching completed session timed out.");
+            Console.WriteLine(ResourceText.Current("CliSession.RequestWaitTimedOut"));
         }
     }
 }

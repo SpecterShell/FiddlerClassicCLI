@@ -1,5 +1,6 @@
 // Combines local installation details with live bridge status probes.
 using FiddlerClassicCLI.Host.Bridge;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Services;
@@ -57,9 +58,15 @@ internal sealed class StatusService
         }
         catch (BridgeClientException exception)
         {
-            return new StatusProbe(localStatus, exception.Code, exception.Message);
+            var failure = new BridgeError { Code = exception.Code, Message = exception.Message };
+            ResourceErrors.Apply(failure, exception);
+            return new StatusProbe(localStatus, exception.Code, exception.Message) { Error = failure };
         }
     }
 }
 
-internal sealed record StatusProbe(StatusResponse Status, string? BridgeErrorCode, string? BridgeErrorMessage);
+internal sealed record StatusProbe(StatusResponse Status, string? BridgeErrorCode, string? BridgeErrorMessage)
+{
+    public BridgeError? Error { get; init; }
+    internal string? LocalizedError => Error is null ? BridgeErrorMessage : ResourceErrors.Localize(Error, ResourceText.Locale);
+}

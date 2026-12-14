@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSummaries.Scope" xml:space="preserve"><value>All aggregates are limited to returned_sessions. Other matched sessions and the rest of the capture are excluded.</value></data>
+  <data name="HostSummaries.TotalMatched" xml:space="preserve"><value>All sessions matching the supplied filters at the time of the single list snapshot.</value></data>
+  <data name="HostSummaries.Truncated" xml:space="preserve"><value>True when matching sessions were omitted from the aggregate because of the result limit.</value></data>
+  <data name="HostSummaries.RequestBodyBytes" xml:space="preserve"><value>Sum of captured request body lengths in the returned page, including incomplete sessions. Excludes headers and wire overhead.</value></data>
+  <data name="HostSummaries.ResponseBodyBytes" xml:space="preserve"><value>Sum of captured response body lengths in the returned page, including incomplete sessions. Excludes headers and wire overhead.</value></data>
+  <data name="HostSummaries.ByHost" xml:space="preserve"><value>Case-insensitive host counts, sorted by host. Empty host metadata forms its own group.</value></data>
+  <data name="HostSummaries.ByStatus" xml:space="preserve"><value>Counts by exact status code, sorted ascending. Null groups sessions without a captured status.</value></data>
+  <data name="HostSummaries.DurationMilliseconds" xml:space="preserve"><value>Finite nonnegative durations for completed returned sessions only, from ClientBeginRequest through ClientDoneResponse.</value></data>
+  <data name="HostSummaries.Median" xml:space="preserve"><value>Middle value, or the average of the two middle values for an even sample. Null when count is zero.</value></data>
+  <data name="HostSummaries.P95" xml:space="preserve"><value>Nearest-rank 95th percentile: sorted value at ceil(0.95 * count). Null when count is zero.</value></data>
+</root>

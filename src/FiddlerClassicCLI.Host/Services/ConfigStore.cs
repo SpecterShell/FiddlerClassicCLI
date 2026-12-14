@@ -1,4 +1,5 @@
 // Persists managed HTTP settings and credentials with current-user filesystem permissions.
+using FiddlerClassicCLI.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -69,26 +70,26 @@ internal sealed partial class ConfigStore
             var normalizedName = (name ?? string.Empty).Trim();
             if (normalizedName.Length is < 1 or > MaximumClientNameLength)
             {
-                throw new HttpAdministrationException(
+                throw ResourceErrors.Attach(new HttpAdministrationException(
                     ErrorCodes.InvalidRequest,
-                    $"Client name must contain between 1 and {MaximumClientNameLength} characters.");
+                    ResourceText.English("HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd", MaximumClientNameLength)), "HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd", MaximumClientNameLength);
             }
 
             var configuration = GetOrCreateUnsafe();
             if (configuration.AuthorizedHttpClients.Count >= MaximumNamedClients)
             {
-                throw new HttpAdministrationException(
+                throw ResourceErrors.Attach(new HttpAdministrationException(
                     ErrorCodes.Conflict,
-                    $"At most {MaximumNamedClients} named HTTP clients may be authorized.");
+                    ResourceText.English("HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay", MaximumNamedClients)), "HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay", MaximumNamedClients);
             }
 
-            if (string.Equals(normalizedName, "Default CLI token", StringComparison.OrdinalIgnoreCase)
+            if (string.Equals(normalizedName, ResourceText.English("HostSettings.DefaultClientName"), StringComparison.OrdinalIgnoreCase)
                 || configuration.AuthorizedHttpClients.Any(client =>
                     string.Equals(client.Name, normalizedName, StringComparison.OrdinalIgnoreCase)))
             {
-                throw new HttpAdministrationException(
+                throw ResourceErrors.Attach(new HttpAdministrationException(
                     ErrorCodes.Conflict,
-                    $"An HTTP client named '{normalizedName}' already exists.");
+                    ResourceText.English("HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists", normalizedName)), "HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists", normalizedName);
             }
 
             var token = GenerateToken();
@@ -111,7 +112,7 @@ internal sealed partial class ConfigStore
         {
             if (string.IsNullOrWhiteSpace(clientId))
             {
-                throw new HttpAdministrationException(ErrorCodes.InvalidRequest, "Client ID is required.");
+                throw ResourceErrors.Attach(new HttpAdministrationException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired")), "HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired");
             }
 
             var configuration = GetOrCreateUnsafe();
@@ -127,9 +128,9 @@ internal sealed partial class ConfigStore
                 string.Equals(candidate.ClientId, clientId, StringComparison.Ordinal));
             if (client is null)
             {
-                throw new HttpAdministrationException(
+                throw ResourceErrors.Attach(new HttpAdministrationException(
                     ErrorCodes.NotFound,
-                    $"Authorized HTTP client '{clientId}' was not found.");
+                    ResourceText.English("HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound", clientId)), "HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound", clientId);
             }
 
             configuration.AuthorizedHttpClients.Remove(client);
@@ -163,7 +164,7 @@ internal sealed partial class ConfigStore
     {
         if (port is < 1 or > 65535)
         {
-            throw new HttpAdministrationException(ErrorCodes.InvalidRequest, "Port must be between 1 and 65535.");
+            throw ResourceErrors.Attach(new HttpAdministrationException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd")), "HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd");
         }
     }
 
@@ -176,12 +177,17 @@ internal sealed partial class ConfigStore
 
         using var document = JsonDocument.Parse(File.ReadAllText(ConfigPath));
         var existing = document.RootElement.Deserialize<HostConfiguration>(JsonOptions)
-            ?? throw new InvalidDataException("The Fiddler Classic CLI configuration is empty.");
+            ?? throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs")), "HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs");
         var changed = Normalize(existing);
         // Preserve an explicit earlier preference without retaining the superseded field in new writes.
         if (!document.RootElement.TryGetProperty(nameof(HostConfiguration.HttpAuthenticationMode), out _)
             && document.RootElement.TryGetProperty("HttpRequireAuthentication", out var legacyAuthentication))
         {
+            if (legacyAuthentication.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+            {
+                throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs")), "HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs");
+            }
+
             existing.HttpAuthenticationMode = legacyAuthentication.GetBoolean()
                 ? HttpAuthenticationModes.Required : HttpAuthenticationModes.None;
             changed = true;
@@ -198,7 +204,7 @@ internal sealed partial class ConfigStore
     private HostConfiguration SaveUnsafe(HostConfiguration configuration)
     {
         Validate(configuration);
-        CurrentUserFileSecurity.WriteAllTextAtomically(
+        UserFileSecurity.WriteAllTextAtomically(
             ConfigPath,
             JsonSerializer.Serialize(configuration, JsonOptions));
         return configuration;
@@ -247,34 +253,41 @@ internal sealed partial class ConfigStore
     {
         if (string.IsNullOrWhiteSpace(configuration.HttpBearerToken))
         {
-            throw new InvalidDataException("The default HTTP bearer token is missing.");
+            throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs")), "HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs");
         }
 
         ValidatePort(configuration.HttpPort);
+        ValidateDaemonShutdown(configuration);
         HttpListenerSettings.Validate(configuration);
         if (configuration.AuthorizedHttpClients.Count > MaximumNamedClients)
         {
-            throw new InvalidDataException($"The HTTP client list exceeds {MaximumNamedClients} entries.");
+            throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries", MaximumNamedClients)), "HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries", MaximumNamedClients);
         }
 
-        var ids = new HashSet<string>(StringComparer.Ordinal);
-        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Default CLI token" };
+        var ids = new HashSet<string>(StringComparer.Ordinal) { HttpClientIds.Default };
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ResourceText.English("HostSettings.DefaultClientName") };
         foreach (var client in configuration.AuthorizedHttpClients)
         {
-            if (string.IsNullOrWhiteSpace(client.ClientId)
+            if (client is null
+                || string.IsNullOrWhiteSpace(client.ClientId)
                 || !ids.Add(client.ClientId)
                 || string.IsNullOrWhiteSpace(client.Name)
                 || client.Name.Length > MaximumClientNameLength
                 || !names.Add(client.Name)
                 || !IsSha256Hash(client.TokenSha256))
             {
-                throw new InvalidDataException("The authorized HTTP client configuration is invalid.");
+                throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs")), "HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs");
             }
         }
     }
 
-    private static bool IsSha256Hash(string value)
+    private static bool IsSha256Hash(string? value)
     {
+        if (string.IsNullOrEmpty(value))
+        {
+            return false;
+        }
+
         try
         {
             return Convert.FromBase64String(value).Length == 32;
@@ -293,6 +306,8 @@ internal static class HttpClientIds
 
 internal sealed class HostConfiguration
 {
+    public string DaemonShutdownMode { get; set; } = DaemonShutdownModes.Never;
+    public int DaemonIdleTimeoutMinutes { get; set; } = DaemonShutdownModes.DefaultIdleMinutes;
     public int HttpPort { get; set; } = 8877;
     public string HttpBearerToken { get; set; } = string.Empty;
     public string HttpDefaultTokenCreatedAtUtc { get; set; } = string.Empty;

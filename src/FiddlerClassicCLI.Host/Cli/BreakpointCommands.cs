@@ -1,7 +1,6 @@
 // Builds managed request and response breakpoint lifecycle and mutation CLI commands.
 using System.CommandLine;
-using System.Text;
-using FiddlerClassicCLI.Host.Bridge;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Mcp;
 using FiddlerClassicCLI.Protocol;
 
@@ -16,7 +15,7 @@ internal static class BreakpointCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     public static Command Create(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("breakpoints", "Pause, inspect, mutate, resume, or abort Fiddler sessions.");
+        var command = new Command("breakpoints", ResourceText.Current("CliAutomation.BreakpointCommands.PauseInspectMutateResumeOrAbortFiddler"));
         command.Subcommands.Add(CreateStatus(actions, jsonOption));
         command.Subcommands.Add(CreateArms(actions, jsonOption));
         command.Subcommands.Add(CreateArm(actions, jsonOption));
@@ -32,7 +31,7 @@ internal static class BreakpointCommands
 
     private static Command CreateStatus(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("status", "Show active arms and currently paused sessions.");
+        var command = new Command("status", ResourceText.Current("CliAutomation.BreakpointCommands.ShowActiveArmsAndCurrentlyPausedSessions"));
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
@@ -44,10 +43,10 @@ internal static class BreakpointCommands
                 CliOutput.Write(
                     result,
                     json,
-                    () => Console.WriteLine($"Arms: {result.Arms.Count}, pending: {result.Pending.Count}, latest sequence: {result.LatestSequence}"));
+                    () => Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.ArmsPendingLatestSequence", result.Arms.Count, result.Pending.Count, result.LatestSequence)));
                 return ExitCodes.Success;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 return CliOutput.Error(exception, json);
             }
@@ -57,16 +56,16 @@ internal static class BreakpointCommands
 
     private static Command CreateArms(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("arms", "List active breakpoint arms.");
+        var command = new Command("arms", ResourceText.Current("CliAutomation.BreakpointCommands.ListActiveBreakpointArms"));
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.ListBreakpointArms(cancellationToken),
             parseResult.GetValue(jsonOption),
             result =>
             {
-                Console.WriteLine($"Arms: {result.Arms.Count}");
+                Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.Arms", result.Arms.Count));
                 foreach (var arm in result.Arms)
                 {
-                    Console.WriteLine($"{arm.ArmId} {arm.Stage} {(arm.OneShot ? "one-shot" : "persistent")} hold={arm.HoldMilliseconds}ms {DescribeFilter(arm.Filter)}");
+                    Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointArm", arm.ArmId, arm.Stage, ResourceText.Current(arm.OneShot ? "CliAutomation.OneShot" : "CliAutomation.Persistent"), arm.HoldMilliseconds, DescribeFilter(arm.Filter)));
                 }
             }));
         return command;
@@ -79,21 +78,21 @@ internal static class BreakpointCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateArm(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("arm", "Arm a request or response breakpoint for future matching traffic.");
-        var stage = new Argument<string>("stage") { Description = "Breakpoint stage: request or response." };
+        var command = new Command("arm", ResourceText.Current("CliAutomation.BreakpointCommands.ArmARequestOrResponseBreakpointFor"));
+        var stage = new Argument<string>("stage") { Description = ResourceText.Current("CliAutomation.BreakpointCommands.BreakpointStageRequestOrResponse") };
         stage.AcceptOnlyFromAmong(BreakpointStages.Request, BreakpointStages.Response);
-        var method = TextOption("--method", "Exact HTTP method.");
-        var host = TextOption("--host", "Host substring.");
-        var url = TextOption("--url", "Full URL substring.");
-        var status = new Option<int?>("--status") { Description = "Exact response status code." };
-        var contentType = TextOption("--content-type", "Response content-type substring.");
-        var process = TextOption("--process", "Client process substring.");
-        var headerName = TextOption("--header-name", "Exact stage header name.");
-        var headerValue = TextOption("--header-value", "Stage header value substring.");
-        var persistent = Flag("--persistent", "Keep the arm after it first matches.");
+        var method = TextOption("--method", ResourceText.Current("CliSession.SessionFilterOptions.ExactHTTPMethod"));
+        var host = TextOption("--host", ResourceText.Current("CliSession.SessionFilterOptions.HostSubstring"));
+        var url = TextOption("--url", ResourceText.Current("CliSession.SessionFilterOptions.FullURLSubstring"));
+        var status = new Option<int?>("--status") { Description = ResourceText.Current("CliAutomation.BreakpointCommands.ExactResponseStatusCode") };
+        var contentType = TextOption("--content-type", ResourceText.Current("CliSession.SessionFilterOptions.ResponseContentTypeSubstring"));
+        var process = TextOption("--process", ResourceText.Current("CliSession.SessionFilterOptions.ClientProcessSubstring"));
+        var headerName = TextOption("--header-name", ResourceText.Current("CliAutomation.BreakpointCommands.ExactStageHeaderName"));
+        var headerValue = TextOption("--header-value", ResourceText.Current("CliAutomation.BreakpointCommands.StageHeaderValueSubstring"));
+        var persistent = Flag("--persistent", ResourceText.Current("CliAutomation.BreakpointCommands.KeepTheArmAfterItFirstMatches"));
         var hold = new Option<int>("--hold")
         {
-            Description = "Automatic hold timeout in seconds (1-300).",
+            Description = ResourceText.Current("CliAutomation.BreakpointCommands.AutomaticHoldTimeoutInSeconds1300"),
             DefaultValueFactory = _ => ProtocolConstants.DefaultBreakpointHoldMilliseconds / 1000
         };
         CommandHelpers.AddRangeValidator(hold, 1, ProtocolConstants.MaxBreakpointHoldMilliseconds / 1000, "Hold", "seconds");
@@ -120,28 +119,28 @@ internal static class BreakpointCommands
                 },
                 cancellationToken),
             parseResult.GetValue(jsonOption),
-            result => Console.WriteLine($"Armed {result.Arm!.ArmId} for {result.Arm.Stage} breakpoints.")));
+            result => Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.ArmedForBreakpoints", result.Arm!.ArmId, result.Arm.Stage))));
         return command;
     }
 
     private static Command CreateDisarm(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("disarm", "Remove an arm without resuming sessions already paused.");
+        var command = new Command("disarm", ResourceText.Current("CliAutomation.BreakpointCommands.RemoveAnArmWithoutResumingSessionsAlready"));
         var armId = new Argument<string>("arm-id");
         command.Arguments.Add(armId);
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.DisarmBreakpoint(parseResult.GetRequiredValue(armId), cancellationToken),
             parseResult.GetValue(jsonOption),
-            result => Console.WriteLine(result.Removed ? $"Disarmed {result.Arm?.ArmId}." : "No arm was removed.")));
+            result => Console.WriteLine(result.Removed ? ResourceText.Current("CliAutomation.BreakpointCommands.Disarmed", result.Arm?.ArmId) : ResourceText.Current("CliAutomation.BreakpointCommands.NoArmWasRemoved"))));
         return command;
     }
 
     private static Command CreateList(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("list", "List currently paused breakpoints.");
-        var stage = TextOption("--stage", "Breakpoint stage: request or response.");
+        var command = new Command("list", ResourceText.Current("CliAutomation.BreakpointCommands.ListCurrentlyPausedBreakpoints"));
+        var stage = TextOption("--stage", ResourceText.Current("CliAutomation.BreakpointCommands.BreakpointStageRequestOrResponse"));
         stage.AcceptOnlyFromAmong(BreakpointStages.Request, BreakpointStages.Response);
-        var sessionId = new Option<int?>("--session-id") { Description = "Exact Fiddler session ID." };
+        var sessionId = new Option<int?>("--session-id") { Description = ResourceText.Current("CliAutomation.BreakpointCommands.ExactFiddlerSessionID") };
         AddOptions(command, stage, sessionId);
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.ListPendingBreakpoints(
@@ -158,17 +157,17 @@ internal static class BreakpointCommands
 
     private static Command CreateWait(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("wait", "Wait for a currently paused breakpoint after a sequence cursor.");
-        var after = new Option<long>("--after-sequence") { Description = "Exclusive breakpoint sequence cursor.", DefaultValueFactory = _ => 0 };
+        var command = new Command("wait", ResourceText.Current("CliAutomation.BreakpointCommands.WaitForACurrentlyPausedBreakpointAfter"));
+        var after = new Option<long>("--after-sequence") { Description = ResourceText.Current("CliAutomation.BreakpointCommands.ExclusiveBreakpointSequenceCursor"), DefaultValueFactory = _ => 0 };
         var timeout = new Option<int>("--timeout")
         {
-            Description = "Wait timeout in seconds (1-60).",
+            Description = ResourceText.Current("CliAutomation.BreakpointCommands.WaitTimeoutInSeconds160"),
             DefaultValueFactory = _ => ProtocolConstants.DefaultWaitMilliseconds / 1000
         };
         CommandHelpers.AddRangeValidator(timeout, 1, ProtocolConstants.MaxWaitMilliseconds / 1000, "Timeout", "seconds");
-        var stage = TextOption("--stage", "Breakpoint stage: request or response.");
+        var stage = TextOption("--stage", ResourceText.Current("CliAutomation.BreakpointCommands.BreakpointStageRequestOrResponse"));
         stage.AcceptOnlyFromAmong(BreakpointStages.Request, BreakpointStages.Response);
-        var sessionId = new Option<int?>("--session-id") { Description = "Exact Fiddler session ID." };
+        var sessionId = new Option<int?>("--session-id") { Description = ResourceText.Current("CliAutomation.BreakpointCommands.ExactFiddlerSessionID") };
         AddOptions(command, after, timeout, stage, sessionId);
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.WaitForBreakpoint(
@@ -185,7 +184,7 @@ internal static class BreakpointCommands
             {
                 if (!result.Matched || result.Breakpoint == null)
                 {
-                    Console.WriteLine($"No breakpoint matched before timeout. Latest sequence: {result.LatestSequence}");
+                    Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.NoBreakpointMatchedBeforeTimeoutLatestSequence", result.LatestSequence));
                 }
                 else
                 {
@@ -197,7 +196,7 @@ internal static class BreakpointCommands
 
     private static Command CreateShow(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("show", "Show paused request metadata and exact headers without bodies.");
+        var command = new Command("show", ResourceText.Current("CliAutomation.BreakpointCommands.ShowPausedRequestMetadataAndExactHeaders"));
         var breakpointId = new Argument<string>("breakpoint-id");
         command.Arguments.Add(breakpointId);
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
@@ -214,24 +213,24 @@ internal static class BreakpointCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateUpdate(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("update", "Mutate a currently paused request or response.");
+        var command = new Command("update", ResourceText.Current("CliAutomation.BreakpointCommands.MutateACurrentlyPausedRequestOrResponse"));
         var breakpointId = new Argument<string>("breakpoint-id");
-        var method = TextOption("--method", "Replacement request method.");
-        var url = TextOption("--url", "Replacement absolute request URL.");
-        var status = new Option<int?>("--status") { Description = "Replacement response status code." };
-        var reason = TextOption("--reason", "Replacement response status description.");
+        var method = TextOption("--method", ResourceText.Current("CliAutomation.BreakpointCommands.ReplacementRequestMethod"));
+        var url = TextOption("--url", ResourceText.Current("CliAutomation.BreakpointCommands.ReplacementAbsoluteRequestURL"));
+        var status = new Option<int?>("--status") { Description = ResourceText.Current("CliAutomation.BreakpointCommands.ReplacementResponseStatusCode") };
+        var reason = TextOption("--reason", ResourceText.Current("CliAutomation.BreakpointCommands.ReplacementResponseStatusDescription"));
         var setHeaders = new Option<string[]>("--set-header", "-H")
         {
-            Description = "Set a stage header in 'Name: value' form. Repeat as needed.",
+            Description = ResourceText.Current("CliAutomation.BreakpointCommands.SetAStageHeaderInNameValue"),
             AllowMultipleArgumentsPerToken = true
         };
         var removeHeaders = new Option<string[]>("--remove-header")
         {
-            Description = "Remove a stage header by name. Repeat as needed.",
+            Description = ResourceText.Current("CliAutomation.BreakpointCommands.RemoveAStageHeaderByNameRepeat"),
             AllowMultipleArgumentsPerToken = true
         };
-        var body = TextOption("--body", "Replacement UTF-8 body, including an empty string.");
-        var bodyFile = TextOption("--body-file", "Replacement binary body file, maximum 4 MiB.");
+        var body = TextOption("--body", ResourceText.Current("CliAutomation.BreakpointCommands.ReplacementUTF8BodyIncludingAnEmpty"));
+        var bodyFile = TextOption("--body-file", ResourceText.Current("CliAutomation.BreakpointCommands.ReplacementBinaryBodyFileMaximum4MiB"));
         command.Arguments.Add(breakpointId);
         AddOptions(command, method, url, status, reason, setHeaders, removeHeaders, body, bodyFile);
         command.Validators.Add(result =>
@@ -239,71 +238,83 @@ internal static class BreakpointCommands
             if (result.GetResult(body) is { Implicit: false }
                 && result.GetResult(bodyFile) is { Implicit: false })
             {
-                result.AddError("--body and --body-file cannot be combined.");
+                result.AddError(ResourceText.Current("CliSession.CliActions.BodyAndBodyFileCannotBeCombined"));
             }
         });
         command.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
+            string? bodyBase64;
+            List<HeaderDto> parsedHeaders;
             try
             {
-                var bodyBase64 = ReadBody(parseResult.GetValue(body), parseResult.GetValue(bodyFile));
-                return CliOutput.RunAsync(
-                    () => actions.UpdateBreakpoint(
-                        new UpdateBreakpointRequest
-                        {
-                            BreakpointId = parseResult.GetRequiredValue(breakpointId),
-                            Method = parseResult.GetValue(method),
-                            Url = parseResult.GetValue(url),
-                            StatusCode = parseResult.GetValue(status),
-                            StatusDescription = parseResult.GetValue(reason),
-                            SetHeaders = RequestInput.ParseHeaders(parseResult.GetValue(setHeaders) ?? Array.Empty<string>()),
-                            RemoveHeaders = parseResult.GetValue(removeHeaders) ?? Array.Empty<string>(),
-                            BodyBase64 = bodyBase64
-                        },
-                        cancellationToken),
-                    json,
-                    WriteDetails);
+                bodyBase64 = ReadBody(parseResult.GetValue(body), parseResult.GetValue(bodyFile));
+                parsedHeaders = RequestInput.ParseHeaders(parseResult.GetValue(setHeaders) ?? Array.Empty<string>());
             }
-            catch (Exception exception)
+            catch (ArgumentException exception)
+            {
+                return Task.FromResult(CliOutput.Error(CommandHelpers.InvalidRequest(exception), json));
+            }
+            catch (FileNotFoundException exception)
+            {
+                return Task.FromResult(CliOutput.Error(CommandHelpers.NotFound(exception), json));
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 return Task.FromResult(CliOutput.Error(exception, json));
             }
+
+            return CliOutput.RunAsync(
+                () => actions.UpdateBreakpoint(
+                    new UpdateBreakpointRequest
+                    {
+                        BreakpointId = parseResult.GetRequiredValue(breakpointId),
+                        Method = parseResult.GetValue(method),
+                        Url = parseResult.GetValue(url),
+                        StatusCode = parseResult.GetValue(status),
+                        StatusDescription = parseResult.GetValue(reason),
+                        SetHeaders = parsedHeaders,
+                        RemoveHeaders = parseResult.GetValue(removeHeaders) ?? Array.Empty<string>(),
+                        BodyBase64 = bodyBase64
+                    },
+                    cancellationToken),
+                json,
+                WriteDetails);
         });
         return command;
     }
 
     private static Command CreateResume(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("resume", "Resume one currently paused session.");
+        var command = new Command("resume", ResourceText.Current("CliAutomation.BreakpointCommands.ResumeOneCurrentlyPausedSession"));
         var breakpointId = new Argument<string>("breakpoint-id");
         command.Arguments.Add(breakpointId);
         command.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => actions.ResumeBreakpoint(parseResult.GetRequiredValue(breakpointId), cancellationToken),
             parseResult.GetValue(jsonOption),
-            result => Console.WriteLine($"Session {result.SessionId} resumed.")));
+            result => Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.SessionResumed", result.SessionId))));
         return command;
     }
 
     private static Command CreateAbort(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("abort", "Abort one currently paused session.");
+        var command = new Command("abort", ResourceText.Current("CliAutomation.BreakpointCommands.AbortOneCurrentlyPausedSession"));
         var breakpointId = new Argument<string>("breakpoint-id");
-        var yes = Flag("--yes", "Confirm abort without prompting.", "-y");
+        var yes = Flag("--yes", ResourceText.Current("CliAutomation.BreakpointCommands.ConfirmAbortWithoutPrompting"), "-y");
         command.Arguments.Add(breakpointId);
         command.Options.Add(yes);
         command.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
-            if (!CliOutput.Confirm("Abort this paused network session?", parseResult.GetValue(yes)))
+            if (!CliOutput.Confirm(ResourceText.Current("CliAutomation.BreakpointCommands.AbortThisPausedNetworkSession"), parseResult.GetValue(yes)))
             {
-                return Task.FromResult(ConfirmationRequired(json));
+                return Task.FromResult(CommandHelpers.ConfirmationRequired(json));
             }
 
             return CliOutput.RunAsync(
                 () => actions.AbortBreakpoint(parseResult.GetRequiredValue(breakpointId), cancellationToken),
                 json,
-                result => Console.WriteLine($"Session {result.SessionId} aborted."));
+                result => Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.SessionAborted", result.SessionId)));
         });
         return command;
     }
@@ -312,7 +323,7 @@ internal static class BreakpointCommands
     {
         if (body != null)
         {
-            return Convert.ToBase64String(Encoding.UTF8.GetBytes(body));
+            return RequestInput.EncodeTextBody(body, "CliAutomation.BreakpointCommands.TheBreakpointBodyCannotExceedBytes");
         }
 
         if (bodyFile == null)
@@ -320,23 +331,15 @@ internal static class BreakpointCommands
             return null;
         }
 
-        var file = new FileInfo(Path.GetFullPath(bodyFile));
-        if (!file.Exists)
-        {
-            throw new FileNotFoundException("The breakpoint body file was not found.", file.FullName);
-        }
-
-        if (file.Length > ProtocolConstants.MaxComposeBodyBytes)
-        {
-            throw new ArgumentException($"The breakpoint body cannot exceed {ProtocolConstants.MaxComposeBodyBytes} bytes.");
-        }
-
-        return Convert.ToBase64String(File.ReadAllBytes(file.FullName));
+        return RequestInput.ReadBodyFileAsBase64(
+            bodyFile,
+            "CliAutomation.BreakpointCommands.TheBreakpointBodyFileWasNotFound",
+            "CliAutomation.BreakpointCommands.TheBreakpointBodyCannotExceedBytes");
     }
 
     private static void WritePending(ListPendingBreakpointsResponse result)
     {
-        Console.WriteLine($"Pending: {result.Breakpoints.Count}, latest sequence: {result.LatestSequence}");
+        Console.WriteLine(ResourceText.Current("CliAutomation.BreakpointCommands.PendingLatestSequence", result.Breakpoints.Count, result.LatestSequence));
         foreach (var breakpoint in result.Breakpoints)
         {
             WritePendingLine(breakpoint);
@@ -345,16 +348,27 @@ internal static class BreakpointCommands
 
     private static void WritePendingLine(PendingBreakpointDto breakpoint)
     {
-        Console.WriteLine($"{breakpoint.Sequence,6} {breakpoint.BreakpointId} session={breakpoint.SessionId} {breakpoint.Stage} {breakpoint.Method} {breakpoint.Url}");
+        Console.WriteLine(ResourceText.Current(
+            "CliAutomation.PendingBreakpoint",
+            breakpoint.Sequence,
+            CliTerminalText.Sanitize(breakpoint.BreakpointId),
+            breakpoint.SessionId,
+            CliTerminalText.Sanitize(breakpoint.Stage),
+            CliTerminalText.Sanitize(breakpoint.Method),
+            CliTerminalText.Sanitize(breakpoint.Url)));
     }
 
     private static void WriteDetails(BreakpointDetailsResponse result)
     {
         WritePendingLine(result.Breakpoint);
-        Console.WriteLine($"State: {result.Breakpoint.State}, managed: {result.Breakpoint.IsManaged}, expires: {result.Breakpoint.ExpiresAtUtc ?? "manual"}");
-        Console.WriteLine($"Bodies: request={result.RequestBodyBytes} bytes response={result.ResponseBodyBytes} bytes");
-        WriteHeaders("Request headers", result.RequestHeaders);
-        WriteHeaders("Response headers", result.ResponseHeaders);
+        Console.WriteLine(ResourceText.Current(
+            "CliAutomation.BreakpointCommands.StateManagedExpires",
+            CliTerminalText.Sanitize(result.Breakpoint.State),
+            result.Breakpoint.IsManaged,
+            CliTerminalText.Sanitize(result.Breakpoint.ExpiresAtUtc ?? ResourceText.Current("CliAutomation.Manual"))));
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.BodiesRequestBytesResponseBytes", result.RequestBodyBytes, result.ResponseBodyBytes));
+        WriteHeaders(ResourceText.Current("CliSession.SessionCommands.RequestHeaders"), result.RequestHeaders);
+        WriteHeaders(ResourceText.Current("CliSession.SessionCommands.ResponseHeaders"), result.ResponseHeaders);
     }
 
     private static void WriteHeaders(string title, IEnumerable<HeaderDto>? headers)
@@ -363,7 +377,7 @@ internal static class BreakpointCommands
         Console.WriteLine(title + ":");
         foreach (var header in headers ?? Array.Empty<HeaderDto>())
         {
-            Console.WriteLine($"{header.Name}: {header.Value}");
+            Console.WriteLine($"{CliTerminalText.Sanitize(header.Name)}: {CliTerminalText.Sanitize(header.Value)}");
         }
     }
 
@@ -371,13 +385,13 @@ internal static class BreakpointCommands
     {
         var parts = new[]
         {
-            filter.Method == null ? null : $"method={filter.Method}",
-            filter.Host == null ? null : $"host={filter.Host}",
-            filter.UrlContains == null ? null : $"url={filter.UrlContains}",
-            filter.StatusCode == null ? null : $"status={filter.StatusCode}",
-            filter.ContentType == null ? null : $"content-type={filter.ContentType}",
-            filter.Process == null ? null : $"process={filter.Process}",
-            filter.HeaderName == null ? null : $"header={filter.HeaderName}"
+            filter.Method == null ? null : ResourceText.Current("CliAutomation.Filter.method", CliTerminalText.Sanitize(filter.Method)),
+            filter.Host == null ? null : ResourceText.Current("CliAutomation.Filter.host", CliTerminalText.Sanitize(filter.Host)),
+            filter.UrlContains == null ? null : ResourceText.Current("CliAutomation.Filter.url", CliTerminalText.Sanitize(filter.UrlContains)),
+            filter.StatusCode == null ? null : ResourceText.Current("CliAutomation.Filter.status", filter.StatusCode),
+            filter.ContentType == null ? null : ResourceText.Current("CliAutomation.Filter.contentType", CliTerminalText.Sanitize(filter.ContentType)),
+            filter.Process == null ? null : ResourceText.Current("CliAutomation.Filter.process", CliTerminalText.Sanitize(filter.Process)),
+            filter.HeaderName == null ? null : ResourceText.Current("CliAutomation.Filter.header", CliTerminalText.Sanitize(filter.HeaderName))
         };
         return string.Join(" ", parts.Where(part => part != null));
     }
@@ -398,13 +412,6 @@ internal static class BreakpointCommands
         {
             command.Options.Add(option);
         }
-    }
-
-    private static int ConfirmationRequired(bool json)
-    {
-        return CliOutput.Error(
-            new BridgeClientException(ErrorCodes.ConfirmationRequired, "Confirmation is required. Use --yes in non-interactive use."),
-            json);
     }
 
     private sealed class BreakpointStatusResult

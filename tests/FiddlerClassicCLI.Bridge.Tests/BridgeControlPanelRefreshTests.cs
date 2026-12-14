@@ -11,10 +11,10 @@ public sealed partial class BridgeControlPanelTests
     public void PreservesEditsUntilAppliedAndThenFollowsSavedSettings() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var bind = Named<ComboBox>(panel, "Listener bind mode");
-        var port = Descendants(panel).OfType<NumericUpDown>().Single();
+        var port = Named<NumericUpDown>(panel, "Listener port");
         bind.SelectedItem = HttpBindModes.All;
         port.Value = 9002;
 
@@ -40,9 +40,9 @@ public sealed partial class BridgeControlPanelTests
     public void KeepsEditsMadeDuringAnInFlightRefreshAndRecoversAfterErrors() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
-        var port = Descendants(panel).OfType<NumericUpDown>().Single();
+        var port = Named<NumericUpDown>(panel, "Listener port");
         client.PendingService = new TaskCompletionSource<HttpServiceStatus>();
         var refresh = panel.RefreshForTestingAsync();
         port.Text = "9200";
@@ -79,7 +79,7 @@ public sealed partial class BridgeControlPanelTests
                 Connections = Enumerable.Range(0, 30).Select(index => new HttpConnectionDto { ConnectionId = "id-" + index }).ToList()
             }
         };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var grid = Descendants(panel).OfType<DataGridView>().Single(candidate => candidate.Columns.Contains(column));
         grid.CreateControl();
@@ -115,9 +115,9 @@ public sealed partial class BridgeControlPanelTests
     public void PreservesUnsavedListenerEditsWhenAnotherClientEnablesTheService() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
-        var port = Descendants(panel).OfType<NumericUpDown>().Single();
+        var port = Named<NumericUpDown>(panel, "Listener port");
         port.Value = 9500;
         client.Service = new HttpServiceStatus { Enabled = true, Running = true, Port = 9000 };
         CompleteRefresh(panel);
@@ -131,7 +131,7 @@ public sealed partial class BridgeControlPanelTests
     public void IgnoresLateRefreshCompletionAfterDisposal() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { PendingService = new TaskCompletionSource<HttpServiceStatus>() };
-        var panel = new BridgeControlPanel(client);
+        var panel = CreatePanel(client);
         var refresh = panel.RefreshForTestingAsync();
         panel.Dispose();
         client.PendingService.SetResult(new HttpServiceStatus());
@@ -179,7 +179,7 @@ public sealed partial class BridgeControlPanelTests
         task.GetAwaiter().GetResult();
     }
 
-    private static void RunOnSta(Action test)
+    private static void RunOnSta(Action test, Func<string>? progress = null)
     {
         Exception? failure = null;
         var thread = new Thread(() =>
@@ -188,6 +188,7 @@ public sealed partial class BridgeControlPanelTests
             // context explicitly so later refresh continuations never create controls on a worker.
             using var context = new WindowsFormsSynchronizationContext();
             SynchronizationContext.SetSynchronizationContext(context);
+            using var languageContext = new PanelTestLocaleContext();
             try { test(); }
             catch (Exception exception) { failure = exception; }
             finally { SynchronizationContext.SetSynchronizationContext(null); }
@@ -195,7 +196,7 @@ public sealed partial class BridgeControlPanelTests
         { IsBackground = true };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        Assert.True(thread.Join(TimeSpan.FromSeconds(10)), "The WinForms regression test did not finish.");
+        Assert.True(thread.Join(TimeSpan.FromSeconds(10)), "The WinForms regression test did not finish. " + progress?.Invoke());
         Assert.Null(failure);
     }
 }

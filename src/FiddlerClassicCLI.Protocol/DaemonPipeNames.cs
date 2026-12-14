@@ -1,9 +1,13 @@
 // Derives deterministic current-user pipe names for daemon communication and ownership.
+using FiddlerClassicCLI.Localization;
 namespace FiddlerClassicCLI.Protocol;
 
 public static class DaemonPipeNames
 {
     private const string OverrideVariable = "FIDDLER_CLASSIC_DAEMON_PIPE_NAME";
+
+    private const int MaxOverrideLength = 200;
+    private const int MaxDerivedDaemonLength = 210;
 
     /// <summary>
     /// Returns a validated test override or a daemon name derived from the current user's bridge pipe.
@@ -13,7 +17,7 @@ public static class DaemonPipeNames
         var overrideName = Environment.GetEnvironmentVariable(OverrideVariable);
         if (!string.IsNullOrWhiteSpace(overrideName))
         {
-            Validate(overrideName, OverrideVariable);
+            Validate(overrideName, OverrideVariable, MaxOverrideLength);
             return overrideName;
         }
 
@@ -22,17 +26,17 @@ public static class DaemonPipeNames
 
     public static string OwnershipPipeName(string pipeName)
     {
-        Validate(pipeName, nameof(pipeName));
+        Validate(pipeName, nameof(pipeName), MaxDerivedDaemonLength);
         return $"{pipeName}.owner";
     }
 
-    private static void Validate(string value, string source)
+    private static void Validate(string value, string source, int maxLength)
     {
-        if (value.Length > 200 || value.Any(character =>
+        if (string.IsNullOrEmpty(value) || value.Length > maxLength || value.Any(character =>
                 !char.IsLetterOrDigit(character) && character != '.' && character != '_' && character != '-'))
         {
-            throw new InvalidOperationException(
-                $"{source} may contain only letters, digits, periods, underscores, and hyphens.");
+            throw ResourceErrors.Attach(new InvalidOperationException(
+                ResourceText.English("Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods", source)), "Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods", source);
         }
     }
 }

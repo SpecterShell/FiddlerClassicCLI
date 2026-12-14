@@ -1,4 +1,5 @@
 // Implements explicit, confirmed Fiddler application lifecycle without bridge IPC or forced termination.
+using FiddlerClassicCLI.Localization;
 using System.ComponentModel;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Protocol;
@@ -17,7 +18,7 @@ internal sealed class FiddlerAppService
         {
             if (!OperatingSystem.IsWindows())
             {
-                throw new PlatformNotSupportedException("Fiddler application commands require Windows.");
+                throw ResourceErrors.Attach(new PlatformNotSupportedException(ResourceText.English("HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows")), "HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows");
             }
             platform = new WindowsFiddlerAppPlatform();
         }
@@ -77,11 +78,11 @@ internal sealed class FiddlerAppService
         if (timeoutSeconds is < 1 or > 60 || processId is <= 0 ||
             (executablePath is not null && (!restart || processId.HasValue)))
         {
-            throw new BridgeClientException(ErrorCodes.InvalidRequest, "Use a timeout of 1-60 seconds and a positive PID. --pid and --path cannot be combined.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd")), "HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd");
         }
         if (!confirmed)
         {
-            throw new BridgeClientException(ErrorCodes.ConfirmationRequired, "Closing or restarting Fiddler requires confirmation. Save captures first, then use --yes.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.ConfirmationRequired, ResourceText.English("HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation")), "HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation");
         }
         cancellationToken.ThrowIfCancellationRequested();
         using var ownership = _platform.AcquireOperation();
@@ -106,10 +107,10 @@ internal sealed class FiddlerAppService
                 RequireMatchingPath(target.Info, installation.ExecutablePath, [installation]);
             }
             cancellationToken.ThrowIfCancellationRequested();
-            if (!target.HasExited && !target.CloseMainWindow())
+            if (!target.HasExited && !target.CloseMainWindow() && !target.HasExited)
             {
-                throw new BridgeClientException(ErrorCodes.Conflict,
-                    "Fiddler cannot accept a normal close request. Resolve any open dialog in Fiddler and retry. The process was not force-closed.");
+                throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Conflict,
+                    ResourceText.English("HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose")), "HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose");
             }
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeout.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
@@ -119,8 +120,8 @@ internal sealed class FiddlerAppService
             }
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
-                throw new BridgeClientException(ErrorCodes.Timeout,
-                    "Fiddler has not exited. Save or dismiss any pending dialog and check app detect before retrying. No replacement was launched.");
+                throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Timeout,
+                    ResourceText.English("HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr")), "HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr");
             }
 
             return restart ? Start(action, installation!, cancellationToken)
@@ -128,8 +129,8 @@ internal sealed class FiddlerAppService
         }
         catch (Exception exception) when (exception is Win32Exception or InvalidOperationException)
         {
-            throw new BridgeClientException(ErrorCodes.Unavailable,
-                "Fiddler could not complete the lifecycle operation. Check app detect and any Fiddler dialogs before retrying.", exception);
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Unavailable,
+                ResourceText.English("HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle"), exception), "HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle");
         }
         finally
         {
@@ -153,11 +154,11 @@ internal sealed class FiddlerAppService
     {
         if (installations.Count == 0)
         {
-            throw new BridgeClientException(ErrorCodes.Unavailable,
-                "Fiddler Classic was not found. Install it separately or supply --path with an absolute Fiddler.exe path.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Unavailable,
+                ResourceText.English("HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall")), "HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall");
         }
         return installations.FirstOrDefault(installation => installation.Supported)
-            ?? throw new BridgeClientException(ErrorCodes.InvalidRequest, "Only Fiddler Classic 5.x and 6.x executables are supported.");
+            ?? throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX")), "HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX");
     }
 
     private static IFiddlerAppProcess? SelectProcess(IReadOnlyList<IFiddlerAppProcess> processes, int? processId)
@@ -165,12 +166,12 @@ internal sealed class FiddlerAppService
         if (processId.HasValue)
         {
             return processes.SingleOrDefault(process => process.Info.ProcessId == processId.Value)
-                ?? throw new BridgeClientException(ErrorCodes.NotFound, "The PID is not an accessible Fiddler process owned by this user in this Windows session.");
+                ?? throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.NotFound, ResourceText.English("HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible")), "HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible");
         }
         if (processes.Count > 1)
         {
-            throw new BridgeClientException(ErrorCodes.Conflict,
-                "More than one Fiddler process is running. Use app detect, then close or restart one with --pid.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Conflict,
+                ResourceText.English("HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs")), "HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs");
         }
         return processes.SingleOrDefault();
     }
@@ -179,7 +180,7 @@ internal sealed class FiddlerAppService
     {
         if (!process.Supported)
         {
-            throw new BridgeClientException(ErrorCodes.InvalidRequest, "The running executable could not be verified as Fiddler Classic 5.x or 6.x.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe")), "HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe");
         }
     }
 
@@ -189,7 +190,7 @@ internal sealed class FiddlerAppService
         if (requestedPath is not null && !string.Equals(process.ExecutablePath,
             RequireInstallation(installations).ExecutablePath, StringComparison.OrdinalIgnoreCase))
         {
-            throw new BridgeClientException(ErrorCodes.Conflict, "A different Fiddler installation is running. Close it explicitly before opening the selected installation.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Conflict, ResourceText.English("HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning")), "HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning");
         }
     }
 
@@ -202,8 +203,8 @@ internal sealed class FiddlerAppService
         }
         catch (Exception exception) when (exception is Win32Exception or InvalidOperationException)
         {
-            throw new BridgeClientException(ErrorCodes.Unavailable,
-                "Windows could not launch Fiddler. Check the executable path and permissions. If restarting, Fiddler may already be closed.", exception);
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Unavailable,
+                ResourceText.English("HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck"), exception), "HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck");
         }
     }
 

@@ -39,8 +39,9 @@ public sealed partial class BridgeControlPanelTests
     {
         using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.SizeInPoints * scale);
         var client = new FakeHostControlClient { Service = AllInterfaceStatus(), PipeName = new string('d', 200) };
-        using var panel = new BridgeControlPanel(client, bridgeStatus: () =>
-            new BridgePipeStatus(new string('b', 200), BridgeListenerState.Listening)) { Font = font };
+        using var panel = CreatePanel(client, bridgeStatus: () =>
+            new BridgePipeStatus(new string('b', 200), BridgeListenerState.Listening));
+        panel.Font = font;
         CompleteRefresh(panel);
         var addresses = Descendants(panel).OfType<SelectableAddress>().ToArray();
         Assert.Equal(5, addresses.Length);

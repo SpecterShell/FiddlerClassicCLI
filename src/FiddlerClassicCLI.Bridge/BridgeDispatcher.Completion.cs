@@ -1,4 +1,6 @@
 // Waits for completed session snapshots using bounded completion notifications and polling.
+using System.Diagnostics;
+using FiddlerClassicCLI.Localization;
 using Fiddler;
 using FiddlerClassicCLI.Protocol;
 
@@ -14,23 +16,23 @@ internal sealed partial class BridgeDispatcher
     {
         if (request.AfterId < 0)
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "The after-session ID cannot be negative.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.WaitForSession.TheAfterSessionIDCannotBe")), "BridgeErrors.BridgeDispatcher.WaitForSession.TheAfterSessionIDCannotBe");
         }
 
         if (request.TimeoutMilliseconds < 1 || request.TimeoutMilliseconds > ProtocolConstants.MaxWaitMilliseconds)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"Wait timeout must be between 1 and {ProtocolConstants.MaxWaitMilliseconds} milliseconds.");
+                ResourceText.English("BridgeErrors.BridgeDispatcher.WaitForSession.WaitTimeoutMustBeBetweenAnd", ProtocolConstants.MaxWaitMilliseconds)), "BridgeErrors.BridgeDispatcher.WaitForSession.WaitTimeoutMustBeBetweenAnd", ProtocolConstants.MaxWaitMilliseconds);
         }
 
         request.Filters = request.Filters ?? new ListSessionsRequest();
-        request.Filters.MinId = Math.Max(request.Filters.MinId ?? 0, request.AfterId + 1);
         request.Filters.NewestFirst = false;
         request.Filters.Limit = 1;
         ValidateFilters(request.Filters);
 
-        var deadline = DateTime.UtcNow.AddMilliseconds(request.TimeoutMilliseconds);
+        var stopwatch = Stopwatch.StartNew();
+        var timeout = TimeSpan.FromMilliseconds(request.TimeoutMilliseconds);
         while (!_disposed)
         {
             long observedSequence;
@@ -42,11 +44,25 @@ internal sealed partial class BridgeDispatcher
             var inspection = FiddlerThread.Invoke(() =>
             {
                 var snapshot = FiddlerApplication.UI.GetAllSessions();
-                var latestId = snapshot.Length == 0 ? request.AfterId : snapshot.Max(session => session.id);
-                var match = ApplyFilters(snapshot, request.Filters)
-                    .Where(session => session.state == SessionStates.Done)
-                    .OrderBy(session => session.id)
-                    .FirstOrDefault();
+                // Single pass over snapshot: preserve exact nonempty maximum ID semantics and filter eligible completed sessions.
+                var latestId = SelectWaitCandidates(
+                    snapshot,
+                    static session => session.id,
+                    static session => session.state == SessionStates.Done,
+                    request.AfterId,
+                    out var eligible);
+                Session? match = null;
+                if (eligible.Count > 0)
+                {
+                    foreach (var candidate in ApplyFilters(eligible, request.Filters))
+                    {
+                        if (match == null || candidate.id < match.id)
+                        {
+                            match = candidate;
+                        }
+                    }
+                }
+
                 return new WaitForSessionResponse
                 {
                     Matched = match != null,
@@ -59,39 +75,84 @@ internal sealed partial class BridgeDispatcher
                 return inspection;
             }
 
-            var remaining = deadline - DateTime.UtcNow;
-            if (remaining <= TimeSpan.Zero)
-            {
-                return inspection;
-            }
-
             lock (_completionLock)
             {
-                if (_completionSequence == observedSequence && !_disposed)
+                if (_disposed)
                 {
-                    var fallbackInterval = TimeSpan.FromMilliseconds(250);
-                    Monitor.Wait(_completionLock, remaining < fallbackInterval ? remaining : fallbackInterval);
+                    break;
                 }
+
+                var remaining = timeout - stopwatch.Elapsed;
+                if (remaining <= TimeSpan.Zero)
+                {
+                    return inspection;
+                }
+
+                if (_completionSequence != observedSequence)
+                {
+                    continue;
+                }
+
+                var fallbackInterval = TimeSpan.FromMilliseconds(250);
+                Monitor.Wait(_completionLock, remaining < fallbackInterval ? remaining : fallbackInterval);
             }
         }
 
-        throw new BridgeOperationException(ErrorCodes.Unavailable, "The Fiddler bridge is shutting down.");
+        throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Unavailable, ResourceText.English("BridgeErrors.BridgeDispatcher.WaitForSession.TheFiddlerBridgeIsShuttingDown")), "BridgeErrors.BridgeDispatcher.WaitForSession.TheFiddlerBridgeIsShuttingDown");
     }
 
     /// <summary>
-    /// Records only completed session IDs in a bounded buffer and wakes matching wait operations.
+    /// Computes the exact maximum session ID from a snapshot (or <paramref name="afterId"/> if empty)
+    /// while collecting completed sessions strictly after <paramref name="afterId"/> in one pass.
+    /// </summary>
+    internal static int SelectWaitCandidates<T>(
+        T[] snapshot,
+        Func<T, int> idSelector,
+        Func<T, bool> isDoneSelector,
+        int afterId,
+        out List<T> eligible)
+    {
+        eligible = new List<T>();
+        if (snapshot.Length == 0)
+        {
+            return afterId;
+        }
+
+        var latestId = idSelector(snapshot[0]);
+        for (var index = 0; index < snapshot.Length; index++)
+        {
+            var item = snapshot[index];
+            var id = idSelector(item);
+            if (id > latestId)
+            {
+                latestId = id;
+            }
+
+            if (id > afterId && isDoneSelector(item))
+            {
+                eligible.Add(item);
+            }
+        }
+
+        return latestId;
+    }
+
+    /// <summary>
+    /// Advances the completion sequence and wakes bounded wait operations.
     /// </summary>
     /// <param name="session">The session that reached Fiddler's completed state.</param>
     private void OnAfterSessionComplete(Session session)
     {
+        NotifySessionActivity();
+    }
+
+    /// <summary>
+    /// Advances the completion sequence and pulses all waiting session queries.
+    /// </summary>
+    private void NotifySessionActivity()
+    {
         lock (_completionLock)
         {
-            _completedSessionIds.Enqueue(session.id);
-            while (_completedSessionIds.Count > CompletedSessionBufferCapacity)
-            {
-                _completedSessionIds.Dequeue();
-            }
-
             _completionSequence++;
             Monitor.PulseAll(_completionLock);
         }

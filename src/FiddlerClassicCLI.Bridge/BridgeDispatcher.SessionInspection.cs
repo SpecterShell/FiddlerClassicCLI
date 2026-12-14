@@ -1,4 +1,5 @@
 // Inspects and filters UI-owned sessions while copying only the requested body byte ranges.
+using FiddlerClassicCLI.Localization;
 using System.Text;
 using Fiddler;
 using FiddlerClassicCLI.Protocol;
@@ -56,23 +57,23 @@ internal sealed partial class BridgeDispatcher
     {
         if (request.Offset < 0)
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Body offset cannot be negative.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetCannotBeNegative")), "BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetCannotBeNegative");
         }
 
         if (request.Length < 1 || request.Length > ProtocolConstants.CliBodyChunkBytes)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"Body length must be between 1 and {ProtocolConstants.CliBodyChunkBytes} bytes.");
+                ResourceText.English("BridgeErrors.BridgeDispatcher.GetSessionBody.BodyLengthMustBeBetweenAnd", ProtocolConstants.CliBodyChunkBytes)), "BridgeErrors.BridgeDispatcher.GetSessionBody.BodyLengthMustBeBetweenAnd", ProtocolConstants.CliBodyChunkBytes);
         }
 
         if (!string.Equals(request.Direction, BodyDirections.Request, StringComparison.OrdinalIgnoreCase)
             && !string.Equals(request.Direction, BodyDirections.Response, StringComparison.OrdinalIgnoreCase))
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Body direction must be 'request' or 'response'.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.GetSessionBody.BodyDirectionMustBeRequestOr")), "BridgeErrors.BridgeDispatcher.GetSessionBody.BodyDirectionMustBeRequestOr");
         }
 
-        return FiddlerThread.Invoke(() =>
+        var snapshot = FiddlerThread.Invoke(() =>
         {
             var session = FindSession(request.SessionId);
             var isRequest = string.Equals(request.Direction, BodyDirections.Request, StringComparison.OrdinalIgnoreCase);
@@ -81,9 +82,9 @@ internal sealed partial class BridgeDispatcher
 
             if (request.Offset > body.LongLength)
             {
-                throw new BridgeOperationException(
+                throw ResourceErrors.Attach(new BridgeOperationException(
                     ErrorCodes.InvalidRequest,
-                    $"Body offset {request.Offset} exceeds body length {body.LongLength}.");
+                    ResourceText.English("BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetExceedsBodyLength", request.Offset, body.LongLength)), "BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetExceedsBodyLength", request.Offset, body.LongLength);
             }
 
             var count = (int)Math.Min(request.Length, body.LongLength - request.Offset);
@@ -93,20 +94,55 @@ internal sealed partial class BridgeDispatcher
                 Buffer.BlockCopy(body, checked((int)request.Offset), chunk, 0, count);
             }
 
-            return new SessionBodyChunk
-            {
-                SessionId = session.id,
-                Direction = isRequest ? BodyDirections.Request : BodyDirections.Response,
-                Offset = request.Offset,
-                BytesReturned = count,
-                TotalBytes = body.LongLength,
-                EndOfBody = request.Offset + count >= body.LongLength,
-                Base64Data = Convert.ToBase64String(chunk),
-                ContentType = GetHeader(
+            return new BodyChunkSnapshot(
+                session.id,
+                isRequest ? BodyDirections.Request : BodyDirections.Response,
+                count,
+                body.LongLength,
+                chunk,
+                GetHeader(
                     isRequest ? (HTTPHeaders)session.RequestHeaders : session.ResponseHeaders,
-                    "Content-Type")
-            };
+                    "Content-Type"));
         });
+
+        // Encode the owned chunk off the UI thread so large chunk transfers do not stall Fiddler's UI.
+        return new SessionBodyChunk
+        {
+            SessionId = snapshot.SessionId,
+            Direction = snapshot.Direction,
+            Offset = request.Offset,
+            BytesReturned = snapshot.Count,
+            TotalBytes = snapshot.TotalBytes,
+            EndOfBody = request.Offset + snapshot.Count >= snapshot.TotalBytes,
+            Base64Data = Convert.ToBase64String(snapshot.Chunk),
+            ContentType = snapshot.ContentType
+        };
+    }
+
+    private sealed class BodyChunkSnapshot
+    {
+        public BodyChunkSnapshot(
+            int sessionId,
+            string direction,
+            int count,
+            long totalBytes,
+            byte[] chunk,
+            string? contentType)
+        {
+            SessionId = sessionId;
+            Direction = direction;
+            Count = count;
+            TotalBytes = totalBytes;
+            Chunk = chunk;
+            ContentType = contentType;
+        }
+
+        public int SessionId { get; }
+        public string Direction { get; }
+        public int Count { get; }
+        public long TotalBytes { get; }
+        public byte[] Chunk { get; }
+        public string? ContentType { get; }
     }
 
     /// <summary>
@@ -140,6 +176,11 @@ internal sealed partial class BridgeDispatcher
         if (!string.IsNullOrWhiteSpace(request.UrlContains))
         {
             query = query.Where(session => Contains(session.fullUrl, request.UrlContains!));
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.UrlExact))
+        {
+            query = query.Where(session => HttpInputValidation.UrlsMatchExact(session.fullUrl, request.UrlExact));
         }
 
         if (request.StatusCode.HasValue)
@@ -212,52 +253,81 @@ internal sealed partial class BridgeDispatcher
     {
         if (request.Limit < 1 || request.Limit > ProtocolConstants.MaxSessionLimit)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"Limit must be between 1 and {ProtocolConstants.MaxSessionLimit}.");
+                ResourceText.English("BridgeErrors.BridgeDispatcher.ValidateFilters.LimitMustBeBetweenAnd", ProtocolConstants.MaxSessionLimit)), "BridgeErrors.BridgeDispatcher.ValidateFilters.LimitMustBeBetweenAnd", ProtocolConstants.MaxSessionLimit);
         }
 
         if (request.MinId < 0 || request.MaxId < 0 || (request.MinId.HasValue && request.MaxId.HasValue && request.MinId > request.MaxId))
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Session ID bounds are invalid.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ValidateFilters.SessionIDBoundsAreInvalid")), "BridgeErrors.BridgeDispatcher.ValidateFilters.SessionIDBoundsAreInvalid");
         }
 
         if (request.MinDurationMilliseconds < 0 || request.MaxDurationMilliseconds < 0
             || (request.MinDurationMilliseconds.HasValue && request.MaxDurationMilliseconds.HasValue
                 && request.MinDurationMilliseconds > request.MaxDurationMilliseconds))
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Duration bounds are invalid.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ValidateFilters.DurationBoundsAreInvalid")), "BridgeErrors.BridgeDispatcher.ValidateFilters.DurationBoundsAreInvalid");
         }
 
         if (request.MinBodyBytes < 0 || request.MaxBodyBytes < 0
             || (request.MinBodyBytes.HasValue && request.MaxBodyBytes.HasValue && request.MinBodyBytes > request.MaxBodyBytes))
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Body-size bounds are invalid.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ValidateFilters.BodySizeBoundsAreInvalid")), "BridgeErrors.BridgeDispatcher.ValidateFilters.BodySizeBoundsAreInvalid");
         }
 
         if (!string.IsNullOrEmpty(request.BodyContains))
         {
             if (request.BodySearchBytes < 1 || request.BodySearchBytes > ProtocolConstants.MaxBodySearchBytes)
             {
-                throw new BridgeOperationException(
+                throw ResourceErrors.Attach(new BridgeOperationException(
                     ErrorCodes.InvalidRequest,
-                    $"Body search bytes must be between 1 and {ProtocolConstants.MaxBodySearchBytes}.");
+                    ResourceText.English("BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchBytesMustBeBetween", ProtocolConstants.MaxBodySearchBytes)), "BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchBytesMustBeBetween", ProtocolConstants.MaxBodySearchBytes);
             }
 
             if (!string.Equals(request.BodyDirection, BodyDirections.Request, StringComparison.OrdinalIgnoreCase)
                 && !string.Equals(request.BodyDirection, BodyDirections.Response, StringComparison.OrdinalIgnoreCase))
             {
-                throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Body search direction must be 'request' or 'response'.");
+                throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchDirectionMustBeRequest")), "BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchDirectionMustBeRequest");
             }
         }
     }
 
     private static bool HeadersMatch(Session session, string? name, string? value)
     {
-        return ToHeaders(session.RequestHeaders)
-            .Concat(ToHeaders(session.ResponseHeaders))
-            .Any(header => (string.IsNullOrWhiteSpace(name) || string.Equals(header.Name, name, StringComparison.OrdinalIgnoreCase))
-                && (string.IsNullOrWhiteSpace(value) || Contains(header.Value, value!)));
+        var matchName = !string.IsNullOrWhiteSpace(name);
+        var matchValue = !string.IsNullOrWhiteSpace(value);
+        return HeaderCollectionMatches(session.RequestHeaders, name, value, matchName, matchValue)
+            || HeaderCollectionMatches(session.ResponseHeaders, name, value, matchName, matchValue);
+    }
+
+    /// <summary>
+    /// Scans native Fiddler headers in place without allocating intermediate DTO lists on the UI thread.
+    /// </summary>
+    private static bool HeaderCollectionMatches(
+        HTTPHeaders? headers,
+        string? name,
+        string? value,
+        bool matchName,
+        bool matchValue)
+    {
+        if (headers == null)
+        {
+            return false;
+        }
+
+        var count = headers.Count();
+        for (var index = 0; index < count; index++)
+        {
+            var header = headers[index];
+            if ((!matchName || string.Equals(header.Name, name, StringComparison.OrdinalIgnoreCase))
+                && (!matchValue || Contains(header.Value, value!)))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool BodyContains(Session session, string direction, byte[] needle, int maxBytes)
@@ -306,11 +376,11 @@ internal sealed partial class BridgeDispatcher
     {
         if (sessionId <= 0)
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, "Session ID must be positive.");
+            throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive")), "BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive");
         }
 
         return FiddlerApplication.UI.GetAllSessions().FirstOrDefault(session => session.id == sessionId)
-            ?? throw new BridgeOperationException(ErrorCodes.NotFound, $"Session {sessionId} was not found.");
+            ?? throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.NotFound, ResourceText.English("BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound", sessionId)), "BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound", sessionId);
     }
 
     private static bool Contains(string? value, string expected)

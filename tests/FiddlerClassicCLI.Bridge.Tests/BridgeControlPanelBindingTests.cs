@@ -14,7 +14,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = active, Running = active } };
         var errors = new List<string>();
-        using var panel = new BridgeControlPanel(client, showError: errors.Add);
+        using var panel = CreatePanel(client, showError: errors.Add);
         CompleteRefresh(panel);
         var port = Named<NumericUpDown>(panel, "Listener port");
         Assert.True(panel.ServiceSettingsEnabled);
@@ -47,7 +47,7 @@ public sealed partial class BridgeControlPanelTests
             ActiveConnectionCount = reason == "connections" ? 1 : 0
         } };
         var warnings = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { warnings.Add(message); return false; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return false; });
         CompleteRefresh(panel);
         Named<NumericUpDown>(panel, "Listener port").Value = 9500;
         if (reason == "remote") Named<ComboBox>(panel, "Listener bind mode").SelectedItem = HttpBindModes.All;
@@ -65,7 +65,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = true, Running = true, ActiveConnectionCount = 1 } };
         var warnings = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
         CompleteRefresh(panel);
         Named<ComboBox>(panel, "Listener bind mode").SelectedItem = HttpBindModes.All;
         Button(panel, "Apply").PerformClick();
@@ -89,7 +89,7 @@ public sealed partial class BridgeControlPanelTests
             if (client.MutationCalls.Last() == stage) throw new IOException("Synthetic " + stage + " failure");
         };
         var errors = new List<string>();
-        using var panel = new BridgeControlPanel(client, showError: errors.Add);
+        using var panel = CreatePanel(client, showError: errors.Add);
         CompleteRefresh(panel);
         Named<NumericUpDown>(panel, "Listener port").Value = 9500;
         Button(panel, "Apply").PerformClick();
@@ -108,7 +108,7 @@ public sealed partial class BridgeControlPanelTests
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = true, Running = true } };
         client.BeforeMutation = () => client.Service.ActiveConnectionCount = 1;
         var errors = new List<string>();
-        using var panel = new BridgeControlPanel(client, showError: errors.Add);
+        using var panel = CreatePanel(client, showError: errors.Add);
         CompleteRefresh(panel);
         Named<NumericUpDown>(panel, "Listener port").Value = 9500;
         Button(panel, "Apply").PerformClick();
@@ -124,7 +124,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = true, Running = true, BindMode = HttpBindModes.All, BindAddresses = new[] { "0.0.0.0" } } };
         var errors = new List<string>();
-        using var panel = new BridgeControlPanel(client, showError: errors.Add);
+        using var panel = CreatePanel(client, showError: errors.Add);
         CompleteRefresh(panel);
         Button(panel, "Apply").PerformClick();
         PumpUntilIdle(panel);

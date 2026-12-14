@@ -23,6 +23,8 @@ public sealed class BridgeError
     public string Code { get; set; } = ErrorCodes.Internal;
     public string Message { get; set; } = string.Empty;
     public string? Details { get; set; }
+    public string? ResourceKey { get; set; }
+    public string[]? MessageArguments { get; set; }
 }
 
 public sealed class EmptyRequest
@@ -64,6 +66,7 @@ public sealed class ListSessionsRequest
     public string? Method { get; set; }
     public string? Host { get; set; }
     public string? UrlContains { get; set; }
+    public string? UrlExact { get; set; }
     public int? StatusCode { get; set; }
     public string? ContentType { get; set; }
     public string? Process { get; set; }
@@ -232,6 +235,8 @@ public sealed class QueuedResponse
 {
     public bool Accepted { get; set; }
     public string Message { get; set; } = string.Empty;
+    public string? ResourceKey { get; set; }
+    public string[]? MessageArguments { get; set; }
     public int BaselineSessionId { get; set; }
     public string? ExpectedMethod { get; set; }
     public string? ExpectedUrl { get; set; }

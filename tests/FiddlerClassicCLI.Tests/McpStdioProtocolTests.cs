@@ -138,7 +138,7 @@ public sealed class McpStdioProtocolTests
     private static Process StartHost(string pipeName)
     {
         var executable = HostExecutable.Resolve();
-        var startInfo = new ProcessStartInfo(executable, "mcp stdio")
+        var startInfo = new ProcessStartInfo(executable, "--locale=en-US mcp stdio")
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,

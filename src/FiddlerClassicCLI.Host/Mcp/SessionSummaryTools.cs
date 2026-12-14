@@ -1,6 +1,6 @@
 // Exposes metadata-only aggregation of one bounded network-request page through MCP.
-using System.ComponentModel;
 using FiddlerClassicCLI.Host.Bridge;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
 using ModelContextProtocol.Server;
@@ -44,24 +44,24 @@ internal sealed class SessionSummaryTools
     /// <returns>Returned-page scope, truncation, host/status counts, body-byte totals, and completed timings.</returns>
     [McpServerTool(Name = "summarize_network_requests", ReadOnly = true, Destructive = false,
         Idempotent = true, OpenWorld = false, UseStructuredContent = true)]
-    [Description("Summarize one bounded page of captured network-request metadata. Reports scope, limit, truncation, host/status counts, captured body bytes, and available completed timings in milliseconds with median and nearest-rank p95. Wire byte counts are unavailable. Performs no header or body reads or searches, pagination, or outgoing network requests. Totals cover only returned requests. Filters may match more.")]
+    [ResourceDescription("Mcp.SessionSummaryTools.SummarizeOneBoundedPageOfCapturedNetwork")]
     public Task<SessionSummaryResult> SummarizeNetworkRequests(
-        [Description("Minimum request ID, inclusive.")] int? minRequestId = null,
-        [Description("Maximum request ID, inclusive.")] int? maxRequestId = null,
-        [Description("Exact HTTP method filter.")] string? method = null,
-        [Description("Case-insensitive host substring filter.")] string? host = null,
-        [Description("Case-insensitive full URL substring filter.")] string? urlContains = null,
-        [Description("Exact HTTP status code filter.")] int? statusCode = null,
-        [Description("Case-insensitive response content-type substring filter.")] string? contentType = null,
-        [Description("Case-insensitive client process substring filter.")] string? process = null,
-        [Description("Minimum completed duration in milliseconds, finite and nonnegative.")] double? minDurationMs = null,
-        [Description("Maximum completed duration in milliseconds, finite and nonnegative.")] double? maxDurationMs = null,
-        [Description("Exact HTTP protocol, such as HTTP/1.1.")] string? protocol = null,
-        [Description("Minimum combined captured request and response body bytes.")] long? minBodyBytes = null,
-        [Description("Maximum combined captured request and response body bytes.")] long? maxBodyBytes = null,
-        [Description("Filter errors (aborted or status 400+) when true, successful traffic when false.")] bool? isError = null,
-        [Description("Maximum requests to aggregate, from 1 through 1000. Default 100. Does not bound the bridge's metadata filter scan.")] int limit = ProtocolConstants.DefaultSessionLimit,
-        [Description("Select newest requests first. False selects oldest first.")] bool newestFirst = true,
+        [ResourceDescription("Mcp.FiddlerTools.MinimumRequestIDInclusive")] int? minRequestId = null,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumRequestIDInclusive")] int? maxRequestId = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPMethodFilter")] string? method = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveHostSubstringFilter")] string? host = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveFullURLSubstringFilter")] string? urlContains = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPStatusCodeFilter")] int? statusCode = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveResponseContentTypeSubstringFilter")] string? contentType = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveClientProcessSubstringFilter")] string? process = null,
+        [ResourceDescription("Mcp.SessionSummaryTools.MinimumCompletedDurationInMillisecondsFiniteAnd")] double? minDurationMs = null,
+        [ResourceDescription("Mcp.SessionSummaryTools.MaximumCompletedDurationInMillisecondsFiniteAnd")] double? maxDurationMs = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPProtocolSuchAsHTTP1")] string? protocol = null,
+        [ResourceDescription("Mcp.SessionSummaryTools.MinimumCombinedCapturedRequestAndResponseBody")] long? minBodyBytes = null,
+        [ResourceDescription("Mcp.SessionSummaryTools.MaximumCombinedCapturedRequestAndResponseBody")] long? maxBodyBytes = null,
+        [ResourceDescription("Mcp.FiddlerTools.FilterErrorsAbortedOrStatus400When")] bool? isError = null,
+        [ResourceDescription("Mcp.SessionSummaryTools.MaximumRequestsToAggregateFrom1Through")] int limit = ProtocolConstants.DefaultSessionLimit,
+        [ResourceDescription("Mcp.SessionSummaryTools.SelectNewestRequestsFirstFalseSelectsOldest")] bool newestFirst = true,
         CancellationToken cancellationToken = default)
     {
         return _summaryService.SummarizeAsync(new ListSessionsRequest

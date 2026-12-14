@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>绑定模式必须为 'loopback'、'all' 或 'selected'。</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>启动模式必须为 'enabled'、'disabled' 或 'last-state'。</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>身份验证模式必须为 'required'、'non-loopback' 或 'none'。</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>最多选择 {0} 个 IPv4 监听地址。</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>显式指定地址需要使用 'selected' 绑定模式。</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>'selected' 绑定模式至少需要选择一个 IPv4 地址。</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>选定地址必须为点分十进制 IPv4 单播地址，且不能重复。</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>远程 MCP HTTP 访问需要明确确认。Bearer 凭据未经加密传输，在网络上被截获后可被重复使用。</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>未经身份验证的 MCP HTTP 访问需要明确确认。任何可连接到监听器的客户端都能读取抓包流量，并在没有令牌的情况下使用所有 MCP 操作。</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>默认 CLI 令牌</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>回环</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>网络适配器</value></data>
+</root>

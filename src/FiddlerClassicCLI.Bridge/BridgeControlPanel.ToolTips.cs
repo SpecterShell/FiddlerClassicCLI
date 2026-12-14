@@ -10,21 +10,29 @@ internal sealed partial class BridgeControlPanel
 
     private void InitializeToolTips()
     {
-        _buttonHints.SetToolTip(_apply, "Apply the listener addresses and port. An enabled service restarts with these settings.");
-        _buttonHints.SetToolTip(_enabled, "Enable or disable MCP HTTP. Remote access, no-authentication mode, and disconnecting active clients require confirmation.");
-        _buttonHints.SetToolTip(_interfaces, $"Select up to {HttpListenerLimits.MaximumSelectedAddresses} local IPv4 addresses. Saved addresses remain listed when their adapter is unavailable.");
-        _buttonHints.SetToolTip(_startup, "Choose whether MCP HTTP starts enabled, disabled, or in its last saved state when Fiddler loads or the daemon starts.");
-        _buttonHints.SetToolTip(_authenticationMode, "Require a bearer token for all connections, non-loopback connections only (default), or none. The loopback exemption requires loopback addresses at both ends. Disable the service before changing this setting.");
-        _buttonHints.SetToolTip(_applyPreferences, "Save startup and authentication settings. Authentication removal and remote startup require confirmation.");
-        _buttonHints.SetToolTip(_refresh, "Refresh service status, authorized clients, connections, and diagnostics.");
-        _buttonHints.SetToolTip(_authorize, "Authorize a named client and display its new token once.");
-        _buttonHints.SetToolTip(_deauthorize, "Revoke the selected client and disconnect its active connections. The default token is rotated.");
-        _buttonHints.SetToolTip(_rotateDefault, "Replace the default CLI token and disconnect connections using it.");
-        _buttonHints.SetToolTip(_disconnect, "Disconnect the selected transport connection. An operation already dispatched may have completed.");
-        _buttonHints.SetToolTip(_refreshPipes, "Check named-pipe status without starting the daemon or changing listeners.");
-        _copyEndpoint.ToolTipText = "Copy the loopback MCP HTTP URL to the clipboard.";
-        _copyBridgePipe.ToolTipText = "Copy the full bridge named-pipe address to the clipboard.";
-        _copyDaemonPipe.ToolTipText = "Copy the full daemon named-pipe address to the clipboard.";
+        _buttonHints.SetToolTip(_saveShutdown, T("saveShutdownHint"));
+        _buttonHints.SetToolTip(_discardShutdown, T("discardShutdownHint"));
+        _buttonHints.SetToolTip(_startDaemon, T("startDaemonHint"));
+        _buttonHints.SetToolTip(_stopDaemon, T("stopDaemonHint"));
+        _buttonHints.SetToolTip(_shutdownMode, T("shutdownModeHint"));
+        _buttonHints.SetToolTip(_idleMinutes, T("idleMinutesHint"));
+        _buttonHints.SetToolTip(_apply, T("applyHint"));
+        _buttonHints.SetToolTip(_discardListener, T("discardListenerHint"));
+        _buttonHints.SetToolTip(_enabled, T("enabledHint"));
+        _buttonHints.SetToolTip(_interfaces, T("interfacesHint", HttpListenerLimits.MaximumSelectedAddresses));
+        _buttonHints.SetToolTip(_startup, T("startupHint"));
+        _buttonHints.SetToolTip(_authenticationMode, T("authenticationModeHint"));
+        _buttonHints.SetToolTip(_applyPreferences, T("applyPreferencesHint"));
+        _buttonHints.SetToolTip(_discardPreferences, T("discardPreferencesHint"));
+        _buttonHints.SetToolTip(_refresh, T("refreshHint"));
+        _buttonHints.SetToolTip(_authorize, T("authorizeHint"));
+        _buttonHints.SetToolTip(_deauthorize, T("deauthorizeHint"));
+        _buttonHints.SetToolTip(_rotateDefault, T("rotateDefaultHint"));
+        _buttonHints.SetToolTip(_disconnect, T("disconnectHint"));
+        _buttonHints.SetToolTip(_refreshPipes, T("refreshPipesHint"));
+        _copyEndpoint.ToolTipText = T("copyEndpointHint");
+        _copyBridgePipe.ToolTipText = T("copyBridgePipeHint");
+        _copyDaemonPipe.ToolTipText = T("copyDaemonPipeHint");
     }
 
     internal string GetButtonToolTip(Control button) => button is ClipboardButton copy

@@ -1,5 +1,7 @@
 // Inspects the running single-file host's embedded streams before its harmless version command.
 using System.Reflection;
+using System.Globalization;
+using System.Resources;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -18,6 +20,7 @@ internal static class StartupHook
                 ?? "{}")!;
         var output = Environment.GetEnvironmentVariable("FIDDLER_CLASSIC_DISTRIBUTION_OUTPUT");
         var assembly = Assembly.GetEntryAssembly()!;
+        VerifyCatalogs(assembly, "Cli.LocaleGroup");
         var assets = assembly.GetType("FiddlerClassicCLI.Host.Services.DistributionAssets", throwOnError: true)!;
         if (!string.Equals(assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
                 .Single(attribute => attribute.Key == "FiddlerClassicCLI.SingleFile").Value,
@@ -38,6 +41,10 @@ internal static class StartupHook
             using var resource = (Stream?)assets.GetMethod("TryOpenBridgeFile")!.Invoke(null, [name])
                 ?? throw new InvalidOperationException("The single-file host is missing a bridge resource.");
             var hash = VerifyResource(resource, name, expected, output);
+            resource.Position = 0;
+            using var embeddedAssembly = new MemoryStream();
+            resource.CopyTo(embeddedAssembly);
+            VerifyCatalogs(Assembly.Load(embeddedAssembly.ToArray()), "Validation.ArchiveAbsolute", manifestOnly: true);
             var bridgeInstaller = assembly.GetType("FiddlerClassicCLI.Host.Services.BridgeInstaller", throwOnError: true)!;
             using var installSource = (Stream)bridgeInstaller.GetMethod("OpenBridgeFile", BindingFlags.Static | BindingFlags.NonPublic)!
                 .Invoke(null, [name])!;
@@ -47,6 +54,34 @@ internal static class StartupHook
             }
         }
         Console.WriteLine("DISTRIBUTION_ASSETS_OK");
+    }
+
+    /// <summary>Reads both compiled catalogs directly from a bundled host or embedded bridge assembly.</summary>
+    /// <param name="assembly">The exact assembly whose bytes were verified by the distribution probe.</param>
+    /// <param name="key">A stable resource present in both locales.</param>
+    /// <param name="manifestOnly">Read bridge resources without resolving its Telerik assembly attributes.</param>
+    private static void VerifyCatalogs(Assembly assembly, string key, bool manifestOnly = false)
+    {
+        var catalog = key[..key.IndexOf('.')];
+        string Lookup(string locale)
+        {
+            var name = "FiddlerClassicCLI.Localization." + locale + "." + catalog;
+            if (!manifestOnly)
+                return new ResourceManager(name, assembly).GetString(key, CultureInfo.InvariantCulture)
+                    ?? throw new InvalidOperationException("A bundled locale key is missing.");
+            // ResourceManager inspects assembly attributes, which require Fiddler in the bridge's process.
+            // This host-only probe verifies compiled bridge data without shipping or loading Telerik files.
+            using var stream = assembly.GetManifestResourceStream(name + ".resources")
+                ?? throw new InvalidOperationException("A bundled bridge catalog is missing.");
+            using var reader = new ResourceReader(stream);
+            foreach (System.Collections.DictionaryEntry entry in reader)
+                if (entry.Key is string resourceKey && resourceKey == key && entry.Value is string value) return value;
+            throw new InvalidOperationException("A bundled bridge locale key is missing.");
+        }
+        var english = Lookup("en-US");
+        var chinese = Lookup("zh-CN");
+        if (string.IsNullOrWhiteSpace(english) || !chinese.Any(value => value is >= '\u4e00' and <= '\u9fff'))
+            throw new InvalidOperationException("The bundled English or Chinese catalog is unavailable.");
     }
 
     /// <summary>Checks a nonempty asset and optionally extracts it for tests of the shipped bridge.</summary>

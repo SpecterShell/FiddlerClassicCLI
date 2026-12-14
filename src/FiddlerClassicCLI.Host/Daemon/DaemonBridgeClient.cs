@@ -1,5 +1,8 @@
 // Adapts the CLI daemon relay to the shared bridge-client abstraction.
+using System.Text.Json;
 using FiddlerClassicCLI.Host.Bridge;
+using FiddlerClassicCLI.Localization;
+using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Daemon;
 
@@ -31,9 +34,33 @@ internal sealed class DaemonBridgeClient : IBridgeClient
             var responseJson = await _daemonClient.RelayAsync(encodedRequest.Json, cancellationToken).ConfigureAwait(false);
             return BridgeMessageCodec.ParseResponse<TResponse>(responseJson, encodedRequest.RequestId);
         }
+        catch (BridgeClientException)
+        {
+            throw;
+        }
         catch (DaemonClientException exception)
         {
-            throw new BridgeClientException(exception.Code, exception.Message, exception);
+            var wrapped = new BridgeClientException(exception.Code, exception.Message, exception);
+            ResourceErrors.Copy(exception, wrapped);
+            throw wrapped;
+        }
+        catch (JsonException exception)
+        {
+            throw ResourceErrors.Attach(
+                new BridgeClientException(
+                    ErrorCodes.InvalidRequest,
+                    ResourceText.English("HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON"),
+                    exception),
+                "HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON");
+        }
+        catch (InvalidDataException exception)
+        {
+            throw ResourceErrors.Attach(
+                new BridgeClientException(
+                    ErrorCodes.InvalidRequest,
+                    ResourceText.English("HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid"),
+                    exception),
+                "HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid");
         }
     }
 }

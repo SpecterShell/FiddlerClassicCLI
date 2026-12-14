@@ -1,11 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Shared/LocalizationCatalogChecks.cs" Link="LocalizationCatalogChecks.cs" />
+    <Compile Include="../Shared/LocalizationTransportChecks.cs" Link="LocalizationTransportChecks.cs" />
     <ProjectReference Include="../../src/FiddlerClassicCLI.Bridge/FiddlerClassicCLI.Bridge.csproj" />
     <ProjectReference Include="../../src/FiddlerClassicCLI.Protocol/FiddlerClassicCLI.Protocol.csproj" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />

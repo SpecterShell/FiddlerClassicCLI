@@ -1,4 +1,6 @@
 // Dispatches versioned bridge operations onto Fiddler Classic's UI-owned session state.
+using FiddlerClassicCLI.Localization;
+using System.Text;
 using System.Web.Script.Serialization;
 using Fiddler;
 using FiddlerClassicCLI.Protocol;
@@ -7,9 +9,7 @@ namespace FiddlerClassicCLI.Bridge;
 
 internal sealed partial class BridgeDispatcher : IDisposable
 {
-    private const int CompletedSessionBufferCapacity = 2048;
     private readonly object _completionLock = new object();
-    private readonly Queue<int> _completedSessionIds = new Queue<int>();
     private readonly AutoResponderController _autoResponder = new AutoResponderController();
     private readonly BreakpointController _breakpoints = new BreakpointController();
     private long _completionSequence;
@@ -31,10 +31,10 @@ internal sealed partial class BridgeDispatcher : IDisposable
     {
         if (request.ProtocolVersion != ProtocolConstants.Version)
         {
-            return Failure(
+            return ResourceFailure(
                 request.RequestId,
                 ErrorCodes.ProtocolMismatch,
-                $"Protocol version {request.ProtocolVersion} is unsupported. Expected {ProtocolConstants.Version}.");
+                "Transport.BridgeProtocolMismatch", request.ProtocolVersion, ProtocolConstants.Version);
         }
 
         try
@@ -46,7 +46,7 @@ internal sealed partial class BridgeDispatcher : IDisposable
                     result = GetStatus();
                     break;
                 case Operations.SetCapture:
-                    result = SetCapture(ReadPayload<SetCaptureRequest>(request));
+                    result = SetCapture(ReadSetCapturePayload(request));
                     break;
                 case Operations.ListSessions:
                     result = ListSessions(ReadPayload<ListSessionsRequest>(request));
@@ -55,76 +55,76 @@ internal sealed partial class BridgeDispatcher : IDisposable
                     result = WaitForSession(ReadPayload<WaitForSessionRequest>(request));
                     break;
                 case Operations.GetSessionDetails:
-                    result = GetSessionDetails(ReadPayload<GetSessionDetailsRequest>(request));
+                    result = GetSessionDetails(ReadPayload<GetSessionDetailsRequest>(request, requirePayload: true));
                     break;
                 case Operations.GetSessionBody:
-                    result = GetSessionBody(ReadPayload<GetSessionBodyRequest>(request));
+                    result = GetSessionBody(ReadPayload<GetSessionBodyRequest>(request, requirePayload: true));
                     break;
                 case Operations.ClearSessions:
-                    result = ClearSessions(ReadPayload<ClearSessionsRequest>(request));
+                    result = ClearSessions(ReadPayload<ClearSessionsRequest>(request, requirePayload: true));
                     break;
                 case Operations.RemoveSessions:
-                    result = RemoveSessions(ReadPayload<RemoveSessionsRequest>(request));
+                    result = RemoveSessions(ReadPayload<RemoveSessionsRequest>(request, requirePayload: true));
                     break;
                 case Operations.SaveSessions:
-                    result = SaveSessions(ReadPayload<SaveSessionsRequest>(request));
+                    result = SaveSessions(ReadPayload<SaveSessionsRequest>(request, requirePayload: true));
                     break;
                 case Operations.LoadSessions:
-                    result = LoadSessions(ReadPayload<LoadSessionsRequest>(request));
+                    result = LoadSessions(ReadPayload<LoadSessionsRequest>(request, requirePayload: true));
                     break;
                 case Operations.ReplaySession:
-                    result = ReplaySession(ReadPayload<ReplaySessionRequest>(request));
+                    result = ReplaySession(ReadPayload<ReplaySessionRequest>(request, requirePayload: true));
                     break;
                 case Operations.SendRequest:
-                    result = SendRequest(ReadPayload<SendRequestRequest>(request));
+                    result = SendRequest(ReadPayload<SendRequestRequest>(request, requirePayload: true));
                     break;
                 case Operations.DiffSessions:
-                    result = DiffSessions(ReadPayload<DiffSessionsRequest>(request));
+                    result = DiffSessions(ReadPayload<DiffSessionsRequest>(request, requirePayload: true));
                     break;
                 case Operations.ListWebSocketMessages:
-                    result = ListWebSocketMessages(ReadPayload<ListWebSocketMessagesRequest>(request));
+                    result = ListWebSocketMessages(ReadPayload<ListWebSocketMessagesRequest>(request, requirePayload: true));
                     break;
                 case Operations.GetWebSocketMessage:
-                    result = GetWebSocketMessage(ReadPayload<GetWebSocketMessageRequest>(request));
+                    result = GetWebSocketMessage(ReadPayload<GetWebSocketMessageRequest>(request, requirePayload: true));
                     break;
                 case Operations.GetAutoResponder:
                     result = _autoResponder.GetStatus();
                     break;
                 case Operations.ConfigureAutoResponder:
-                    result = _autoResponder.Configure(ReadPayload<ConfigureAutoResponderRequest>(request));
+                    result = _autoResponder.Configure(ReadPayload<ConfigureAutoResponderRequest>(request, requirePayload: true));
                     break;
                 case Operations.ListAutoResponderRules:
                     result = _autoResponder.ListRules();
                     break;
                 case Operations.AddAutoResponderRule:
-                    result = _autoResponder.AddRule(ReadPayload<AddAutoResponderRuleRequest>(request));
+                    result = _autoResponder.AddRule(ReadPayload<AddAutoResponderRuleRequest>(request, requirePayload: true));
                     break;
                 case Operations.UpdateAutoResponderRule:
-                    result = _autoResponder.UpdateRule(ReadPayload<UpdateAutoResponderRuleRequest>(request));
+                    result = _autoResponder.UpdateRule(ReadPayload<UpdateAutoResponderRuleRequest>(request, requirePayload: true));
                     break;
                 case Operations.MoveAutoResponderRule:
-                    result = _autoResponder.MoveRule(ReadPayload<MoveAutoResponderRuleRequest>(request));
+                    result = _autoResponder.MoveRule(ReadPayload<MoveAutoResponderRuleRequest>(request, requirePayload: true));
                     break;
                 case Operations.RemoveAutoResponderRule:
-                    result = _autoResponder.RemoveRule(ReadPayload<RemoveAutoResponderRuleRequest>(request));
+                    result = _autoResponder.RemoveRule(ReadPayload<RemoveAutoResponderRuleRequest>(request, requirePayload: true));
                     break;
                 case Operations.ClearAutoResponderRules:
-                    result = _autoResponder.ClearRules(ReadPayload<ClearAutoResponderRulesRequest>(request));
+                    result = _autoResponder.ClearRules(ReadPayload<ClearAutoResponderRulesRequest>(request, requirePayload: true));
                     break;
                 case Operations.SaveAutoResponderRules:
-                    result = _autoResponder.SaveRules(ReadPayload<SaveAutoResponderRulesRequest>(request));
+                    result = _autoResponder.SaveRules(ReadPayload<SaveAutoResponderRulesRequest>(request, requirePayload: true));
                     break;
                 case Operations.LoadAutoResponderRules:
-                    result = _autoResponder.LoadRules(ReadPayload<LoadAutoResponderRulesRequest>(request));
+                    result = _autoResponder.LoadRules(ReadPayload<LoadAutoResponderRulesRequest>(request, requirePayload: true));
                     break;
                 case Operations.ListBreakpointArms:
                     result = _breakpoints.ListArms();
                     break;
                 case Operations.ArmBreakpoint:
-                    result = _breakpoints.Arm(ReadPayload<ArmBreakpointRequest>(request));
+                    result = _breakpoints.Arm(ReadArmBreakpointPayload(request));
                     break;
                 case Operations.DisarmBreakpoint:
-                    result = _breakpoints.Disarm(ReadPayload<DisarmBreakpointRequest>(request));
+                    result = _breakpoints.Disarm(ReadPayload<DisarmBreakpointRequest>(request, requirePayload: true));
                     break;
                 case Operations.ListPendingBreakpoints:
                     result = _breakpoints.ListPending(ReadPayload<ListPendingBreakpointsRequest>(request));
@@ -133,33 +133,34 @@ internal sealed partial class BridgeDispatcher : IDisposable
                     result = _breakpoints.Wait(ReadPayload<WaitForBreakpointRequest>(request));
                     break;
                 case Operations.GetBreakpoint:
-                    result = _breakpoints.Get(ReadPayload<GetBreakpointRequest>(request));
+                    result = _breakpoints.Get(ReadPayload<GetBreakpointRequest>(request, requirePayload: true));
                     break;
                 case Operations.UpdateBreakpoint:
-                    result = _breakpoints.Update(ReadPayload<UpdateBreakpointRequest>(request));
+                    result = _breakpoints.Update(ReadPayload<UpdateBreakpointRequest>(request, requirePayload: true));
                     break;
                 case Operations.ResumeBreakpoint:
-                    result = _breakpoints.Resume(ReadPayload<BreakpointActionRequest>(request));
+                    result = _breakpoints.Resume(ReadPayload<BreakpointActionRequest>(request, requirePayload: true));
                     break;
                 case Operations.AbortBreakpoint:
-                    result = _breakpoints.Abort(ReadPayload<BreakpointActionRequest>(request));
+                    result = _breakpoints.Abort(ReadPayload<BreakpointActionRequest>(request, requirePayload: true));
                     break;
                 default:
-                    throw new BridgeOperationException(
+                    throw ResourceErrors.Attach(new BridgeOperationException(
                         ErrorCodes.InvalidRequest,
-                        $"Unknown bridge operation '{request.Operation}'.");
+                        ResourceText.English("BridgeErrors.BridgeDispatcher.Dispatch.UnknownBridgeOperation", request.Operation)), "BridgeErrors.BridgeDispatcher.Dispatch.UnknownBridgeOperation", request.Operation);
             }
 
             return Success(request.RequestId, result);
         }
         catch (BridgeOperationException exception)
         {
-            return Failure(request.RequestId, exception.Code, exception.Message);
+            return Failure(request.RequestId, exception.Code, exception.Message, exception);
         }
         catch (Exception exception)
         {
-            FiddlerApplication.Log.LogString($"[FiddlerClassicCLI] Operation '{request.Operation}' failed: {exception}");
-            return Failure(request.RequestId, ErrorCodes.Internal, "The Fiddler bridge operation failed.");
+            FiddlerApplication.Log.LogString(
+                $"[FiddlerClassicCLI] Bridge operation failed: {exception.GetType().FullName} (0x{exception.HResult:X8}).");
+            return ResourceFailure(request.RequestId, ErrorCodes.Internal, "Transport.BridgeOperationFailed");
         }
     }
 
@@ -175,11 +176,13 @@ internal sealed partial class BridgeDispatcher : IDisposable
 
         _disposed = true;
         FiddlerApplication.AfterSessionComplete -= OnAfterSessionComplete;
-        _breakpoints.Dispose();
+        // Wake completion waiters before native breakpoint teardown so they do not depend on UI cleanup.
         lock (_completionLock)
         {
             Monitor.PulseAll(_completionLock);
         }
+
+        _breakpoints.Dispose();
     }
 
     /// <summary>
@@ -219,7 +222,7 @@ internal sealed partial class BridgeDispatcher : IDisposable
         return FiddlerThread.Invoke(() =>
         {
             var proxy = FiddlerApplication.oProxy
-                ?? throw new BridgeOperationException(ErrorCodes.Unavailable, "Fiddler's proxy is not available.");
+                ?? throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Unavailable, ResourceText.English("BridgeErrors.BridgeDispatcher.SetCapture.FiddlerSProxyIsNotAvailable")), "BridgeErrors.BridgeDispatcher.SetCapture.FiddlerSProxyIsNotAvailable");
 
             if (request.Enabled && !IsProxyAttached(proxy))
             {
@@ -246,16 +249,136 @@ internal sealed partial class BridgeDispatcher : IDisposable
     /// </summary>
     /// <typeparam name="T">The expected operation payload type.</typeparam>
     /// <param name="request">The containing bridge request envelope.</param>
-    private static T ReadPayload<T>(BridgeRequest request)
+    /// <param name="requirePayload">Whether an empty or whitespace payload must be rejected.</param>
+    internal static T ReadPayload<T>(BridgeRequest request, bool requirePayload = false)
         where T : class, new()
     {
         if (string.IsNullOrWhiteSpace(request.PayloadJson))
         {
+            if (requirePayload)
+            {
+                throw ResourceErrors.Attach(
+                    new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty")),
+                    "BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty");
+            }
+
             return new T();
         }
 
-        return CreateSerializer().Deserialize<T>(request.PayloadJson)
-            ?? throw new BridgeOperationException(ErrorCodes.InvalidRequest, "The operation payload was empty.");
+        ValidateStrictJsonObject<T>(request.PayloadJson);
+
+        T? deserialized;
+        try
+        {
+            // JavaScriptSerializer on .NET Framework wraps FormatException/OverflowException in plain System.Exception.
+            deserialized = CreateSerializer().Deserialize<T>(request.PayloadJson);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            throw ResourceErrors.Attach(
+                new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid")),
+                "BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid");
+        }
+
+        return deserialized
+            ?? throw ResourceErrors.Attach(
+                new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty")),
+                "BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty");
+    }
+
+    /// <summary>
+    /// Requires an explicit, unambiguous boolean <c>Enabled</c> property so empty or malformed payloads never detach the proxy by default.
+    /// </summary>
+    /// <param name="request">The capture request envelope.</param>
+    internal static SetCaptureRequest ReadSetCapturePayload(BridgeRequest request)
+    {
+        var raw = ReadJsonObject<SetCaptureRequest>(request);
+        bool? enabled = null;
+        var matchedKeys = 0;
+        foreach (var pair in raw)
+        {
+            if (!string.Equals(pair.Key, nameof(SetCaptureRequest.Enabled), StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            matchedKeys++;
+            if (pair.Value is not bool flag)
+            {
+                throw InvalidPayload();
+            }
+
+            enabled = flag;
+        }
+
+        if (matchedKeys != 1 || !enabled.HasValue)
+        {
+            throw InvalidPayload();
+        }
+
+        return new SetCaptureRequest { Enabled = enabled.Value };
+    }
+
+    /// <summary>
+    /// Requires an explicit <c>Stage</c> property so missing or empty payloads never arm an unrestricted request breakpoint by default.
+    /// </summary>
+    /// <param name="request">The breakpoint-arm request envelope.</param>
+    internal static ArmBreakpointRequest ReadArmBreakpointPayload(BridgeRequest request)
+    {
+        var raw = ReadJsonObject<ArmBreakpointRequest>(request);
+        var stageKeys = 0;
+        foreach (var pair in raw)
+        {
+            if (string.Equals(pair.Key, nameof(ArmBreakpointRequest.Stage), StringComparison.OrdinalIgnoreCase))
+            {
+                stageKeys++;
+                if (pair.Value is not string stageValue || string.IsNullOrWhiteSpace(stageValue))
+                {
+                    throw InvalidPayload();
+                }
+            }
+        }
+
+        if (stageKeys != 1)
+        {
+            throw InvalidPayload();
+        }
+
+        return ReadPayload<ArmBreakpointRequest>(request, requirePayload: true);
+    }
+
+    private static IDictionary<string, object?> ReadJsonObject<T>(BridgeRequest request)
+        where T : class
+    {
+        if (string.IsNullOrWhiteSpace(request.PayloadJson))
+        {
+            throw ResourceErrors.Attach(
+                new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty")),
+                "BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty");
+        }
+
+        // JavaScriptSerializer collapses duplicate keys and coerces stringified primitives;
+        // validate strict RFC 8259 grammar, duplicate keys, and top-level types before deserialization.
+        ValidateStrictJsonObject<T>(request.PayloadJson);
+
+        object? parsed;
+        try
+        {
+            parsed = CreateSerializer().DeserializeObject(request.PayloadJson);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            throw InvalidPayload();
+        }
+
+        return parsed as IDictionary<string, object?> ?? throw InvalidPayload();
+    }
+
+    private static BridgeOperationException InvalidPayload()
+    {
+        return ResourceErrors.Attach(
+            new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid")),
+            "BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid");
     }
 
     /// <summary>
@@ -280,15 +403,24 @@ internal sealed partial class BridgeDispatcher : IDisposable
     /// <param name="requestId">The request correlation ID.</param>
     /// <param name="code">The stable bridge error code.</param>
     /// <param name="message">The actionable error message.</param>
-    private static BridgeResponse Failure(string requestId, string code, string message)
+    private static BridgeResponse Failure(string requestId, string code, string message, Exception? source = null)
     {
+        var error = new BridgeError { Code = code, Message = message };
+        if (source is not null) ResourceErrors.Apply(error, source);
         return new BridgeResponse
         {
             ProtocolVersion = ProtocolConstants.Version,
             RequestId = requestId,
             Success = false,
-            Error = new BridgeError { Code = code, Message = message }
+            Error = error
         };
+    }
+
+    private static BridgeResponse ResourceFailure(string requestId, string code, string key, params object?[] args)
+    {
+        var response = Failure(requestId, code, ResourceText.English(key, args));
+        ResourceErrors.Apply(response.Error!, key, args);
+        return response;
     }
 
     private static JavaScriptSerializer CreateSerializer()

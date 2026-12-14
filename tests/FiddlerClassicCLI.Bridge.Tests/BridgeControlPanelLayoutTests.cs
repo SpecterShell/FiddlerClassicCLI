@@ -23,8 +23,9 @@ public sealed partial class BridgeControlPanelTests
             LaunchRecord = new HostLaunchRecord { HostVersion = "0.3.0-preview.1+" + new string('a', 40) }
         };
         client.Daemon.HostVersion = "0.3.0-preview.1+" + new string('a', 40);
-        using var panel = new BridgeControlPanel(client, bridgeStatus: () =>
-            new BridgePipeStatus("fiddler-classic-cli.v3.0123456789abcdef", BridgeListenerState.Listening)) { Font = font };
+        using var panel = CreatePanel(client, bridgeStatus: () =>
+            new BridgePipeStatus("fiddler-classic-cli.v3.0123456789abcdef", BridgeListenerState.Listening));
+        panel.Font = font;
         panel.CreateControl();
         PumpUntilIdle(panel);
         CompleteRefresh(panel);
@@ -88,7 +89,9 @@ public sealed partial class BridgeControlPanelTests
     public void LongServiceErrorGrowsItsSectionWithoutCoveringTheClients(bool failedRequest) => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client) { Size = new Size(320, 700) };
+        using var panel = CreatePanel(client);
+        panel.Size = new Size(320, 700);
+
         CompleteRefresh(panel);
         var service = Named<TableLayoutPanel>(panel, "MCP service controls");
         var initialHeight = service.Height;
@@ -126,11 +129,10 @@ public sealed partial class BridgeControlPanelTests
     public void VersionsRespectGroupContentBoundsAtDifferentFontSizes(float fontSize) => RunOnSta(() =>
     {
         using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, fontSize);
-        using var panel = new BridgeControlPanel(new FakeHostControlClient())
-        {
-            Font = font,
-            Size = new Size(1200, 1000)
-        };
+        using var panel = CreatePanel(new FakeHostControlClient());
+        panel.Font = font;
+        panel.Size = new Size(1200, 1000);
+
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         panel.PerformLayout();
@@ -153,7 +155,7 @@ public sealed partial class BridgeControlPanelTests
     {
         panel.CreateControl();
         if (panel is BridgeControlPanel management) PumpUntilIdle(management);
-        var tabs = Named<TabControl>(panel, "Management sections");
+        var tabs = ById<TabControl>(panel, "ManagementSections");
         tabs.SelectedTab = Named<TabPage>(panel, name);
         tabs.PerformLayout();
         tabs.SelectedTab.PerformLayout();
@@ -163,7 +165,7 @@ public sealed partial class BridgeControlPanelTests
     {
         panel.CreateControl();
         if (panel is BridgeControlPanel management) PumpUntilIdle(management);
-        var tabs = Named<TabControl>(panel, "Management sections");
+        var tabs = ById<TabControl>(panel, "ManagementSections");
         var selected = tabs.SelectedTab;
         foreach (TabPage page in tabs.TabPages)
         {

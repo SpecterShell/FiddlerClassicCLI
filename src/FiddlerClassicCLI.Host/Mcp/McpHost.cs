@@ -1,14 +1,19 @@
 // Configures MCP stdio and reusable HTTP transports with explicit access policies.
 using System.Net;
+using System.Text.Json;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Services;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol;
 using ModelContextProtocol.AspNetCore;
+using ModelContextProtocol.Protocol;
+using ModelContextProtocol.Server;
 
 namespace FiddlerClassicCLI.Host.Mcp;
 
@@ -16,21 +21,30 @@ internal static class McpHost
 {
     public static async Task RunStdioAsync(CancellationToken cancellationToken)
     {
-        var builder = Microsoft.Extensions.Hosting.Host.CreateApplicationBuilder();
+        // Use an empty builder anchored to AppContext.BaseDirectory so CWD appsettings.json and
+        // ambient DOTNET_* configuration cannot alter stdio logging or host services.
+        var builder = Microsoft.Extensions.Hosting.Host.CreateEmptyApplicationBuilder(new HostApplicationBuilderSettings
+        {
+            ContentRootPath = AppContext.BaseDirectory
+        });
         ConfigureLogging(builder.Logging);
+        // Suppress MCP SDK payload-bearing logs so captured traffic or tool arguments never leak to stderr.
+        builder.Logging.AddFilter("ModelContextProtocol", LogLevel.None);
         RegisterServices(builder.Services);
-        builder.Services
+        ConfigureTools(builder.Services
             .AddMcpServer()
-            .WithStdioServerTransport()
-            .WithTools<FiddlerTools>()
-            .WithTools<SessionSummaryTools>()
-            .WithTools<AutoResponderTools>()
-            .WithTools<BreakpointTools>();
+            .WithStdioServerTransport());
 
         await builder.Build().RunAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    public static async Task RunHttpAsync(int port, ConfigStore configStore, CancellationToken cancellationToken)
+    /// <summary>Runs foreground loopback HTTP with its listening notice on stderr.</summary>
+    /// <param name="port">The validated local listener port.</param>
+    /// <param name="configStore">Supplies the current-user bearer credentials.</param>
+    /// <param name="cancellationToken">Cancels startup and waits for orderly shutdown.</param>
+    /// <param name="machineOutput">Keeps the notice in English for machine-facing CLI invocations.</param>
+    public static async Task RunHttpAsync(int port, ConfigStore configStore, CancellationToken cancellationToken,
+        bool machineOutput = false)
     {
         await using var server = await StartHttpAsync(
             IPAddress.Loopback,
@@ -38,7 +52,9 @@ internal static class McpHost
             new HttpCredentialManager(configStore),
             new HttpConnectionRegistry(),
             cancellationToken).ConfigureAwait(false);
-        Console.Error.WriteLine($"Fiddler Classic MCP listening on http://127.0.0.1:{port}/mcp");
+        Console.Error.WriteLine(machineOutput
+            ? ResourceText.English("HostDiagnostics.McpListening", port)
+            : ResourceText.Current("HostDiagnostics.McpListening", port));
         await server.WaitForShutdownAsync(cancellationToken).ConfigureAwait(false);
     }
 
@@ -59,6 +75,7 @@ internal static class McpHost
     /// <param name="connections">Tracks native transports across all endpoints.</param>
     /// <param name="cancellationToken">Cancels startup.</param>
     /// <param name="authenticationMode">Selects required, non-loopback, or anonymous access.</param>
+    /// <param name="beginActivity">Optional daemon operation lease, acquired only after access checks.</param>
     /// <returns>The running service, owned by the caller.</returns>
     internal static async Task<ManagedHttpServer> StartHttpAsync(
         IReadOnlyList<IPAddress> addresses,
@@ -66,26 +83,30 @@ internal static class McpHost
         IHttpCredentialProvider credentialProvider,
         HttpConnectionRegistry connections,
         CancellationToken cancellationToken,
-        string authenticationMode = HttpAuthenticationModes.Required)
+        string authenticationMode = HttpAuthenticationModes.Required,
+        Func<IDisposable?>? beginActivity = null)
     {
         ArgumentNullException.ThrowIfNull(addresses);
         ArgumentNullException.ThrowIfNull(credentialProvider);
         ArgumentNullException.ThrowIfNull(connections);
         if (!HttpAuthenticationModes.IsValid(authenticationMode))
-            throw new ArgumentException("Unsupported HTTP authentication mode.", nameof(authenticationMode));
+            throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode"), nameof(authenticationMode)), "HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode");
         var bindings = addresses.ToArray();
         if (bindings.Length == 0 || bindings.Any(address => address is null))
         {
-            throw new ArgumentException("At least one local IP address is required.", nameof(addresses));
+            throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress"), nameof(addresses)), "HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress");
         }
         ConfigStore.ValidatePort(port);
-        var builder = WebApplication.CreateBuilder();
-        ConfigureLogging(builder.Logging);
-        // Framework request diagnostics may include URLs, headers, or tool arguments.
-        builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.None);
-        builder.Logging.AddFilter("ModelContextProtocol", LogLevel.None);
-        builder.WebHost.ConfigureKestrel(options =>
+        // Use an empty builder so CWD appsettings.json and ASPNETCORE_*/Kestrel__* environment variables
+        // cannot inject unauthorized listeners, override request limits, or watch a user project directory.
+        var builder = WebApplication.CreateEmptyBuilder(new WebApplicationOptions
         {
+            ContentRootPath = AppContext.BaseDirectory
+        });
+        builder.WebHost.UseKestrel(options =>
+        {
+            options.AddServerHeader = false;
+            options.Limits.MaxRequestBodySize = ProtocolConstants.MaxFrameBytes;
             foreach (var address in bindings)
             {
                 options.Listen(address, port, listenOptions =>
@@ -94,18 +115,19 @@ internal static class McpHost
                 });
             }
         });
+        builder.Services.AddRouting();
+        ConfigureLogging(builder.Logging);
+        // Framework request diagnostics may include URLs, headers, or tool arguments.
+        builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.None);
+        builder.Logging.AddFilter("ModelContextProtocol", LogLevel.None);
         RegisterServices(builder.Services);
-        builder.Services
+        ConfigureTools(builder.Services
             .AddMcpServer()
-            .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)
-            .WithTools<FiddlerTools>()
-            .WithTools<SessionSummaryTools>()
-            .WithTools<AutoResponderTools>()
-            .WithTools<BreakpointTools>();
+            .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless));
 
         var app = builder.Build();
         app.Use((context, next) => HttpAccessPolicy.InvokeAsync(
-            context, next, authenticationMode, credentialProvider, connections));
+            context, next, authenticationMode, credentialProvider, connections, beginActivity));
         app.MapMcp("/mcp");
 
         try
@@ -123,6 +145,75 @@ internal static class McpHost
     internal static bool IsValidBearerValue(string? authorization, string token)
     {
         return new SingleTokenCredentialProvider(token).Authenticate(authorization) is not null;
+    }
+
+    private static void ConfigureTools(IMcpServerBuilder builder)
+    {
+        builder
+            .WithTools<FiddlerTools>()
+            .WithTools<SessionSummaryTools>()
+            .WithTools<AutoResponderTools>()
+            .WithTools<BreakpointTools>()
+            .WithRequestFilters(filters => filters.AddCallToolFilter(next => async (context, cancellationToken) =>
+            {
+                try
+                {
+                    return await next(context, cancellationToken).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (McpProtocolException)
+                {
+                    throw;
+                }
+                catch (Exception exception)
+                {
+                    return FormatToolError(exception);
+                }
+            }));
+    }
+
+    internal static CallToolResult FormatToolError(Exception exception)
+    {
+        string code;
+        string message;
+        switch (exception)
+        {
+            case BridgeClientException bridgeException:
+                code = bridgeException.Code;
+                message = bridgeException.Message;
+                break;
+            case ArgumentException argumentException:
+                code = ErrorCodes.InvalidRequest;
+                message = StripParameterSuffix(argumentException);
+                break;
+            default:
+                code = ErrorCodes.Internal;
+                message = "An internal error occurred while executing the tool.";
+                break;
+        }
+
+        var json = JsonSerializer.Serialize(new { error = new { code, message } });
+        return new CallToolResult
+        {
+            IsError = true,
+            Content = [new TextContentBlock { Text = json }]
+        };
+    }
+
+    private static string StripParameterSuffix(ArgumentException exception)
+    {
+        if (string.IsNullOrEmpty(exception.ParamName))
+        {
+            return exception.Message;
+        }
+
+        var suffix = $" (Parameter '{exception.ParamName}')";
+        return exception.Message.EndsWith(suffix, StringComparison.Ordinal)
+            ? exception.Message[..^suffix.Length]
+            : exception.Message;
     }
 
     private static void RegisterServices(IServiceCollection services)
@@ -143,7 +234,9 @@ internal sealed class ManagedHttpServer : IAsyncDisposable
 {
     private readonly WebApplication _application;
     private readonly HttpConnectionRegistry _connections;
-    private int _stopped;
+    private readonly object _lifecycleLock = new();
+    private Task? _stopTask;
+    private Task? _disposeTask;
 
     public ManagedHttpServer(WebApplication application, HttpConnectionRegistry connections)
     {
@@ -153,12 +246,17 @@ internal sealed class ManagedHttpServer : IAsyncDisposable
 
     public async Task WaitForShutdownAsync(CancellationToken cancellationToken)
     {
+        var shutdownSignal = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var stoppingRegistration = _application.Lifetime.ApplicationStopping.Register(
+            static state => ((TaskCompletionSource)state!).TrySetResult(),
+            shutdownSignal);
+        using var callerRegistration = cancellationToken.Register(
+            static state => ((TaskCompletionSource)state!).TrySetResult(),
+            shutdownSignal);
+
         try
         {
-            await _application.WaitForShutdownAsync(cancellationToken).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
+            await shutdownSignal.Task.ConfigureAwait(false);
         }
         finally
         {
@@ -166,19 +264,42 @@ internal sealed class ManagedHttpServer : IAsyncDisposable
         }
     }
 
-    public async Task StopAsync()
+    public Task StopAsync()
     {
-        if (Interlocked.Exchange(ref _stopped, 1) != 0)
+        lock (_lifecycleLock)
         {
-            return;
+            _stopTask ??= StopCoreAsync();
+            return _stopTask;
         }
-
-        _connections.DisconnectAll();
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-        await _application.StopAsync(timeout.Token).ConfigureAwait(false);
     }
 
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync()
+    {
+        Task disposeTask;
+        lock (_lifecycleLock)
+        {
+            _disposeTask ??= DisposeCoreAsync();
+            disposeTask = _disposeTask;
+        }
+
+        return new ValueTask(disposeTask);
+    }
+
+    private async Task StopCoreAsync()
+    {
+        _connections.DisconnectAll();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        try
+        {
+            await _application.StopAsync(timeout.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested)
+        {
+            // Owned graceful-shutdown deadline elapsed; proceed cleanly to disposal without wedging callers.
+        }
+    }
+
+    private async Task DisposeCoreAsync()
     {
         try
         {

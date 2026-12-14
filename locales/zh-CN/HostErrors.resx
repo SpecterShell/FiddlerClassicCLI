@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler 桥接返回了无效响应。</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>不支持桥接协议版本 {0}，需要版本 {1}。</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>Fiddler 桥接响应与请求不匹配。</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler 桥接返回了空载荷。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>等待 Fiddler Classic 超时。请检查 Fiddler 是否正在运行，以及桥接是否已安装。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>Fiddler 桥接返回了格式错误的 JSON。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler 桥接返回了无效帧。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic 不可用。请启动 Fiddler，并运行 'fiddler-classic-cli doctor' 检查桥接。</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>命名管道对端关闭了连接，未返回响应。</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>无法获取当前可执行文件路径。</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>无法启动 Fiddler Classic CLI 守护进程。</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>无法取得守护进程所有权。它可能在状态检查期间已启动，请重试此操作。</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>停止 Fiddler Classic CLI 守护进程超时。</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI 守护进程未运行。</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>运行中的 CLI 守护进程不支持当前 MCP HTTP 设置。请安装匹配的 CLI 和桥接，再停止并重启守护进程。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>CLI 守护进程返回了无效响应。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>不支持 CLI 守护进程协议版本 {0}，需要版本 {1}。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>CLI 守护进程响应与请求不匹配。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>CLI 守护进程返回了空载荷。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>等待 Fiddler Classic CLI 守护进程超时。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI 守护进程不可用。请运行 'fiddler-classic-cli daemon stop' 后重试。</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>运行中的守护进程不支持关闭设置。请更新 CLI，再停止并重启守护进程。</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>CLI 守护进程请求无效。</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>“{0}”的载荷无效。</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>转发的桥接请求无效。</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>不支持桥接协议版本 {0}，需要版本 {1}。</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>转发的桥接请求缺少请求 ID 或操作名称。</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>无法取得守护进程所有权。另一个守护进程或离线配置操作可能正在运行，请重试启动。</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>撤销 HTTP 客户端授权需要明确确认。</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>当前没有活动的托管 MCP HTTP 连接。</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>运行中的 CLI 守护进程不支持当前 MCP HTTP 设置。请停止并重启守护进程。</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>请先禁用托管 MCP HTTP 服务，再修改绑定、端口或身份验证设置。</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>托管 MCP HTTP 服务无法启动：{0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>禁用托管 MCP HTTP 服务将断开活动客户端，需要确认。</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>撤销 HTTP 客户端授权需要明确确认。</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>断开 HTTP 连接需要明确确认。</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>未找到 HTTP 连接“{0}”。</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>所选 IPv4 地址不可用：{0}。请禁用 MCP HTTP 并选择活动的本地地址。</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>不支持此 HTTP 身份验证模式。</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>请至少指定一个本地 IP 地址。</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>标头值不能包含 CR 或 LF 字符。</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>第 {0} 个标头必须使用 'Name: value' 格式。</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>第 {0} 个标头的名称无效。</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>请求正文不是有效的 base64。</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>请求正文不能超过 {0} 字节。</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>未知的桥接文件。</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>未找到桥接文件。请使用已发布的发行版，或先构建 FiddlerClassicCLI.Bridge。</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>无法获取当前 Fiddler Classic CLI 可执行文件路径。</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>等待其他 CLI 或守护进程更新配置超时，请重试。</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>客户端名称必须包含 1 至 {0} 个字符。</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>最多可授权 {0} 个命名 HTTP 客户端。</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>名为“{0}”的 HTTP 客户端已存在。</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>必须提供客户端 ID。</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>未找到已授权的 HTTP 客户端“{0}”。</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>端口必须介于 1 和 65535 之间。</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>Fiddler Classic CLI 配置为空。</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>缺少默认 HTTP bearer 令牌。</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>HTTP 客户端列表超过 {0} 项。</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>已授权的 HTTP 客户端配置无效。</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>请指定关闭模式或空闲超时时间。</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>守护进程关闭模式必须为 never 或 idle。</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>守护进程空闲超时时间必须介于 1 和 {0} 分钟之间。</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>请至少指定一项 HTTP 服务设置。</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>请先禁用托管 MCP HTTP 服务，再修改绑定、端口或身份验证设置。</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>诊断目标文件已存在，请选择新的文件路径。</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>无法创建诊断文件。请选择现有可写目录中的新文件。</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Fiddler 应用程序命令需要 Windows。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>超时须为 1–60 秒，PID 须为正数。--pid 和 --path 不能同时使用。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>关闭或重启 Fiddler 需要确认。请先保存捕获内容，再使用 --yes。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler 无法接受正常关闭请求。请先处理 Fiddler 中打开的对话框，再重试。此操作不会强制结束进程。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler 尚未退出。请保存或处理待确认的对话框，运行 app detect 检查后再重试。尚未启动新进程。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler 无法完成此生命周期操作。重试前请运行 app detect，并检查 Fiddler 对话框。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>未找到 Fiddler Classic。请单独安装，或通过 --path 指定绝对 Fiddler.exe 路径。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>仅支持 Fiddler Classic 5.x 和 6.x 可执行文件。</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>此 PID 不对应当前 Windows 会话中由此用户拥有且可访问的 Fiddler 进程。</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>有多个 Fiddler 进程正在运行。请运行 app detect，再通过 --pid 选择要关闭或重启的进程。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>无法确认运行中的可执行文件是 Fiddler Classic 5.x 或 6.x。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>另一个 Fiddler 安装版本正在运行。请明确关闭它，再打开所选安装版本。</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows 无法启动 Fiddler。请检查可执行文件路径和权限。如果正在重启，Fiddler 可能已关闭。</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>路径必须为名为 Fiddler.exe 的绝对文件路径。</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>格式必须为 'curl' 或 'raw-http'。</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>HAR 输出必须为以 .har 结尾的绝对路径。</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler 桥接在 EOF 之前返回了空正文块。</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>二进制请求正文无法表示为一条 cURL 命令，请使用 --format raw-http。</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>此请求的方法、URL 或标头无法安全表示为一条 cURL 命令，请使用 --format raw-http。</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>Fiddler 桥接返回了无效的会话列表元数据。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>数量限制必须介于 1 和 {0} 之间。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>会话 ID 范围无效。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>持续时间范围必须为有限、非负且有序的数值。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>正文大小范围无效。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>会话汇总仅支持元数据筛选，不支持搜索标头或正文。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>无法确认 Fiddler 可执行文件路径。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>无法确认是否有权访问 Fiddler 进程。请使用与 Fiddler 相同的 Windows 用户和权限级别。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>另一个 Fiddler 应用程序命令正在执行，或无法访问其所有权管道。请等待它完成后重试。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows 未返回 Fiddler 进程句柄。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>无法获取当前 Windows 用户的 SID。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>无法获取进程所有者的 SID。</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>命名管道对端不属于当前 Windows 用户。</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>Fiddler 桥接返回了不一致的正文分块元数据。</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>Fiddler 桥接返回了不一致的 WebSocket 分块元数据。</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>文件“{0}”已存在。</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>路径“{0}”没有父目录。</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>替换“{0}”失败。已在“{1}”保留可恢复的副本。</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>桥接扩展安装失败，且回滚未能恢复全部文件；备份文件已保留在磁盘上。</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>替换“{0}”失败，且自动恢复失败。备份副本已保留在“{1}”。</value></data>
+</root>

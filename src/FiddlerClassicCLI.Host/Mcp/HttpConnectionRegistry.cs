@@ -1,6 +1,7 @@
 // Tracks bounded operational metadata for active Kestrel connections and can abort selected transports.
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Connections;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Mcp;
@@ -64,7 +65,7 @@ internal sealed class HttpConnectionRegistry
             return false;
         }
 
-        connection.Abort("Disconnected by the Fiddler Classic CLI administrator.");
+        connection.Abort("HostDiagnostics.ConnectionDisconnected");
         return true;
     }
 
@@ -73,7 +74,7 @@ internal sealed class HttpConnectionRegistry
         var matched = _connections.Values.Where(connection => connection.HasClient(clientId)).ToArray();
         foreach (var connection in matched)
         {
-            connection.Abort("The HTTP client credential was deauthorized.");
+            connection.Abort("HostDiagnostics.CredentialDeauthorized");
         }
 
         return matched.Length;
@@ -83,7 +84,7 @@ internal sealed class HttpConnectionRegistry
     {
         foreach (var connection in _connections.Values)
         {
-            connection.Abort("The managed MCP HTTP service is stopping.");
+            connection.Abort("HostDiagnostics.HttpServiceStopping");
         }
     }
 
@@ -153,7 +154,7 @@ internal sealed class HttpConnectionRegistry
                 return new HttpConnectionDto
                 {
                     ConnectionId = _context.ConnectionId,
-                    RemoteEndpoint = _context.RemoteEndPoint?.ToString() ?? "unknown",
+                    RemoteEndpoint = _context.RemoteEndPoint?.ToString() ?? ResourceText.English("HostDiagnostics.UnknownEndpoint"),
                     AuthorizationState = AuthorizationState(),
                     ClientIds = _clients.Keys.OrderBy(value => value, StringComparer.Ordinal).ToArray(),
                     ClientNames = _clients.Values.OrderBy(value => value, StringComparer.OrdinalIgnoreCase).ToArray(),
@@ -165,9 +166,9 @@ internal sealed class HttpConnectionRegistry
             }
         }
 
-        public void Abort(string reason)
+        public void Abort(string key)
         {
-            _context.Abort(new ConnectionAbortedException(reason));
+            _context.Abort(ResourceErrors.Attach(new ConnectionAbortedException(ResourceText.English(key)), key));
         }
 
         private string AuthorizationState()

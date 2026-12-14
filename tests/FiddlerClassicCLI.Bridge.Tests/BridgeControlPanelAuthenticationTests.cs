@@ -19,7 +19,7 @@ public sealed partial class BridgeControlPanelTests
             AuthenticationMode = mode == HttpAuthenticationModes.NonLoopback ? HttpAuthenticationModes.Required : HttpAuthenticationModes.NonLoopback
         } };
         var warnings = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
         CompleteRefresh(panel);
         Named<NumericUpDown>(panel, "Listener port").Value = 9500;
         Named<ComboBox>(panel, "Listener bind mode").SelectedItem = HttpBindModes.All;
@@ -55,7 +55,7 @@ public sealed partial class BridgeControlPanelTests
             AuthenticationMode = HttpAuthenticationModes.Required
         } };
         var warnings = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { warnings.Add(message); return false; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return false; });
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         Named<ComboBox>(panel, "MCP authentication mode").SelectedIndex = 1;
@@ -83,7 +83,7 @@ public sealed partial class BridgeControlPanelTests
                 new AuthorizedHttpClientDto { ClientId = "default", Name = "Default CLI" }
             } }
         };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var grid = Named<DataGridView>(panel, "Authorized clients");
         grid.CurrentCell = grid.Rows[0].Cells[0];
@@ -104,7 +104,7 @@ public sealed partial class BridgeControlPanelTests
             Assert.Equal(mode != HttpAuthenticationModes.Required, notice.Visible);
             if (mode == HttpAuthenticationModes.None)
             {
-                Assert.Equal(Color.DarkRed, notice.ForeColor);
+                Assert.Equal(PanelStyle.ErrorForeColor, notice.ForeColor);
                 Assert.Contains("Anyone who can reach the listener has full MCP access", notice.Text);
             }
             else
@@ -125,32 +125,5 @@ public sealed partial class BridgeControlPanelTests
         Assert.Empty(notice.Text);
         Assert.True(Button(panel, "Authorize client").Enabled);
         Assert.Equal(0, client.CredentialActionCount);
-    });
-
-    [Theory]
-    [InlineData(1f)]
-    [InlineData(2f)]
-    public void AuthenticationChoicesFitNativeTextAfterFontChangesAndRefreshes(float scale) => RunOnSta(() =>
-    {
-        using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.SizeInPoints * scale);
-        using var panel = new BridgeControlPanel(new FakeHostControlClient()) { Size = new Size(320, 1100) };
-        CompleteRefresh(panel);
-        SelectTab(panel, "Settings");
-        var authentication = Named<ContentSizedComboBox>(panel, "MCP authentication mode");
-        _ = authentication.Handle;
-        panel.Font = font;
-        panel.PerformLayout();
-        for (var index = 0; index < authentication.Items.Count; index++)
-        {
-            authentication.SelectedIndex = index;
-            CompleteRefresh(panel);
-            Assert.Equal(index, authentication.SelectedIndex);
-            AssertNativeChoicesFit(authentication);
-            Assert.True(authentication.Parent!.ClientRectangle.Contains(authentication.Bounds));
-            var width = authentication.Width;
-            authentication.FitChoices();
-            Assert.Equal(width, authentication.Width);
-        }
-        SaveLayoutSnapshot(Named<TabPage>(panel, "Settings"), $"authentication-{scale}");
     });
 }

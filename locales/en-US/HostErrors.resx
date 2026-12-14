@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>The Fiddler bridge returned an invalid response.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Bridge protocol version {0} is unsupported. Expected {1}.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>The Fiddler bridge response did not match the request.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>The Fiddler bridge returned an empty payload.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>Timed out waiting for Fiddler Classic. Verify that Fiddler is running and the bridge is installed.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>The Fiddler bridge returned malformed JSON.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>The Fiddler bridge returned an invalid frame.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic is unavailable. Start Fiddler and verify the bridge with 'fiddler-classic-cli doctor'.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>The named-pipe peer closed the connection without a response.</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>The current executable path is unavailable.</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>Could not start the Fiddler Classic CLI daemon.</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>Daemon ownership is unavailable. It may have started during the status check. Retry the operation.</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>Timed out stopping the Fiddler Classic CLI daemon.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>The Fiddler Classic CLI daemon is not running.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>The running CLI daemon does not support the current MCP HTTP settings. Install the matching CLI and bridge, then stop and restart the daemon.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>The CLI daemon returned an invalid response.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>CLI daemon protocol version {0} is unsupported. Expected {1}.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>The CLI daemon response did not match the request.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>The CLI daemon returned an empty payload.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>Timed out waiting for the Fiddler Classic CLI daemon.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>The Fiddler Classic CLI daemon is unavailable. Run 'fiddler-classic-cli daemon stop' and retry.</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>The running daemon does not support shutdown settings. Update the CLI, then stop and restart the daemon.</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>The CLI daemon request is invalid.</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>The payload for '{0}' is invalid.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>The relayed bridge request is invalid.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Bridge protocol version {0} is unsupported. Expected {1}.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>The relayed bridge request is missing its request ID or operation.</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>Daemon ownership is unavailable. Another daemon or offline configuration operation may be active. Retry startup.</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Deauthorizing an HTTP client requires explicit confirmation.</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>No managed MCP HTTP connections are active.</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>The running CLI daemon does not support the current MCP HTTP settings. Stop and restart the daemon.</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Disable the managed MCP HTTP service before changing its bindings, port, or authentication.</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>The managed MCP HTTP service could not start: {0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>Disabling the managed MCP HTTP service will disconnect active clients and requires confirmation.</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Deauthorizing an HTTP client requires explicit confirmation.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>Disconnecting an HTTP connection requires explicit confirmation.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>HTTP connection '{0}' was not found.</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>Selected IPv4 addresses are unavailable: {0}. Disable MCP HTTP and choose active local addresses.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>Unsupported HTTP authentication mode.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>At least one local IP address is required.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>Header values cannot contain CR or LF characters.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>Header at position {0} must use the format 'Name: value'.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>Header name at position {0} is invalid.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>The request body is not valid base64.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>The request body cannot exceed {0} bytes.</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>Unknown bridge artifact.</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>Bridge artifacts were not found. Use the published distribution or build FiddlerClassicCLI.Bridge first.</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>The current Fiddler Classic CLI executable path is unavailable.</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>Timed out waiting for another CLI or daemon configuration update. Retry the operation.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>Client name must contain between 1 and {0} characters.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>At most {0} named HTTP clients may be authorized.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>An HTTP client named '{0}' already exists.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>Client ID is required.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>Authorized HTTP client '{0}' was not found.</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>Port must be between 1 and 65535.</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>The Fiddler Classic CLI configuration is empty.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>The default HTTP bearer token is missing.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>The HTTP client list exceeds {0} entries.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>The authorized HTTP client configuration is invalid.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>Specify a shutdown mode or idle timeout.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>Daemon shutdown mode must be never or idle.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>Daemon idle timeout must be between 1 and {0} minutes.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>Specify at least one HTTP service setting.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Disable the managed MCP HTTP service before changing its bindings, port, or authentication.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>The diagnostic destination already exists. Choose a new file path.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>Could not create the diagnostic file. Choose a new file in an existing writable directory.</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Fiddler application commands require Windows.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>Use a timeout of 1-60 seconds and a positive PID. --pid and --path cannot be combined.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>Closing or restarting Fiddler requires confirmation. Save captures first, then use --yes.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler cannot accept a normal close request. Resolve any open dialog in Fiddler and retry. The process was not force-closed.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler has not exited. Save or dismiss any pending dialog and check app detect before retrying. No replacement was launched.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler could not complete the lifecycle operation. Check app detect and any Fiddler dialogs before retrying.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>Fiddler Classic was not found. Install it separately or supply --path with an absolute Fiddler.exe path.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>Only Fiddler Classic 5.x and 6.x executables are supported.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>The PID is not an accessible Fiddler process owned by this user in this Windows session.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>More than one Fiddler process is running. Use app detect, then close or restart one with --pid.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>The running executable could not be verified as Fiddler Classic 5.x or 6.x.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>A different Fiddler installation is running. Close it explicitly before opening the selected installation.</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows could not launch Fiddler. Check the executable path and permissions. If restarting, Fiddler may already be closed.</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>The path must be an absolute file path named Fiddler.exe.</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>Format must be 'curl' or 'raw-http'.</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>HAR output must be an absolute path ending in .har.</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>The Fiddler bridge returned an empty body chunk before EOF.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>Binary request bodies cannot be represented as one cURL command. Use --format raw-http.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>This request's method, URL, or headers cannot be represented safely as one cURL command. Use --format raw-http.</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>The Fiddler bridge returned invalid session-list metadata.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Limit must be between 1 and {0}.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Session ID bounds are invalid.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>Duration bounds must be finite, nonnegative, and ordered.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Body-size bounds are invalid.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>Session summaries support metadata filters only. Header and body searches are not supported.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>The Fiddler executable path could not be verified.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>Cannot verify access to a Fiddler process. Use the same Windows user and permission level as Fiddler.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>Another Fiddler app command is in progress, or its ownership pipe is inaccessible. Retry after it finishes.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows did not return a Fiddler process handle.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>The current Windows user SID is unavailable.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>The process owner SID is unavailable.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>The named pipe peer is not owned by the current Windows user.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>The Fiddler bridge returned inconsistent body chunk metadata.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>The Fiddler bridge returned inconsistent WebSocket chunk metadata.</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>The file '{0}' already exists.</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>The path '{0}' has no parent directory.</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>Replacing '{0}' failed. A recoverable copy was retained at '{1}'.</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>Bridge installation failed and rollback could not restore every file; backup artifacts were retained on disk.</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>Replacing '{0}' failed and automatic restoration failed. A backup copy was retained at '{1}'.</value></data>
+</root>

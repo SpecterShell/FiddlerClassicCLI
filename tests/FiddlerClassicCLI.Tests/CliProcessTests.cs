@@ -5,7 +5,7 @@ using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Tests;
 
-public sealed class CliProcessTests
+public sealed partial class CliProcessTests
 {
     /// <summary>
     /// Verifies a CLI process starts the daemon, relays a list request, and emits structured output.
@@ -103,10 +103,11 @@ public sealed class CliProcessTests
     /// Runs the test host as a child process and captures its exit code and separated output streams.
     /// </summary>
     /// <param name="arguments">The complete CLI argument string.</param>
-    private static async Task<ProcessResult> RunCli(string arguments)
+    /// <param name="locale">An explicit locale so children never read the user's presentation preference.</param>
+    private static async Task<ProcessResult> RunCli(string arguments, string locale = "en-US")
     {
         var executable = HostExecutable.Resolve();
-        var startInfo = new ProcessStartInfo(executable, arguments)
+        var startInfo = new ProcessStartInfo(executable, "--locale=" + locale + " " + arguments)
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
@@ -140,6 +141,12 @@ public sealed class CliProcessTests
     [InlineData("sessions list --summary --min-duration-ms -1 --json")]
     [InlineData("doctor --json --output")]
     [InlineData("mcp service configure --port 65536 --json")]
+    [InlineData("daemon configure --shutdown --json")]
+    [InlineData("daemon configure --shutdown invalid --json")]
+    [InlineData("daemon configure --idle-minutes --json")]
+    [InlineData("daemon configure --idle-minutes invalid --json")]
+    [InlineData("daemon configure --idle-minutes 0 --json")]
+    [InlineData("daemon configure --idle-minutes 10081 --json")]
     [InlineData("app close --timeout invalid --yes --json")]
     [InlineData("app restart --timeout invalid --yes --json")]
     [InlineData("app restart --path --yes --json")]
@@ -213,6 +220,7 @@ public sealed class CliProcessTests
     [InlineData("mcp connections")]
     [InlineData("config")]
     [InlineData("config token")]
+    [InlineData("config locale")]
     public async Task CommandGroupsShowHelp(string arguments)
     {
         var result = await RunCli(arguments);

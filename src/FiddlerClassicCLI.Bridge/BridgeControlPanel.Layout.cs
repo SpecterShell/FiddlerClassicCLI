@@ -7,25 +7,28 @@ namespace FiddlerClassicCLI.Bridge;
 
 internal sealed partial class BridgeControlPanel
 {
+    private Font? _endpointMinTextFont;
+    private int _endpointMinTextWidth;
+
     private void BuildLayout()
     {
         _bindMode.Items.AddRange(new object[] { HttpBindModes.Loopback, HttpBindModes.All, HttpBindModes.Selected });
         _bindMode.SelectedIndex = 0;
         _bindMode.FitChoices();
 
-        var tabs = new TabControl { Dock = DockStyle.Fill, Multiline = true, AccessibleName = "Management sections", TabIndex = 0 };
+        var tabs = new TabControl { Dock = DockStyle.Fill, Multiline = true, Name = "ManagementSections", TabIndex = 0 };
         tabs.TabPages.Add(CreatePage("MCP", CreateServiceLayout(), CreateAddressesGroup(), CreateClientsGroup(), CreateConnectionsGroup()));
-        tabs.TabPages.Add(CreatePage("Named pipes", CreatePipesLayout()));
-        tabs.TabPages.Add(CreatePage("Settings", CreatePreferencesGroup(), CreateVersionsGroup(), CreateDocumentationGroup()));
+        tabs.TabPages.Add(CreatePage("NamedPipes", CreatePipesLayout()));
+        tabs.TabPages.Add(CreatePage("Settings", CreateLanguageGroup(), CreatePreferencesGroup(), CreateDaemonGroup(), CreateVersionsGroup(), CreateDocumentationGroup()));
         Controls.Add(tabs);
     }
 
     /// <summary>Gives each native subtab its own vertically scrollable, width-constrained content.</summary>
     /// <param name="title">The visible and accessible tab name.</param>
     /// <param name="sections">Sections in visual and keyboard order.</param>
-    private static TabPage CreatePage(string title, params Control[] sections)
+    private TabPage CreatePage(string title, params Control[] sections)
     {
-        var page = new TabPage(title) { AccessibleName = title, AutoScroll = true, UseVisualStyleBackColor = true };
+        var page = new TabPage(T(title + ".Text")) { Name = title, AutoScroll = true, UseVisualStyleBackColor = true };
         var root = new TableLayoutPanel
         {
             Dock = DockStyle.Top,
@@ -49,15 +52,18 @@ internal sealed partial class BridgeControlPanel
 
     private TableLayoutPanel CreateServiceLayout()
     {
-        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, AccessibleName = "MCP service controls" };
+        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, Name = "MCPServiceControls" };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         AddFullRow(layout, _enabled);
-        AddRow(layout, "&Bind", _bindMode);
+        AddRow(layout, "Bind", _bindMode);
         AddFullRow(layout, _interfaces);
-        AddRow(layout, "&Port", _port);
-        AddFullRow(layout, PanelStyle.CreateActions(_apply, _refresh));
+        AddFullRow(layout, _interfaceSelectionCount);
+        AddRow(layout, "Port", _port);
+        AddFullRow(layout, PanelStyle.CreateActions(_apply, _discardListener, _refresh));
+        AddMessageRow(layout, _pendingEditsNotice);
         AddMessageRow(layout, _authenticationWarning);
+        AddMessageRow(layout, _staleStatusNotice);
         AddMessageRow(layout, _serviceError);
         return layout;
     }
@@ -79,7 +85,7 @@ internal sealed partial class BridgeControlPanel
         layout.Layout += (_, _) => FitEndpointRow(layout, endpointCaption, endpointRow, endpointRowIndex);
 
         AddFullRow(layout, _lanEndpoints);
-        return new ContentGroupBox("MCP addresses", layout) { AccessibleName = "MCP addresses", TabStop = false };
+        return new ContentGroupBox(T("MCPAddresses.Text"), layout) { Name = "MCPAddresses", TabStop = false };
     }
 
     /// <summary>Moves the URL below its caption when a narrow pane cannot fit readable text beside the copy button.</summary>
@@ -89,9 +95,14 @@ internal sealed partial class BridgeControlPanel
     /// <param name="row">The caption's fixed row index.</param>
     private void FitEndpointRow(TableLayoutPanel layout, Control caption, EndpointRow endpoint, int row)
     {
-        var minimumText = TextRenderer.MeasureText("MMMMMM", _endpoint.Font).Width;
+        var font = _endpoint.Font;
+        if (!ReferenceEquals(_endpointMinTextFont, font))
+        {
+            _endpointMinTextWidth = TextRenderer.MeasureText("MMMMMM", font).Width;
+            _endpointMinTextFont = font;
+        }
         var required = caption.GetPreferredSize(Size.Empty).Width + caption.Margin.Horizontal
-            + minimumText + _copyEndpoint.GetPreferredSizeForText(string.Empty).Width
+            + _endpointMinTextWidth + _copyEndpoint.GetPresentationSize(compact: true).Width
             + _endpoint.Margin.Horizontal + _copyEndpoint.Margin.Horizontal + endpoint.Margin.Horizontal;
         var stacked = layout.ClientSize.Width < required;
         var span = stacked ? 2 : 1;
@@ -107,34 +118,34 @@ internal sealed partial class BridgeControlPanel
 
     private GroupBox CreateClientsGroup()
     {
-        _clients.Columns.Add("clientId", "ID");
-        _clients.Columns.Add("name", "Name");
-        _clients.Columns.Add("created", "Created (UTC)");
-        _clients.Columns.Add("lastSeen", "Last seen (UTC)");
-        _clients.Columns.Add("active", "Active");
-        return CreateGridGroup("Authorized clients", _clients, _authorize, _deauthorize, _rotateDefault);
+        _clients.AddSizedColumn("clientId", T("ClientID"), "ClientID", 18, 10);
+        _clients.AddSizedColumn("name", T("ClientName"), "ClientName", 26, 12);
+        _clients.AddSizedColumn("created", T("ClientCreatedUTC"), "ClientCreatedUTC", 22, 16);
+        _clients.AddSizedColumn("lastSeen", T("ClientLastseenUTC"), "ClientLastseenUTC", 22, 16);
+        _clients.AddSizedColumn("active", T("ClientActive"), "ClientActive", 12, 6);
+        return CreateGridGroup("AuthorizedClients", _clients, _authorize, _deauthorize, _rotateDefault);
     }
 
     private GroupBox CreateConnectionsGroup()
     {
-        _connections.Columns.Add("connectionId", "Connection ID");
-        _connections.Columns.Add("remote", "Remote endpoint");
-        _connections.Columns.Add("state", "Authorization");
-        _connections.Columns.Add("clients", "Clients");
-        _connections.Columns.Add("connected", "Connected (UTC)");
-        _connections.Columns.Add("lastActivity", "Last activity (UTC)");
-        _connections.Columns.Add("requests", "Requests");
-        _connections.Columns.Add("active", "Active");
-        return CreateGridGroup("Active connections", _connections, _disconnect);
+        _connections.AddSizedColumn("connectionId", T("ConnectionConnectionID"), "ConnectionConnectionID", 14, 10);
+        _connections.AddSizedColumn("remote", T("ConnectionRemoteendpoint"), "ConnectionRemoteendpoint", 18, 14);
+        _connections.AddSizedColumn("state", T("ConnectionAuthorization"), "ConnectionAuthorization", 12, 10);
+        _connections.AddSizedColumn("clients", T("ConnectionClients"), "ConnectionClients", 16, 12);
+        _connections.AddSizedColumn("connected", T("ConnectionConnectedUTC"), "ConnectionConnectedUTC", 14, 16);
+        _connections.AddSizedColumn("lastActivity", T("ConnectionLastactivityUTC"), "ConnectionLastactivityUTC", 14, 16);
+        _connections.AddSizedColumn("requests", T("ConnectionRequests"), "ConnectionRequests", 6, 6);
+        _connections.AddSizedColumn("active", T("ConnectionActive"), "ConnectionActive", 6, 6);
+        return CreateGridGroup("ActiveConnections", _connections, _disconnect);
     }
 
     /// <summary>Lets wrapped action rows grow without taking height away from their grid.</summary>
     /// <param name="title">The accessible section heading.</param>
     /// <param name="grid">The read-only records grid owned by the panel.</param>
     /// <param name="buttons">Actions displayed below the grid in keyboard navigation order.</param>
-    private static GroupBox CreateGridGroup(string title, DataGridView grid, params Button[] buttons)
+    private GroupBox CreateGridGroup(string title, DataGridView grid, params Button[] buttons)
     {
-        grid.AccessibleName = title;
+        grid.Name = title;
         grid.TabIndex = 0;
         var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 1, RowCount = 2 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -144,7 +155,7 @@ internal sealed partial class BridgeControlPanel
         var actions = PanelStyle.CreateActions(buttons);
         actions.TabIndex = 1;
         layout.Controls.Add(actions, 0, 1);
-        return new ContentGroupBox(title, layout) { AccessibleName = title, TabStop = false };
+        return new ContentGroupBox(T(title + "Group.Text"), layout) { Name = title + "Group", TabStop = false };
     }
 
     private GroupBox CreateVersionsGroup()
@@ -152,17 +163,18 @@ internal sealed partial class BridgeControlPanel
         var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 1 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         AddFullRow(layout, _versions);
-        return new ContentGroupBox("Versions", layout) { AccessibleName = "Versions", TabStop = false };
+        return new ContentGroupBox(T("Versions.Text"), layout) { Name = "Versions", TabStop = false };
     }
 
-    private static void AddRow(TableLayoutPanel layout, string label, Control control)
+    private void AddRow(TableLayoutPanel layout, string label, Control control)
     {
         var row = layout.RowCount++;
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.Controls.Add(new Label
         {
-            Text = label,
-            AccessibleName = label.Replace("&", string.Empty),
+            Name = label,
+            Text = T(label + ".Text"),
+            AccessibleName = T(label + ".Name"),
             TabIndex = row * 2,
             AutoSize = true,
             Anchor = AnchorStyles.Left,

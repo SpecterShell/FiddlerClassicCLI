@@ -1,23 +1,24 @@
 // Provides small modal dialogs for client names and one-time bearer token display.
 using System.Drawing;
 using System.Windows.Forms;
+using FiddlerClassicCLI.Localization;
 
 namespace FiddlerClassicCLI.Bridge;
 
 internal static class TextPromptDialog
 {
-    public static string? Ask(IWin32Window owner, string title, string prompt)
+    public static string? Ask(IWin32Window owner, LocaleCatalog catalog, string title, string prompt)
     {
-        using (var form = CreatePromptForm(title, prompt))
+        using (var form = CreatePromptForm(title, prompt, catalog))
         {
             var input = (TextBox)form.Controls.Find("promptInput", searchAllChildren: true)[0];
             return form.ShowDialog(owner) == DialogResult.OK ? input.Text.Trim() : null;
         }
     }
 
-    public static void ShowSecret(IWin32Window owner, string clientName, string token)
+    public static void ShowSecret(IWin32Window owner, LocaleCatalog catalog, string clientName, string token)
     {
-        using (var form = CreateSecretForm(clientName, token))
+        using (var form = CreateSecretForm(clientName, token, catalog))
         {
             form.ShowDialog(owner);
         }
@@ -26,14 +27,17 @@ internal static class TextPromptDialog
     /// <summary>Builds the name prompt without showing a modal window, allowing offline layout checks.</summary>
     /// <param name="title">The dialog title and accessible name.</param>
     /// <param name="prompt">The name-field caption, with an optional mnemonic.</param>
+    /// <param name="catalog">Optional instance-owned presentation catalog.</param>
     /// <returns>A form owned by the caller.</returns>
-    internal static Form CreatePromptForm(string title, string prompt)
+    internal static Form CreatePromptForm(string title, string prompt, LocaleCatalog? catalog = null)
     {
-        var input = new TextBox { Name = "promptInput", AccessibleName = "Client name", MaxLength = 64 };
-        var ok = new PanelButton { Text = "&OK", AccessibleName = "Authorize client", DialogResult = DialogResult.OK, AutoSize = true };
-        var cancel = new PanelButton { Text = "Ca&ncel", AccessibleName = "Cancel authorization", DialogResult = DialogResult.Cancel, AutoSize = true };
+        catalog ??= new LocaleCatalog(ResourceText.Locale);
+        string T(string key, params object?[] args) => catalog.Get("Panel." + key, args);
+        var input = new TextBox { Name = "promptInput", AccessibleName = T("ClientName.Name"), MaxLength = 64 };
+        var ok = new PanelButton { Text = T("DialogOk"), Name = "AuthorizeClient", AccessibleName = T("AuthorizeClient.Name"), DialogResult = DialogResult.OK, AutoSize = true };
+        var cancel = new PanelButton { Text = T("DialogCancel"), Name = "CancelAuthorization", AccessibleName = T("CancelAuthorization.Name"), DialogResult = DialogResult.Cancel, AutoSize = true };
         var form = CreateForm(title, 420,
-            new Label { Text = prompt.Contains("&") ? prompt : "&" + prompt, AccessibleName = "Client name prompt", AutoSize = true },
+            new Label { Text = prompt.Contains("&") ? prompt : "&" + prompt, Name = "ClientNamePrompt", AccessibleName = T("ClientNamePrompt.Name"), AutoSize = true },
             input, PanelStyle.CreateActions(ok, cancel));
         form.AcceptButton = ok;
         form.CancelButton = cancel;
@@ -41,29 +45,49 @@ internal static class TextPromptDialog
         return form;
     }
 
-    /// <summary>Builds the one-time token view with wrapping instructions and keyboard-copyable text.</summary>
+    /// <summary>Builds the one-time token view with wrapping instructions and protected clipboard copy paths.</summary>
     /// <param name="clientName">Display text, never interpreted as a mnemonic.</param>
     /// <param name="token">The one-time token, retained only for the lifetime of this caller-owned form.</param>
+    /// <param name="catalog">Optional instance-owned presentation catalog.</param>
+    /// <param name="writeSecret">Optional injectable sensitive clipboard writer used by both the Copy button and textbox Ctrl+C/context menu.</param>
     /// <returns>A form owned by the caller.</returns>
-    internal static Form CreateSecretForm(string clientName, string token)
+    internal static Form CreateSecretForm(
+        string clientName,
+        string token,
+        LocaleCatalog? catalog = null,
+        Action<string>? writeSecret = null,
+        Action? onCopyFailed = null)
     {
-        var value = new TextBox { Text = token, ReadOnly = true, AccessibleName = "Bearer token" };
-        var copy = new ClipboardButton
+        catalog ??= new LocaleCatalog(ResourceText.Locale);
+        var secretWriter = writeSecret ?? SecretClipboard.SetSecret;
+        string T(string key, params object?[] args) => catalog.Get("Panel." + key, args);
+        var copyHint = new ToolTip();
+        SecretTextBox? value = null;
+        value = new SecretTextBox(secretWriter, () =>
         {
-            AccessibleName = "Copy bearer token", Enabled = !string.IsNullOrEmpty(token),
-            ToolTipText = "Copy this one-time bearer token to the clipboard.", GetCopyText = () => token
+            onCopyFailed?.Invoke();
+            if (value is not null && value.IsHandleCreated)
+            {
+                copyHint.Show(T("ClipboardBusy"), value, 2000);
+            }
+        }) { Text = token, Name = "BearerToken", AccessibleName = T("BearerToken.Name") };
+        var copy = new ClipboardButton(secretWriter, catalog)
+        {
+            Name = "CopyBearerToken", AccessibleName = T("CopyBearerToken.Name"), Enabled = !string.IsNullOrEmpty(token),
+            ToolTipText = T("SecretCopyHint"), GetCopyText = () => token
         };
-        var close = new PanelButton { Text = "C&lose", AccessibleName = "Close token dialog", DialogResult = DialogResult.OK, AutoSize = true };
-        var form = CreateForm("Authorized MCP HTTP client", 560,
+        var close = new PanelButton { Text = T("DialogClose"), Name = "CloseTokenDialog", AccessibleName = T("CloseTokenDialog.Name"), DialogResult = DialogResult.OK, AutoSize = true };
+        var form = CreateForm(T("SecretTitle"), 560,
             new Label
             {
-                Text = $"{clientName} is authorized. Copy this token now. It cannot be shown again.",
-                AccessibleName = "One-time token instructions",
+                Text = T("SecretInstructions", clientName),
+                Name = "OneTimeTokenInstructions", AccessibleName = T("OneTimeTokenInstructions.Name"),
                 UseMnemonic = false,
                 AutoSize = true
             },
-            new Label { Text = "&Token", AccessibleName = "Token label", AutoSize = true },
+            new Label { Text = T("TokenLabel"), Name = "TokenLabel", AccessibleName = T("TokenLabel.Name"), AutoSize = true },
             value, PanelStyle.CreateActions(copy, close));
+        form.Disposed += (_, _) => copyHint.Dispose();
         form.AcceptButton = close;
         form.CancelButton = close;
         form.Shown += (_, _) => { value.Focus(); value.SelectAll(); };
@@ -79,6 +103,7 @@ internal static class TextPromptDialog
     {
         var form = new Form
         {
+            Name = "TextPromptDialog",
             Text = title,
             AccessibleName = title,
             AutoScaleMode = AutoScaleMode.Font,

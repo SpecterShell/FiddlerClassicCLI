@@ -2,17 +2,20 @@
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using FiddlerClassicCLI.Localization;
 
 namespace FiddlerClassicCLI.Bridge;
 
 internal sealed partial class ClipboardButton : PanelButton
 {
-    private const string CopiedCaption = "Copied!";
+    private LocaleCatalog _catalog = new LocaleCatalog(ResourceText.Locale);
+    private string CopiedCaption => _catalog.Get("Panel.Copied");
     private readonly ToolTip _hint = new ToolTip { ShowAlways = true };
     private readonly System.Windows.Forms.Timer _feedbackTimer = new System.Windows.Forms.Timer { Interval = 1500 };
     private readonly Action<string> _writeClipboard;
-    private string _caption = "&Copy";
+    private string _caption = string.Empty;
     private bool _compact;
+    private bool _defaultCaption = true;
     private bool _copied;
 
     /// <summary>Reads the current value only when activated. Values never enter the tooltip.</summary>
@@ -28,7 +31,7 @@ internal sealed partial class ClipboardButton : PanelButton
     public override string Text
     {
         get => base.Text;
-        set { _caption = value ?? string.Empty; UpdatePresentation(); }
+        set { _defaultCaption = false; _caption = value ?? string.Empty; UpdatePresentation(); }
     }
 
     internal bool Compact
@@ -46,14 +49,30 @@ internal sealed partial class ClipboardButton : PanelButton
 
     /// <summary>Creates a clipboard action with an injectable writer for isolated STA checks.</summary>
     /// <param name="writeClipboard">Writes the value or throws when the clipboard is unavailable.</param>
-    internal ClipboardButton(Action<string> writeClipboard)
+    /// <param name="catalog">Optional instance-owned presentation catalog.</param>
+    internal ClipboardButton(Action<string> writeClipboard, LocaleCatalog? catalog = null)
     {
         _writeClipboard = writeClipboard ?? throw new ArgumentNullException(nameof(writeClipboard));
-        Text = "&Copy";
+        if (catalog is not null) _catalog = catalog;
+        Text = _catalog.Get("Panel.Copy");
+        _defaultCaption = true;
         TextImageRelation = TextImageRelation.ImageBeforeText;
-        ToolTipText = "Copy to clipboard.";
+        ToolTipText = _catalog.Get("Panel.CopyHint");
         _feedbackTimer.Tick += (_, _) => RestoreCaption();
         UpdateImage();
+    }
+
+    /// <summary>Rerenders feedback without restarting its timer or changing the value provider.</summary>
+    /// <param name="catalog">The owning panel or dialog's resolved presentation locale.</param>
+    internal void SetLocale(LocaleCatalog catalog)
+    {
+        _catalog = catalog;
+        if (_defaultCaption)
+        {
+            _caption = _catalog.Get("Panel.Copy");
+            ToolTipText = _catalog.Get("Panel.CopyHint");
+        }
+        UpdatePresentation();
     }
 
     protected override void OnClick(EventArgs e)
@@ -74,7 +93,7 @@ internal sealed partial class ClipboardButton : PanelButton
         {
             RestoreCaption();
             // Keep potentially sensitive values out of error text and clipboard diagnostics.
-            if (IsHandleCreated) _hint.Show("Clipboard is busy. Try again.", this, 2000);
+            if (IsHandleCreated) _hint.Show(_catalog.Get("Panel.ClipboardBusy"), this, 2000);
             return;
         }
         _feedbackTimer.Stop();
@@ -111,16 +130,47 @@ internal sealed partial class ClipboardButton : PanelButton
     public override Size GetPreferredSize(Size proposedSize)
         => GetPresentationSize(_compact);
 
-    internal Size GetPresentationSize(bool compact) => MeasureContent(
-        _copied ? CopiedCaption : compact ? string.Empty : _caption,
-        compact && _copied ? 0 : _clipboardImage?.Width ?? 0);
+    private Font? _cachedFont;
+    private Padding _cachedPadding;
+    private string? _cachedCaption;
+    private string? _cachedCopiedCaption;
+    private int _cachedImageWidth = -1;
+    private Size _cachedFullSize;
+    private Size _cachedCompactSize;
 
-    internal Size GetPreferredSizeForText(string text)
-        => MeasureContent(text, _clipboardImage?.Width ?? 0);
+    internal Size GetPresentationSize(bool compact)
+    {
+        var font = Font;
+        var padding = Padding;
+        var imageWidth = _clipboardImage?.Width ?? 0;
+        var copiedCaption = CopiedCaption;
+        if (!ReferenceEquals(_cachedFont, font)
+            || _cachedPadding != padding
+            || !string.Equals(_cachedCaption, _caption, StringComparison.Ordinal)
+            || !string.Equals(_cachedCopiedCaption, copiedCaption, StringComparison.Ordinal)
+            || _cachedImageWidth != imageWidth)
+        {
+            var fullNormal = MeasureContent(_caption, imageWidth);
+            var fullFeedback = MeasureContent(copiedCaption, imageWidth);
+            var compactNormal = MeasureContent(string.Empty, imageWidth);
+            var compactFeedback = MeasureContent(copiedCaption, 0);
+            _cachedFullSize = new Size(Math.Max(fullNormal.Width, fullFeedback.Width), Math.Max(fullNormal.Height, fullFeedback.Height));
+            _cachedCompactSize = new Size(Math.Max(compactNormal.Width, compactFeedback.Width), Math.Max(compactNormal.Height, compactFeedback.Height));
+            _cachedFont = font;
+            _cachedPadding = padding;
+            _cachedCaption = _caption;
+            _cachedCopiedCaption = copiedCaption;
+            _cachedImageWidth = imageWidth;
+        }
+
+        return compact ? _cachedCompactSize : _cachedFullSize;
+    }
 
     private Size MeasureContent(string text, int imageWidth)
     {
-        var textWidth = TextRenderer.MeasureText(text, Font, Size.Empty, TextFormatFlags.SingleLine).Width;
+        var textWidth = string.IsNullOrEmpty(text)
+            ? 0
+            : TextRenderer.MeasureText(text, Font, Size.Empty, TextFormatFlags.SingleLine).Width;
         return new Size(textWidth + imageWidth + Padding.Horizontal + 12,
             PanelStyle.ButtonHeight(Font) + Padding.Vertical);
     }

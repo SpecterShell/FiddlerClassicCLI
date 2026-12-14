@@ -1,10 +1,19 @@
 // Hosts the current-user named pipe that exposes bridge operations from Fiddler Classic.
+using FiddlerClassicCLI.Localization;
 using System.Collections.Concurrent;
+using System.ComponentModel;
 using System.IO.Pipes;
+using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Web.Script.Serialization;
+using Windows.Win32;
+using Windows.Win32.Foundation;
+using Windows.Win32.Security;
+using Windows.Win32.Storage.FileSystem;
+using Windows.Win32.System.Pipes;
 using FiddlerClassicCLI.Protocol;
+using Microsoft.Win32.SafeHandles;
 
 namespace FiddlerClassicCLI.Bridge;
 
@@ -17,9 +26,12 @@ internal sealed class BridgeServer : IDisposable
     private readonly ConcurrentDictionary<int, NamedPipeServerStream> _connections =
         new ConcurrentDictionary<int, NamedPipeServerStream>();
     private readonly object _listenerLock = new object();
+    private readonly object _pipeInstanceLock = new object();
+    private readonly PipeSecurity _pipeSecurity;
     private NamedPipeServerStream? _listener;
     private Task? _acceptLoop;
     private int _nextConnectionId;
+    private int _livePipeInstances;
     private bool _disposed;
     private BridgePipeStatus _status;
 
@@ -45,7 +57,8 @@ internal sealed class BridgeServer : IDisposable
     {
         _dispatch = dispatch ?? throw new ArgumentNullException(nameof(dispatch));
         _log = log ?? throw new ArgumentNullException(nameof(log));
-        _pipeName = string.IsNullOrWhiteSpace(pipeName) ? throw new ArgumentException("A pipe name is required.", nameof(pipeName)) : pipeName;
+        _pipeName = string.IsNullOrWhiteSpace(pipeName) ? throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("BridgeErrors.BridgeServer.Initialize.APipeNameIsRequired"), nameof(pipeName)), "BridgeErrors.BridgeServer.Initialize.APipeNameIsRequired") : pipeName;
+        _pipeSecurity = CreateCurrentUserPipeSecurity();
         _status = new BridgePipeStatus(_pipeName, BridgeListenerState.Stopped);
     }
 
@@ -75,27 +88,37 @@ internal sealed class BridgeServer : IDisposable
     /// </summary>
     public void Dispose()
     {
-        if (_disposed)
-        {
-            return;
-        }
-
-        _disposed = true;
-        _shutdown.Cancel();
-
+        NamedPipeServerStream? listener;
+        NamedPipeServerStream[] activeConnections;
         lock (_listenerLock)
         {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
             _status = new BridgePipeStatus(_pipeName, BridgeListenerState.Stopped);
-            _listener?.Dispose();
+            listener = _listener;
             _listener = null;
+            activeConnections = _connections.Values.ToArray();
+            _connections.Clear();
         }
 
-        foreach (var connection in _connections.Values)
+        try
         {
-            connection.Dispose();
+            _shutdown.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
         }
 
-        _connections.Clear();
+        DisposePipeSafely(listener);
+        foreach (var connection in activeConnections)
+        {
+            DisposePipeSafely(connection);
+        }
+
         _shutdown.Dispose();
     }
 
@@ -105,66 +128,106 @@ internal sealed class BridgeServer : IDisposable
     /// <param name="cancellationToken">Stops listener creation and retry delays.</param>
     private async Task AcceptLoopAsync(CancellationToken cancellationToken)
     {
-        while (!cancellationToken.IsCancellationRequested)
+        NamedPipeServerStream? pendingListener = null;
+        try
         {
-            NamedPipeServerStream? listener = null;
-            try
+            while (!cancellationToken.IsCancellationRequested)
             {
-                listener = CreatePipe();
-                lock (_listenerLock)
+                NamedPipeServerStream? listener = pendingListener;
+                pendingListener = null;
+                try
                 {
-                    if (_disposed)
+                    if (listener == null)
                     {
-                        return;
+                        listener = CreatePipeCoordinated();
                     }
-                    _listener = listener;
-                    _status = new BridgePipeStatus(_pipeName, BridgeListenerState.Listening);
-                }
 
-                await listener.WaitForConnectionAsync().ConfigureAwait(false);
-
-                lock (_listenerLock)
-                {
-                    if (ReferenceEquals(_listener, listener))
+                    lock (_listenerLock)
                     {
-                        _listener = null;
+                        if (_disposed)
+                        {
+                            return;
+                        }
+                        _listener = listener;
+                        _status = new BridgePipeStatus(_pipeName, BridgeListenerState.Listening);
                     }
-                }
 
-                var connectionId = Interlocked.Increment(ref _nextConnectionId);
-                var connection = listener;
-                _connections[connectionId] = connection;
-                _ = Task.Run(() => HandleConnectionAsync(connectionId, connection, cancellationToken));
-                listener = null;
-            }
-            catch (ObjectDisposedException) when (cancellationToken.IsCancellationRequested)
-            {
-                return;
-            }
-            catch (IOException) when (cancellationToken.IsCancellationRequested)
-            {
-                return;
-            }
-            catch (Exception exception)
-            {
-                SetStatus(BridgeListenerState.Retrying, exception.Message);
-                _log($"[FiddlerClassicCLI] Pipe listener error: {exception}");
-                if (!cancellationToken.IsCancellationRequested)
-                {
-                    await Task.Delay(250, cancellationToken).ConfigureAwait(false);
-                }
-            }
-            finally
-            {
-                lock (_listenerLock)
-                {
-                    if (ReferenceEquals(_listener, listener))
+                    await listener.WaitForConnectionAsync().ConfigureAwait(false);
+
+                    // Create the next pipe instance before releasing the connected pipe so the pipe
+                    // namespace never drops to zero instances between requests.
+                    NamedPipeServerStream? replacement = null;
+                    if (!cancellationToken.IsCancellationRequested && !IsDisposed())
                     {
-                        _listener = null;
+                        replacement = CreatePipeCoordinated();
+                    }
+
+                    int connectionId;
+                    NamedPipeServerStream connection;
+                    lock (_listenerLock)
+                    {
+                        if (ReferenceEquals(_listener, listener))
+                        {
+                            _listener = null;
+                        }
+
+                        if (_disposed || cancellationToken.IsCancellationRequested)
+                        {
+                            // Dispose both streams in finally; never register a connection after shutdown began.
+                            ReleasePipeInstance(replacement);
+                            return;
+                        }
+
+                        connectionId = Interlocked.Increment(ref _nextConnectionId);
+                        connection = listener;
+                        _connections[connectionId] = connection;
+                        listener = null;
+                        pendingListener = replacement;
+                        _listener = replacement;
+                    }
+
+                    _ = Task.Run(() => HandleConnectionAsync(connectionId, connection, cancellationToken));
+                }
+                catch (ObjectDisposedException) when (cancellationToken.IsCancellationRequested)
+                {
+                    return;
+                }
+                catch (IOException) when (cancellationToken.IsCancellationRequested)
+                {
+                    return;
+                }
+                catch (Exception exception)
+                {
+                    SetStatus(BridgeListenerState.Retrying, $"{exception.GetType().Name} (0x{exception.HResult:X8})");
+                    _log($"[FiddlerClassicCLI] Pipe listener error: {exception.GetType().FullName} (0x{exception.HResult:X8}).");
+                    if (!cancellationToken.IsCancellationRequested)
+                    {
+                        await Task.Delay(250, cancellationToken).ConfigureAwait(false);
                     }
                 }
-                listener?.Dispose();
+                finally
+                {
+                    lock (_listenerLock)
+                    {
+                        if (ReferenceEquals(_listener, listener))
+                        {
+                            _listener = null;
+                        }
+                    }
+                    ReleasePipeInstance(listener);
+                }
             }
+        }
+        finally
+        {
+            lock (_listenerLock)
+            {
+                if (ReferenceEquals(_listener, pendingListener))
+                {
+                    _listener = null;
+                }
+            }
+            ReleasePipeInstance(pendingListener);
         }
     }
 
@@ -191,24 +254,65 @@ internal sealed class BridgeServer : IDisposable
                 }
 
                 BridgeResponse response;
+                BridgeRequest? request;
                 try
                 {
-                    var request = serializer.Deserialize<BridgeRequest>(requestJson)
-                        ?? throw new InvalidDataException("The request envelope was empty.");
+                    BridgeDispatcher.ValidateStrictJsonObject<BridgeRequest>(requestJson);
+                    request = serializer.Deserialize<BridgeRequest>(requestJson);
+                }
+                catch (Exception)
+                {
+                    response = CreateErrorResponse(
+                        string.Empty,
+                        ErrorCodes.InvalidRequest,
+                        "BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasInvalid");
+                    await FrameCodec.WriteAsync(connection, serializer.Serialize(response), cancellationToken)
+                        .ConfigureAwait(false);
+                    continue;
+                }
+
+                if (request == null)
+                {
+                    response = CreateErrorResponse(
+                        string.Empty,
+                        ErrorCodes.InvalidRequest,
+                        "BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasEmpty");
+                    await FrameCodec.WriteAsync(connection, serializer.Serialize(response), cancellationToken)
+                        .ConfigureAwait(false);
+                    continue;
+                }
+
+                if (cancellationToken.IsCancellationRequested || IsDisposed())
+                {
+                    return;
+                }
+
+                try
+                {
                     response = _dispatch(request);
                 }
-                catch (Exception exception)
+                catch (BridgeOperationException exception)
                 {
                     response = new BridgeResponse
                     {
                         ProtocolVersion = ProtocolConstants.Version,
+                        RequestId = request.RequestId ?? string.Empty,
                         Success = false,
                         Error = new BridgeError
                         {
-                            Code = ErrorCodes.InvalidRequest,
+                            Code = exception.Code,
                             Message = exception.Message
                         }
                     };
+                    ResourceErrors.Apply(response.Error, exception);
+                }
+                catch (Exception exception)
+                {
+                    _log($"[FiddlerClassicCLI] Bridge dispatch error: {exception.GetType().FullName} (0x{exception.HResult:X8}).");
+                    response = CreateErrorResponse(
+                        request.RequestId ?? string.Empty,
+                        ErrorCodes.Internal,
+                        "Transport.BridgeOperationFailed");
                 }
 
                 await FrameCodec.WriteAsync(connection, serializer.Serialize(response), cancellationToken)
@@ -226,28 +330,102 @@ internal sealed class BridgeServer : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"[FiddlerClassicCLI] Pipe connection error: {exception}");
+            _log($"[FiddlerClassicCLI] Pipe connection error: {exception.GetType().FullName} (0x{exception.HResult:X8}).");
         }
         finally
         {
             _connections.TryRemove(connectionId, out _);
-            connection.Dispose();
+            ReleasePipeInstance(connection);
+        }
+    }
+
+    private NamedPipeServerStream CreatePipeCoordinated()
+    {
+        lock (_pipeInstanceLock)
+        {
+            var pipe = CreatePipe(firstInstance: _livePipeInstances == 0);
+            _livePipeInstances++;
+            return pipe;
+        }
+    }
+
+    private void ReleasePipeInstance(NamedPipeServerStream? pipe)
+    {
+        if (pipe == null)
+        {
+            return;
+        }
+
+        // Dispose the native pipe handle and decrement the live counter atomically under _pipeInstanceLock
+        // so recovery creation can never observe a stale non-zero count after the last handle closes.
+        lock (_pipeInstanceLock)
+        {
+            try
+            {
+                DisposePipeSafely(pipe);
+            }
+            finally
+            {
+                if (_livePipeInstances > 0)
+                {
+                    _livePipeInstances--;
+                }
+            }
+        }
+    }
+
+    private static BridgeResponse CreateErrorResponse(string requestId, string code, string resourceKey)
+    {
+        var response = new BridgeResponse
+        {
+            ProtocolVersion = ProtocolConstants.Version,
+            RequestId = requestId,
+            Success = false,
+            Error = new BridgeError
+            {
+                Code = code,
+                Message = ResourceText.English(resourceKey)
+            }
+        };
+        ResourceErrors.Apply(response.Error, resourceKey);
+        return response;
+    }
+
+    private static void DisposePipeSafely(NamedPipeServerStream? pipe)
+    {
+        if (pipe == null)
+        {
+            return;
+        }
+
+        try
+        {
+            pipe.Dispose();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
+
+    private bool IsDisposed()
+    {
+        lock (_listenerLock)
+        {
+            return _disposed;
         }
     }
 
     /// <summary>
     /// Creates an asynchronous pipe instance whose ACL grants access only to the current user.
+    /// When <paramref name="firstInstance"/> is true, fails closed if another process already owns the pipe name.
     /// </summary>
-    private NamedPipeServerStream CreatePipe()
+    /// <param name="firstInstance">Enforces <c>FILE_FLAG_FIRST_PIPE_INSTANCE</c> on initial creation or recovery.</param>
+    private NamedPipeServerStream CreatePipe(bool firstInstance)
     {
-        var identity = WindowsIdentity.GetCurrent().User
-            ?? throw new InvalidOperationException("The current Windows identity has no security identifier.");
-        var security = new PipeSecurity();
-        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
-        security.AddAccessRule(new PipeAccessRule(
-            identity,
-            PipeAccessRights.ReadWrite | PipeAccessRights.CreateNewInstance,
-            AccessControlType.Allow));
+        if (firstInstance)
+        {
+            return CreateFirstInstancePipe();
+        }
 
         return new NamedPipeServerStream(
             _pipeName,
@@ -257,7 +435,79 @@ internal sealed class BridgeServer : IDisposable
             PipeOptions.Asynchronous,
             64 * 1024,
             64 * 1024,
-            security);
+            _pipeSecurity);
+    }
+
+    private unsafe NamedPipeServerStream CreateFirstInstancePipe()
+    {
+        const uint pipeUnlimitedInstances = 255;
+
+        var descriptorBytes = _pipeSecurity.GetSecurityDescriptorBinaryForm();
+        SafePipeHandle? handle = null;
+        try
+        {
+            HANDLE rawHandle;
+            int error;
+            fixed (byte* descriptorPtr = descriptorBytes)
+            fixed (char* pipeNamePtr = @"\\.\pipe\" + _pipeName)
+            {
+                var attributes = new SECURITY_ATTRIBUTES
+                {
+                    nLength = (uint)sizeof(SECURITY_ATTRIBUTES),
+                    lpSecurityDescriptor = descriptorPtr,
+                    bInheritHandle = false
+                };
+                rawHandle = PInvoke.CreateNamedPipe(
+                    pipeNamePtr,
+                    FILE_FLAGS_AND_ATTRIBUTES.PIPE_ACCESS_DUPLEX
+                        | FILE_FLAGS_AND_ATTRIBUTES.FILE_FLAG_OVERLAPPED
+                        | FILE_FLAGS_AND_ATTRIBUTES.FILE_FLAG_FIRST_PIPE_INSTANCE,
+                    NAMED_PIPE_MODE.PIPE_TYPE_BYTE
+                        | NAMED_PIPE_MODE.PIPE_READMODE_BYTE
+                        | NAMED_PIPE_MODE.PIPE_WAIT,
+                    pipeUnlimitedInstances,
+                    64 * 1024,
+                    64 * 1024,
+                    0,
+                    &attributes);
+                error = Marshal.GetLastWin32Error();
+            }
+
+            var rawPtr = (IntPtr)rawHandle.Value;
+            if (rawPtr == IntPtr.Zero || rawPtr == new IntPtr(-1))
+            {
+                if (error == 5)
+                {
+                    throw new UnauthorizedAccessException($"Access denied creating first pipe instance (0x{error:X8}).");
+                }
+
+                throw new IOException($"Could not create first pipe instance (0x{error:X8}).", new Win32Exception(error));
+            }
+
+            handle = new SafePipeHandle(rawPtr, ownsHandle: true);
+            var stream = new NamedPipeServerStream(PipeDirection.InOut, isAsync: true, isConnected: false, handle);
+            handle = null;
+            return stream;
+        }
+        finally
+        {
+            handle?.Dispose();
+        }
+    }
+
+    private static PipeSecurity CreateCurrentUserPipeSecurity()
+    {
+        using var currentIdentity = WindowsIdentity.GetCurrent();
+        var identity = currentIdentity.User
+            ?? throw ResourceErrors.Attach(new InvalidOperationException(ResourceText.English("BridgeErrors.BridgeServer.CreatePipe.TheCurrentWindowsIdentityHasNo")), "BridgeErrors.BridgeServer.CreatePipe.TheCurrentWindowsIdentityHasNo");
+        var security = new PipeSecurity();
+        security.SetOwner(identity);
+        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+        security.AddAccessRule(new PipeAccessRule(
+            identity,
+            PipeAccessRights.ReadWrite | PipeAccessRights.CreateNewInstance,
+            AccessControlType.Allow));
+        return security;
     }
 
     private static JavaScriptSerializer CreateSerializer()

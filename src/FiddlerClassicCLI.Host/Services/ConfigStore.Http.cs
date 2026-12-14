@@ -1,4 +1,5 @@
 // Applies HTTP listener preferences atomically, including security consent and startup policy.
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Services;
@@ -16,10 +17,10 @@ internal sealed partial class ConfigStore
             var listenerSettings = request.BindMode is not null || request.BindAddresses is not null
                 || request.Port.HasValue || request.AuthenticationMode is not null;
             if (!listenerSettings && request.StartupMode is null)
-                throw new HttpAdministrationException(ErrorCodes.InvalidRequest, "Specify at least one HTTP service setting.");
+                throw ResourceErrors.Attach(new HttpAdministrationException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService")), "HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService");
             if (listenerSettings && configuration.HttpServiceEnabled)
-                throw new HttpAdministrationException(ErrorCodes.Conflict,
-                    "Disable the managed MCP HTTP service before changing its bindings, port, or authentication.");
+                throw ResourceErrors.Attach(new HttpAdministrationException(ErrorCodes.Conflict,
+                    ResourceText.English("HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService")), "HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService");
 
             if (request.BindMode is not null) configuration.HttpBindMode = request.BindMode;
             if (request.BindAddresses is not null) configuration.HttpBindAddresses = request.BindAddresses.ToArray();
@@ -34,8 +35,7 @@ internal sealed partial class ConfigStore
             if (!request.Confirm && (request.AuthenticationMode == HttpAuthenticationModes.None
                 || (configuration.HttpStartupMode == HttpStartupModes.Enabled
                     && HttpListenerSettings.RequiresEnableConfirmation(configuration))))
-                throw new HttpAdministrationException(ErrorCodes.ConfirmationRequired,
-                    HttpListenerSettings.ExposureWarning(configuration));
+                throw HttpListenerSettings.ExposureWarning(configuration);
             return SaveUnsafe(configuration);
         }
     }
@@ -49,8 +49,7 @@ internal sealed partial class ConfigStore
         {
             var configuration = GetOrCreateUnsafe();
             if (enabled && !confirm && HttpListenerSettings.RequiresEnableConfirmation(configuration))
-                throw new HttpAdministrationException(ErrorCodes.ConfirmationRequired,
-                    HttpListenerSettings.ExposureWarning(configuration));
+                throw HttpListenerSettings.ExposureWarning(configuration);
             configuration.HttpServiceEnabled = enabled;
             return SaveUnsafe(configuration);
         }

@@ -1,5 +1,6 @@
 // Builds persistent MCP HTTP service, client, and connection administration commands.
 using System.CommandLine;
+using FiddlerClassicCLI.Localization;
 using System.Net;
 using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Host.Services;
@@ -19,17 +20,17 @@ internal static class HttpAdministrationCommands
         HttpAdminClient administration,
         Option<bool> jsonOption)
     {
-        var service = new Command("service", "Manage the persistent daemon-owned MCP HTTP listener.");
-        var status = new Command("status", "Show saved and live MCP HTTP listener status.");
+        var service = new Command("service", ResourceText.Current("CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP"));
+        var status = new Command("status", ResourceText.Current("CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener"));
         status.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => administration.GetServiceStatusAsync(cancellationToken),
             parseResult.GetValue(jsonOption),
             WriteHttpServiceStatus));
 
-        var enable = new Command("enable", "Enable and start the persistent MCP HTTP listener.");
+        var enable = new Command("enable", ResourceText.Current("CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP"));
         var enableYes = new Option<bool>("--yes", "-y")
         {
-            Description = "Acknowledge remote plaintext HTTP or unauthenticated access without prompting."
+            Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess")
         };
         enable.Options.Add(enableYes);
         enable.SetAction(async (parseResult, cancellationToken) =>
@@ -55,8 +56,8 @@ internal static class HttpAdministrationCommands
             }
         });
 
-        var disable = new Command("disable", "Disable the persistent MCP HTTP listener.");
-        var disableYes = new Option<bool>("--yes", "-y") { Description = "Confirm active client disconnection without prompting." };
+        var disable = new Command("disable", ResourceText.Current("CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener"));
+        var disableYes = new Option<bool>("--yes", "-y") { Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting") };
         disable.Options.Add(disableYes);
         disable.SetAction(async (parseResult, cancellationToken) =>
         {
@@ -67,7 +68,7 @@ internal static class HttpAdministrationCommands
                 var confirmed = parseResult.GetValue(disableYes);
                 if (current.ActiveConnectionCount > 0 && !confirmed)
                 {
-                    confirmed = CliOutput.Confirm("Disconnect active MCP HTTP clients and disable the service?", yes: false);
+                    confirmed = CliOutput.Confirm(ResourceText.Current("CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable"), yes: false);
                     if (!confirmed)
                     {
                         return ConfirmationRequired(json);
@@ -97,36 +98,36 @@ internal static class HttpAdministrationCommands
     private static Command CreateConfigure(HttpAdminClient administration, Option<bool> jsonOption)
     {
         var configure = new Command("configure",
-            "Configure MCP HTTP. Disable the service before changing bind addresses, port, or authentication.");
-        var bind = new Option<string?>("--bind") { Description = "Bind mode: loopback, all, or selected IPv4 addresses." };
+            ResourceText.Current("CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore"));
+        var bind = new Option<string?>("--bind") { Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4") };
         bind.AcceptOnlyFromAmong(HttpBindModes.Loopback, HttpBindModes.All, HttpBindModes.Selected);
         var addresses = new Option<string[]>("--address")
         {
-            Description = $"Local IPv4 address to listen on (up to {HttpListenerLimits.MaximumSelectedAddresses}). Repeat as needed. Use --bind selected or saved selected mode.",
+            Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp", HttpListenerLimits.MaximumSelectedAddresses),
             Arity = ArgumentArity.OneOrMore,
             AllowMultipleArgumentsPerToken = true
         };
         addresses.Validators.Add(result =>
         {
             if (result.Tokens.Count > HttpListenerLimits.MaximumSelectedAddresses)
-                result.AddError($"Specify at most {HttpListenerLimits.MaximumSelectedAddresses} --address values.");
+                result.AddError(ResourceText.Current("CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues", HttpListenerLimits.MaximumSelectedAddresses));
             foreach (var token in result.Tokens)
             {
                 if (!HttpListenerSettings.IsUnicastAddress(token.Value))
                 {
-                    result.AddError("Each --address must be an IPv4 unicast address in dotted-decimal form.");
+                    result.AddError(ResourceText.Current("CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast"));
                 }
             }
         });
-        var port = CreatePortOption("TCP port from 1 through 65535.");
+        var port = CreatePortOption(ResourceText.Current("CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535"));
         var startup = new Option<string?>("--startup")
         {
-            Description = "Startup policy: enabled, disabled, or last-state. Applies when the daemon starts or Fiddler opens."
+            Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState")
         };
         startup.AcceptOnlyFromAmong(HttpStartupModes.Enabled, HttpStartupModes.Disabled, HttpStartupModes.LastState);
         var authentication = new Option<string?>("--authentication")
         {
-            Description = "Authentication: required (bearer token for all clients), non-loopback (bearer token for non-loopback clients), or none (requires confirmation)."
+            Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients")
         };
         authentication.AcceptOnlyFromAmong(
             HttpAuthenticationModes.Required, HttpAuthenticationModes.NonLoopback, HttpAuthenticationModes.None);
@@ -137,12 +138,12 @@ internal static class HttpAdministrationCommands
             {
                 if (!result.Implicit && (result.Tokens.Count == 0
                     || result.Tokens.Any(token => token.Value.StartsWith('-'))))
-                    result.AddError($"Option '{option.Name}' requires a value.");
+                    result.AddError(ResourceText.Current("CliHttp.HttpAdministrationCommands.OptionRequiresAValue", option.Name));
             });
         }
         var yes = new Option<bool>("--yes", "-y")
         {
-            Description = "Acknowledge unauthenticated access or automatic remote startup without prompting."
+            Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup")
         };
         AddOptions(configure, bind, addresses, port, startup, authentication, yes);
         configure.Validators.Add(result =>
@@ -150,15 +151,15 @@ internal static class HttpAdministrationCommands
             if (!new Option[] { bind, addresses, port, startup, authentication }
                 .Any(option => result.GetResult(option) is { Implicit: false }))
             {
-                result.AddError("Specify --bind, --address, --port, --startup, or --authentication.");
+                result.AddError(ResourceText.Current("CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication"));
             }
             // Validate relationships from tokens so failed enum conversions remain parser errors.
             var hasAddresses = result.GetResult(addresses)?.Tokens.Count > 0;
             var mode = result.GetResult(bind)?.Tokens.FirstOrDefault()?.Value;
             if (hasAddresses && mode is not null && mode != HttpBindModes.Selected)
-                result.AddError("--address requires selected bind mode.");
+                result.AddError(ResourceText.Current("CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode"));
             if (mode == HttpBindModes.Selected && !hasAddresses)
-                result.AddError("--bind selected requires at least one --address.");
+                result.AddError(ResourceText.Current("CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress"));
         });
         configure.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(async () =>
         {
@@ -192,14 +193,12 @@ internal static class HttpAdministrationCommands
 
     private static bool ConfirmListenerRisk(string authenticationMode, bool atStartup, bool yes)
     {
-        var warning = authenticationMode == HttpAuthenticationModes.None
-            ? "Anyone who can reach MCP HTTP can control Fiddler without a token when authentication is disabled."
-            : "Remote MCP HTTP sends bearer credentials without encryption. Anyone who observes a credential can reuse it.";
-        if (atStartup) warning += " MCP HTTP will be enabled automatically at startup.";
-        if (!CliOutput.Confirm(warning + " Continue?", yes))
+        var key = "CliHttp.ListenerRisk." + (authenticationMode == HttpAuthenticationModes.None ? "Anonymous" : "Remote")
+            + (atStartup ? "Startup" : string.Empty);
+        if (!CliOutput.Confirm(ResourceText.Current(key + "Prompt"), yes))
         {
-            throw new HttpAdministrationException(ErrorCodes.ConfirmationRequired,
-                warning + " Use --yes to confirm in non-interactive use.");
+            throw ResourceErrors.Attach(new HttpAdministrationException(ErrorCodes.ConfirmationRequired,
+                ResourceText.English(key + "Confirmation")), key + "Confirmation");
         }
         return true;
     }
@@ -213,36 +212,36 @@ internal static class HttpAdministrationCommands
         HttpAdminClient administration,
         Option<bool> jsonOption)
     {
-        var clients = new Command("clients", "Authorize and deauthorize MCP HTTP clients.");
-        var list = new Command("list", "List authorized clients without token material.");
+        var clients = new Command("clients", ResourceText.Current("CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients"));
+        var list = new Command("list", ResourceText.Current("CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial"));
         list.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => administration.ListClientsAsync(cancellationToken),
             parseResult.GetValue(jsonOption),
             WriteHttpClients));
 
-        var authorize = new Command("authorize", "Authorize a named client and print its bearer token once.");
-        var name = new Option<string>("--name") { Description = "Unique client name, 1 to 64 characters.", Required = true };
+        var authorize = new Command("authorize", ResourceText.Current("CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts"));
+        var name = new Option<string>("--name") { Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters"), Required = true };
         authorize.Options.Add(name);
         authorize.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => administration.AuthorizeClientAsync(parseResult.GetRequiredValue(name), cancellationToken),
             parseResult.GetValue(jsonOption),
             result =>
             {
-                Console.WriteLine($"Authorized {result.Client.Name} ({result.Client.ClientId}).");
+                Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.Authorized", CliTerminalText.Sanitize(result.Client.Name), CliTerminalText.Sanitize(result.Client.ClientId)));
                 Console.WriteLine(result.Token);
-                Console.WriteLine("Copy this token now. It cannot be shown again.");
+                Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe"));
             }));
 
-        var deauthorize = new Command("deauthorize", "Revoke a named client or rotate the default token.");
-        var clientId = new Argument<string>("client-id") { Description = "Client ID returned by 'mcp clients list'." };
-        var yes = new Option<bool>("--yes", "-y") { Description = "Confirm without prompting." };
+        var deauthorize = new Command("deauthorize", ResourceText.Current("CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe"));
+        var clientId = new Argument<string>("client-id") { Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList") };
+        var yes = new Option<bool>("--yes", "-y") { Description = ResourceText.Current("Cli.ConfirmWithoutPrompting") };
         deauthorize.Arguments.Add(clientId);
         deauthorize.Options.Add(yes);
         deauthorize.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
             if (!CliOutput.Confirm(
-                    "Deauthorize this client? Active requests may already have completed.",
+                    ResourceText.Current("CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready"),
                     parseResult.GetValue(yes)))
             {
                 return Task.FromResult(ConfirmationRequired(json));
@@ -256,8 +255,8 @@ internal static class HttpAdministrationCommands
                 json,
                 result => Console.WriteLine(
                     result.DefaultTokenRotated
-                        ? "Rotated the default CLI token and disconnected its active connections."
-                        : $"Deauthorized {result.ClientId} and disconnected {result.DisconnectedConnectionCount} connection(s)."));
+                        ? ResourceText.Current("CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected")
+                        : ResourceText.Current("CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS", result.ClientId, result.DisconnectedConnectionCount)));
         });
 
         clients.Subcommands.Add(list);
@@ -275,23 +274,23 @@ internal static class HttpAdministrationCommands
         HttpAdminClient administration,
         Option<bool> jsonOption)
     {
-        var connections = new Command("connections", "Inspect or disconnect active MCP HTTP transports.");
-        var list = new Command("list", "List active MCP HTTP connections.");
+        var connections = new Command("connections", ResourceText.Current("CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports"));
+        var list = new Command("list", ResourceText.Current("CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections"));
         list.SetAction((parseResult, cancellationToken) => CliOutput.RunAsync(
             () => administration.ListConnectionsAsync(cancellationToken),
             parseResult.GetValue(jsonOption),
             WriteHttpConnections));
 
-        var disconnect = new Command("disconnect", "Abort one active MCP HTTP connection.");
-        var connectionId = new Argument<string>("connection-id") { Description = "Connection ID returned by 'mcp connections list'." };
-        var yes = new Option<bool>("--yes", "-y") { Description = "Confirm without prompting." };
+        var disconnect = new Command("disconnect", ResourceText.Current("CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection"));
+        var connectionId = new Argument<string>("connection-id") { Description = ResourceText.Current("CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList") };
+        var yes = new Option<bool>("--yes", "-y") { Description = ResourceText.Current("Cli.ConfirmWithoutPrompting") };
         disconnect.Arguments.Add(connectionId);
         disconnect.Options.Add(yes);
         disconnect.SetAction((parseResult, cancellationToken) =>
         {
             var json = parseResult.GetValue(jsonOption);
             if (!CliOutput.Confirm(
-                    "Disconnect this MCP HTTP connection? An active operation may already have completed.",
+                    ResourceText.Current("CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive"),
                     parseResult.GetValue(yes)))
             {
                 return Task.FromResult(ConfirmationRequired(json));
@@ -303,7 +302,7 @@ internal static class HttpAdministrationCommands
                     confirm: true,
                     cancellationToken),
                 json,
-                result => Console.WriteLine($"Disconnected {result.ConnectionId}."));
+                result => Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.Disconnected", result.ConnectionId)));
         });
 
         connections.Subcommands.Add(list);
@@ -313,60 +312,77 @@ internal static class HttpAdministrationCommands
 
     private static void WriteHttpServiceStatus(HttpServiceStatus status)
     {
-        Console.WriteLine($"MCP HTTP enabled:     {status.Enabled}");
-        Console.WriteLine($"MCP HTTP running:     {status.Running}");
-        Console.WriteLine($"Startup policy:       {status.StartupMode}");
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.MCPHTTPEnabled", status.Enabled));
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.MCPHTTPRunning", status.Running));
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.StartupPolicy", status.StartupMode));
         var authentication = status.AuthenticationMode switch
         {
-            HttpAuthenticationModes.Required => "required (bearer token for all clients)",
-            HttpAuthenticationModes.NonLoopback => "non-loopback (bearer token required outside loopback)",
-            HttpAuthenticationModes.None => "none (unauthenticated access)",
+            HttpAuthenticationModes.Required => ResourceText.Current("CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients"),
+            HttpAuthenticationModes.NonLoopback => ResourceText.Current("CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback"),
+            HttpAuthenticationModes.None => ResourceText.Current("CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess"),
             _ => status.AuthenticationMode
         };
-        Console.WriteLine($"Authentication:       {authentication}");
-        Console.WriteLine($"Bind:                 {status.BindAddress}:{status.Port} ({status.BindMode})");
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.Authentication", authentication));
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.Bind", status.BindAddress, status.Port, status.BindMode));
         foreach (var endpoint in status.Endpoints)
-            Console.WriteLine($"Listener endpoint:    {endpoint}");
+            Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.ListenerEndpoint", endpoint));
         if (!string.IsNullOrEmpty(status.LoopbackEndpoint))
-            Console.WriteLine($"Loopback endpoint:    {status.LoopbackEndpoint}");
+            Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.LoopbackEndpoint", status.LoopbackEndpoint));
         if (status.BindMode == HttpBindModes.All)
         {
             foreach (var endpoint in (status.LanEndpoints ?? Array.Empty<string>()).Take(8))
-                Console.WriteLine($"LAN endpoint hint:    {endpoint}");
-            Console.WriteLine("LAN hints are local adapter addresses. Check remote reachability from the client.");
+                Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.LANEndpointHint", endpoint));
+            Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck"));
         }
         foreach (var address in status.AvailableInterfaces)
-            Console.WriteLine($"Available interface:  {address.Address} ({address.AdapterName})");
-        Console.WriteLine($"Active connections:   {status.ActiveConnectionCount}");
+            Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.AvailableInterface", CliTerminalText.Sanitize(address.Address), CliTerminalText.Sanitize(address.AdapterName)));
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.ActiveConnections", status.ActiveConnectionCount));
         if (!string.IsNullOrWhiteSpace(status.LastError))
         {
-            Console.WriteLine($"Last error:           {status.LastError}");
+            Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.LastError",
+                CliTerminalText.Sanitize(status.LastErrorInfo is null ? status.LastError : ResourceErrors.Localize(status.LastErrorInfo, ResourceText.Locale))));
         }
     }
 
     private static void WriteHttpClients(ListHttpClientsResponse response)
     {
-        Console.WriteLine($"Authorized clients: {response.Clients.Count}");
-        Console.WriteLine($"{"ID",32} {"ACTIVE",6} {"LAST SEEN",27} NAME");
-        foreach (var client in response.Clients)
-        {
-            Console.WriteLine(
-                $"{client.ClientId,32} {client.ActiveConnectionCount,6} {client.LastSeenAtUtc ?? "-",27} {client.Name}");
-        }
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.AuthorizedClients", response.Clients.Count));
+        CliTableRenderer.WriteTable(
+            [
+                new CliTableColumn(ResourceText.Current("Cli.Column.ID"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.ACTIVE"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.LASTSEEN"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.NAME"))
+            ],
+            response.Clients.Select(client => (IReadOnlyList<string>)
+            [
+                client.ClientId,
+                client.ActiveConnectionCount.ToString(),
+                client.LastSeenAtUtc ?? "-",
+                client.Name
+            ]));
     }
 
     private static void WriteHttpConnections(ListHttpConnectionsResponse response)
     {
-        Console.WriteLine($"Active connections: {response.Connections.Count}");
-        Console.WriteLine($"{"STATE",10} {"ACTIVE",6} {"REQUESTS",8} {"REMOTE",24} ID");
-        foreach (var connection in response.Connections)
-        {
-            Console.WriteLine(
-                $"{connection.AuthorizationState,10} {connection.ActiveRequestCount,6} {connection.TotalRequestCount,8} {connection.RemoteEndpoint,24} {connection.ConnectionId}");
-            if (connection.ClientNames.Length > 0)
-            {
-                Console.WriteLine($"  clients: {string.Join(", ", connection.ClientNames)}");
-            }
-        }
+        Console.WriteLine(ResourceText.Current("CliHttp.HttpAdministrationCommands.ActiveConnections2", response.Connections.Count));
+        CliTableRenderer.WriteTable(
+            [
+                new CliTableColumn(ResourceText.Current("Cli.Column.STATE"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.ACTIVE"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.REQUESTS"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.REMOTE"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.ID"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.CLIENTS"))
+            ],
+            response.Connections.Select(connection => (IReadOnlyList<string>)
+            [
+                connection.AuthorizationState,
+                connection.ActiveRequestCount.ToString(),
+                connection.TotalRequestCount.ToString(),
+                connection.RemoteEndpoint,
+                connection.ConnectionId,
+                connection.ClientNames.Length > 0 ? string.Join(", ", connection.ClientNames) : "-"
+            ]));
     }
 }

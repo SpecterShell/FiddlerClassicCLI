@@ -15,7 +15,7 @@ public sealed partial class BridgeControlPanelTests
     [InlineData(true, 1.5f)]
     [InlineData(false, 2f)]
     [InlineData(true, 2f)]
-    public void CopyFeedbackFitsCurrentCaptionAndRestoresWidthAndShortcut(bool compact, float scale) => RunOnSta(() =>
+    public void CopyFeedbackKeepsReservedWidthAndRestoresCaptionAndShortcut(bool compact, float scale) => RunOnSta(() =>
     {
         using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.SizeInPoints * scale);
         var copied = new List<string>();
@@ -42,10 +42,10 @@ public sealed partial class BridgeControlPanelTests
         Assert.Equal("Copied!", copy.Text);
         Assert.Equal("Copy test endpoint", copy.AccessibilityObject.Name);
         row.PerformLayout();
-        Assert.True(copy.Width > bounds.Width);
+        Assert.Equal(bounds.Width, copy.Width);
         Assert.Equal(bounds.Height, copy.Height);
         Assert.True(row.ClientRectangle.Contains(copy.Bounds));
-        Assert.NotEqual(preferred.Width, copy.GetPreferredSize(Size.Empty).Width);
+        Assert.Equal(preferred.Width, copy.GetPreferredSize(Size.Empty).Width);
         var textWidth = TextRenderer.MeasureText(copy.Text, copy.Font, Size.Empty, TextFormatFlags.SingleLine).Width;
         Assert.True(copy.Width >= textWidth + (copy.Image?.Width ?? 0) + copy.Padding.Horizontal + 8);
         SaveLayoutSnapshot(row, $"copy-{compact}-{scale}-after");
@@ -67,7 +67,7 @@ public sealed partial class BridgeControlPanelTests
     });
 
     [Fact]
-    public void LongerCopyCaptionShrinksDuringFeedbackAndRestoresItsWidth() => RunOnSta(() =>
+    public void LongerCopyCaptionKeepsItsWidthDuringFeedback() => RunOnSta(() =>
     {
         var address = new SelectableAddress { Text = @"\\.\pipe\test-bridge" };
         var copy = new ClipboardButton(_ => { }) { Text = "Copy bridge p&ipe", GetCopyText = () => address.Text };
@@ -77,7 +77,7 @@ public sealed partial class BridgeControlPanelTests
         var originalWidth = copy.Width;
         copy.PerformClick();
         row.PerformLayout();
-        Assert.True(copy.Width < originalWidth);
+        Assert.Equal(originalWidth, copy.Width);
         Assert.Equal("Copied!", copy.Text);
         AssertCopyCaptionRestored(copy, "Copy bridge p&ipe");
         row.PerformLayout();
@@ -123,7 +123,7 @@ public sealed partial class BridgeControlPanelTests
     public void PanelButtonsHaveActionTooltipsAndCopiesReadCurrentValues() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { Service = AllInterfaceStatus() };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         Assert.All(Descendants(panel).OfType<Button>(), button =>
             Assert.False(string.IsNullOrWhiteSpace(panel.GetButtonToolTip(button)), button.AccessibleName));

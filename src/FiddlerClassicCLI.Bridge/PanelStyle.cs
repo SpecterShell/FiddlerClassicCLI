@@ -12,6 +12,11 @@ internal static class PanelStyle
     internal static readonly Padding ValueMargin = new Padding(3, 4, 3, 4);
     internal static readonly Padding ActionMargin = new Padding(3);
 
+    /// <summary>
+    /// Returns a readable error and warning text color on control backgrounds, respecting Windows High Contrast.
+    /// </summary>
+    internal static Color ErrorForeColor => SystemInformation.HighContrast ? SystemColors.ControlText : Color.DarkRed;
+
     internal static int GlyphSize(Font font) => 16 * Math.Max(1, (int)Math.Round(font.Height / 16d));
     internal static int ButtonHeight(Font font) => Math.Max(font.Height, GlyphSize(font)) + 10;
 

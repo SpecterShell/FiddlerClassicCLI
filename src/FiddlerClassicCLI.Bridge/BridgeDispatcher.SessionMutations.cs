@@ -1,4 +1,5 @@
 // Delegates session removal, SAZ archives, replay, and request composition to Fiddler on its UI thread.
+using FiddlerClassicCLI.Localization;
 using Fiddler;
 using FiddlerClassicCLI.Protocol;
 
@@ -14,9 +15,9 @@ internal sealed partial class BridgeDispatcher
     {
         if (!request.Confirm)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.ConfirmationRequired,
-                "Clearing sessions requires explicit confirmation.");
+                ResourceText.English("BridgeErrors.BridgeDispatcher.ClearSessions.ClearingSessionsRequiresExplicitConfirmation")), "BridgeErrors.BridgeDispatcher.ClearSessions.ClearingSessionsRequiresExplicitConfirmation");
         }
 
         return FiddlerThread.Invoke(() =>
@@ -37,17 +38,17 @@ internal sealed partial class BridgeDispatcher
     {
         if (!request.Confirm)
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.ConfirmationRequired,
-                "Removing sessions requires explicit confirmation.");
+                ResourceText.English("BridgeErrors.BridgeDispatcher.RemoveSessions.RemovingSessionsRequiresExplicitConfirmation")), "BridgeErrors.BridgeDispatcher.RemoveSessions.RemovingSessionsRequiresExplicitConfirmation");
         }
 
         var ids = (request.SessionIds ?? Array.Empty<int>()).Distinct().OrderBy(id => id).ToArray();
         if (ids.Length == 0 || ids.Length > ProtocolConstants.MaxSessionLimit || ids.Any(id => id <= 0))
         {
-            throw new BridgeOperationException(
+            throw ResourceErrors.Attach(new BridgeOperationException(
                 ErrorCodes.InvalidRequest,
-                $"Provide between 1 and {ProtocolConstants.MaxSessionLimit} positive session IDs.");
+                ResourceText.English("BridgeErrors.BridgeDispatcher.RemoveSessions.ProvideBetweenAndPositiveSessionIDs", ProtocolConstants.MaxSessionLimit)), "BridgeErrors.BridgeDispatcher.RemoveSessions.ProvideBetweenAndPositiveSessionIDs", ProtocolConstants.MaxSessionLimit);
         }
 
         return FiddlerThread.Invoke(() =>
@@ -59,16 +60,29 @@ internal sealed partial class BridgeDispatcher
             var missing = requested.Except(selected.Select(session => session.id)).OrderBy(id => id).ToArray();
             if (missing.Length > 0)
             {
-                throw new BridgeOperationException(ErrorCodes.NotFound, $"Sessions not found: {string.Join(", ", missing)}");
+                throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.NotFound, ResourceText.English("BridgeErrors.BridgeDispatcher.RemoveSessions.SessionsNotFound", string.Join(", ", missing))), "BridgeErrors.BridgeDispatcher.RemoveSessions.SessionsNotFound", string.Join(", ", missing));
             }
 
+            var selectedIds = selected.Select(session => session.id).ToArray();
             FiddlerApplication.UI.actRemoveRange(selected);
+            var remainingIds = FiddlerApplication.UI.GetAllSessions().Select(session => session.id);
+            var removedIds = ComputeRemovedSessionIds(selectedIds, remainingIds);
             return new RemoveSessionsResponse
             {
-                RemovedCount = selected.Length,
-                RemovedSessionIds = ids
+                RemovedCount = removedIds.Length,
+                RemovedSessionIds = removedIds
             };
         });
+    }
+
+    /// <summary>
+    /// Computes the ordered set of selected session IDs that are actually absent after Fiddler processes removal.
+    /// </summary>
+    internal static int[] ComputeRemovedSessionIds(IEnumerable<int> selectedIds, IEnumerable<int> remainingIds)
+    {
+        var removed = new HashSet<int>(selectedIds);
+        removed.ExceptWith(remainingIds);
+        return removed.OrderBy(id => id).ToArray();
     }
 
     /// <summary>
@@ -82,14 +96,14 @@ internal sealed partial class BridgeDispatcher
         {
             if (!request.Overwrite)
             {
-                throw new BridgeOperationException(ErrorCodes.Conflict, $"Archive already exists: {path}");
+                throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Conflict, ResourceText.English("BridgeErrors.BridgeDispatcher.SaveSessions.ArchiveAlreadyExists", path)), "BridgeErrors.BridgeDispatcher.SaveSessions.ArchiveAlreadyExists", path);
             }
 
             if (!request.ConfirmOverwrite)
             {
-                throw new BridgeOperationException(
+                throw ResourceErrors.Attach(new BridgeOperationException(
                     ErrorCodes.ConfirmationRequired,
-                    "Overwriting an existing archive requires explicit confirmation.");
+                    ResourceText.English("BridgeErrors.BridgeDispatcher.SaveSessions.OverwritingAnExistingArchiveRequiresExplicit")), "BridgeErrors.BridgeDispatcher.SaveSessions.OverwritingAnExistingArchiveRequiresExplicit");
             }
         }
 
@@ -109,25 +123,31 @@ internal sealed partial class BridgeDispatcher
                 var missing = requestedIds.Except(selected.Select(session => session.id)).OrderBy(id => id).ToArray();
                 if (missing.Length > 0)
                 {
-                    throw new BridgeOperationException(
+                    throw ResourceErrors.Attach(new BridgeOperationException(
                         ErrorCodes.NotFound,
-                        $"Sessions not found: {string.Join(", ", missing)}");
+                        ResourceText.English("BridgeErrors.BridgeDispatcher.SaveSessions.SessionsNotFound", string.Join(", ", missing))), "BridgeErrors.BridgeDispatcher.SaveSessions.SessionsNotFound", string.Join(", ", missing));
                 }
             }
 
             if (selected.Length == 0)
             {
-                throw new BridgeOperationException(ErrorCodes.InvalidRequest, "There are no sessions to save.");
+                throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.SaveSessions.ThereAreNoSessionsToSave")), "BridgeErrors.BridgeDispatcher.SaveSessions.ThereAreNoSessionsToSave");
             }
 
-            if (File.Exists(path))
+            using (var staging = StagedFilePublisher.CreateStagingWorkspace(path, ".saz"))
             {
-                File.Delete(path);
-            }
+                if (!Utilities.WriteSessionArchive(staging.StagedPath, selected, string.Empty, false))
+                {
+                    throw ResourceErrors.Attach(new BridgeOperationException(ErrorCodes.Internal, ResourceText.English("BridgeErrors.BridgeDispatcher.SaveSessions.FiddlerCouldNotSaveTheSAZ")), "BridgeErrors.BridgeDispatcher.SaveSessions.FiddlerCouldNotSaveTheSAZ");
+                }
 
-            if (!Utilities.WriteSessionArchive(path, selected, string.Empty, false))
-            {
-                throw new BridgeOperationException(ErrorCodes.Internal, "Fiddler could not save the SAZ archive.");
+                StagedFilePublisher.Publish(
+                    staging,
+                    path,
+                    request.Overwrite,
+                    request.ConfirmOverwrite,
+                    "BridgeErrors.BridgeDispatcher.SaveSessions.ArchiveAlreadyExists",
+                    "BridgeErrors.BridgeDispatcher.SaveSessions.OverwritingAnExistingArchiveRequiresExplicit");
             }
 
             return new ArchiveResponse { Path = path, SessionCount = selected.Length };
@@ -138,15 +158,29 @@ internal sealed partial class BridgeDispatcher
     /// Imports sessions from a validated existing SAZ archive.
     /// </summary>
     /// <param name="request">The absolute archive path to import.</param>
-    private static ArchiveResponse LoadSessions(LoadSessionsRequest request)
+    private ArchiveResponse LoadSessions(LoadSessionsRequest request)
     {
         var path = ValidateArchivePath(request.Path, mustExist: true);
-        return FiddlerThread.Invoke(() =>
+        var response = FiddlerThread.Invoke(() =>
         {
-            var imported = Utilities.ReadSessionArchive(path, false) ?? Array.Empty<Session>();
+            var imported = Utilities.ReadSessionArchive(path, false);
+            if (imported == null)
+            {
+                throw ResourceErrors.Attach(
+                    new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.LoadSessions.FiddlerCouldNotLoadTheSAZ")),
+                    "BridgeErrors.BridgeDispatcher.LoadSessions.FiddlerCouldNotLoadTheSAZ");
+            }
+
             FiddlerApplication.UI.AddImportedSessions(imported);
             return new ArchiveResponse { Path = path, SessionCount = imported.Length };
         });
+
+        if (response.SessionCount > 0)
+        {
+            NotifySessionActivity();
+        }
+
+        return response;
     }
 
     /// <summary>
@@ -163,7 +197,9 @@ internal sealed partial class BridgeDispatcher
             return new QueuedResponse
             {
                 Accepted = true,
-                Message = $"Session {session.id} was queued for replay.",
+                Message = ResourceText.English("Transport.SessionQueued", session.id),
+                ResourceKey = "Transport.SessionQueued",
+                MessageArguments = new[] { session.id.ToString(System.Globalization.CultureInfo.InvariantCulture) },
                 BaselineSessionId = baselineSessionId,
                 ExpectedMethod = session.RequestMethod,
                 ExpectedUrl = session.fullUrl
@@ -185,10 +221,14 @@ internal sealed partial class BridgeDispatcher
             return new QueuedResponse
             {
                 Accepted = true,
-                Message = $"{request.Method.ToUpperInvariant()} {request.Url} was queued.",
+                Message = ResourceText.English("Transport.RequestQueued", request.Method.ToUpperInvariant(), request.Url),
+                ResourceKey = "Transport.RequestQueued",
+                MessageArguments = new[] { request.Method.ToUpperInvariant(), request.Url },
                 BaselineSessionId = baselineSessionId,
                 ExpectedMethod = request.Method.ToUpperInvariant(),
-                ExpectedUrl = request.Url
+                ExpectedUrl = Uri.TryCreate(request.Url, UriKind.Absolute, out var parsedUrl)
+                    ? parsedUrl.AbsoluteUri
+                    : request.Url
             };
         });
     }
@@ -199,9 +239,10 @@ internal sealed partial class BridgeDispatcher
     /// <param name="request">The composed request to validate and serialize.</param>
     private static string BuildRawRequest(SendRequestRequest request)
     {
-        if (!RawRequestBuilder.TryBuild(request, out var rawRequest, out var errorMessage))
+        var failure = new BridgeError();
+        if (!RawRequestBuilder.TryBuild(request, out var rawRequest, out var errorMessage, failure))
         {
-            throw new BridgeOperationException(ErrorCodes.InvalidRequest, errorMessage);
+            throw ResourceErrors.From(failure, new BridgeOperationException(ErrorCodes.InvalidRequest, errorMessage));
         }
 
         return rawRequest;
@@ -220,9 +261,10 @@ internal sealed partial class BridgeDispatcher
     /// <param name="mustExist">Whether the archive file must already exist.</param>
     private static string ValidateArchivePath(string path, bool mustExist)
     {
-        if (!ArchivePaths.TryValidate(path, mustExist, out var fullPath, out var errorCode, out var errorMessage))
+        var failure = new BridgeError();
+        if (!ArchivePaths.TryValidate(path, mustExist, out var fullPath, out var errorCode, out var errorMessage, failure))
         {
-            throw new BridgeOperationException(errorCode, errorMessage);
+            throw ResourceErrors.From(failure, new BridgeOperationException(errorCode, errorMessage));
         }
 
         return fullPath;

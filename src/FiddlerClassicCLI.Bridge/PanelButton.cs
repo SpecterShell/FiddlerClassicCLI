@@ -6,6 +6,11 @@ namespace FiddlerClassicCLI.Bridge;
 
 internal class PanelButton : Button
 {
+    private Font? _measuredFont;
+    private string? _measuredText;
+    private Padding _measuredPadding;
+    private Size _measuredSize;
+
     internal PanelButton()
     {
         AutoSize = true;
@@ -16,7 +21,21 @@ internal class PanelButton : Button
 
     public override Size GetPreferredSize(Size proposedSize)
     {
-        var text = TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.SingleLine);
-        return new Size(text.Width + Padding.Horizontal + 12, PanelStyle.ButtonHeight(Font) + Padding.Vertical);
+        var font = Font;
+        var text = Text;
+        var padding = Padding;
+        if (ReferenceEquals(_measuredFont, font)
+            && string.Equals(_measuredText, text, StringComparison.Ordinal)
+            && _measuredPadding == padding)
+        {
+            return _measuredSize;
+        }
+
+        var measured = TextRenderer.MeasureText(text, font, Size.Empty, TextFormatFlags.SingleLine);
+        _measuredFont = font;
+        _measuredText = text;
+        _measuredPadding = padding;
+        _measuredSize = new Size(measured.Width + padding.Horizontal + 12, PanelStyle.ButtonHeight(font) + padding.Vertical);
+        return _measuredSize;
     }
 }

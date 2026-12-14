@@ -1,5 +1,6 @@
 // Builds request composition commands using the shared CLI operation facade.
 using System.CommandLine;
+using FiddlerClassicCLI.Localization;
 using static FiddlerClassicCLI.Host.Cli.CommandHelpers;
 
 namespace FiddlerClassicCLI.Host.Cli;
@@ -13,22 +14,22 @@ internal static class RequestCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     public static Command Create(CliActions actions, Option<bool> jsonOption)
     {
-        var request = new Command("request", "Compose requests through Fiddler.");
-        var send = new Command("send", "Queue an HTTP or HTTPS request through Fiddler.");
-        var url = new Argument<string>("url") { Description = "Absolute http or https URL." };
+        var request = new Command("request", ResourceText.Current("CliSession.RequestCommands.ComposeRequestsThroughFiddler"));
+        var send = new Command("send", ResourceText.Current("CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough"));
+        var url = new Argument<string>("url") { Description = ResourceText.Current("CliSession.RequestCommands.AbsoluteHttpOrHttpsURL") };
         var method = new Option<string>("--method", "-X")
         {
-            Description = "HTTP method.",
+            Description = ResourceText.Current("CliSession.RequestCommands.HTTPMethod"),
             DefaultValueFactory = _ => "GET"
         };
         var headers = new Option<string[]>("--header", "-H")
         {
-            Description = "Header in 'Name: value' form. Repeat as needed.",
+            Description = ResourceText.Current("CliSession.RequestCommands.HeaderInNameValueFormRepeatAs"),
             AllowMultipleArgumentsPerToken = true
         };
-        var body = new Option<string?>("--body") { Description = "UTF-8 request body." };
-        var bodyFile = new Option<string?>("--body-file") { Description = "Binary request body file, maximum 4 MiB." };
-        var wait = new Option<bool>("--wait") { Description = "Wait for the resulting completed session." };
+        var body = new Option<string?>("--body") { Description = ResourceText.Current("CliSession.RequestCommands.UTF8RequestBody") };
+        var bodyFile = new Option<string?>("--body-file") { Description = ResourceText.Current("CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB") };
+        var wait = new Option<bool>("--wait") { Description = ResourceText.Current("CliSession.SessionActionCommands.WaitForTheResultingCompletedSession") };
         var timeout = CreateTimeoutOption();
         send.Arguments.Add(url);
         AddOptions(send, method, headers, body, bodyFile, wait, timeout);
@@ -36,15 +37,29 @@ internal static class RequestCommands
         {
             var json = parseResult.GetValue(jsonOption);
             return CliOutput.RunAsync(
-                () => actions.SendRequest(
-                    parseResult.GetRequiredValue(url),
-                    parseResult.GetRequiredValue(method),
-                    parseResult.GetValue(headers) ?? Array.Empty<string>(),
-                    parseResult.GetValue(body),
-                    parseResult.GetValue(bodyFile),
-                    parseResult.GetValue(wait),
-                    parseResult.GetValue(timeout) * 1000,
-                    cancellationToken),
+                async () =>
+                {
+                    try
+                    {
+                        return await actions.SendRequest(
+                            parseResult.GetRequiredValue(url),
+                            parseResult.GetRequiredValue(method),
+                            parseResult.GetValue(headers) ?? Array.Empty<string>(),
+                            parseResult.GetValue(body),
+                            parseResult.GetValue(bodyFile),
+                            parseResult.GetValue(wait),
+                            parseResult.GetValue(timeout) * 1000,
+                            cancellationToken).ConfigureAwait(false);
+                    }
+                    catch (ArgumentException exception)
+                    {
+                        throw InvalidRequest(exception);
+                    }
+                    catch (FileNotFoundException exception)
+                    {
+                        throw NotFound(exception);
+                    }
+                },
                 json,
                 WriteQueuedResult);
         });

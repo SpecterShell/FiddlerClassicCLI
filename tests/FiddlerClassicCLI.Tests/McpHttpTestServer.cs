@@ -54,8 +54,13 @@ internal sealed class McpHttpTestServer : IAsyncDisposable
     /// <param name="method">The JSON-RPC method and mirrored method header.</param>
     /// <param name="tool">Optional tool name and mirrored name header.</param>
     /// <param name="version">The exact metadata and HTTP-header protocol version.</param>
+    /// <param name="arguments">Optional tool call arguments overriding the default pageSize=1 payload.</param>
     /// <returns>A request owned by the caller.</returns>
-    internal static HttpRequestMessage Request(string method, string? tool = null, string version = ProtocolVersion)
+    internal static HttpRequestMessage Request(
+        string method,
+        string? tool = null,
+        string version = ProtocolVersion,
+        object? arguments = null)
     {
         var parameters = new Dictionary<string, object?>
         {
@@ -69,9 +74,13 @@ internal sealed class McpHttpTestServer : IAsyncDisposable
         if (tool is not null)
         {
             parameters["name"] = tool;
-            parameters["arguments"] = new { pageSize = 1 };
+            parameters["arguments"] = arguments ?? new { pageSize = 1 };
         }
 
+        var jsonOptions = new JsonSerializerOptions
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        };
         var request = new HttpRequestMessage(HttpMethod.Post, "")
         {
             Content = new StringContent(JsonSerializer.Serialize(new
@@ -80,7 +89,7 @@ internal sealed class McpHttpTestServer : IAsyncDisposable
                 id = 1,
                 method,
                 @params = parameters
-            }), Encoding.UTF8, "application/json")
+            }, jsonOptions), Encoding.UTF8, "application/json")
         };
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", TestToken);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

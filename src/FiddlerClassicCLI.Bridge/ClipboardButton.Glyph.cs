@@ -30,11 +30,8 @@ internal sealed partial class ClipboardButton
     private void UpdateImage()
     {
         var size = PanelStyle.GlyphSize(Font);
-        var bitmap = new Bitmap(size, size);
-        for (var y = 0; y < size; y++)
-            for (var x = 0; x < size; x++)
-                bitmap.SetPixel(x, y, Pixels[y * 16 / size][x * 16 / size] == '#'
-                    ? SystemColors.ControlText : Color.Transparent);
+        var foreground = SystemColors.ControlText;
+        var bitmap = PixelGridBitmap.Render(Pixels, new Size(size, size), cell => cell == '#' ? foreground : Color.Transparent);
         var previous = _clipboardImage;
         _clipboardImage = bitmap;
         UpdatePresentation();

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>Bind mode must be 'loopback', 'all', or 'selected'.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>Startup mode must be 'enabled', 'disabled', or 'last-state'.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>Authentication mode must be 'required', 'non-loopback', or 'none'.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Choose at most {0} IPv4 listener addresses.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Explicit addresses require the 'selected' bind mode.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Choose at least one IPv4 address for the 'selected' bind mode.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Selected addresses must be unique dotted-decimal IPv4 unicast addresses.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>Remote MCP HTTP access requires explicit confirmation. Bearer credentials travel without encryption and can be reused if observed on the network.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>Unauthenticated MCP HTTP access requires explicit confirmation. Any client that can reach the listener can read captured traffic and use every MCP action without a token.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Default CLI token</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Network adapter</value></data>
+</root>

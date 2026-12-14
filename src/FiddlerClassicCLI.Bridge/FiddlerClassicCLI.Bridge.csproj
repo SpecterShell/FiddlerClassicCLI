@@ -1,15 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net462</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <AssemblyName>FiddlerClassicCLI.Bridge</AssemblyName>
     <RootNamespace>FiddlerClassicCLI.Bridge</RootNamespace>
     <Version>0.1.1</Version>
-    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- MSB3277: Fiddler.exe assembly metadata; PInvoke009: omit System.Memory to keep zero extra runtime DLLs in Bridge. -->
+    <NoWarn>$(NoWarn);MSB3277;PInvoke009</NoWarn>
     <FiddlerInstallDir Condition="'$(FiddlerInstallDir)' == ''">$(LOCALAPPDATA)\Programs\Fiddler</FiddlerInstallDir>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../FiddlerClassicCLI.Protocol/FiddlerClassicCLI.Protocol.csproj" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
     <Reference Include="Fiddler">
       <HintPath>$(FiddlerInstallDir)\Fiddler.exe</HintPath>
       <Private>false</Private>
@@ -20,4 +23,5 @@
   <Target Name="VerifyFiddlerReference" BeforeTargets="ResolveReferences" Condition="!Exists('$(FiddlerInstallDir)\Fiddler.exe')">
     <Error Text="Fiddler Classic 5.x or 6.x was not found at '$(FiddlerInstallDir)'. Set FiddlerInstallDir to the directory containing Fiddler.exe." />
   </Target>
+  <Import Project="../Shared/Localization/Localization.props" />
 </Project>

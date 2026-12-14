@@ -25,7 +25,7 @@ public sealed partial class BridgeControlPanelTests
                 new HttpConnectionDto { ConnectionId = "first", RemoteEndpoint = "127.0.0.1:1234" }
             } }
         };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var grid = Named<StatusGrid>(panel, connections ? "Active connections" : "Authorized clients");
         var row = grid.Rows[0];

@@ -5,6 +5,7 @@ artifacts/
 TestResults/
 coverage/
 *.trx
+*.binlog
 *.coverage
 *.coveragexml
 
@@ -19,6 +20,7 @@ coverage/
 
 # Local capture evidence
 *.saz
+*.farx
 *.har
 *.network-request
 *.network-response

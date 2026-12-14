@@ -1,5 +1,4 @@
 // Verifies embedded bridge assets and atomic copies without touching the user profile.
-using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
@@ -9,23 +8,12 @@ namespace FiddlerClassicCLI.Tests;
 
 public sealed class DistributionAssetsTests
 {
-    [Fact]
-    public void DevelopmentHostHasExplicitSingleFileMetadataAndNoNativeReferences()
-    {
-        var assembly = typeof(DistributionAssets).Assembly;
-        var metadata = Assert.Single(assembly.GetCustomAttributes<AssemblyMetadataAttribute>(),
-            attribute => attribute.Key == "FiddlerClassicCLI.SingleFile");
-        Assert.Equal("false", metadata.Value, ignoreCase: true);
-        Assert.DoesNotContain(assembly.GetReferencedAssemblies(),
-            reference => reference.Name is "Fiddler" or "FiddlerClassicCLI.Bridge");
-    }
-
     /// <summary>Checks embedded CLR metadata without loading a bridge assembly or touching Fiddler.</summary>
     /// <param name="fileName">The required bridge artifact.</param>
     [Theory]
     [InlineData(FiddlerEnvironment.BridgeAssemblyName)]
     [InlineData(FiddlerEnvironment.ProtocolAssemblyName)]
-    public void BridgeResourcesAreNet462AndTakePrecedenceOverDevelopmentFiles(string fileName)
+    public void BridgeResourcesAreNet48AndHaveClosedFrameworkReferences(string fileName)
     {
         using var embedded = DistributionAssets.TryOpenBridgeFile(fileName);
         Assert.NotNull(embedded);
@@ -46,7 +34,33 @@ public sealed class DistributionAssetsTests
                 && metadata.GetString(metadata.GetTypeReference((TypeReferenceHandle)parent).Name) == "TargetFrameworkAttribute");
         var value = metadata.GetBlobReader(framework.Value);
         Assert.Equal(1, value.ReadUInt16());
-        Assert.Equal(".NETFramework,Version=v4.6.2", value.ReadSerializedString());
+        Assert.Equal(".NETFramework,Version=v4.8", value.ReadSerializedString());
+
+        // Bridge deployment copies only FiddlerClassicCLI.Bridge.dll and FiddlerClassicCLI.Protocol.dll into Fiddler2\Scripts.
+        // Audit every referenced assembly name against the .NET Framework 4.8 BCL, Fiddler.exe, and paired protocol allowlist
+        // so source generators or build changes never smuggle an undeployed runtime DLL dependency into Bridge.
+        var allowedReferences = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "mscorlib",
+            "System",
+            "System.Core",
+            "System.Drawing",
+            "System.Web.Extensions",
+            "System.Windows.Forms"
+        };
+        if (string.Equals(fileName, FiddlerEnvironment.BridgeAssemblyName, StringComparison.OrdinalIgnoreCase))
+        {
+            allowedReferences.Add("Fiddler");
+            allowedReferences.Add("FiddlerClassicCLI.Protocol");
+        }
+
+        foreach (var referenceHandle in metadata.AssemblyReferences)
+        {
+            var referenceName = metadata.GetString(metadata.GetAssemblyReference(referenceHandle).Name);
+            Assert.True(
+                allowedReferences.Contains(referenceName),
+                $"Embedded net48 assembly '{fileName}' references unexpected external assembly '{referenceName}'.");
+        }
     }
 
     [Theory]

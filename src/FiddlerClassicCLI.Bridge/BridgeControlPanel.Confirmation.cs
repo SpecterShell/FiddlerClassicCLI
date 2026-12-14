@@ -19,7 +19,7 @@ internal sealed partial class BridgeControlPanel
         var unsafeStartup = startup == HttpStartupModes.Enabled && (remote || authenticationMode == HttpAuthenticationModes.None);
         var confirmed = false;
         if ((removesAuthentication || unsafeStartup) && !ConfirmAccess(authenticationMode, remote,
-                unsafeStartup ? "MCP HTTP startup access" : "Disable MCP HTTP authentication", out confirmed)) return false;
+                unsafeStartup ? T("StartupAccessTitle") : T("DisableAuthenticationTitle"), out confirmed)) return false;
         // The daemon checks its current configuration atomically. A stale safe snapshot must not
         // authorize a risk introduced by another caller after this panel's last refresh.
         request.Confirm = confirmed;
@@ -30,11 +30,9 @@ internal sealed partial class BridgeControlPanel
     {
         confirmed = false;
         if (authenticationMode == HttpAuthenticationModes.None)
-            return confirmed = _confirm("MCP HTTP authentication is disabled. Anyone who can reach the listener has full access to captured traffic " +
-                "and traffic-changing operations. Requests travel without encryption. Continue?", title);
+            return confirmed = _confirm(T("UnauthenticatedAccessConfirm"), title);
         if (!remote) return true;
-        return confirmed = _confirm("Remote MCP HTTP sends bearer credentials without encryption. " +
-            "Anyone who observes the network can reuse them to access captured traffic and traffic-changing operations. Continue?", title);
+        return confirmed = _confirm(T("RemoteAccessConfirm"), title);
     }
 
     private static bool IsRemote(string mode, string[] addresses) => mode == HttpBindModes.All

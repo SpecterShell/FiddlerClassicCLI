@@ -1,4 +1,5 @@
 // Derives the deterministic current-user pipe name used by the Fiddler bridge.
+using FiddlerClassicCLI.Localization;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -17,8 +18,8 @@ public static class PipeNames
             if (overrideName.Length > 200 || overrideName.Any(character =>
                     !char.IsLetterOrDigit(character) && character != '.' && character != '_' && character != '-'))
             {
-                throw new InvalidOperationException(
-                    "FIDDLER_CLASSIC_PIPE_NAME may contain only letters, digits, periods, underscores, and hyphens.");
+                throw ResourceErrors.Attach(new InvalidOperationException(
+                    ResourceText.English("Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain")), "Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain");
             }
 
             return overrideName;

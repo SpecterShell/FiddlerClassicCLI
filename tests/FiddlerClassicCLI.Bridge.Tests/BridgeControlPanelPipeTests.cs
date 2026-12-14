@@ -12,7 +12,7 @@ public sealed partial class BridgeControlPanelTests
     public void PipeDiagnosticsUseActualEndpointsAndRefreshWithoutStartingDaemon() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { PipeName = "custom-daemon", Daemon = RunningDaemon() };
-        using var panel = new BridgeControlPanel(client, bridgeStatus: () =>
+        using var panel = CreatePanel(client, bridgeStatus: () =>
             new BridgePipeStatus("custom-bridge", BridgeListenerState.Listening));
         Assert.Equal(@"\\.\pipe\custom-bridge", Named<SelectableAddress>(panel, "Bridge pipe path").Text);
         Assert.Equal(@"\\.\pipe\custom-daemon", Named<SelectableAddress>(panel, "Daemon pipe path").Text);
@@ -45,7 +45,7 @@ public sealed partial class BridgeControlPanelTests
     public void FailedDaemonCheckClearsStaleDetailsAndRecoversAfterRestart(bool timeout, bool allRequestsFail) => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { Daemon = RunningDaemon() };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         client.DaemonFailure = timeout ? new TimeoutException("No daemon response.") : new IOException("Pipe closed.");
         if (allRequestsFail) client.Failure = client.DaemonFailure;
@@ -73,7 +73,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Daemon = RunningDaemon(), ServiceFailure = new IOException("HTTP status failed.") };
         var bridge = new BridgePipeStatus("test-bridge", BridgeListenerState.Retrying, "Pipe creation failed.");
-        using var panel = new BridgeControlPanel(client, bridgeStatus: () => bridge);
+        using var panel = CreatePanel(client, bridgeStatus: () => bridge);
         CompleteRefresh(panel);
         Assert.Equal("Responding", Named<Label>(panel, "Daemon pipe status").Text);
         Assert.Equal("Retrying", Named<Label>(panel, "Bridge listener status").Text);
@@ -93,7 +93,7 @@ public sealed partial class BridgeControlPanelTests
     [Fact]
     public void MissingBridgeDoesNotOfferAnUnconfirmedEndpoint() => RunOnSta(() =>
     {
-        using var panel = new BridgeControlPanel(new FakeHostControlClient());
+        using var panel = CreatePanel(new FakeHostControlClient());
         Assert.Equal("Unavailable", Named<SelectableAddress>(panel, "Bridge pipe path").Text);
         Assert.False(Named<Button>(panel, "Copy bridge pipe path").Enabled);
         Assert.Equal(string.Empty, Named<Button>(panel, "Copy bridge pipe path").AccessibleDescription);
@@ -107,8 +107,9 @@ public sealed partial class BridgeControlPanelTests
         using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, fontSize);
         var client = new FakeHostControlClient { PipeName = new string('d', 200), Daemon = RunningDaemon() };
         var error = string.Join(" ", Enumerable.Repeat("The listener could not open the pipe.", 6));
-        using var panel = new BridgeControlPanel(client, bridgeStatus: () =>
-            new BridgePipeStatus(new string('b', 200), BridgeListenerState.Retrying, error)) { Font = font };
+        using var panel = CreatePanel(client, bridgeStatus: () =>
+            new BridgePipeStatus(new string('b', 200), BridgeListenerState.Retrying, error));
+        panel.Font = font;
         CompleteRefresh(panel);
         foreach (var width in new[] { 456, 320, 900 })
         {

@@ -1,4 +1,7 @@
 // Starts host discovery once per extension load, independently of tab visibility and native handles.
+using FiddlerClassicCLI.Localization;
+using FiddlerClassicCLI.Protocol;
+
 namespace FiddlerClassicCLI.Bridge;
 
 internal sealed class BridgeHostLifetime : IDisposable
@@ -14,6 +17,7 @@ internal sealed class BridgeHostLifetime : IDisposable
 
     public Task Completion { get; }
     public string? Error { get; private set; }
+    public BridgeError? ErrorInfo { get; private set; }
 
     private async Task InitializeAsync(IHostControlClient client, CancellationToken cancellationToken)
     {
@@ -32,6 +36,8 @@ internal sealed class BridgeHostLifetime : IDisposable
         {
             // Retain only an actionable error. A hidden tab must not leave a faulted, unobserved task.
             Error = exception.Message;
+            ErrorInfo = new BridgeError { Code = ErrorCodes.Unavailable, Message = exception.Message };
+            ResourceErrors.Apply(ErrorInfo, exception);
         }
     }
 

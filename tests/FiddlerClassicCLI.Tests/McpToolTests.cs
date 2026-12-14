@@ -5,6 +5,7 @@ using System.Text;
 using FiddlerClassicCLI.Host.Mcp;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
+using FiddlerClassicCLI.Localization;
 using ModelContextProtocol.Server;
 
 namespace FiddlerClassicCLI.Tests;
@@ -34,6 +35,7 @@ public sealed class McpToolTests
         Assert.True(tools["get_status"].ReadOnly);
         Assert.True(tools["clear_network_requests"].Destructive);
         Assert.True(tools["remove_network_requests"].Destructive);
+        Assert.True(tools["save_network_archive"].Destructive);
         Assert.True(tools["replay_network_request"].OpenWorld);
         Assert.True(tools["send_request"].OpenWorld);
         Assert.All(tools.Values, attribute => Assert.True(attribute.UseStructuredContent));
@@ -41,15 +43,15 @@ public sealed class McpToolTests
 
     /// <summary>Checks shared guidance and attachment forwarding through a fake bridge without daemon or proxy access.</summary>
     /// <param name="methodName">The capture tool method to inspect.</param>
-    /// <param name="description">The shared description expected on the tool.</param>
+    /// <param name="descriptionKey">The shared resource key for the tool's English description.</param>
     /// <param name="enabled">The requested system proxy attachment state.</param>
     [Theory]
-    [InlineData(nameof(FiddlerTools.StartCapture), CaptureGuidance.Start, true)]
-    [InlineData(nameof(FiddlerTools.StopCapture), CaptureGuidance.Stop, false)]
-    public async Task CaptureToolsShareGuidanceAndForwardAttachmentOnly(string methodName, string description, bool enabled)
+    [InlineData(nameof(FiddlerTools.StartCapture), CaptureGuidance.StartKey, true)]
+    [InlineData(nameof(FiddlerTools.StopCapture), CaptureGuidance.StopKey, false)]
+    public async Task CaptureToolsShareGuidanceAndForwardAttachmentOnly(string methodName, string descriptionKey, bool enabled)
     {
         var method = typeof(FiddlerTools).GetMethod(methodName)!;
-        Assert.Equal(description, method.GetCustomAttribute<DescriptionAttribute>()!.Description);
+        Assert.Equal(ResourceText.English(descriptionKey), method.GetCustomAttribute<DescriptionAttribute>()!.Description);
         var attribute = method.GetCustomAttribute<McpServerToolAttribute>()!;
         Assert.False(attribute.ReadOnly);
         Assert.False(attribute.Destructive);
@@ -149,7 +151,8 @@ public sealed class McpToolTests
                 Assert.Equal(Operations.WaitForSession, operation);
                 var wait = Assert.IsType<WaitForSessionRequest>(request);
                 Assert.Equal(10, wait.AfterId);
-                Assert.Equal("https://example.test/", wait.Filters.UrlContains);
+                Assert.Equal("https://example.test/", wait.Filters.UrlExact);
+                Assert.Null(wait.Filters.UrlContains);
                 return new WaitForSessionResponse
                 {
                     Matched = true,
@@ -254,6 +257,330 @@ public sealed class McpToolTests
 
         Assert.Equal("base64", result.Encoding);
         Assert.Equal(Convert.ToBase64String(bytes), result.Data);
+    }
+
+    [Theory]
+    [InlineData("application/octet-stream; name=\"export.json\"", "base64")]
+    [InlineData("text/plain; xcharset=utf-8; charset=iso-8859-1", "base64")]
+    [InlineData("text/plain; charset=utf-8; charset=latin1", "base64")]
+    [InlineData("not/a/valid/content-type", "base64")]
+    [InlineData("text/plain; charset = \"UTF-8\"", "text")]
+    [InlineData("application/problem+json; charset=utf8", "text")]
+    [InlineData("application/soap+xml", "text")]
+    public async Task BodyToolParsesMediaTypeAndCharsetParametersStrictly(string contentType, string expectedEncoding)
+    {
+        var bytes = Encoding.UTF8.GetBytes("{\"ok\":true}");
+        var tools = CreateTools(BodyBridge(contentType, bytes));
+
+        var result = await tools.GetNetworkRequestBody(
+            7,
+            BodyDirections.Response,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(expectedEncoding, result.Encoding);
+        Assert.Equal(expectedEncoding == "text" ? "{\"ok\":true}" : Convert.ToBase64String(bytes), result.Data);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(ProtocolConstants.MaxWaitMilliseconds + 1)]
+    public async Task QueuedToolsRejectInvalidWaitTimeoutBeforeCallingBridge(int invalidTimeoutMs)
+    {
+        var calls = 0;
+        var bridge = new TestBridgeClient
+        {
+            Handler = (_, _) =>
+            {
+                calls++;
+                throw new Xunit.Sdk.XunitException("Bridge must not be called for invalid wait timeout.");
+            }
+        };
+        var tools = CreateTools(bridge);
+
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.ReplayNetworkRequest(
+            requestId: 5,
+            wait: true,
+            timeoutMs: invalidTimeoutMs,
+            cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.SendRequest(
+            url: "https://example.test/",
+            wait: true,
+            timeoutMs: invalidTimeoutMs,
+            cancellationToken: TestContext.Current.CancellationToken));
+        Assert.Equal(0, calls);
+    }
+
+    [Fact]
+    public async Task QueuedToolsHandleReversedCompletionOrderAndNormalizedUrlsThroughFullCorrelationPath()
+    {
+        // Reversed completion order: baseline 100, target 101 (/items/1) is pending while prefix collision 102 (/items/10)
+        // completes first. Even if a peer ignores UrlExact on WaitForSession and returns 102, host fallback preserves
+        // baseline 100 (MinId = 101) and correlates 101 once it completes.
+        var listCalls = 0;
+        WaitForSessionRequest? observedWait = null;
+        var bridge = new TestBridgeClient
+        {
+            Handler = (operation, request) => operation switch
+            {
+                Operations.ReplaySession => new QueuedResponse
+                {
+                    BaselineSessionId = 100,
+                    ExpectedMethod = "GET",
+                    ExpectedUrl = "https://example.test/items/1",
+                    Message = "Queued."
+                },
+                Operations.WaitForSession => HandleReversedWait(Assert.IsType<WaitForSessionRequest>(request), out observedWait),
+                Operations.ListSessions => HandleReversedList(Assert.IsType<ListSessionsRequest>(request), ref listCalls),
+                _ => throw new InvalidOperationException($"Unexpected operation {operation}.")
+            }
+        };
+
+        var result = await CreateTools(bridge).ReplayNetworkRequest(
+            requestId: 5,
+            wait: true,
+            timeoutMs: 5000,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.NotNull(observedWait);
+        Assert.Equal(100, observedWait!.AfterId);
+        Assert.Equal("https://example.test/items/1", observedWait.Filters.UrlExact);
+        Assert.Null(observedWait.Filters.UrlContains);
+        Assert.False(result.TimedOut);
+        Assert.NotNull(result.CapturedRequest);
+        Assert.Equal(101, result.CapturedRequest!.RequestId);
+        Assert.Equal("https://example.test/items/1", result.CapturedRequest.Url);
+        Assert.Equal(2, listCalls);
+
+        // Normalized URL through full SendRequest -> WaitForSession path: HTTPS://EXAMPLE.TEST:443 matches https://example.test/.
+        WaitForSessionRequest? normalizedWait = null;
+        var normalizedBridge = new TestBridgeClient
+        {
+            Handler = (operation, request) => operation switch
+            {
+                Operations.SendRequest => new QueuedResponse
+                {
+                    BaselineSessionId = 200,
+                    ExpectedMethod = "GET",
+                    ExpectedUrl = "HTTPS://EXAMPLE.TEST:443",
+                    Message = "Queued."
+                },
+                Operations.WaitForSession => CaptureNormalizedWait(Assert.IsType<WaitForSessionRequest>(request), out normalizedWait),
+                _ => throw new InvalidOperationException($"Unexpected operation {operation}.")
+            }
+        };
+
+        var normalizedResult = await CreateTools(normalizedBridge).SendRequest(
+            url: "HTTPS://EXAMPLE.TEST:443",
+            wait: true,
+            timeoutMs: 5000,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.NotNull(normalizedWait);
+        Assert.Equal("https://example.test/", normalizedWait!.Filters.UrlExact);
+        Assert.Null(normalizedWait.Filters.UrlContains);
+        Assert.False(normalizedResult.TimedOut);
+        Assert.Equal(201, normalizedResult.CapturedRequest!.RequestId);
+        Assert.Equal("https://example.test/", normalizedResult.CapturedRequest.Url);
+
+        // Direct exact URL helper invariants (authority-only normalization; raw path and query preserved).
+        Assert.True(RequestInput.UrlsMatchExact("https://example.test/", "HTTPS://EXAMPLE.TEST:443"));
+        Assert.True(RequestInput.UrlsMatchExact("https://example.test/items/%31?q=%41", "HTTPS://EXAMPLE.TEST:443/items/%31?q=%41"));
+        Assert.False(RequestInput.UrlsMatchExact("https://example.test/items/10", "https://example.test/items/1"));
+        Assert.False(RequestInput.UrlsMatchExact("https://example.test/items/1?extra=1", "https://example.test/items/1"));
+        Assert.False(RequestInput.UrlsMatchExact("https://example.test/items/10/../1", "https://example.test/items/1"));
+        Assert.False(RequestInput.UrlsMatchExact("https://example.test/items/%31", "https://example.test/items/1"));
+        Assert.False(RequestInput.UrlsMatchExact("https://example.test/items/1?q=%41", "https://example.test/items/1?q=A"));
+    }
+
+    [Fact]
+    public async Task CompatibilityFallbackPaginatesPastFirstPageAndChecksDeadlineBeforeDispatch()
+    {
+        var seenMinIds = new List<int?>();
+        var paginatedBridge = new TestBridgeClient
+        {
+            Handler = (operation, request) => operation switch
+            {
+                Operations.ReplaySession => new QueuedResponse
+                {
+                    BaselineSessionId = 100,
+                    ExpectedMethod = "GET",
+                    ExpectedUrl = "https://example.test/items/1",
+                    Message = "Queued."
+                },
+                Operations.WaitForSession => new WaitForSessionResponse
+                {
+                    Matched = true,
+                    LatestSessionId = 101,
+                    Session = new SessionSummary { Id = 101, Method = "GET", Url = "https://example.test/items/10", IsComplete = true }
+                },
+                Operations.ListSessions => HandlePaginatedFallback(Assert.IsType<ListSessionsRequest>(request), seenMinIds),
+                _ => throw new InvalidOperationException($"Unexpected operation {operation}.")
+            }
+        };
+
+        var found = await CreateTools(paginatedBridge).ReplayNetworkRequest(
+            requestId: 5,
+            wait: true,
+            timeoutMs: 5000,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.False(found.TimedOut);
+        Assert.Equal(1101, found.CapturedRequest!.RequestId);
+        Assert.Equal("https://example.test/items/1", found.CapturedRequest.Url);
+        Assert.Equal(new int?[] { 101, 1101 }, seenMinIds);
+
+        // When WaitForSession already consumes the deadline and returns a non-match, no fallback ListSessions call is made.
+        var listCallsAfterExpiry = 0;
+        var expiredBridge = new TestBridgeClient
+        {
+            Handler = (operation, _) => operation switch
+            {
+                Operations.ReplaySession => new QueuedResponse
+                {
+                    BaselineSessionId = 10,
+                    ExpectedMethod = "GET",
+                    ExpectedUrl = "https://example.test/items/1",
+                    Message = "Queued."
+                },
+                Operations.WaitForSession => SleepAndReturnNonMatch(),
+                Operations.ListSessions => IncrementAndFail(ref listCallsAfterExpiry),
+                _ => throw new InvalidOperationException($"Unexpected operation {operation}.")
+            }
+        };
+
+        var expired = await CreateTools(expiredBridge).ReplayNetworkRequest(
+            requestId: 5,
+            wait: true,
+            timeoutMs: 25,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.True(expired.TimedOut);
+        Assert.Null(expired.CapturedRequest);
+        Assert.Equal(0, listCallsAfterExpiry);
+    }
+
+    private static ListSessionsResponse HandlePaginatedFallback(ListSessionsRequest request, List<int?> seenMinIds)
+    {
+        seenMinIds.Add(request.MinId);
+        if (request.MinId == 101)
+        {
+            return new ListSessionsResponse
+            {
+                TotalMatched = 2,
+                Sessions = new List<SessionSummary>
+                {
+                    new() { Id = 1100, Method = "GET", Url = "https://example.test/items/10", IsComplete = true }
+                }
+            };
+        }
+
+        return new ListSessionsResponse
+        {
+            TotalMatched = 1,
+            Sessions = new List<SessionSummary>
+            {
+                new() { Id = 1101, Method = "GET", Url = "https://example.test/items/1", IsComplete = true }
+            }
+        };
+    }
+
+    private static WaitForSessionResponse SleepAndReturnNonMatch()
+    {
+        Thread.Sleep(50);
+        return new WaitForSessionResponse
+        {
+            Matched = true,
+            LatestSessionId = 11,
+            Session = new SessionSummary { Id = 11, Method = "GET", Url = "https://example.test/items/10", IsComplete = true }
+        };
+    }
+
+    private static ListSessionsResponse IncrementAndFail(ref int count)
+    {
+        count++;
+        throw new Xunit.Sdk.XunitException("Fallback ListSessions must not be dispatched after the deadline expires.");
+    }
+
+    private static WaitForSessionResponse HandleReversedWait(WaitForSessionRequest request, out WaitForSessionRequest observed)
+    {
+        observed = request;
+        return new WaitForSessionResponse
+        {
+            Matched = true,
+            LatestSessionId = 102,
+            Session = new SessionSummary { Id = 102, Method = "GET", Url = "https://example.test/items/10", IsComplete = true }
+        };
+    }
+
+    private static ListSessionsResponse HandleReversedList(ListSessionsRequest request, ref int listCalls)
+    {
+        Assert.Equal(101, request.MinId);
+        Assert.Equal("https://example.test/items/1", request.UrlExact);
+        Assert.Null(request.UrlContains);
+        listCalls++;
+        return new ListSessionsResponse
+        {
+            TotalMatched = 2,
+            Sessions = new List<SessionSummary>
+            {
+                new() { Id = 101, Method = "GET", Url = "https://example.test/items/1", IsComplete = listCalls >= 2 },
+                new() { Id = 102, Method = "GET", Url = "https://example.test/items/10", IsComplete = true }
+            }
+        };
+    }
+
+    private static WaitForSessionResponse CaptureNormalizedWait(WaitForSessionRequest request, out WaitForSessionRequest observed)
+    {
+        observed = request;
+        var captured = "https://example.test/";
+        Assert.True(HttpInputValidation.UrlsMatchExact(captured, request.Filters.UrlExact));
+        return new WaitForSessionResponse
+        {
+            Matched = true,
+            LatestSessionId = 201,
+            Session = new SessionSummary { Id = 201, Method = "GET", Url = captured, IsComplete = true }
+        };
+    }
+
+    [Fact]
+    public async Task McpToolsValidateBoundsAndWebSocketMessageLengthDiagnosticsBeforeBridge()
+    {
+        var bridge = new TestBridgeClient
+        {
+            Handler = (_, _) => throw new Xunit.Sdk.XunitException("Bridge should not be called.")
+        };
+        var tools = CreateTools(bridge);
+        var breakpoints = new BreakpointTools(bridge);
+
+        var wsLenError = await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.GetWebSocketMessage(
+            1, 2, length: ProtocolConstants.McpMaxBodyChunkBytes + 1, cancellationToken: TestContext.Current.CancellationToken));
+        Assert.Contains(ProtocolConstants.McpMaxBodyChunkBytes.ToString(), wsLenError.Message);
+
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.WaitForNetworkRequest(afterRequestId: -1, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.WaitForNetworkRequest(timeoutMs: 0, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.ListWebSocketMessages(1, offset: -1, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.ListWebSocketMessages(1, limit: 0, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => breakpoints.Arm(BreakpointStages.Request, holdMs: 0, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => breakpoints.Wait(afterSequence: -1, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => breakpoints.Wait(timeoutMs: ProtocolConstants.MaxWaitMilliseconds + 1, cancellationToken: TestContext.Current.CancellationToken));
+
+        await Assert.ThrowsAsync<ArgumentException>(() => tools.ListNetworkRequests(minDurationMs: double.NaN, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentException>(() => tools.ListNetworkRequests(maxDurationMs: double.PositiveInfinity, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentException>(() => tools.ListNetworkRequests(minBodyBytes: -1, cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentException>(() => tools.ListNetworkRequests(bodyContains: "needle", bodyDirection: "sideways", cancellationToken: TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => tools.ListNetworkRequests(bodyContains: "needle", bodySearchBytes: 0, cancellationToken: TestContext.Current.CancellationToken));
+
+        // Unused bodyDirection/bodySearchBytes are preserved when bodyContains is omitted (matching bridge semantics).
+        var permissiveBridge = new TestBridgeClient
+        {
+            Handler = (_, _) => new ListSessionsResponse()
+        };
+        var page = await CreateTools(permissiveBridge).ListNetworkRequests(
+            bodyContains: null,
+            bodyDirection: "unused",
+            bodySearchBytes: 0,
+            cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal(0, page.Returned);
     }
 
     [Fact]

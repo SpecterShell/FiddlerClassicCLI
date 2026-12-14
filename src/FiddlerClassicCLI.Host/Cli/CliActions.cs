@@ -1,5 +1,5 @@
 // Implements CLI operations over the shared bridge, environment, and configuration services.
-using System.Text;
+using FiddlerClassicCLI.Localization;
 using System.Runtime.CompilerServices;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Daemon;
@@ -59,17 +59,26 @@ internal sealed class CliActions
         var status = probe.Status;
         var diagnostics = new List<DoctorCheck>
         {
-            new("windows", OperatingSystem.IsWindows(), "Windows is required."),
-            new("fiddler-installed", status.FiddlerInstalled, status.FiddlerPath ?? "Fiddler Classic was not found."),
-            new("fiddler-supported-version", FiddlerEnvironment.IsSupportedVersion(status.FiddlerVersion), status.FiddlerVersion ?? "Version unavailable."),
+            new("windows", OperatingSystem.IsWindows(), ResourceText.English("Cli.CliActions.WindowsIsRequired"))
+                { ResourceKey = "Cli.CliActions.WindowsIsRequired" },
+            new("fiddler-installed", status.FiddlerInstalled, status.FiddlerPath ?? ResourceText.English("Cli.CliActions.FiddlerClassicWasNotFound"))
+                { ResourceKey = status.FiddlerPath is null ? "Cli.CliActions.FiddlerClassicWasNotFound" : null },
+            new("fiddler-supported-version", FiddlerEnvironment.IsSupportedVersion(status.FiddlerVersion), status.FiddlerVersion ?? ResourceText.English("Cli.CliActions.VersionUnavailable"))
+                { ResourceKey = status.FiddlerVersion is null ? "Cli.CliActions.VersionUnavailable" : null },
             new("bridge-installed", status.BridgeInstalled, _environment.BridgeDestinationPath),
-            new("fiddler-running", status.FiddlerRunning, status.FiddlerProcessId?.ToString() ?? "Fiddler is not running."),
+            new("fiddler-running", status.FiddlerRunning, status.FiddlerProcessId?.ToString() ?? ResourceText.English("Cli.CliActions.FiddlerIsNotRunning"))
+                { ResourceKey = status.FiddlerProcessId is null ? "Cli.CliActions.FiddlerIsNotRunning" : null },
             new(
                 "bridge-connected",
                 status.BridgeConnected,
                 status.BridgeConnected
-                    ? "Named pipe connected."
-                    : probe.BridgeErrorMessage ?? "Start or restart Fiddler after installing the bridge."),
+                    ? ResourceText.English("Cli.CliActions.NamedPipeConnected")
+                    : probe.BridgeErrorMessage ?? ResourceText.English("Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe"))
+                {
+                    Error = probe.Error,
+                    ResourceKey = status.BridgeConnected ? "Cli.CliActions.NamedPipeConnected"
+                        : probe.BridgeErrorMessage is null ? "Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" : null
+                },
             new("token-file", File.Exists(_configStore.ConfigPath), _configStore.ConfigPath)
         };
 
@@ -166,54 +175,43 @@ internal sealed class CliActions
         string outputPath,
         CancellationToken cancellationToken)
     {
-        Stream output;
-        string resolvedPath;
-        if (outputPath == "-")
+        await using var output = StagedFileOutput.Open(outputPath, overwrite: true, confirmOverwrite: true);
+        long offset = 0;
+        long? expectedTotalBytes = null;
+        while (true)
         {
-            output = Console.OpenStandardOutput();
-            resolvedPath = "-";
-        }
-        else
-        {
-            resolvedPath = Path.GetFullPath(outputPath);
-            output = new FileStream(resolvedPath, FileMode.Create, FileAccess.Write, FileShare.None, 64 * 1024, useAsync: true);
-        }
+            var chunk = await _bridgeClient.SendAsync<GetSessionBodyRequest, SessionBodyChunk>(
+                Operations.GetSessionBody,
+                new GetSessionBodyRequest
+                {
+                    SessionId = sessionId,
+                    Direction = direction,
+                    Offset = offset,
+                    Length = ProtocolConstants.CliBodyChunkBytes
+                },
+                cancellationToken).ConfigureAwait(false);
 
-        await using (output.ConfigureAwait(false))
-        {
-            long offset = 0;
-            while (true)
+            expectedTotalBytes ??= chunk.TotalBytes;
+            var bytes = ChunkValidation.ValidateBodyChunk(
+                chunk,
+                sessionId,
+                direction,
+                offset,
+                ProtocolConstants.CliBodyChunkBytes,
+                "CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody",
+                expectedTotalBytes);
+            await output.Stream.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
+            offset += bytes.Length;
+
+            if (chunk.EndOfBody)
             {
-                var chunk = await _bridgeClient.SendAsync<GetSessionBodyRequest, SessionBodyChunk>(
-                    Operations.GetSessionBody,
-                    new GetSessionBodyRequest
-                    {
-                        SessionId = sessionId,
-                        Direction = direction,
-                        Offset = offset,
-                        Length = ProtocolConstants.CliBodyChunkBytes
-                    },
-                    cancellationToken).ConfigureAwait(false);
-
-                var bytes = Convert.FromBase64String(chunk.Base64Data);
-                await output.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
-                offset += bytes.Length;
-
-                if (chunk.EndOfBody)
+                await output.CommitAsync(cancellationToken).ConfigureAwait(false);
+                return new BodyWriteResult
                 {
-                    await output.FlushAsync(cancellationToken).ConfigureAwait(false);
-                    return new BodyWriteResult
-                    {
-                        Path = resolvedPath,
-                        BytesWritten = offset,
-                        ContentType = chunk.ContentType
-                    };
-                }
-
-                if (bytes.Length == 0)
-                {
-                    throw new InvalidDataException("The Fiddler bridge returned an empty body chunk before EOF.");
-                }
+                    Path = output.ResolvedPath,
+                    BytesWritten = offset,
+                    ContentType = chunk.ContentType
+                };
             }
         }
     }
@@ -276,6 +274,11 @@ internal sealed class CliActions
         int timeoutMilliseconds,
         CancellationToken cancellationToken)
     {
+        if (wait)
+        {
+            RequestInput.ValidateWaitTimeout(timeoutMilliseconds, nameof(timeoutMilliseconds));
+        }
+
         var queued = await _bridgeClient.SendAsync<ReplaySessionRequest, QueuedResponse>(
             Operations.ReplaySession,
             new ReplaySessionRequest { SessionId = sessionId, Unconditional = unconditional },
@@ -306,31 +309,27 @@ internal sealed class CliActions
     {
         if (body is not null && bodyFile is not null)
         {
-            throw new ArgumentException("--body and --body-file cannot be combined.");
+            throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("CliSession.CliActions.BodyAndBodyFileCannotBeCombined")), "CliSession.CliActions.BodyAndBodyFileCannotBeCombined");
+        }
+
+        if (wait)
+        {
+            RequestInput.ValidateWaitTimeout(timeoutMilliseconds, nameof(timeoutMilliseconds));
         }
 
         string? bodyBase64 = null;
         if (body is not null)
         {
-            bodyBase64 = Convert.ToBase64String(Encoding.UTF8.GetBytes(body));
+            bodyBase64 = RequestInput.EncodeTextBody(body, "CliSession.CliActions.TheRequestBodyCannotExceedBytes");
         }
         else if (bodyFile is not null)
         {
-            var fileInfo = new FileInfo(bodyFile);
-            if (!fileInfo.Exists)
-            {
-                throw new FileNotFoundException("The request body file was not found.", fileInfo.FullName);
-            }
-
-            if (fileInfo.Length > ProtocolConstants.MaxComposeBodyBytes)
-            {
-                throw new ArgumentException($"The request body cannot exceed {ProtocolConstants.MaxComposeBodyBytes} bytes.");
-            }
-
-            bodyBase64 = Convert.ToBase64String(File.ReadAllBytes(fileInfo.FullName));
+            bodyBase64 = RequestInput.ReadBodyFileAsBase64(
+                bodyFile,
+                "CliSession.CliActions.TheRequestBodyFileWasNotFound",
+                "CliSession.CliActions.TheRequestBodyCannotExceedBytes");
         }
 
-        RequestInput.ValidateBody(bodyBase64);
         var queued = await _bridgeClient.SendAsync<SendRequestRequest, QueuedResponse>(
             Operations.SendRequest,
             new SendRequestRequest
@@ -379,43 +378,51 @@ internal sealed class CliActions
         string outputPath,
         CancellationToken cancellationToken)
     {
-        Stream output = outputPath == "-"
-            ? Console.OpenStandardOutput()
-            : new FileStream(Path.GetFullPath(outputPath), FileMode.Create, FileAccess.Write, FileShare.None, 64 * 1024, true);
-        await using (output.ConfigureAwait(false))
+        await using var output = StagedFileOutput.Open(outputPath, overwrite: true, confirmOverwrite: true);
+        var currentOffset = offset;
+        WebSocketMessageChunk? lastChunk = null;
+        long? expectedTotalBytes = null;
+        while (true)
         {
-            var currentOffset = offset;
-            WebSocketMessageChunk? lastChunk = null;
-            while (true)
+            lastChunk = await _bridgeClient.SendAsync<GetWebSocketMessageRequest, WebSocketMessageChunk>(
+                Operations.GetWebSocketMessage,
+                new GetWebSocketMessageRequest
+                {
+                    SessionId = sessionId,
+                    MessageId = messageId,
+                    Offset = currentOffset,
+                    Length = ProtocolConstants.CliBodyChunkBytes
+                },
+                cancellationToken).ConfigureAwait(false);
+            expectedTotalBytes ??= lastChunk.TotalBytes;
+            var bytes = ChunkValidation.ValidateWebSocketChunk(
+                lastChunk,
+                sessionId,
+                messageId,
+                currentOffset,
+                ProtocolConstants.CliBodyChunkBytes,
+                "CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket",
+                expectedTotalBytes);
+            await output.Stream.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
+            currentOffset += bytes.Length;
+            if (lastChunk.EndOfMessage)
             {
-                lastChunk = await _bridgeClient.SendAsync<GetWebSocketMessageRequest, WebSocketMessageChunk>(
-                    Operations.GetWebSocketMessage,
-                    new GetWebSocketMessageRequest
-                    {
-                        SessionId = sessionId,
-                        MessageId = messageId,
-                        Offset = currentOffset,
-                        Length = ProtocolConstants.CliBodyChunkBytes
-                    },
-                    cancellationToken).ConfigureAwait(false);
-                var bytes = Convert.FromBase64String(lastChunk.Base64Data);
-                await output.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
-                currentOffset += bytes.Length;
-                if (lastChunk.EndOfMessage)
+                await output.CommitAsync(cancellationToken).ConfigureAwait(false);
+                return new WebSocketWriteResult
                 {
-                    await output.FlushAsync(cancellationToken).ConfigureAwait(false);
-                    return new WebSocketWriteResult
+                    Path = output.ResolvedPath,
+                    BytesWritten = currentOffset - offset,
+                    Message = new WebSocketWriteMetadata
                     {
-                        Path = outputPath == "-" ? "-" : Path.GetFullPath(outputPath),
-                        BytesWritten = currentOffset - offset,
-                        Message = lastChunk
-                    };
-                }
-
-                if (bytes.Length == 0)
-                {
-                    throw new InvalidDataException("The Fiddler bridge returned an empty WebSocket chunk before EOF.");
-                }
+                        SessionId = lastChunk.SessionId,
+                        MessageId = lastChunk.MessageId,
+                        Direction = lastChunk.Direction,
+                        Opcode = lastChunk.Opcode,
+                        IsFinal = lastChunk.IsFinal,
+                        TotalBytes = lastChunk.TotalBytes,
+                        TimestampUtc = lastChunk.TimestampUtc
+                    }
+                };
             }
         }
     }
@@ -425,18 +432,20 @@ internal sealed class CliActions
         string format,
         string outputPath,
         bool overwrite,
+        bool confirmOverwrite,
         CancellationToken cancellationToken)
     {
-        return _sessionExporter.ExportSingleAsync(sessionId, format, outputPath, overwrite, cancellationToken);
+        return _sessionExporter.ExportSingleAsync(sessionId, format, outputPath, overwrite, confirmOverwrite, cancellationToken);
     }
 
     public Task<ExportResult> ExportHar(
         ListSessionsRequest filters,
         string outputPath,
         bool overwrite,
+        bool confirmOverwrite,
         CancellationToken cancellationToken)
     {
-        return _sessionExporter.ExportHarAsync(filters, outputPath, overwrite, cancellationToken);
+        return _sessionExporter.ExportHarAsync(filters, outputPath, overwrite, confirmOverwrite, cancellationToken);
     }
 
     public Task<AutoResponderStatusResponse> GetAutoResponder(CancellationToken cancellationToken)
@@ -644,29 +653,17 @@ internal sealed class CliActions
         int timeoutMilliseconds,
         CancellationToken cancellationToken)
     {
-        if (!wait)
-        {
-            return new CliQueuedResult { Queued = queued };
-        }
-
-        var result = await _bridgeClient.SendAsync<WaitForSessionRequest, WaitForSessionResponse>(
-            Operations.WaitForSession,
-            new WaitForSessionRequest
-            {
-                AfterId = queued.BaselineSessionId,
-                TimeoutMilliseconds = timeoutMilliseconds,
-                Filters = new ListSessionsRequest
-                {
-                    Method = queued.ExpectedMethod,
-                    UrlContains = queued.ExpectedUrl
-                }
-            },
+        var (timedOut, session) = await RequestInput.WaitForQueuedRequestAsync(
+            _bridgeClient,
+            queued,
+            wait,
+            timeoutMilliseconds,
             cancellationToken).ConfigureAwait(false);
         return new CliQueuedResult
         {
             Queued = queued,
-            TimedOut = !result.Matched,
-            CapturedSession = result.Session
+            TimedOut = timedOut,
+            CapturedSession = session
         };
     }
 
@@ -691,7 +688,14 @@ internal sealed class CliActions
     }
 }
 
-internal sealed record DoctorCheck(string Name, bool Passed, string Details);
+internal sealed record DoctorCheck(string Name, bool Passed, string Details)
+{
+    // Human display metadata stays outside the serialized diagnostic record.
+    internal string? ResourceKey { get; init; }
+    internal BridgeError? Error { get; init; }
+    internal string DisplayDetails => Error is not null ? ResourceErrors.Localize(Error, ResourceText.Locale)
+        : ResourceKey is not null ? ResourceText.Current(ResourceKey) : Details;
+}
 
 internal sealed class DoctorResult
 {
@@ -717,5 +721,16 @@ internal sealed class WebSocketWriteResult
 {
     public string Path { get; set; } = string.Empty;
     public long BytesWritten { get; set; }
-    public WebSocketMessageChunk Message { get; set; } = new();
+    public WebSocketWriteMetadata Message { get; set; } = new();
+}
+
+internal sealed class WebSocketWriteMetadata
+{
+    public int SessionId { get; set; }
+    public int MessageId { get; set; }
+    public string Direction { get; set; } = string.Empty;
+    public string Opcode { get; set; } = string.Empty;
+    public bool IsFinal { get; set; }
+    public long TotalBytes { get; set; }
+    public string? TimestampUtc { get; set; }
 }

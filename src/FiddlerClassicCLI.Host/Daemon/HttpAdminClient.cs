@@ -1,4 +1,5 @@
 // Provides managed HTTP administration through the daemon with safe offline configuration fallback.
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
 
@@ -17,22 +18,27 @@ internal sealed class HttpAdminClient
 
     public async Task<HttpServiceStatus> GetServiceStatusAsync(CancellationToken cancellationToken)
     {
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            using var ownership = _daemonClient.AcquireOfflineAccess();
-            return HttpEndpointResolver.FromConfiguration(_configStore.GetOrCreate());
+            if (daemon is null)
+            {
+                return HttpEndpointResolver.FromConfiguration(_configStore.GetOrCreate());
+            }
         }
 
         if (!SupportsManagedHttp(daemon))
         {
             var status = HttpEndpointResolver.FromConfiguration(_configStore.GetOrCreate());
-            status.LastError = "The running CLI daemon must be restarted to manage MCP HTTP.";
+            status.LastError = ResourceText.English("Transport.DaemonRestartRequired");
+            status.LastErrorInfo = new BridgeError { Code = ErrorCodes.ProtocolMismatch, Message = status.LastError };
+            ResourceErrors.Apply(status.LastErrorInfo, "Transport.DaemonRestartRequired");
             return status;
         }
 
         return daemon.HttpService
-            ?? await _daemonClient.GetHttpServiceStatusAsync(cancellationToken).ConfigureAwait(false);
+            ?? await _daemonClient.SendManagedHttpVerifiedAsync<EmptyRequest, HttpServiceStatus>(
+                daemon, DaemonProtocol.HttpServiceStatus, new EmptyRequest(), cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Updates listener settings through the daemon or under exclusive offline ownership.</summary>
@@ -42,15 +48,19 @@ internal sealed class HttpAdminClient
         ConfigureHttpServiceRequest request,
         CancellationToken cancellationToken)
     {
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            using var ownership = _daemonClient.AcquireOfflineAccess();
-            return HttpEndpointResolver.FromConfiguration(_configStore.ConfigureHttpService(request));
+            if (daemon is null)
+            {
+                return HttpEndpointResolver.FromConfiguration(_configStore.ConfigureHttpService(request));
+            }
         }
 
         EnsureManagedHttp(daemon);
-        return await _daemonClient.ConfigureHttpServiceAsync(
+        return await _daemonClient.SendManagedHttpVerifiedAsync<ConfigureHttpServiceRequest, HttpServiceStatus>(
+            daemon,
+            DaemonProtocol.ConfigureHttpService,
             request,
             cancellationToken).ConfigureAwait(false);
     }
@@ -59,53 +69,72 @@ internal sealed class HttpAdminClient
     {
         var daemon = await _daemonClient.EnsureStartedAsync(cancellationToken).ConfigureAwait(false);
         EnsureManagedHttp(daemon);
-        return await _daemonClient.EnableHttpServiceAsync(confirm, cancellationToken).ConfigureAwait(false);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<SetHttpServiceEnabledRequest, HttpServiceStatus>(
+            daemon,
+            DaemonProtocol.EnableHttpService,
+            new SetHttpServiceEnabledRequest { Confirm = confirm },
+            cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<HttpServiceStatus> DisableServiceAsync(bool confirm, CancellationToken cancellationToken)
     {
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            using var ownership = _daemonClient.AcquireOfflineAccess();
-            return HttpEndpointResolver.FromConfiguration(_configStore.SetHttpServiceEnabled(false));
+            if (daemon is null)
+            {
+                return HttpEndpointResolver.FromConfiguration(_configStore.SetHttpServiceEnabled(false));
+            }
         }
 
         EnsureManagedHttp(daemon);
-        return await _daemonClient.DisableHttpServiceAsync(confirm, cancellationToken).ConfigureAwait(false);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<SetHttpServiceEnabledRequest, HttpServiceStatus>(
+            daemon,
+            DaemonProtocol.DisableHttpService,
+            new SetHttpServiceEnabledRequest { Confirm = confirm },
+            cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<ListHttpClientsResponse> ListClientsAsync(CancellationToken cancellationToken)
     {
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is not null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            EnsureManagedHttp(daemon);
-            return await _daemonClient.ListHttpClientsAsync(cancellationToken).ConfigureAwait(false);
+            if (daemon is null)
+            {
+                return ClientsFromConfiguration(_configStore.GetOrCreate());
+            }
         }
 
-        using var ownership = _daemonClient.AcquireOfflineAccess();
-        return ClientsFromConfiguration(_configStore.GetOrCreate());
+        EnsureManagedHttp(daemon);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<EmptyRequest, ListHttpClientsResponse>(
+            daemon, DaemonProtocol.ListHttpClients, new EmptyRequest(), cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<AuthorizeHttpClientResponse> AuthorizeClientAsync(
         string name,
         CancellationToken cancellationToken)
     {
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is not null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            EnsureManagedHttp(daemon);
-            return await _daemonClient.AuthorizeHttpClientAsync(name, cancellationToken).ConfigureAwait(false);
+            if (daemon is null)
+            {
+                var secret = _configStore.AuthorizeClient(name);
+                return new AuthorizeHttpClientResponse
+                {
+                    Client = ToClient(secret.Client),
+                    Token = secret.Token
+                };
+            }
         }
 
-        using var ownership = _daemonClient.AcquireOfflineAccess();
-        var secret = _configStore.AuthorizeClient(name);
-        return new AuthorizeHttpClientResponse
-        {
-            Client = ToClient(secret.Client),
-            Token = secret.Token
-        };
+        EnsureManagedHttp(daemon);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<AuthorizeHttpClientRequest, AuthorizeHttpClientResponse>(
+            daemon,
+            DaemonProtocol.AuthorizeHttpClient,
+            new AuthorizeHttpClientRequest { Name = name },
+            cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<DeauthorizeHttpClientResponse> DeauthorizeClientAsync(
@@ -115,38 +144,47 @@ internal sealed class HttpAdminClient
     {
         if (!confirm)
         {
-            throw new HttpAdministrationException(
+            throw ResourceErrors.Attach(new HttpAdministrationException(
                 ErrorCodes.ConfirmationRequired,
-                "Deauthorizing an HTTP client requires explicit confirmation.");
+                ResourceText.English("HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit")), "HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit");
         }
 
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is not null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            EnsureManagedHttp(daemon);
-            return await _daemonClient.DeauthorizeHttpClientAsync(clientId, confirm, cancellationToken).ConfigureAwait(false);
+            if (daemon is null)
+            {
+                var result = _configStore.DeauthorizeClient(clientId);
+                return new DeauthorizeHttpClientResponse
+                {
+                    ClientId = result.ClientId,
+                    DefaultTokenRotated = result.DefaultTokenRotated
+                };
+            }
         }
 
-        using var ownership = _daemonClient.AcquireOfflineAccess();
-        var result = _configStore.DeauthorizeClient(clientId);
-        return new DeauthorizeHttpClientResponse
-        {
-            ClientId = result.ClientId,
-            DefaultTokenRotated = result.DefaultTokenRotated
-        };
+        EnsureManagedHttp(daemon);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<DeauthorizeHttpClientRequest, DeauthorizeHttpClientResponse>(
+            daemon,
+            DaemonProtocol.DeauthorizeHttpClient,
+            new DeauthorizeHttpClientRequest { ClientId = clientId, Confirm = confirm },
+            cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<ListHttpConnectionsResponse> ListConnectionsAsync(CancellationToken cancellationToken)
     {
-        var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false);
-        if (daemon is null)
+        var (daemon, ownership) = await _daemonClient.TryGetStatusOrAcquireOfflineAsync(cancellationToken).ConfigureAwait(false);
+        using (ownership)
         {
-            using var ownership = _daemonClient.AcquireOfflineAccess();
-            return new ListHttpConnectionsResponse();
+            if (daemon is null)
+            {
+                return new ListHttpConnectionsResponse();
+            }
         }
 
         EnsureManagedHttp(daemon);
-        return await _daemonClient.ListHttpConnectionsAsync(cancellationToken).ConfigureAwait(false);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<EmptyRequest, ListHttpConnectionsResponse>(
+            daemon, DaemonProtocol.ListHttpConnections, new EmptyRequest(), cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<DisconnectHttpConnectionResponse> DisconnectAsync(
@@ -155,24 +193,28 @@ internal sealed class HttpAdminClient
         CancellationToken cancellationToken)
     {
         var daemon = await _daemonClient.TryGetStatusAsync(cancellationToken).ConfigureAwait(false)
-            ?? throw new DaemonClientException(ErrorCodes.NotFound, "No managed MCP HTTP connections are active.");
+            ?? throw ResourceErrors.Attach(new DaemonClientException(ErrorCodes.NotFound, ResourceText.English("HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre")), "HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre");
         EnsureManagedHttp(daemon);
-        return await _daemonClient.DisconnectHttpConnectionAsync(connectionId, confirm, cancellationToken)
-            .ConfigureAwait(false);
+        return await _daemonClient.SendManagedHttpVerifiedAsync<DisconnectHttpConnectionRequest, DisconnectHttpConnectionResponse>(
+            daemon,
+            DaemonProtocol.DisconnectHttpConnection,
+            new DisconnectHttpConnectionRequest { ConnectionId = connectionId, Confirm = confirm },
+            cancellationToken).ConfigureAwait(false);
     }
 
     private static bool SupportsManagedHttp(DaemonStatus status)
     {
-        return status.Capabilities.Contains(DaemonProtocol.ManagedHttpCapability, StringComparer.Ordinal);
+        return status.Capabilities is not null
+            && status.Capabilities.Contains(DaemonProtocol.ManagedHttpCapability, StringComparer.Ordinal);
     }
 
     private static void EnsureManagedHttp(DaemonStatus status)
     {
         if (!SupportsManagedHttp(status))
         {
-            throw new DaemonClientException(
+            throw ResourceErrors.Attach(new DaemonClientException(
                 ErrorCodes.ProtocolMismatch,
-                "The running CLI daemon does not support the current MCP HTTP settings. Stop and restart the daemon.");
+                ResourceText.English("HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot")), "HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot");
         }
     }
 

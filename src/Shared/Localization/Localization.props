@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <LocaleCatalogs>*.resx</LocaleCatalogs>
+    <LocaleCatalogs Condition="'$(MSBuildProjectName)' == 'FiddlerClassicCLI.Protocol'">Validation.resx</LocaleCatalogs>
+    <ExcludedLocaleCatalogs Condition="'$(MSBuildProjectName)' == 'FiddlerClassicCLI.Host'">$(MSBuildThisFileDirectory)../../../locales/*/Panel*.resx</ExcludedLocaleCatalogs>
+    <ExcludedLocaleCatalogs Condition="'$(MSBuildProjectName)' == 'FiddlerClassicCLI.Bridge'">$(MSBuildThisFileDirectory)../../../locales/*/Cli*.resx;$(MSBuildThisFileDirectory)../../../locales/*/Mcp*.resx;$(MSBuildThisFileDirectory)../../../locales/*/HostSummaries*.resx</ExcludedLocaleCatalogs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Core/*.cs" Link="Localization/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)Windows/*.cs" Link="Localization/%(Filename)%(Extension)"
+             Condition="'$(MSBuildProjectName)' != 'FiddlerClassicCLI.Protocol'" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/en-US/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.en-US.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.en-US.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/zh-CN/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.zh-CN.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.zh-CN.%(Filename).resources" />
+  </ItemGroup>
+</Project>

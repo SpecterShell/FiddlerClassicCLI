@@ -1,4 +1,5 @@
 // Aggregates one bounded session metadata page without fetching headers or payloads.
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Protocol;
 
@@ -43,7 +44,7 @@ internal sealed class SessionSummaryService
             || response.Sessions.Any(session => session is null
                 || session.RequestBodyBytes < 0 || session.ResponseBodyBytes < 0))
         {
-            throw new BridgeClientException(ErrorCodes.InvalidRequest, "The Fiddler bridge returned invalid session-list metadata.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession")), "HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession");
         }
 
         var sessions = response.Sessions;
@@ -81,32 +82,84 @@ internal sealed class SessionSummaryService
     /// <param name="filters">The existing list contract supplied by either CLI or MCP.</param>
     private static void ValidateFilters(ListSessionsRequest filters)
     {
+        ValidateFilterBounds(filters, allowHeaderAndBodySearch: false, limitResourceKey: "HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd", limitParamName: nameof(filters));
+    }
+
+    /// <summary>
+    /// Validates shared session-list bounds across summary, list, and MCP tools before bridge dispatch.
+    /// </summary>
+    /// <param name="filters">The session filter request to validate.</param>
+    /// <param name="allowHeaderAndBodySearch">Whether header and body-prefix search fields are permitted.</param>
+    /// <param name="limitResourceKey">The localization key used for out-of-range limit diagnostics.</param>
+    /// <param name="limitParamName">The parameter name attributed to an out-of-range limit.</param>
+    internal static void ValidateFilterBounds(
+        ListSessionsRequest filters,
+        bool allowHeaderAndBodySearch,
+        string limitResourceKey,
+        string limitParamName)
+    {
         if (filters.Limit < 1 || filters.Limit > ProtocolConstants.MaxSessionLimit)
         {
-            throw new ArgumentOutOfRangeException(nameof(filters), $"Limit must be between 1 and {ProtocolConstants.MaxSessionLimit}.");
+            throw ResourceErrors.Attach(
+                new ArgumentOutOfRangeException(limitParamName, ResourceText.English(limitResourceKey, ProtocolConstants.MaxSessionLimit)),
+                limitResourceKey,
+                ProtocolConstants.MaxSessionLimit);
         }
 
         if (filters.MinId < 0 || filters.MaxId < 0 || filters.MinId > filters.MaxId)
         {
-            throw new ArgumentException("Session ID bounds are invalid.", nameof(filters));
+            throw ResourceErrors.Attach(
+                new ArgumentException(ResourceText.English("HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid"), nameof(filters)),
+                "HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid");
         }
 
         if (filters.MinDurationMilliseconds is double min && (!double.IsFinite(min) || min < 0)
             || filters.MaxDurationMilliseconds is double max && (!double.IsFinite(max) || max < 0)
             || filters.MinDurationMilliseconds > filters.MaxDurationMilliseconds)
         {
-            throw new ArgumentException("Duration bounds must be finite, nonnegative, and ordered.", nameof(filters));
+            throw ResourceErrors.Attach(
+                new ArgumentException(ResourceText.English("HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative"), nameof(filters)),
+                "HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative");
         }
 
         if (filters.MinBodyBytes < 0 || filters.MaxBodyBytes < 0 || filters.MinBodyBytes > filters.MaxBodyBytes)
         {
-            throw new ArgumentException("Body-size bounds are invalid.", nameof(filters));
+            throw ResourceErrors.Attach(
+                new ArgumentException(ResourceText.English("HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid"), nameof(filters)),
+                "HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid");
         }
 
-        if (!string.IsNullOrEmpty(filters.HeaderName) || !string.IsNullOrEmpty(filters.HeaderValue)
-            || !string.IsNullOrEmpty(filters.BodyContains))
+        if (!allowHeaderAndBodySearch)
         {
-            throw new ArgumentException("Session summaries support metadata filters only. Header and body searches are not supported.", nameof(filters));
+            if (!string.IsNullOrEmpty(filters.HeaderName) || !string.IsNullOrEmpty(filters.HeaderValue)
+                || !string.IsNullOrEmpty(filters.BodyContains))
+            {
+                throw ResourceErrors.Attach(
+                    new ArgumentException(ResourceText.English("HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly"), nameof(filters)),
+                    "HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly");
+            }
+
+            return;
+        }
+
+        // Preserve bridge semantics: validate body-search direction and prefix length only when a body search is requested.
+        if (!string.IsNullOrEmpty(filters.BodyContains))
+        {
+            if (!string.Equals(filters.BodyDirection, BodyDirections.Request, StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(filters.BodyDirection, BodyDirections.Response, StringComparison.OrdinalIgnoreCase))
+            {
+                throw ResourceErrors.Attach(
+                    new ArgumentException(ResourceText.English("Mcp.BodyDirection"), nameof(filters)),
+                    "Mcp.BodyDirection");
+            }
+
+            if (filters.BodySearchBytes < 1 || filters.BodySearchBytes > ProtocolConstants.MaxBodySearchBytes)
+            {
+                throw ResourceErrors.Attach(
+                    new ArgumentOutOfRangeException(nameof(filters), ResourceText.English("Mcp.BodySearchBytesBounds", ProtocolConstants.MaxBodySearchBytes)),
+                    "Mcp.BodySearchBytesBounds",
+                    ProtocolConstants.MaxBodySearchBytes);
+            }
         }
     }
 

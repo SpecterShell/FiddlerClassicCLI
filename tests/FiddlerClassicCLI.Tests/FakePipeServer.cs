@@ -1,6 +1,7 @@
 // Provides a one-request named-pipe bridge peer for host tests.
 using System.IO.Pipes;
 using System.Text.Json;
+using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Tests;
@@ -15,12 +16,22 @@ internal static class FakePipeServer
     /// <param name="responder">Builds the correlated bridge response.</param>
     public static async Task<BridgeRequest> ServeOnceAsync(Func<BridgeRequest, BridgeResponse> responder)
     {
-        await using var server = new NamedPipeServerStream(
-            PipeNames.ForCurrentUser(),
-            PipeDirection.InOut,
-            1,
-            PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous);
+        await using var server = OperatingSystem.IsWindows()
+            ? NamedPipeServerStreamAcl.Create(
+                PipeNames.ForCurrentUser(),
+                PipeDirection.InOut,
+                1,
+                PipeTransmissionMode.Byte,
+                PipeOptions.Asynchronous,
+                0,
+                0,
+                DaemonServer.CreateCurrentUserPipeSecurity())
+            : new NamedPipeServerStream(
+                PipeNames.ForCurrentUser(),
+                PipeDirection.InOut,
+                1,
+                PipeTransmissionMode.Byte,
+                PipeOptions.Asynchronous);
         await server.WaitForConnectionAsync(TestContext.Current.CancellationToken);
         var requestJson = await FrameCodec.ReadAsync(server, TestContext.Current.CancellationToken);
         var request = JsonSerializer.Deserialize<BridgeRequest>(requestJson!, JsonOptions)!;

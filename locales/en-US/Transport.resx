@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>The Fiddler bridge operation failed.</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>The CLI daemon operation failed.</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>Protocol version {0} is unsupported. Expected {1}.</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>CLI daemon protocol version {0} is unsupported. Expected {1}.</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>The CLI daemon request ID is required.</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>The CLI daemon is shutting down. Start it again to continue.</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>Unknown CLI daemon method '{0}'.</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Timed out waiting for Fiddler Classic. Verify that Fiddler is running and the bridge is installed.</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic is unavailable. Start Fiddler and verify the bridge with 'fiddler-classic-cli doctor'.</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>The running CLI daemon ({0}) does not support the current MCP HTTP settings. Install the matching CLI and bridge, then run 'fiddler-classic-cli daemon stop' and restart Fiddler.</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Timed out starting the Fiddler Classic CLI daemon. The spawned process exited with code {0}. Run 'fiddler-classic-cli daemon status' for diagnostics.</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Timed out starting the Fiddler Classic CLI daemon. Run 'fiddler-classic-cli daemon status' for diagnostics.</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>The running CLI daemon must be restarted to manage MCP HTTP.</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>Session {0} was queued for replay.</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>{0} {1} was queued.</value></data>
+</root>

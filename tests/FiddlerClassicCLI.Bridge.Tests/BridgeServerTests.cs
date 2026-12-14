@@ -29,6 +29,7 @@ public sealed class BridgeServerTests
             logs.Enqueue,
             pipeName);
         server.Start();
+        await WaitForStateAsync(server, BridgeListenerState.Listening);
 
         using var client = new NamedPipeClientStream(
             ".",
@@ -99,6 +100,116 @@ public sealed class BridgeServerTests
         Assert.Equal(BridgeListenerState.Stopped, server.Status.State);
         using var client = new NamedPipeClientStream(".", server.Status.PipeName, PipeDirection.InOut);
         Assert.Throws<TimeoutException>(() => client.Connect(100));
+    }
+
+    [Fact]
+    public async Task SanitizesMalformedEnvelopeAndUnexpectedDispatchExceptionsWhilePreservingCorrelationId()
+    {
+        const string secretMarker = "SYNTHETIC_SECRET_MARKER_9911";
+        var logs = new ConcurrentQueue<string>();
+        var pipeName = $"fiddler-bridge-sanitize-{Guid.NewGuid():N}";
+        using var server = new BridgeServer(
+            request =>
+            {
+                if (request.Operation == "throw.unexpected")
+                {
+                    throw new InvalidOperationException($"Unexpected failure containing {secretMarker}");
+                }
+
+                throw new BridgeOperationException(ErrorCodes.Conflict, "Expected conflict.");
+            },
+            logs.Enqueue,
+            pipeName);
+        server.Start();
+        await WaitForStateAsync(server, BridgeListenerState.Listening);
+
+        using var client = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
+        client.Connect(3000);
+        var serializer = new JavaScriptSerializer();
+
+        // Malformed outer JSON envelope returns sanitized invalid_request without echoing secret content.
+        await FrameCodec.WriteAsync(client, "{ invalid json " + secretMarker, TestContext.Current.CancellationToken);
+        var invalidEnvelopeJson = await FrameCodec.ReadAsync(client, TestContext.Current.CancellationToken);
+        var invalidEnvelope = serializer.Deserialize<BridgeResponse>(invalidEnvelopeJson);
+        Assert.False(invalidEnvelope.Success);
+        Assert.Equal(ErrorCodes.InvalidRequest, invalidEnvelope.Error!.Code);
+        Assert.DoesNotContain(secretMarker, invalidEnvelope.Error.Message);
+
+        // Unexpected dispatch exception returns sanitized internal error with the caller's RequestId.
+        var crashRequest = new BridgeRequest
+        {
+            ProtocolVersion = ProtocolConstants.Version,
+            RequestId = "corr-unexpected-1",
+            Operation = "throw.unexpected",
+            PayloadJson = "{}"
+        };
+        await FrameCodec.WriteAsync(client, serializer.Serialize(crashRequest), TestContext.Current.CancellationToken);
+        var crashResponseJson = await FrameCodec.ReadAsync(client, TestContext.Current.CancellationToken);
+        var crashResponse = serializer.Deserialize<BridgeResponse>(crashResponseJson);
+        Assert.False(crashResponse.Success);
+        Assert.Equal("corr-unexpected-1", crashResponse.RequestId);
+        Assert.Equal(ErrorCodes.Internal, crashResponse.Error!.Code);
+        Assert.DoesNotContain(secretMarker, crashResponse.Error.Message);
+        Assert.DoesNotContain(logs, entry => entry.Contains(secretMarker));
+
+        // Expected BridgeOperationException retains code and RequestId.
+        var conflictRequest = new BridgeRequest
+        {
+            ProtocolVersion = ProtocolConstants.Version,
+            RequestId = "corr-conflict-2",
+            Operation = "throw.conflict",
+            PayloadJson = "{}"
+        };
+        await FrameCodec.WriteAsync(client, serializer.Serialize(conflictRequest), TestContext.Current.CancellationToken);
+        var conflictResponseJson = await FrameCodec.ReadAsync(client, TestContext.Current.CancellationToken);
+        var conflictResponse = serializer.Deserialize<BridgeResponse>(conflictResponseJson);
+        Assert.False(conflictResponse.Success);
+        Assert.Equal("corr-conflict-2", conflictResponse.RequestId);
+        Assert.Equal(ErrorCodes.Conflict, conflictResponse.Error!.Code);
+    }
+
+    [Fact]
+    public async Task DisposalClosesActiveConnectionsCleanly()
+    {
+        var pipeName = $"fiddler-bridge-dispose-{Guid.NewGuid():N}";
+        using var server = new BridgeServer(_ => new BridgeResponse(), _ => { }, pipeName);
+        server.Start();
+        await WaitForStateAsync(server, BridgeListenerState.Listening);
+
+        using var client = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
+        client.Connect(3000);
+
+        var readTask = FrameCodec.ReadAsync(client, TestContext.Current.CancellationToken);
+        server.Dispose();
+
+        var completed = await Task.WhenAny(readTask, Task.Delay(TimeSpan.FromSeconds(3), TestContext.Current.CancellationToken));
+        Assert.Same(readTask, completed);
+        try
+        {
+            var frame = await readTask;
+            Assert.Null(frame);
+        }
+        catch (IOException)
+        {
+        }
+    }
+
+    [Fact]
+    public async Task FirstInstanceProtectionRejectsMultiInstanceSquatterAndRecoversWhenCleared()
+    {
+        var pipeName = $"fiddler-bridge-first-instance-{Guid.NewGuid():N}";
+        using var squatter = new NamedPipeServerStream(
+            pipeName,
+            PipeDirection.InOut,
+            NamedPipeServerStream.MaxAllowedServerInstances,
+            PipeTransmissionMode.Byte,
+            PipeOptions.Asynchronous);
+        using var server = new BridgeServer(_ => new BridgeResponse(), _ => { }, pipeName);
+        server.Start();
+        await WaitForStateAsync(server, BridgeListenerState.Retrying);
+
+        squatter.Dispose();
+        await WaitForStateAsync(server, BridgeListenerState.Listening);
     }
 
     private static async Task WaitForStateAsync(BridgeServer server, BridgeListenerState state)

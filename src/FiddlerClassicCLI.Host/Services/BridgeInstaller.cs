@@ -1,5 +1,7 @@
 // Installs bridge artifacts and records the exact host executable used by the Fiddler UI.
+using FiddlerClassicCLI.Localization;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using FiddlerClassicCLI.Protocol;
 
@@ -15,34 +17,90 @@ internal sealed class BridgeInstaller
     }
 
     /// <summary>
-    /// Installs the bridge and shared protocol assemblies into the current user's Scripts directory.
+    /// Installs the bridge, shared protocol assembly, and host launch record transactionally into
+    /// the current user's Scripts and configuration directories, rolling back on partial failure.
     /// </summary>
     public IReadOnlyList<string> Install()
     {
         using var bridge = OpenBridgeFile(FiddlerEnvironment.BridgeAssemblyName);
         using var protocol = OpenBridgeFile(FiddlerEnvironment.ProtocolAssemblyName);
-        Directory.CreateDirectory(_environment.ScriptsDirectory);
-
-        var installed = new List<string>();
-        foreach (var (fileName, source) in new[]
-        {
-            (FiddlerEnvironment.BridgeAssemblyName, bridge),
-            (FiddlerEnvironment.ProtocolAssemblyName, protocol)
-        })
-        {
-            var destination = Path.Combine(_environment.ScriptsDirectory, fileName);
-            InstallFile(source, destination);
-            installed.Add(destination);
-        }
-
-        var launchRecordPath = WriteHostLaunchRecord();
-        installed.Add(launchRecordPath);
-
-        return installed;
+        var launchRecordJson = SerializeHostLaunchRecord();
+        return InstallCore(bridge, protocol, launchRecordJson);
     }
 
     /// <summary>
-    /// Removes installed bridge artifacts and Fiddler-generated shadow copies for those artifacts.
+    /// Stages all three artifacts first, publishes them with per-file backups, and rolls back
+    /// previously published files if any publication boundary fails.
+    /// </summary>
+    /// <param name="bridge">The bridge assembly stream.</param>
+    /// <param name="protocol">The shared protocol assembly stream.</param>
+    /// <param name="launchRecordJson">The serialized host launch record JSON.</param>
+    /// <param name="beforePublish">Optional test seam invoked before each destination is published.</param>
+    internal IReadOnlyList<string> InstallCore(
+        Stream bridge,
+        Stream protocol,
+        string launchRecordJson,
+        Action<string>? beforePublish = null,
+        Action<string>? afterPublish = null)
+    {
+        Directory.CreateDirectory(_environment.ScriptsDirectory);
+        var launchRecordDirectory = Path.GetDirectoryName(_environment.HostLaunchRecordPath)!;
+        UserFileSecurity.EnsureCurrentUserDirectory(launchRecordDirectory);
+
+        var runId = Guid.NewGuid().ToString("N");
+        var items = new[]
+        {
+            new StagedArtifact(_environment.BridgeDestinationPath, _environment.BridgeDestinationPath + ".new." + runId, _environment.BridgeDestinationPath + ".bak." + runId, RestrictToCurrentUser: false),
+            new StagedArtifact(_environment.ProtocolDestinationPath, _environment.ProtocolDestinationPath + ".new." + runId, _environment.ProtocolDestinationPath + ".bak." + runId, RestrictToCurrentUser: false),
+            new StagedArtifact(_environment.HostLaunchRecordPath, _environment.HostLaunchRecordPath + ".new." + runId, _environment.HostLaunchRecordPath + ".bak." + runId, RestrictToCurrentUser: true)
+        };
+
+        var published = new List<PublishedArtifact>(items.Length);
+        var committed = false;
+        try
+        {
+            StageStream(bridge, items[0].StagedPath);
+            StageStream(protocol, items[1].StagedPath);
+            StagePrivateText(launchRecordJson, items[2].StagedPath);
+
+            foreach (var item in items)
+            {
+                beforePublish?.Invoke(item.Destination);
+                PublishStagedFile(item, published, afterPublish);
+            }
+
+            committed = true;
+            return items.Select(item => item.Destination).ToArray();
+        }
+        catch (Exception originalException)
+        {
+            var rollbackErrors = Rollback(published);
+            if (rollbackErrors.Count > 0)
+            {
+                var combined = new List<Exception>(1 + rollbackErrors.Count) { originalException };
+                combined.AddRange(rollbackErrors);
+                throw ResourceErrors.Attach(
+                    new AggregateException(ResourceText.English("HostErrors.BridgeInstaller.RollbackIncomplete"), combined),
+                    "HostErrors.BridgeInstaller.RollbackIncomplete");
+            }
+
+            throw;
+        }
+        finally
+        {
+            foreach (var item in items)
+            {
+                DeleteQuietly(item.StagedPath);
+                if (committed)
+                {
+                    DeleteQuietly(item.BackupPath);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Removes installed bridge artifacts and Fiddler-generated shadow copies for the bridge assemblies.
     /// </summary>
     public IReadOnlyList<string> Uninstall()
     {
@@ -53,11 +111,7 @@ internal sealed class BridgeInstaller
             _environment.ProtocolDestinationPath,
             _environment.HostLaunchRecordPath
         };
-        var paths = installedPaths.Concat(installedPaths.SelectMany(path =>
-            Directory.Exists(_environment.ScriptsDirectory)
-                ? Directory.GetFiles(_environment.ScriptsDirectory, Path.GetFileName(path) + "~RF*.TMP")
-                : Array.Empty<string>()));
-        foreach (var path in paths)
+        foreach (var path in installedPaths)
         {
             if (!File.Exists(path))
             {
@@ -66,6 +120,28 @@ internal sealed class BridgeInstaller
 
             File.Delete(path);
             removed.Add(path);
+        }
+
+        if (Directory.Exists(_environment.ScriptsDirectory))
+        {
+            foreach (var fileName in RequiredFiles())
+            {
+                foreach (var shadowPath in Directory.GetFiles(_environment.ScriptsDirectory, fileName + "~RF*.TMP"))
+                {
+                    try
+                    {
+                        if (File.Exists(shadowPath))
+                        {
+                            File.Delete(shadowPath);
+                            removed.Add(shadowPath);
+                        }
+                    }
+                    catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                    {
+                        // Fiddler may still lock historical shadow copies; keep uninstall resilient after primary removal.
+                    }
+                }
+            }
         }
 
         return removed;
@@ -80,7 +156,7 @@ internal sealed class BridgeInstaller
     {
         if (!RequiredFiles().Contains(fileName, StringComparer.Ordinal))
         {
-            throw new ArgumentException("Unknown bridge artifact.", nameof(fileName));
+            throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact"), nameof(fileName)), "HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact");
         }
         return DistributionAssets.TryOpenBridgeFile(fileName)
             ?? File.OpenRead(Path.Combine(FindSourceDirectory(), fileName));
@@ -104,7 +180,12 @@ internal sealed class BridgeInstaller
                 continue;
             }
 
-            foreach (var configuration in new[] { "Release", "Debug" })
+#if DEBUG
+            var configurations = new[] { "Debug", "Release" };
+#else
+            var configurations = new[] { "Release", "Debug" };
+#endif
+            foreach (var configuration in configurations)
             {
                 var candidate = Path.Combine(
                     directory.FullName,
@@ -112,7 +193,7 @@ internal sealed class BridgeInstaller
                     "FiddlerClassicCLI.Bridge",
                     "bin",
                     configuration,
-                    "net462");
+                    "net48");
                 if (ContainsRequiredFiles(candidate))
                 {
                     return candidate;
@@ -120,8 +201,8 @@ internal sealed class BridgeInstaller
             }
         }
 
-        throw new FileNotFoundException(
-            "Bridge artifacts were not found. Use the published distribution or build FiddlerClassicCLI.Bridge first.");
+        throw ResourceErrors.Attach(new FileNotFoundException(
+            ResourceText.English("HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse")), "HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse");
     }
 
     private static bool ContainsRequiredFiles(string directory)
@@ -134,12 +215,12 @@ internal sealed class BridgeInstaller
         return new[] { FiddlerEnvironment.BridgeAssemblyName, FiddlerEnvironment.ProtocolAssemblyName };
     }
 
-    private string WriteHostLaunchRecord()
+    private static string SerializeHostLaunchRecord()
     {
         var executablePath = Environment.ProcessPath;
         if (string.IsNullOrWhiteSpace(executablePath) || !File.Exists(executablePath))
         {
-            throw new FileNotFoundException("The current Fiddler Classic CLI executable path is unavailable.");
+            throw ResourceErrors.Attach(new FileNotFoundException(ResourceText.English("HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable")), "HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable");
         }
 
         var assembly = Assembly.GetExecutingAssembly();
@@ -151,10 +232,7 @@ internal sealed class BridgeInstaller
             HostExecutablePath = Path.GetFullPath(executablePath),
             HostVersion = version
         };
-        CurrentUserFileSecurity.WriteAllTextAtomically(
-            _environment.HostLaunchRecordPath,
-            JsonSerializer.Serialize(record, new JsonSerializerOptions { WriteIndented = true }));
-        return _environment.HostLaunchRecordPath;
+        return JsonSerializer.Serialize(record, new JsonSerializerOptions { WriteIndented = true });
     }
 
     /// <summary>
@@ -164,29 +242,171 @@ internal sealed class BridgeInstaller
     /// <param name="destination">The target path in the Fiddler Scripts directory.</param>
     internal static void InstallFile(Stream source, string destination)
     {
-        var stagedPath = destination + ".new." + Guid.NewGuid().ToString("N");
+        var runId = Guid.NewGuid().ToString("N");
+        var stagedPath = destination + ".new." + runId;
+        var backupPath = destination + ".bak." + runId;
+        var committed = false;
         try
         {
-            using (var output = new FileStream(stagedPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-            {
-                source.CopyTo(output);
-            }
-
-            if (File.Exists(destination))
-            {
-                File.Replace(stagedPath, destination, destinationBackupFileName: null, ignoreMetadataErrors: true);
-            }
-            else
-            {
-                File.Move(stagedPath, destination);
-            }
+            StageStream(source, stagedPath);
+            _ = PublishToDestination(stagedPath, destination, backupPath);
+            committed = true;
         }
         finally
         {
-            if (File.Exists(stagedPath))
+            DeleteQuietly(stagedPath);
+            if (committed)
             {
-                File.Delete(stagedPath);
+                DeleteQuietly(backupPath);
             }
         }
     }
+
+    private static void StageStream(Stream source, string stagedPath)
+    {
+        using var output = new FileStream(stagedPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+        source.CopyTo(output);
+    }
+
+    private static void StagePrivateText(string contents, string stagedPath)
+    {
+        using var output = StagedFileOutput.CreatePrivateFileStream(stagedPath);
+        using var writer = new StreamWriter(output, new UTF8Encoding(false));
+        writer.Write(contents);
+    }
+
+    private static void PublishStagedFile(
+        StagedArtifact item,
+        List<PublishedArtifact> published,
+        Action<string>? afterPublish)
+    {
+        var hadOriginal = PublishToDestination(item.StagedPath, item.Destination, item.BackupPath);
+        // Record filesystem publication before post-publish ACL hardening so any later failure rolls back this file too.
+        published.Add(new PublishedArtifact(item, hadOriginal));
+
+        if (item.RestrictToCurrentUser)
+        {
+            UserFileSecurity.ApplyCurrentUserFileAcl(item.Destination);
+        }
+
+        afterPublish?.Invoke(item.Destination);
+    }
+
+    private static bool PublishToDestination(string stagedPath, string destination, string backupPath)
+    {
+        if (File.Exists(destination))
+        {
+            ReplaceWithRecovery(stagedPath, destination, backupPath);
+            return true;
+        }
+
+        try
+        {
+            File.Move(stagedPath, destination);
+            return false;
+        }
+        catch (IOException) when (File.Exists(destination))
+        {
+            ReplaceWithRecovery(stagedPath, destination, backupPath);
+            return true;
+        }
+    }
+
+    private static void ReplaceWithRecovery(string stagedPath, string destination, string backupPath)
+    {
+        try
+        {
+            File.Replace(stagedPath, destination, backupPath, ignoreMetadataErrors: true);
+        }
+        catch (Exception original)
+        {
+            // ReplaceFileW can move the original to backupPath before failing; recover if possible,
+            // and propagate both failures with the retained backup path if restoration also fails.
+            if (!File.Exists(destination) && File.Exists(backupPath))
+            {
+                try
+                {
+                    File.Move(backupPath, destination);
+                }
+                catch (Exception restoreError) when (restoreError is IOException or UnauthorizedAccessException)
+                {
+                    throw ResourceErrors.Attach(
+                        new AggregateException(
+                            ResourceText.English("HostErrors.BridgeInstaller.ReplacementRecoveryFailed", destination, backupPath),
+                            original,
+                            restoreError),
+                        "HostErrors.BridgeInstaller.ReplacementRecoveryFailed",
+                        destination,
+                        backupPath);
+                }
+            }
+
+            throw;
+        }
+    }
+
+    private static List<Exception> Rollback(List<PublishedArtifact> published)
+    {
+        var errors = new List<Exception>();
+        for (var index = published.Count - 1; index >= 0; index--)
+        {
+            var entry = published[index];
+            try
+            {
+                if (entry.HadOriginal)
+                {
+                    if (!File.Exists(entry.Artifact.BackupPath))
+                    {
+                        errors.Add(new FileNotFoundException(
+                            $"Expected rollback backup '{entry.Artifact.BackupPath}' for '{entry.Artifact.Destination}' was missing.",
+                            entry.Artifact.BackupPath));
+                        continue;
+                    }
+
+                    if (File.Exists(entry.Artifact.Destination))
+                    {
+                        File.Replace(entry.Artifact.BackupPath, entry.Artifact.Destination, destinationBackupFileName: null, ignoreMetadataErrors: true);
+                    }
+                    else
+                    {
+                        File.Move(entry.Artifact.BackupPath, entry.Artifact.Destination);
+                    }
+
+                    if (entry.Artifact.RestrictToCurrentUser)
+                    {
+                        UserFileSecurity.ApplyCurrentUserFileAcl(entry.Artifact.Destination);
+                    }
+                }
+                else if (File.Exists(entry.Artifact.Destination))
+                {
+                    File.Delete(entry.Artifact.Destination);
+                }
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                // Keep any un-restored backup on disk for manual recovery and report the rollback failure.
+                errors.Add(exception);
+            }
+        }
+
+        return errors;
+    }
+
+    private static void DeleteQuietly(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+        }
+    }
+
+    private sealed record StagedArtifact(string Destination, string StagedPath, string BackupPath, bool RestrictToCurrentUser);
+
+    private sealed record PublishedArtifact(StagedArtifact Artifact, bool HadOriginal);
 }

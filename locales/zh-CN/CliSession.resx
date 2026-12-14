@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession" xml:space="preserve"><value>检查会话中捕获的 WebSocket 帧。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID" xml:space="preserve"><value>Fiddler WebSocket 隧道会话 ID。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes" xml:space="preserve"><value>列出 WebSocket 帧元数据，不包含载荷字节。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset" xml:space="preserve"><value>从零开始的消息偏移量。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MaximumMessages11000" xml:space="preserve"><value>最多返回的消息数 (1-1000)。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn" xml:space="preserve"><value>分块写出 WebSocket 帧的完整载荷。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MessageIDReturnedByList" xml:space="preserve"><value>list 返回的消息 ID。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.InitialPayloadByteOffset" xml:space="preserve"><value>载荷的起始字节偏移量。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout" xml:space="preserve"><value>输出文件路径；使用 '-' 输出到 stdout。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes" xml:space="preserve"><value>已写出 {0} 字节的 WebSocket 载荷。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteBytesTo" xml:space="preserve"><value>已将 {0} 字节写入 {1}</value></data>
+  <data name="CliSession.SessionWebSocketCommands.SessionWebSocketMessageS" xml:space="preserve"><value>会话 {0}：{1} 条 WebSocket 消息</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumSessionIDInclusive" xml:space="preserve"><value>最小会话 ID，包含该 ID。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumSessionIDInclusive" xml:space="preserve"><value>最大会话 ID，包含该 ID。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPMethod" xml:space="preserve"><value>精确匹配 HTTP 方法。</value></data>
+  <data name="CliSession.SessionFilterOptions.HostSubstring" xml:space="preserve"><value>主机名包含的文本。</value></data>
+  <data name="CliSession.SessionFilterOptions.FullURLSubstring" xml:space="preserve"><value>完整 URL 包含的文本。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactStatusCode" xml:space="preserve"><value>精确匹配状态码。</value></data>
+  <data name="CliSession.SessionFilterOptions.ResponseContentTypeSubstring" xml:space="preserve"><value>响应 content-type 包含的文本。</value></data>
+  <data name="CliSession.SessionFilterOptions.ClientProcessSubstring" xml:space="preserve"><value>客户端进程名包含的文本。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName" xml:space="preserve"><value>精确匹配请求或响应标头名称。</value></data>
+  <data name="CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring" xml:space="preserve"><value>请求或响应标头值包含的文本。</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumDurationInMilliseconds" xml:space="preserve"><value>最短耗时，单位为毫秒。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumDurationInMilliseconds" xml:space="preserve"><value>最长耗时，单位为毫秒。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>精确匹配 HTTP 协议，例如 HTTP/1.1。</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumCombinedBodyBytes" xml:space="preserve"><value>请求和响应正文的最小合计字节数。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumCombinedBodyBytes" xml:space="preserve"><value>请求和响应正文的最大合计字节数。</value></data>
+  <data name="CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions" xml:space="preserve"><value>仅包含已中止或 HTTP 状态码为 400 及以上的会话。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions" xml:space="preserve"><value>排除已中止及 HTTP 状态码为 400 及以上的会话。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactUTF8BytesInABounded" xml:space="preserve"><value>在限定长度的正文前缀中查找精确的 UTF-8 字节。</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse" xml:space="preserve"><value>正文搜索方向：request 或 response。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession" xml:space="preserve"><value>每个会话最多搜索的正文前缀字节数 (1-1048576)。</value></data>
+  <data name="CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe" xml:space="preserve"><value>--errors-only 和 --successful-only 不能同时使用。</value></data>
+  <data name="CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid" xml:space="preserve"><value>会话 ID 范围无效。</value></data>
+  <data name="CliSession.SessionFilterOptions.DurationBoundsAreInvalid" xml:space="preserve"><value>耗时范围无效。</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid" xml:space="preserve"><value>正文大小范围无效。</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1" xml:space="preserve"><value>正文搜索字节数必须介于 1 和 {0} 之间。</value></data>
+  <data name="CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions" xml:space="preserve"><value>检查和管理 Fiddler 捕获的会话。</value></data>
+  <data name="CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies" xml:space="preserve"><value>列出捕获的会话，不包含标头或正文。</value></data>
+  <data name="CliSession.SessionCommands.MaximumResults11000" xml:space="preserve"><value>最多返回的结果数 (1-1000)。</value></data>
+  <data name="CliSession.SessionCommands.SortByAscendingSessionID" xml:space="preserve"><value>按会话 ID 升序排列。</value></data>
+  <data name="CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost" xml:space="preserve"><value>按主机、状态码、捕获的正文字节数和耗时汇总当前限定范围的元数据页。</value></data>
+  <data name="CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated" xml:space="preserve"><value>已返回 {0}/{1} 个匹配结果 (上限 {2}，是否截断：{3})。</value></data>
+  <data name="CliSession.SessionCommands.CapturedBodyBytesRequestResponse" xml:space="preserve"><value>捕获的正文字节数：请求 {0}，响应 {1}。</value></data>
+  <data name="CliSession.SessionCommands.Host" xml:space="preserve"><value>主机 {0}：{1}</value></data>
+  <data name="CliSession.SessionCommands.Status" xml:space="preserve"><value>状态码 {0}：{1}</value></data>
+  <data name="CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95" xml:space="preserve"><value>已完成会话的耗时样本：{0} 个；单位为毫秒，最小值 {1}，中位数 {2}，p95 {3}，最大值 {4}。</value></data>
+  <data name="CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount" xml:space="preserve"><value>监听新完成的会话，直到超时、达到数量上限或取消。</value></data>
+  <data name="CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe" xml:space="preserve"><value>会话 ID 游标，不包含该 ID。默认从当前最新会话之后开始。</value></data>
+  <data name="CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches" xml:space="preserve"><value>达到此匹配数量后停止。设为零则持续监听直到超时。</value></data>
+  <data name="CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession" xml:space="preserve"><value>每个匹配会话输出一行 JSON。</value></data>
+  <data name="CliSession.SessionCommands.CountCannotBeNegative" xml:space="preserve"><value>数量不能为负数。</value></data>
+  <data name="CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout" xml:space="preserve"><value>显示会话元数据和原始标头，不包含正文。</value></data>
+  <data name="CliSession.SessionCommands.FiddlerSessionID" xml:space="preserve"><value>Fiddler 会话 ID。</value></data>
+  <data name="CliSession.SessionCommands.WriteACompleteRawRequestOrResponse" xml:space="preserve"><value>分块写出完整的原始请求或响应正文。</value></data>
+  <data name="CliSession.SessionCommands.BodyDirectionRequestOrResponse" xml:space="preserve"><value>正文方向：request 或 response。</value></data>
+  <data name="CliSession.SessionCommands.WroteBytes" xml:space="preserve"><value>已写出 {0} 字节。</value></data>
+  <data name="CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody" xml:space="preserve"><value>比较两个捕获的会话，不显示正文内容。</value></data>
+  <data name="CliSession.SessionCommands.MatchedShowing" xml:space="preserve"><value>匹配 {0} 个，显示 {1} 个</value></data>
+  <data name="CliSession.SessionCommands.ComparedSessionsAndDifferenceS" xml:space="preserve"><value>已比较会话 {0} 和 {1}：{2} 处差异</value></data>
+  <data name="CliSession.SessionCommands.Left" xml:space="preserve"><value>  左侧：{0}</value></data>
+  <data name="CliSession.SessionCommands.Right" xml:space="preserve"><value>  右侧：{0}</value></data>
+  <data name="CliSession.SessionCommands.Session" xml:space="preserve"><value>会话：{0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.Request" xml:space="preserve"><value>请求：{0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Response" xml:space="preserve"><value>响应：{0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Process" xml:space="preserve"><value>进程：{0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.BodiesRequestBytesResponseBytes" xml:space="preserve"><value>正文：请求 {0} 字节，响应 {1} 字节</value></data>
+  <data name="CliSession.SessionCommands.RequestHeaders" xml:space="preserve"><value>请求标头</value></data>
+  <data name="CliSession.SessionCommands.ResponseHeaders" xml:space="preserve"><value>响应标头</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyClearAllSessionsFromFiddler" xml:space="preserve"><value>永久清空 Fiddler 中的全部会话。</value></data>
+  <data name="CliSession.SessionActionCommands.ClearAllCapturedFiddlerSessions" xml:space="preserve"><value>清空全部捕获的 Fiddler 会话？</value></data>
+  <data name="CliSession.SessionActionCommands.ClearedSessions" xml:space="preserve"><value>已清空 {0} 个会话。</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyRemoveOnlyTheSpecifiedSessions" xml:space="preserve"><value>仅永久删除指定的会话。</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToRemove" xml:space="preserve"><value>要删除的会话 ID。</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveCapturedFiddlerSessions" xml:space="preserve"><value>删除 {0} 个捕获的 Fiddler 会话？</value></data>
+  <data name="CliSession.SessionActionCommands.RemovedSessions" xml:space="preserve"><value>已删除 {0} 个会话。</value></data>
+  <data name="CliSession.SessionActionCommands.SaveSessionsToAnAbsoluteSazArchive" xml:space="preserve"><value>将会话保存到绝对路径的 .saz 存档。</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteDestinationSazPath" xml:space="preserve"><value>目标 .saz 文件的绝对路径。</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToSaveOmitToSave" xml:space="preserve"><value>要保存的会话 ID。省略时保存全部会话。</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingArchive" xml:space="preserve"><value>允许覆盖现有存档。</value></data>
+  <data name="CliSession.SessionActionCommands.ConfirmArchiveReplacementWithoutPrompting" xml:space="preserve"><value>直接确认覆盖存档，不显示提示。</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingArchive" xml:space="preserve"><value>覆盖现有存档 '{0}'？</value></data>
+  <data name="CliSession.SessionActionCommands.SavedSessionsTo" xml:space="preserve"><value>已将 {0} 个会话保存到 {1}</value></data>
+  <data name="CliSession.SessionActionCommands.LoadSessionsFromAnAbsoluteSazArchive" xml:space="preserve"><value>从绝对路径的 .saz 存档加载会话。</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteSourceSazPath" xml:space="preserve"><value>源 .saz 文件的绝对路径。</value></data>
+  <data name="CliSession.SessionActionCommands.LoadedSessionsFrom" xml:space="preserve"><value>已从 {1} 加载 {0} 个会话</value></data>
+  <data name="CliSession.SessionActionCommands.QueueReplayOfACapturedSessionThrough" xml:space="preserve"><value>通过 Fiddler 将捕获的会话加入重放队列。</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveConditionalRequestHeadersBeforeReplay" xml:space="preserve"><value>重放前移除条件请求标头。</value></data>
+  <data name="CliSession.SessionActionCommands.WaitForTheResultingCompletedSession" xml:space="preserve"><value>等待生成的会话完成。</value></data>
+  <data name="CliSession.SessionActionCommands.ExportSensitiveCapturedEvidenceAsCURLRaw" xml:space="preserve"><value>将捕获的敏感证据导出为 cURL、原始 HTTP 或 HAR。</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDForCurlOrRawHttp" xml:space="preserve"><value>curl 或 raw-http 使用的会话 ID。HAR 导出时省略。</value></data>
+  <data name="CliSession.SessionActionCommands.ExportFormatCurlRawHttpOrHar" xml:space="preserve"><value>导出格式：curl、raw-http 或 har。</value></data>
+  <data name="CliSession.SessionActionCommands.DestinationPathOrForSingleSessionOutput" xml:space="preserve"><value>目标路径；单个会话可使用 '-' 输出到 stdout。</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingOutputFile" xml:space="preserve"><value>允许覆盖现有输出文件。</value></data>
+  <data name="CliSession.SessionActionCommands.MaximumHAREntries11000" xml:space="preserve"><value>最多导出的 HAR 条目数 (1-1000)。</value></data>
+  <data name="CliSession.SessionActionCommands.HARExportOmitsSessionIdCurlAnd" xml:space="preserve"><value>HAR 导出应省略 session-id。curl 和 raw-http 必须提供 session-id。</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingExport" xml:space="preserve"><value>覆盖现有导出文件 '{0}'？</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionAs" xml:space="preserve"><value>已将 {0} 个会话导出为 {1}。</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionSAsTo" xml:space="preserve"><value>已将 {0} 个会话以 {1} 格式导出到 {2}</value></data>
+  <data name="CliSession.RequestCommands.ComposeRequestsThroughFiddler" xml:space="preserve"><value>通过 Fiddler 构造请求。</value></data>
+  <data name="CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>通过 Fiddler 将 HTTP 或 HTTPS 请求加入队列。</value></data>
+  <data name="CliSession.RequestCommands.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>http 或 https URL 的绝对地址。</value></data>
+  <data name="CliSession.RequestCommands.HTTPMethod" xml:space="preserve"><value>HTTP 方法。</value></data>
+  <data name="CliSession.RequestCommands.HeaderInNameValueFormRepeatAs" xml:space="preserve"><value>标头格式为 'Name: value'。可重复指定。</value></data>
+  <data name="CliSession.RequestCommands.UTF8RequestBody" xml:space="preserve"><value>UTF-8 请求正文。</value></data>
+  <data name="CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB" xml:space="preserve"><value>二进制请求正文文件，最大 4 MiB。</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody" xml:space="preserve"><value>Fiddler 桥接在 EOF 前返回了空正文块。</value></data>
+  <data name="CliSession.CliActions.BodyAndBodyFileCannotBeCombined" xml:space="preserve"><value>--body 和 --body-file 不能同时使用。</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyFileWasNotFound" xml:space="preserve"><value>未找到请求正文文件。</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>请求正文不能超过 {0} 字节。</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket" xml:space="preserve"><value>Fiddler 桥接在 EOF 前返回了空 WebSocket 块。</value></data>
+  <data name="CliSession.CapturedSession" xml:space="preserve"><value>已捕获为会话 {0}：{1} {2}</value></data>
+  <data name="CliSession.RequestWaitTimedOut" xml:space="preserve"><value>请求已接受。等待匹配的已完成会话时超时。</value></data>
+  <data name="CliSession.Unknown" xml:space="preserve"><value>未知</value></data>
+</root>

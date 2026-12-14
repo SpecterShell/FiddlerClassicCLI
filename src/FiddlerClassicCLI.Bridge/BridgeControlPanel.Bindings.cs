@@ -1,5 +1,6 @@
 // Applies staged binding edits through the existing confirmed stop/configure/start controls.
 using FiddlerClassicCLI.Protocol;
+using FiddlerClassicCLI.Localization;
 
 namespace FiddlerClassicCLI.Bridge;
 
@@ -11,7 +12,7 @@ internal sealed partial class BridgeControlPanel
     private async Task<bool> ApplyBindingsAsync(ConfigureHttpServiceRequest request)
     {
         if (request.BindMode == HttpBindModes.Selected && request.BindAddresses!.Length == 0)
-            throw new InvalidOperationException("Select at least one IPv4 address before applying listener settings.");
+            throw ResourceErrors.Attach(new InvalidOperationException(ResourceText.English("Panel.SelectIpv4")), "Panel.SelectIpv4");
 
         var current = await _client.GetServiceStatusAsync(_lifetime.Token);
         _lastService = current;
@@ -25,12 +26,11 @@ internal sealed partial class BridgeControlPanel
         if (resume)
         {
             if (!ConfirmAccess(current.AuthenticationMode, IsRemote(request.BindMode!, request.BindAddresses!),
-                    "Apply MCP HTTP settings", out confirmedAccess)) return false;
+                    T("ApplyHttpTitle"), out confirmedAccess)) return false;
             // The same risk acknowledgment also covers saved automatic-start settings.
             request.Confirm = confirmedAccess;
             if (current.ActiveConnectionCount > 0 && !_confirm(
-                    "Applying these settings will restart MCP HTTP and disconnect active clients. " +
-                    "An operation already dispatched may have completed. Continue?", "Apply MCP HTTP settings")) return false;
+                    T("RestartHttpConfirm"), T("ApplyHttpTitle"))) return false;
         }
         else if (!ConfirmConfiguration(request)) return false;
 

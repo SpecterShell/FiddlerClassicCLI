@@ -13,7 +13,7 @@ public sealed partial class BridgeControlPanelTests
     public void PollsKeepActionsEnabledAndApplyWaitsWithCapturedSettings(bool failedRead) => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var port = Named<NumericUpDown>(panel, "Listener port");
         port.Value = 9100;
@@ -51,7 +51,7 @@ public sealed partial class BridgeControlPanelTests
     public void QueuedEnableDoesNotTurnIntoDisableWhenThePollReportsAnotherClientsChange() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var pending = client.PendingService = new TaskCompletionSource<HttpServiceStatus>();
         var refresh = panel.RefreshForTestingAsync();
@@ -71,7 +71,7 @@ public sealed partial class BridgeControlPanelTests
     public void DisposalDropsTheActionWaitingBehindARead() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        var panel = new BridgeControlPanel(client);
+        var panel = CreatePanel(client);
         CompleteRefresh(panel);
         client.PendingService = new TaskCompletionSource<HttpServiceStatus>();
         var refresh = panel.RefreshForTestingAsync();

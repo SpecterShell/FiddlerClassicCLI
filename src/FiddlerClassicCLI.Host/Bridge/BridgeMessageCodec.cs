@@ -1,5 +1,8 @@
 // Serializes bridge requests and validates typed bridge responses.
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 
 namespace FiddlerClassicCLI.Host.Bridge;
@@ -8,7 +11,11 @@ internal static class BridgeMessageCodec
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
-        PropertyNameCaseInsensitive = true
+        PropertyNameCaseInsensitive = true,
+        AllowDuplicateProperties = false,
+        NumberHandling = JsonNumberHandling.Strict,
+        // Named-pipe JSON is never embedded in HTML; avoid 6x-7x '+' escaping bloat on base64 bodies.
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
 
     /// <summary>
@@ -40,29 +47,34 @@ internal static class BridgeMessageCodec
     public static TResponse ParseResponse<TResponse>(string responseJson, string requestId)
     {
         var response = JsonSerializer.Deserialize<BridgeResponse>(responseJson, JsonOptions)
-            ?? throw new BridgeClientException(ErrorCodes.InvalidRequest, "The Fiddler bridge returned an invalid response.");
+            ?? throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid")), "HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid");
 
         if (response.ProtocolVersion != ProtocolConstants.Version)
         {
-            throw new BridgeClientException(
+            throw ResourceErrors.Attach(new BridgeClientException(
                 ErrorCodes.ProtocolMismatch,
-                $"Bridge protocol version {response.ProtocolVersion} is unsupported. Expected {ProtocolConstants.Version}.");
+                ResourceText.English("HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected", response.ProtocolVersion, ProtocolConstants.Version)), "HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected", response.ProtocolVersion, ProtocolConstants.Version);
         }
 
         if (!string.Equals(response.RequestId, requestId, StringComparison.Ordinal))
         {
-            throw new BridgeClientException(ErrorCodes.InvalidRequest, "The Fiddler bridge response did not match the request.");
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot")), "HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot");
         }
 
         if (!response.Success)
         {
-            throw new BridgeClientException(
+            throw ResourceErrors.From(response.Error, new BridgeClientException(
                 response.Error?.Code ?? ErrorCodes.Internal,
-                response.Error?.Message ?? "The Fiddler bridge operation failed.");
+                response.Error?.Message ?? ResourceText.English("Transport.BridgeOperationFailed")));
+        }
+
+        if (response.PayloadJson is null)
+        {
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty")), "HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty");
         }
 
         return JsonSerializer.Deserialize<TResponse>(response.PayloadJson, JsonOptions)
-            ?? throw new BridgeClientException(ErrorCodes.InvalidRequest, "The Fiddler bridge returned an empty payload.");
+            ?? throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty")), "HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty");
     }
 }
 

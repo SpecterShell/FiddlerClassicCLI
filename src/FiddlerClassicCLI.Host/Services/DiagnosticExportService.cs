@@ -1,4 +1,5 @@
 // Collects allowlisted diagnostic metadata without starting processes or exporting traffic or identity data.
+using FiddlerClassicCLI.Localization;
 using System.Text.Json;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Daemon;
@@ -130,7 +131,7 @@ internal sealed class DiagnosticExportService
         var destination = ValidateOutputPath(outputPath);
         if (File.Exists(destination) || Directory.Exists(destination))
         {
-            throw new IOException("The diagnostic destination already exists. Choose a new file path.");
+            throw ResourceErrors.Attach(new IOException(ResourceText.English("HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose")), "HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose");
         }
 
         var report = await CollectAsync(cancellationToken).ConfigureAwait(false);
@@ -154,7 +155,7 @@ internal sealed class DiagnosticExportService
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             // Do not attach the original exception: its message and inner exceptions can contain user paths.
-            throw new IOException("Could not create the diagnostic file. Choose a new file in an existing writable directory.");
+            throw ResourceErrors.Attach(new IOException(ResourceText.English("HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile")), "HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile");
         }
         finally
         {
@@ -212,20 +213,20 @@ internal sealed class DiagnosticExportService
         var knownCode = code is ErrorCodes.InvalidRequest or ErrorCodes.ProtocolMismatch or ErrorCodes.NotFound
             or ErrorCodes.ConfirmationRequired or ErrorCodes.Conflict or ErrorCodes.Unavailable or ErrorCodes.Timeout
             ? code : ErrorCodes.Internal;
-        var message = knownCode switch
+        var key = knownCode switch
         {
-            ErrorCodes.ProtocolMismatch => "Install matching CLI and bridge versions, then restart the affected process explicitly.",
-            ErrorCodes.Timeout => "Retry the diagnostic export and check that the affected process is responsive.",
-            ErrorCodes.Unavailable when component == "listener" => "Check the MCP HTTP bind mode and port, then retry enabling the listener explicitly.",
-            ErrorCodes.Unavailable when component == "daemon" => "Check daemon status and restart the daemon explicitly if needed.",
-            ErrorCodes.Unavailable => "Check the Fiddler Classic installation and bridge, then start or restart Fiddler explicitly if needed.",
-            ErrorCodes.InvalidRequest => "The status response was invalid. Verify that the installed CLI and bridge versions match.",
-            ErrorCodes.Conflict => "The status probe encountered a conflict. Retry after the affected process finishes its current operation.",
-            ErrorCodes.NotFound => "A required diagnostic component was not found. Verify the CLI and bridge installation.",
-            ErrorCodes.ConfirmationRequired => "A read-only status probe unexpectedly required confirmation. Verify that the CLI and bridge versions match.",
-            _ => "Diagnostic collection failed. Verify the installation and retry the export."
+            ErrorCodes.ProtocolMismatch => "HostDiagnostics.ProtocolMismatch",
+            ErrorCodes.Timeout => "HostDiagnostics.Timeout",
+            ErrorCodes.Unavailable when component == "listener" => "HostDiagnostics.ListenerUnavailable",
+            ErrorCodes.Unavailable when component == "daemon" => "HostDiagnostics.DaemonUnavailable",
+            ErrorCodes.Unavailable => "HostDiagnostics.FiddlerUnavailable",
+            ErrorCodes.InvalidRequest => "HostDiagnostics.InvalidStatusResponse",
+            ErrorCodes.Conflict => "HostDiagnostics.ProbeConflict",
+            ErrorCodes.NotFound => "HostDiagnostics.ComponentNotFound",
+            ErrorCodes.ConfirmationRequired => "HostDiagnostics.UnexpectedConfirmation",
+            _ => "HostDiagnostics.CollectionFailed"
         };
-        return new DiagnosticError(component, knownCode, message);
+        return new DiagnosticError(component, knownCode, ResourceText.English(key)) { ResourceKey = key };
     }
 
     /// <summary>Requires a new regular file by rejecting device aliases and Windows path forms that can target streams.</summary>
@@ -233,32 +234,36 @@ internal sealed class DiagnosticExportService
     /// <returns>A normalized absolute file path.</returns>
     private static string ValidateOutputPath(string outputPath)
     {
-        const string message = "Diagnostic output must be an absolute regular file path. Stdout, devices, and alternate streams are rejected.";
+        const string key = "HostDiagnostics.InvalidOutputPath";
         try
         {
             if (string.IsNullOrWhiteSpace(outputPath) || !Path.IsPathFullyQualified(outputPath))
-                throw new ArgumentException(message);
+                throw InvalidPath();
             var normalized = outputPath.Replace('/', '\\');
             if (normalized.StartsWith(@"\\?\", StringComparison.Ordinal) || normalized.StartsWith(@"\\.\", StringComparison.Ordinal))
-                throw new ArgumentException(message);
+                throw InvalidPath();
             // Validate the original components before GetFullPath can normalize trailing spaces or device aliases.
             var relative = normalized[Path.GetPathRoot(normalized)!.Length..];
-            if (relative.Length == 0) throw new ArgumentException(message);
+            if (relative.Length == 0) throw InvalidPath();
             foreach (var part in relative.Split('\\'))
             {
                 if (part.Length == 0 || part.EndsWith('.') || part.EndsWith(' ') || part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
-                    throw new ArgumentException(message);
+                    throw InvalidPath();
                 var name = part.Split('.')[0].TrimEnd(' ').ToUpperInvariant();
                 if (name is "CON" or "PRN" or "AUX" or "NUL" or "CONIN$" or "CONOUT$" or "CLOCK$"
                     || (name.Length == 4 && (name.StartsWith("COM", StringComparison.Ordinal) || name.StartsWith("LPT", StringComparison.Ordinal))
                         && (name[3] is >= '1' and <= '9' or '\u00b9' or '\u00b2' or '\u00b3')))
-                    throw new ArgumentException(message);
+                    throw InvalidPath();
             }
             return Path.GetFullPath(normalized);
         }
         catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
         {
-            throw new ArgumentException(message, nameof(outputPath));
+            throw InvalidPath();
         }
+
+        // All invalid path forms share identity without including the rejected path or an inner OS error.
+        static ArgumentException InvalidPath() => ResourceErrors.Attach(
+            new ArgumentException(ResourceText.English(key), nameof(outputPath)), key);
     }
 }

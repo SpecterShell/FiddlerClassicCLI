@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>Install matching CLI and bridge versions, then restart the affected process explicitly.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>Retry the diagnostic export and check that the affected process is responsive.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>Check the MCP HTTP bind mode and port, then retry enabling the listener explicitly.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>Check daemon status and restart the daemon explicitly if needed.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Check the Fiddler Classic installation and bridge, then start or restart Fiddler explicitly if needed.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>The status response was invalid. Verify that the installed CLI and bridge versions match.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>The status probe encountered a conflict. Retry after the affected process finishes its current operation.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>A required diagnostic component was not found. Verify the CLI and bridge installation.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>A read-only status probe unexpectedly required confirmation. Verify that the CLI and bridge versions match.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>Diagnostic collection failed. Verify the installation and retry the export.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>Diagnostic output must be an absolute regular file path. Stdout, devices, and alternate streams are rejected.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Disconnected by the Fiddler Classic CLI administrator.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>The HTTP client credential was deauthorized.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>The managed MCP HTTP service is stopping.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>unknown</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP listening on http://127.0.0.1:{0}/mcp</value></data>
+</root>

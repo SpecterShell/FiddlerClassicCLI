@@ -40,12 +40,10 @@ public sealed class McpHttpProtocolTests
         Assert.Equal(first.GetProperty("tools").GetRawText(), repeated.GetProperty("tools").GetRawText());
     }
 
-    /// <summary>Rejects missing or inconsistent modern headers before a tool can reach the bridge.</summary>
+    /// <summary>Rejects missing or inconsistent modern routing headers before a tool can reach the bridge.</summary>
     /// <param name="header">The required header to remove or replace.</param>
     /// <param name="value">A mismatched value, or null to remove the header.</param>
     [Theory]
-    [InlineData("MCP-Protocol-Version", null)]
-    [InlineData("MCP-Protocol-Version", "2025-11-25")]
     [InlineData("Mcp-Method", null)]
     [InlineData("Mcp-Method", "tools/list")]
     [InlineData("Mcp-Name", null)]
@@ -185,6 +183,157 @@ public sealed class McpHttpProtocolTests
             {
             }
         }
+    }
+
+    [Fact]
+    public async Task RejectsOversizedHttpRequestBodyWithPayloadTooLargeBeforeToolDispatch()
+    {
+        await using var fixture = await McpHttpTestServer.StartAsync();
+        using var request = McpHttpTestServer.Request(
+            "tools/call",
+            "send_request",
+            arguments: new
+            {
+                url = "https://example.test/oversize",
+                body = new string('a', ProtocolConstants.MaxFrameBytes + 1024)
+            });
+        // Expect: 100-continue lets Kestrel return 413 cleanly before the client uploads 8+ MiB over loopback.
+        request.Headers.ExpectContinue = true;
+        using var response = await fixture.Client.SendAsync(request, fixture.Token);
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task InvalidWaitTimeoutReturnsSerializedToolErrorOverHttpWithoutBridgeCall()
+    {
+        await using var fixture = await McpHttpTestServer.StartAsync();
+        var pipeName = PipeNames.ForCurrentUser();
+        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
+            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        var connectTask = pipe.WaitForConnectionAsync(fixture.Token);
+
+        using var request = McpHttpTestServer.Request(
+            "tools/call",
+            "replay_network_request",
+            arguments: new { requestId = 5, wait = true, timeoutMs = 0 });
+        using var response = await fixture.Client.SendAsync(request, fixture.Token);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var body = await McpHttpTestServer.ReadResponseAsync(response, fixture.Token);
+        var result = body.GetProperty("result");
+        Assert.True(result.GetProperty("isError").GetBoolean());
+        var errorText = result.GetProperty("content")[0].GetProperty("text").GetString()!;
+        using var errorJson = JsonDocument.Parse(errorText);
+        Assert.Equal(ErrorCodes.InvalidRequest, errorJson.RootElement.GetProperty("error").GetProperty("code").GetString());
+        Assert.Contains("timeoutMs must be between 1 and 60000", errorJson.RootElement.GetProperty("error").GetProperty("message").GetString(), StringComparison.Ordinal);
+        // Proof of zero bridge dispatch: the waiting bridge pipe never received a connection.
+        Assert.False(connectTask.IsCompleted);
+    }
+
+    [Fact]
+    public async Task BridgeErrorsPreserveStableErrorCodesOverHttp()
+    {
+        await using var fixture = await McpHttpTestServer.StartAsync();
+        var pipeName = PipeNames.ForCurrentUser();
+        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
+            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+
+        var serverTask = Task.Run(async () =>
+        {
+            await pipe.WaitForConnectionAsync(fixture.Token);
+            var raw = await FrameCodec.ReadAsync(pipe, fixture.Token);
+            var bridgeRequest = JsonSerializer.Deserialize<BridgeRequest>(raw!)!;
+            var reply = new BridgeResponse
+            {
+                ProtocolVersion = ProtocolConstants.Version,
+                RequestId = bridgeRequest.RequestId,
+                Success = false,
+                Error = new BridgeError
+                {
+                    Code = ErrorCodes.ConfirmationRequired,
+                    Message = "Clearing sessions requires explicit confirmation."
+                }
+            };
+            await FrameCodec.WriteAsync(pipe, JsonSerializer.Serialize(reply), fixture.Token);
+        }, fixture.Token);
+
+        using var request = McpHttpTestServer.Request(
+            "tools/call",
+            "clear_network_requests",
+            arguments: new { confirm = false });
+        using var response = await fixture.Client.SendAsync(request, fixture.Token);
+        await serverTask;
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var body = await McpHttpTestServer.ReadResponseAsync(response, fixture.Token);
+        var result = body.GetProperty("result");
+        Assert.True(result.GetProperty("isError").GetBoolean());
+        var errorText = result.GetProperty("content")[0].GetProperty("text").GetString()!;
+        using var errorJson = JsonDocument.Parse(errorText);
+        Assert.Equal(ErrorCodes.ConfirmationRequired, errorJson.RootElement.GetProperty("error").GetProperty("code").GetString());
+        Assert.Contains("explicit confirmation", errorJson.RootElement.GetProperty("error").GetProperty("message").GetString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AcceptsMaxComposeBodyWithPlusHeavyBase64AcrossHttpAndBridgePipe()
+    {
+        await using var fixture = await McpHttpTestServer.StartAsync();
+        var pipeName = PipeNames.ForCurrentUser();
+        Assert.StartsWith($"fiddler-classic-cli.tests.{Environment.ProcessId}.", pipeName, StringComparison.Ordinal);
+        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
+            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+
+        // 0xFB, 0xEF, 0xBE encodes to "++++" in base64, exercising worst-case JSON '+' escaping.
+        var maxBytes = new byte[ProtocolConstants.MaxComposeBodyBytes];
+        for (var i = 0; i < maxBytes.Length; i++)
+        {
+            maxBytes[i] = (i % 3) switch { 0 => 0xFB, 1 => 0xEF, _ => 0xBE };
+        }
+
+        var base64 = Convert.ToBase64String(maxBytes);
+        Assert.Contains('+', base64);
+
+        var serverTask = Task.Run(async () =>
+        {
+            await pipe.WaitForConnectionAsync(fixture.Token);
+            var raw = await FrameCodec.ReadAsync(pipe, fixture.Token);
+            Assert.NotNull(raw);
+            var bridgeRequest = JsonSerializer.Deserialize<BridgeRequest>(raw!)!;
+            Assert.Equal(Operations.SendRequest, bridgeRequest.Operation);
+            var payload = JsonSerializer.Deserialize<SendRequestRequest>(bridgeRequest.PayloadJson)!;
+            Assert.Equal(base64.Length, payload.BodyBase64!.Length);
+
+            var reply = new BridgeResponse
+            {
+                ProtocolVersion = ProtocolConstants.Version,
+                RequestId = bridgeRequest.RequestId,
+                Success = true,
+                PayloadJson = JsonSerializer.Serialize(new QueuedResponse
+                {
+                    BaselineSessionId = 42,
+                    ExpectedMethod = "POST",
+                    ExpectedUrl = "https://example.test/max",
+                    Message = "Queued."
+                })
+            };
+            await FrameCodec.WriteAsync(pipe, JsonSerializer.Serialize(reply), fixture.Token);
+        }, fixture.Token);
+
+        using var request = McpHttpTestServer.Request(
+            "tools/call",
+            "send_request",
+            arguments: new
+            {
+                url = "https://example.test/max",
+                method = "POST",
+                bodyBase64 = base64
+            });
+        using var response = await fixture.Client.SendAsync(request, fixture.Token);
+        await serverTask;
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var body = await McpHttpTestServer.ReadResponseAsync(response, fixture.Token);
+        var result = body.GetProperty("result");
+        Assert.False(result.TryGetProperty("isError", out var isError) && isError.GetBoolean());
     }
 
     private static void AssertModernCacheResult(JsonElement result)

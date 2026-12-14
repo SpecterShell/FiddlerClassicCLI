@@ -18,7 +18,7 @@ public sealed partial class BridgeControlPanelTests
         using var tabs = new TabControl();
         tabs.TabPages.Add(new TabPage("Existing tab"));
         var management = new TabPage("Fiddler Classic CLI");
-        using var panel = new BridgeControlPanel(client, lifetime, "6.x-test");
+        using var panel = CreatePanel(client, lifetime, "6.x-test");
         management.Controls.Add(panel);
         tabs.TabPages.Add(management);
         tabs.SelectedIndex = 0;
@@ -104,7 +104,7 @@ public sealed partial class BridgeControlPanelTests
     public void RefreshesConfiguredAndRunningVersionsAfterRestart() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { LaunchRecord = new HostLaunchRecord { HostVersion = "host-v1" } };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         Assert.Contains("Running daemon: test-v1", panel.VersionText);
         Assert.Contains("Configured host: host-v1", panel.VersionText);

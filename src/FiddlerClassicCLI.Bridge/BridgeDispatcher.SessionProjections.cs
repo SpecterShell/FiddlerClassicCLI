@@ -1,4 +1,5 @@
 // Projects and compares session metadata, ordered headers, and body hashes within UI-thread operations.
+using FiddlerClassicCLI.Localization;
 using System.Globalization;
 using System.Security.Cryptography;
 using Fiddler;
@@ -14,27 +15,152 @@ internal sealed partial class BridgeDispatcher
     /// <param name="request">The two captured session IDs to compare.</param>
     private static SessionDiffResponse DiffSessions(DiffSessionsRequest request)
     {
-        return FiddlerThread.Invoke(() =>
+        if (request.LeftSessionId <= 0 || request.RightSessionId <= 0)
         {
-            var left = FindSession(request.LeftSessionId);
-            var right = FindSession(request.RightSessionId);
-            var result = new SessionDiffResponse
-            {
-                LeftSessionId = left.id,
-                RightSessionId = right.id
-            };
+            throw ResourceErrors.Attach(
+                new BridgeOperationException(ErrorCodes.InvalidRequest, ResourceText.English("BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive")),
+                "BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive");
+        }
 
-            AddDifference(result, "metadata", "method", left.RequestMethod, right.RequestMethod);
-            AddDifference(result, "metadata", "url", left.fullUrl, right.fullUrl);
-            AddDifference(result, "metadata", "status", left.responseCode.ToString(CultureInfo.InvariantCulture), right.responseCode.ToString(CultureInfo.InvariantCulture));
-            AddDifference(result, "metadata", "content-type", GetHeader(left.ResponseHeaders, "Content-Type"), GetHeader(right.ResponseHeaders, "Content-Type"));
-            AddDifference(result, "metadata", "duration-ms", FormatDuration(left), FormatDuration(right));
-            AddHeaderDifferences(result, "request-header", ToHeaders(left.RequestHeaders), ToHeaders(right.RequestHeaders));
-            AddHeaderDifferences(result, "response-header", ToHeaders(left.ResponseHeaders), ToHeaders(right.ResponseHeaders));
-            AddDifference(result, "body", "request-sha256", ComputeSha256(left.requestBodyBytes), ComputeSha256(right.requestBodyBytes));
-            AddDifference(result, "body", "response-sha256", ComputeSha256(left.responseBodyBytes), ComputeSha256(right.responseBodyBytes));
-            return result;
+        if (request.LeftSessionId == request.RightSessionId)
+        {
+            // Confirm the session exists without returning a native Session across Invoke or hashing twice.
+            FiddlerThread.Invoke(() => { _ = FindSession(request.LeftSessionId); });
+            return new SessionDiffResponse
+            {
+                LeftSessionId = request.LeftSessionId,
+                RightSessionId = request.RightSessionId
+            };
+        }
+
+        // Resolve both sessions from a single UI snapshot, then compute header diffs off the UI thread.
+        var snapshot = FiddlerThread.Invoke(() =>
+        {
+            var sessions = FiddlerApplication.UI.GetAllSessions();
+            Session? left = null;
+            Session? right = null;
+            for (var index = 0; index < sessions.Length; index++)
+            {
+                var candidate = sessions[index];
+                if (left == null && candidate.id == request.LeftSessionId)
+                {
+                    left = candidate;
+                }
+
+                if (right == null && candidate.id == request.RightSessionId)
+                {
+                    right = candidate;
+                }
+
+                if (left != null && right != null)
+                {
+                    break;
+                }
+            }
+
+            if (left == null)
+            {
+                throw ResourceErrors.Attach(
+                    new BridgeOperationException(ErrorCodes.NotFound, ResourceText.English("BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound", request.LeftSessionId)),
+                    "BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound",
+                    request.LeftSessionId);
+            }
+
+            if (right == null)
+            {
+                throw ResourceErrors.Attach(
+                    new BridgeOperationException(ErrorCodes.NotFound, ResourceText.English("BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound", request.RightSessionId)),
+                    "BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound",
+                    request.RightSessionId);
+            }
+
+            using var sha256 = SHA256.Create();
+            return new SessionDiffPair(
+                SnapshotForDiff(left, sha256),
+                SnapshotForDiff(right, sha256));
         });
+
+        var result = new SessionDiffResponse
+        {
+            LeftSessionId = snapshot.Left.Id,
+            RightSessionId = snapshot.Right.Id
+        };
+
+        AddDifference(result, "metadata", "method", snapshot.Left.Method, snapshot.Right.Method);
+        AddDifference(result, "metadata", "url", snapshot.Left.Url, snapshot.Right.Url);
+        AddDifference(result, "metadata", "status", snapshot.Left.Status, snapshot.Right.Status);
+        AddDifference(result, "metadata", "content-type", snapshot.Left.ContentType, snapshot.Right.ContentType);
+        AddDifference(result, "metadata", "duration-ms", snapshot.Left.Duration, snapshot.Right.Duration);
+        AddHeaderDifferences(result, "request-header", snapshot.Left.RequestHeaders, snapshot.Right.RequestHeaders);
+        AddHeaderDifferences(result, "response-header", snapshot.Left.ResponseHeaders, snapshot.Right.ResponseHeaders);
+        AddDifference(result, "body", "request-sha256", snapshot.Left.RequestSha256, snapshot.Right.RequestSha256);
+        AddDifference(result, "body", "response-sha256", snapshot.Left.ResponseSha256, snapshot.Right.ResponseSha256);
+        return result;
+    }
+
+    private static SessionDiffSnapshot SnapshotForDiff(Session session, SHA256 sha256)
+    {
+        return new SessionDiffSnapshot(
+            session.id,
+            session.RequestMethod,
+            session.fullUrl,
+            session.responseCode.ToString(CultureInfo.InvariantCulture),
+            GetHeader(session.ResponseHeaders, "Content-Type"),
+            FormatDuration(session),
+            ToHeaders(session.RequestHeaders),
+            ToHeaders(session.ResponseHeaders),
+            ComputeSha256(sha256, session.requestBodyBytes),
+            ComputeSha256(sha256, session.responseBodyBytes));
+    }
+
+    private sealed class SessionDiffPair
+    {
+        public SessionDiffPair(SessionDiffSnapshot left, SessionDiffSnapshot right)
+        {
+            Left = left;
+            Right = right;
+        }
+
+        public SessionDiffSnapshot Left { get; }
+        public SessionDiffSnapshot Right { get; }
+    }
+
+    private sealed class SessionDiffSnapshot
+    {
+        public SessionDiffSnapshot(
+            int id,
+            string? method,
+            string? url,
+            string status,
+            string? contentType,
+            string duration,
+            List<HeaderDto> requestHeaders,
+            List<HeaderDto> responseHeaders,
+            string requestSha256,
+            string responseSha256)
+        {
+            Id = id;
+            Method = method;
+            Url = url;
+            Status = status;
+            ContentType = contentType;
+            Duration = duration;
+            RequestHeaders = requestHeaders;
+            ResponseHeaders = responseHeaders;
+            RequestSha256 = requestSha256;
+            ResponseSha256 = responseSha256;
+        }
+
+        public int Id { get; }
+        public string? Method { get; }
+        public string? Url { get; }
+        public string Status { get; }
+        public string? ContentType { get; }
+        public string Duration { get; }
+        public List<HeaderDto> RequestHeaders { get; }
+        public List<HeaderDto> ResponseHeaders { get; }
+        public string RequestSha256 { get; }
+        public string ResponseSha256 { get; }
     }
 
     private static double GetDuration(Session session)
@@ -54,9 +180,8 @@ internal sealed partial class BridgeDispatcher
         return session.state == SessionStates.Aborted || session.responseCode >= 400;
     }
 
-    private static string ComputeSha256(byte[]? body)
+    private static string ComputeSha256(SHA256 sha256, byte[]? body)
     {
-        using var sha256 = SHA256.Create();
         return BitConverter.ToString(sha256.ComputeHash(body ?? Array.Empty<byte>())).Replace("-", string.Empty).ToLowerInvariant();
     }
 

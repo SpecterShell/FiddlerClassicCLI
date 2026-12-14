@@ -2,6 +2,9 @@
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using Windows.Win32;
+using Windows.Win32.Foundation;
+using Windows.Win32.UI.Controls;
 
 namespace FiddlerClassicCLI.Bridge;
 
@@ -24,16 +27,16 @@ internal sealed partial class ContentSizedComboBox : ComboBox
         try
         {
             var textWidth = Items.Cast<object>().Max(item => TextRenderer.MeasureText(
-                item.ToString(), Font, Size.Empty, TextFormatFlags.SingleLine).Width);
+                GetItemText(item), Font, Size.Empty, TextFormatFlags.SingleLine).Width);
             var chromeWidth = Math.Max(SystemInformation.VerticalScrollBarWidth, Font.Height)
                 + 2 * SystemInformation.Border3DSize.Width;
             if (IsHandleCreated)
             {
                 // Fiddler's native font and device context can differ from WinForms' managed measurement.
                 textWidth = MeasureNativeChoices(textWidth);
-                var info = new ComboBoxInfo { Size = Marshal.SizeOf(typeof(ComboBoxInfo)) };
-                if (GetComboBoxInfo(Handle, ref info))
-                    chromeWidth = Width - (info.Item.Right - info.Item.Left);
+                var info = new COMBOBOXINFO { cbSize = (uint)Marshal.SizeOf(typeof(COMBOBOXINFO)) };
+                if (PInvoke.GetComboBoxInfo((HWND)Handle, ref info))
+                    chromeWidth = Width - (info.rcItem.right - info.rcItem.left);
             }
             _choiceWidth = textWidth + chromeWidth;
             Width = _choiceWidth;
@@ -78,20 +81,4 @@ internal sealed partial class ContentSizedComboBox : ComboBox
         base.OnFontChanged(e);
         FitChoices();
     }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct NativeRectangle { public int Left, Top, Right, Bottom; }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct ComboBoxInfo
-    {
-        public int Size;
-        public NativeRectangle Item, Button;
-        public int ButtonState;
-        public IntPtr ComboHandle, ItemHandle, ListHandle;
-    }
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool GetComboBoxInfo(IntPtr combo, ref ComboBoxInfo info);
 }

@@ -1,6 +1,7 @@
 // Exposes bounded, safety-annotated Fiddler operations as MCP tools.
-using System.ComponentModel;
+using System.Net.Http.Headers;
 using System.Text;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
@@ -26,7 +27,7 @@ internal sealed class FiddlerTools
     }
 
     [McpServerTool(Name = "get_status", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Get Fiddler Classic installation, process, bridge, proxy, and capture status. Works while Fiddler is offline.")]
+    [ResourceDescription("Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy")]
     public async Task<McpStatus> GetStatus(CancellationToken cancellationToken)
     {
         var status = await _statusService.GetAsync(cancellationToken).ConfigureAwait(false);
@@ -34,7 +35,7 @@ internal sealed class FiddlerTools
     }
 
     [McpServerTool(Name = "start_capture", ReadOnly = false, Destructive = false, Idempotent = true, UseStructuredContent = true)]
-    [Description(CaptureGuidance.Start)]
+    [ResourceDescription(CaptureGuidance.StartKey)]
     public Task<CaptureResponse> StartCapture(CancellationToken cancellationToken)
     {
         return _bridgeClient.SendAsync<SetCaptureRequest, CaptureResponse>(
@@ -44,7 +45,7 @@ internal sealed class FiddlerTools
     }
 
     [McpServerTool(Name = "stop_capture", ReadOnly = false, Destructive = false, Idempotent = true, UseStructuredContent = true)]
-    [Description(CaptureGuidance.Stop)]
+    [ResourceDescription(CaptureGuidance.StopKey)]
     public Task<CaptureResponse> StopCapture(CancellationToken cancellationToken)
     {
         return _bridgeClient.SendAsync<SetCaptureRequest, CaptureResponse>(
@@ -79,67 +80,64 @@ internal sealed class FiddlerTools
     /// <param name="newestFirst">Whether results should be ordered by descending request ID.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "list_network_requests", ReadOnly = true, UseStructuredContent = true)]
-    [Description("List captured network requests and obtain request IDs. Returns metadata and stable ID-bound continuation fields. Headers and bodies are never included.")]
+    [ResourceDescription("Mcp.FiddlerTools.ListCapturedNetworkRequestsAndObtainRequest")]
     public async Task<McpNetworkRequestPage> ListNetworkRequests(
-        [Description("Minimum request ID, inclusive.")] int? minRequestId = null,
-        [Description("Maximum request ID, inclusive.")] int? maxRequestId = null,
-        [Description("Exact HTTP method filter.")] string? method = null,
-        [Description("Case-insensitive host substring filter.")] string? host = null,
-        [Description("Case-insensitive full URL substring filter.")] string? urlContains = null,
-        [Description("Exact HTTP status code filter.")] int? statusCode = null,
-        [Description("Case-insensitive response content-type substring filter.")] string? contentType = null,
-        [Description("Case-insensitive client process substring filter.")] string? process = null,
-        [Description("Exact case-insensitive request or response header name.")] string? headerName = null,
-        [Description("Case-insensitive request or response header value substring.")] string? headerValue = null,
-        [Description("Minimum completed request duration in milliseconds.")] double? minDurationMs = null,
-        [Description("Maximum completed request duration in milliseconds.")] double? maxDurationMs = null,
-        [Description("Exact HTTP protocol, such as HTTP/1.1.")] string? protocol = null,
-        [Description("Minimum combined request and response body bytes.")] long? minBodyBytes = null,
-        [Description("Maximum combined request and response body bytes.")] long? maxBodyBytes = null,
-        [Description("Filter errors (aborted or status 400+) when true, successful traffic when false.")] bool? isError = null,
-        [Description("Exact UTF-8 byte sequence to find in a bounded request or response body prefix.")] string? bodyContains = null,
-        [Description("Body direction used by bodyContains: request or response.")] string bodyDirection = BodyDirections.Response,
-        [Description("Maximum body prefix bytes searched per request, from 1 through 1048576.")] int bodySearchBytes = ProtocolConstants.DefaultBodySearchBytes,
-        [Description("Maximum requests to return, from 1 to 1000.")] int pageSize = ProtocolConstants.DefaultSessionLimit,
-        [Description("Return newest requests first.")] bool newestFirst = true,
+        [ResourceDescription("Mcp.FiddlerTools.MinimumRequestIDInclusive")] int? minRequestId = null,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumRequestIDInclusive")] int? maxRequestId = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPMethodFilter")] string? method = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveHostSubstringFilter")] string? host = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveFullURLSubstringFilter")] string? urlContains = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPStatusCodeFilter")] int? statusCode = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveResponseContentTypeSubstringFilter")] string? contentType = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveClientProcessSubstringFilter")] string? process = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactCaseInsensitiveRequestOrResponseHeader")] string? headerName = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveRequestOrResponseHeaderValue")] string? headerValue = null,
+        [ResourceDescription("Mcp.FiddlerTools.MinimumCompletedRequestDurationInMilliseconds")] double? minDurationMs = null,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumCompletedRequestDurationInMilliseconds")] double? maxDurationMs = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPProtocolSuchAsHTTP1")] string? protocol = null,
+        [ResourceDescription("Mcp.FiddlerTools.MinimumCombinedRequestAndResponseBodyBytes")] long? minBodyBytes = null,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumCombinedRequestAndResponseBodyBytes")] long? maxBodyBytes = null,
+        [ResourceDescription("Mcp.FiddlerTools.FilterErrorsAbortedOrStatus400When")] bool? isError = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExactUTF8ByteSequenceToFind")] string? bodyContains = null,
+        [ResourceDescription("Mcp.FiddlerTools.BodyDirectionUsedByBodyContainsRequestOr")] string bodyDirection = BodyDirections.Response,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumBodyPrefixBytesSearchedPerRequest")] int bodySearchBytes = ProtocolConstants.DefaultBodySearchBytes,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumRequestsToReturnFrom1To")] int pageSize = ProtocolConstants.DefaultSessionLimit,
+        [ResourceDescription("Mcp.FiddlerTools.ReturnNewestRequestsFirst")] bool newestFirst = true,
         CancellationToken cancellationToken = default)
     {
-        if (pageSize < 1 || pageSize > ProtocolConstants.MaxSessionLimit)
+        var request = new ListSessionsRequest
         {
-            throw new ArgumentOutOfRangeException(nameof(pageSize), $"pageSize must be between 1 and {ProtocolConstants.MaxSessionLimit}.");
-        }
-
-        if (minRequestId.HasValue && maxRequestId.HasValue && minRequestId.Value > maxRequestId.Value)
-        {
-            throw new ArgumentException("minRequestId cannot be greater than maxRequestId.");
-        }
+            MinId = minRequestId,
+            MaxId = maxRequestId,
+            Method = method,
+            Host = host,
+            UrlContains = urlContains,
+            StatusCode = statusCode,
+            ContentType = contentType,
+            Process = process,
+            HeaderName = headerName,
+            HeaderValue = headerValue,
+            MinDurationMilliseconds = minDurationMs,
+            MaxDurationMilliseconds = maxDurationMs,
+            Protocol = protocol,
+            MinBodyBytes = minBodyBytes,
+            MaxBodyBytes = maxBodyBytes,
+            IsError = isError,
+            BodyContains = bodyContains,
+            BodyDirection = bodyDirection,
+            BodySearchBytes = bodySearchBytes,
+            Limit = pageSize,
+            NewestFirst = newestFirst
+        };
+        SessionSummaryService.ValidateFilterBounds(
+            request,
+            allowHeaderAndBodySearch: true,
+            limitResourceKey: "Mcp.PageSizeBounds",
+            limitParamName: nameof(pageSize));
 
         var response = await _bridgeClient.SendAsync<ListSessionsRequest, ListSessionsResponse>(
             Operations.ListSessions,
-            new ListSessionsRequest
-            {
-                MinId = minRequestId,
-                MaxId = maxRequestId,
-                Method = method,
-                Host = host,
-                UrlContains = urlContains,
-                StatusCode = statusCode,
-                ContentType = contentType,
-                Process = process,
-                HeaderName = headerName,
-                HeaderValue = headerValue,
-                MinDurationMilliseconds = minDurationMs,
-                MaxDurationMilliseconds = maxDurationMs,
-                Protocol = protocol,
-                MinBodyBytes = minBodyBytes,
-                MaxBodyBytes = maxBodyBytes,
-                IsError = isError,
-                BodyContains = bodyContains,
-                BodyDirection = bodyDirection,
-                BodySearchBytes = bodySearchBytes,
-                Limit = pageSize,
-                NewestFirst = newestFirst
-            },
+            request,
             cancellationToken).ConfigureAwait(false);
 
         return McpNetworkRequestPage.Create(response, newestFirst);
@@ -155,15 +153,23 @@ internal sealed class FiddlerTools
     /// <param name="urlContains">An optional URL substring.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "wait_for_network_request", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Wait for the first completed network request after an exclusive request ID. Returns matched=false on timeout and never includes headers or bodies.")]
+    [ResourceDescription("Mcp.FiddlerTools.WaitForTheFirstCompletedNetworkRequest")]
     public async Task<McpWaitForNetworkRequestResult> WaitForNetworkRequest(
-        [Description("Exclusive request ID cursor. Use 0 to include the next completed request.")] int afterRequestId = 0,
-        [Description("Wait duration in milliseconds, from 1 through 60000.")] int timeoutMs = ProtocolConstants.DefaultWaitMilliseconds,
-        [Description("Exact HTTP method filter.")] string? method = null,
-        [Description("Case-insensitive host substring filter.")] string? host = null,
-        [Description("Case-insensitive full URL substring filter.")] string? urlContains = null,
+        [ResourceDescription("Mcp.FiddlerTools.ExclusiveRequestIDCursorUse0To")] int afterRequestId = 0,
+        [ResourceDescription("Mcp.FiddlerTools.WaitDurationInMillisecondsFrom1Through")] int timeoutMs = ProtocolConstants.DefaultWaitMilliseconds,
+        [ResourceDescription("Mcp.FiddlerTools.ExactHTTPMethodFilter")] string? method = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveHostSubstringFilter")] string? host = null,
+        [ResourceDescription("Mcp.FiddlerTools.CaseInsensitiveFullURLSubstringFilter")] string? urlContains = null,
         CancellationToken cancellationToken = default)
     {
+        if (afterRequestId < 0)
+        {
+            throw ResourceErrors.Attach(
+                new ArgumentOutOfRangeException(nameof(afterRequestId), ResourceText.English("Mcp.CursorNonNegative")),
+                "Mcp.CursorNonNegative");
+        }
+
+        RequestInput.ValidateWaitTimeout(timeoutMs, nameof(timeoutMs));
         var response = await _bridgeClient.SendAsync<WaitForSessionRequest, WaitForSessionResponse>(
             Operations.WaitForSession,
             new WaitForSessionRequest
@@ -188,10 +194,10 @@ internal sealed class FiddlerTools
     /// <param name="includeHeaders">Whether exact request and response headers should be returned.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "get_network_request", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Get metadata for a request ID returned by list_network_requests. Raw headers are optional. Use get_network_request_body for payload bytes.")]
+    [ResourceDescription("Mcp.FiddlerTools.GetMetadataForARequestIDReturned")]
     public async Task<McpNetworkRequestDetails> GetNetworkRequest(
-        [Description("Request ID returned by list_network_requests.")] int requestId,
-        [Description("Include exact request and response headers.")] bool includeHeaders = false,
+        [ResourceDescription("Mcp.FiddlerTools.RequestIDReturnedByListNetworkRequests")] int requestId,
+        [ResourceDescription("Mcp.FiddlerTools.IncludeExactRequestAndResponseHeaders")] bool includeHeaders = false,
         CancellationToken cancellationToken = default)
     {
         var details = await _bridgeClient.SendAsync<GetSessionDetailsRequest, SessionDetails>(
@@ -210,28 +216,28 @@ internal sealed class FiddlerTools
     /// <param name="length">The bounded number of bytes to request.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "get_network_request_body", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Read up to 64 KiB from a captured request or response body. Continue with offset + bytesReturned until eof=true. Output may contain credentials, cookies, or tokens.")]
+    [ResourceDescription("Mcp.FiddlerTools.ReadUpTo64KiBFromA")]
     public async Task<McpNetworkBodyChunk> GetNetworkRequestBody(
-        [Description("Request ID returned by list_network_requests.")] int requestId,
-        [Description("Body direction: request or response.")] string direction,
-        [Description("Zero-based byte offset.")] long offset = 0,
-        [Description("Bytes to read, from 1 through 65536.")] int length = ProtocolConstants.McpMaxBodyChunkBytes,
+        [ResourceDescription("Mcp.FiddlerTools.RequestIDReturnedByListNetworkRequests")] int requestId,
+        [ResourceDescription("Mcp.FiddlerTools.BodyDirectionRequestOrResponse")] string direction,
+        [ResourceDescription("Mcp.FiddlerTools.ZeroBasedByteOffset")] long offset = 0,
+        [ResourceDescription("Mcp.FiddlerTools.BytesToReadFrom1Through65536")] int length = ProtocolConstants.McpMaxBodyChunkBytes,
         CancellationToken cancellationToken = default)
     {
         if (!string.Equals(direction, BodyDirections.Request, StringComparison.OrdinalIgnoreCase)
             && !string.Equals(direction, BodyDirections.Response, StringComparison.OrdinalIgnoreCase))
         {
-            throw new ArgumentException("Direction must be 'request' or 'response'.", nameof(direction));
+            throw new ArgumentException(ResourceText.English("Mcp.BodyDirection"), nameof(direction));
         }
 
         if (offset < 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(offset), "Offset cannot be negative.");
+            throw new ArgumentOutOfRangeException(nameof(offset), ResourceText.English("Mcp.BodyOffset"));
         }
 
         if (length < 1 || length > ProtocolConstants.McpMaxBodyChunkBytes)
         {
-            throw new ArgumentOutOfRangeException(nameof(length), $"Length must be between 1 and {ProtocolConstants.McpMaxBodyChunkBytes}.");
+            throw new ArgumentOutOfRangeException(nameof(length), ResourceText.English("Mcp.BodyLengthBounds", ProtocolConstants.McpMaxBodyChunkBytes));
         }
 
         var chunk = await _bridgeClient.SendAsync<GetSessionBodyRequest, SessionBodyChunk>(
@@ -245,7 +251,13 @@ internal sealed class FiddlerTools
             },
             cancellationToken).ConfigureAwait(false);
 
-        var bytes = Convert.FromBase64String(chunk.Base64Data);
+        var bytes = ChunkValidation.ValidateBodyChunk(
+            chunk,
+            requestId,
+            direction,
+            offset,
+            length,
+            "HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty");
         var isText = TryDecodeUtf8(chunk.ContentType, bytes, out var text);
         return new McpNetworkBodyChunk
         {
@@ -262,9 +274,9 @@ internal sealed class FiddlerTools
     }
 
     [McpServerTool(Name = "clear_network_requests", ReadOnly = false, Destructive = true, Idempotent = true, UseStructuredContent = true)]
-    [Description("Permanently remove all captured network requests from Fiddler. Requires confirm=true.")]
+    [ResourceDescription("Mcp.FiddlerTools.PermanentlyRemoveAllCapturedNetworkRequestsFrom")]
     public Task<ClearSessionsResponse> ClearNetworkRequests(
-        [Description("Must be true to confirm destructive clearing.")] bool confirm,
+        [ResourceDescription("Mcp.FiddlerTools.MustBeTrueToConfirmDestructiveClearing")] bool confirm,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<ClearSessionsRequest, ClearSessionsResponse>(
@@ -280,10 +292,10 @@ internal sealed class FiddlerTools
     /// <param name="confirm">Whether the caller explicitly confirmed deletion.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "remove_network_requests", ReadOnly = false, Destructive = true, Idempotent = true, UseStructuredContent = true)]
-    [Description("Permanently remove only the specified captured network requests. Requires confirm=true and fails if any ID is missing.")]
+    [ResourceDescription("Mcp.FiddlerTools.PermanentlyRemoveOnlyTheSpecifiedCapturedNetwork")]
     public Task<RemoveSessionsResponse> RemoveNetworkRequests(
-        [Description("One to 1000 request IDs returned by list_network_requests.")] int[] requestIds,
-        [Description("Must be true to confirm destructive removal.")] bool confirm,
+        [ResourceDescription("Mcp.FiddlerTools.OneTo1000RequestIDsReturnedBy")] int[] requestIds,
+        [ResourceDescription("Mcp.FiddlerTools.MustBeTrueToConfirmDestructiveRemoval")] bool confirm,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<RemoveSessionsRequest, RemoveSessionsResponse>(
@@ -300,13 +312,13 @@ internal sealed class FiddlerTools
     /// <param name="overwrite">Whether an existing archive may be replaced.</param>
     /// <param name="confirmOverwrite">Whether replacement has been explicitly confirmed.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
-    [McpServerTool(Name = "save_network_archive", ReadOnly = false, Destructive = false, Idempotent = false, UseStructuredContent = true)]
-    [Description("Save captured network requests to an absolute .saz archive path. Existing files require overwrite=true and confirmOverwrite=true.")]
+    [McpServerTool(Name = "save_network_archive", ReadOnly = false, Destructive = true, Idempotent = false, UseStructuredContent = true)]
+    [ResourceDescription("Mcp.FiddlerTools.SaveCapturedNetworkRequestsToAnAbsolute")]
     public async Task<McpNetworkArchiveResult> SaveNetworkArchive(
-        [Description("Absolute destination path ending in .saz.")] string path,
-        [Description("Optional request IDs from list_network_requests. Omit to save all requests.")] int[]? requestIds = null,
-        [Description("Allow replacement of an existing archive.")] bool overwrite = false,
-        [Description("Explicitly confirm replacement of an existing archive.")] bool confirmOverwrite = false,
+        [ResourceDescription("Mcp.FiddlerTools.AbsoluteDestinationPathEndingInSaz")] string path,
+        [ResourceDescription("Mcp.FiddlerTools.OptionalRequestIDsFromListNetworkRequests")] int[]? requestIds = null,
+        [ResourceDescription("Mcp.FiddlerTools.AllowReplacementOfAnExistingArchive")] bool overwrite = false,
+        [ResourceDescription("Mcp.FiddlerTools.ExplicitlyConfirmReplacementOfAnExistingArchive")] bool confirmOverwrite = false,
         CancellationToken cancellationToken = default)
     {
         var result = await _bridgeClient.SendAsync<SaveSessionsRequest, ArchiveResponse>(
@@ -328,9 +340,9 @@ internal sealed class FiddlerTools
     /// <param name="path">The absolute source SAZ path.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "load_network_archive", ReadOnly = false, Destructive = false, Idempotent = false, UseStructuredContent = true)]
-    [Description("Load captured network requests from an existing absolute .saz archive path into Fiddler.")]
+    [ResourceDescription("Mcp.FiddlerTools.LoadCapturedNetworkRequestsFromAnExisting")]
     public async Task<McpNetworkArchiveResult> LoadNetworkArchive(
-        [Description("Absolute source path ending in .saz.")] string path,
+        [ResourceDescription("Mcp.FiddlerTools.AbsoluteSourcePathEndingInSaz")] string path,
         CancellationToken cancellationToken = default)
     {
         var result = await _bridgeClient.SendAsync<LoadSessionsRequest, ArchiveResponse>(
@@ -349,14 +361,19 @@ internal sealed class FiddlerTools
     /// <param name="timeoutMs">The bounded wait duration in milliseconds.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "replay_network_request", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Queue replay of a captured network request and optionally wait for the resulting completed transaction.")]
+    [ResourceDescription("Mcp.FiddlerTools.QueueReplayOfACapturedNetworkRequest")]
     public async Task<McpQueuedRequestResult> ReplayNetworkRequest(
-        [Description("Request ID returned by list_network_requests.")] int requestId,
-        [Description("Replay without conditional request headers.")] bool unconditional = false,
-        [Description("Wait for the resulting completed network request.")] bool wait = false,
-        [Description("Wait duration in milliseconds, from 1 through 60000.")] int timeoutMs = ProtocolConstants.DefaultWaitMilliseconds,
+        [ResourceDescription("Mcp.FiddlerTools.RequestIDReturnedByListNetworkRequests")] int requestId,
+        [ResourceDescription("Mcp.FiddlerTools.ReplayWithoutConditionalRequestHeaders")] bool unconditional = false,
+        [ResourceDescription("Mcp.FiddlerTools.WaitForTheResultingCompletedNetworkRequest")] bool wait = false,
+        [ResourceDescription("Mcp.FiddlerTools.WaitDurationInMillisecondsFrom1Through")] int timeoutMs = ProtocolConstants.DefaultWaitMilliseconds,
         CancellationToken cancellationToken = default)
     {
+        if (wait)
+        {
+            RequestInput.ValidateWaitTimeout(timeoutMs, nameof(timeoutMs));
+        }
+
         var queued = await _bridgeClient.SendAsync<ReplaySessionRequest, QueuedResponse>(
             Operations.ReplaySession,
             new ReplaySessionRequest { SessionId = requestId, Unconditional = unconditional },
@@ -376,25 +393,38 @@ internal sealed class FiddlerTools
     /// <param name="timeoutMs">The bounded wait duration in milliseconds.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "send_request", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = true, UseStructuredContent = true)]
-    [Description("Queue an HTTP or HTTPS request through Fiddler and optionally wait for the resulting completed transaction.")]
+    [ResourceDescription("Mcp.FiddlerTools.QueueAnHTTPOrHTTPSRequestThrough")]
     public async Task<McpQueuedRequestResult> SendRequest(
-        [Description("Absolute http or https URL.")] string url,
-        [Description("HTTP method.")] string method = "GET",
-        [Description("Headers formatted as 'Name: value'. CR and LF are rejected.")] string[]? headers = null,
-        [Description("Optional UTF-8 request body.")] string? body = null,
-        [Description("Optional base64 request body. Cannot be combined with body.")] string? bodyBase64 = null,
-        [Description("Wait for the resulting completed network request.")] bool wait = false,
-        [Description("Wait duration in milliseconds, from 1 through 60000.")] int timeoutMs = ProtocolConstants.DefaultWaitMilliseconds,
+        [ResourceDescription("Mcp.FiddlerTools.AbsoluteHttpOrHttpsURL")] string url,
+        [ResourceDescription("Mcp.FiddlerTools.HTTPMethod")] string method = "GET",
+        [ResourceDescription("Mcp.FiddlerTools.HeadersFormattedAsNameValueCRAnd")] string[]? headers = null,
+        [ResourceDescription("Mcp.FiddlerTools.OptionalUTF8RequestBody")] string? body = null,
+        [ResourceDescription("Mcp.FiddlerTools.OptionalBase64RequestBodyCannotBeCombined")] string? bodyBase64 = null,
+        [ResourceDescription("Mcp.FiddlerTools.WaitForTheResultingCompletedNetworkRequest")] bool wait = false,
+        [ResourceDescription("Mcp.FiddlerTools.WaitDurationInMillisecondsFrom1Through")] int timeoutMs = ProtocolConstants.DefaultWaitMilliseconds,
         CancellationToken cancellationToken = default)
     {
         if (body is not null && bodyBase64 is not null)
         {
-            throw new ArgumentException("body and bodyBase64 cannot be combined.");
+            throw new ArgumentException(ResourceText.English("Mcp.BodyConflict"));
+        }
+
+        if (wait)
+        {
+            RequestInput.ValidateWaitTimeout(timeoutMs, nameof(timeoutMs));
         }
 
         var parsedHeaders = RequestInput.ParseHeaders(headers ?? Array.Empty<string>());
-        var encodedBody = body is null ? bodyBase64 : Convert.ToBase64String(Encoding.UTF8.GetBytes(body));
-        RequestInput.ValidateBody(encodedBody);
+        string? encodedBody;
+        if (body is not null)
+        {
+            encodedBody = RequestInput.EncodeTextBody(body);
+        }
+        else
+        {
+            RequestInput.ValidateBody(bodyBase64);
+            encodedBody = bodyBase64;
+        }
 
         var queued = await _bridgeClient.SendAsync<SendRequestRequest, QueuedResponse>(
             Operations.SendRequest,
@@ -410,10 +440,10 @@ internal sealed class FiddlerTools
     }
 
     [McpServerTool(Name = "diff_network_requests", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Compare request metadata, exact ordered headers, timings, and SHA-256 body hashes without returning body content.")]
+    [ResourceDescription("Mcp.FiddlerTools.CompareRequestMetadataExactOrderedHeadersTimings")]
     public Task<SessionDiffResponse> DiffNetworkRequests(
-        [Description("Left request ID.")] int leftRequestId,
-        [Description("Right request ID.")] int rightRequestId,
+        [ResourceDescription("Mcp.FiddlerTools.LeftRequestID")] int leftRequestId,
+        [ResourceDescription("Mcp.FiddlerTools.RightRequestID")] int rightRequestId,
         CancellationToken cancellationToken = default)
     {
         return _bridgeClient.SendAsync<DiffSessionsRequest, SessionDiffResponse>(
@@ -423,13 +453,28 @@ internal sealed class FiddlerTools
     }
 
     [McpServerTool(Name = "list_websocket_messages", ReadOnly = true, UseStructuredContent = true)]
-    [Description("List WebSocket frame metadata for a captured upgraded request. Payload bytes are never included.")]
+    [ResourceDescription("Mcp.FiddlerTools.ListWebSocketFrameMetadataForACaptured")]
     public Task<ListWebSocketMessagesResponse> ListWebSocketMessages(
-        [Description("Request ID whose session contains the WebSocket tunnel.")] int requestId,
-        [Description("Zero-based message offset.")] int offset = 0,
-        [Description("Maximum messages to return, from 1 through 1000.")] int limit = ProtocolConstants.DefaultSessionLimit,
+        [ResourceDescription("Mcp.FiddlerTools.RequestIDWhoseSessionContainsTheWebSocket")] int requestId,
+        [ResourceDescription("Mcp.FiddlerTools.ZeroBasedMessageOffset")] int offset = 0,
+        [ResourceDescription("Mcp.FiddlerTools.MaximumMessagesToReturnFrom1Through")] int limit = ProtocolConstants.DefaultSessionLimit,
         CancellationToken cancellationToken = default)
     {
+        if (offset < 0)
+        {
+            throw ResourceErrors.Attach(
+                new ArgumentOutOfRangeException(nameof(offset), ResourceText.English("Mcp.BodyOffset")),
+                "Mcp.BodyOffset");
+        }
+
+        if (limit < 1 || limit > ProtocolConstants.MaxWebSocketMessageLimit)
+        {
+            throw ResourceErrors.Attach(
+                new ArgumentOutOfRangeException(nameof(limit), ResourceText.English("Mcp.WebSocketLimitBounds", ProtocolConstants.MaxWebSocketMessageLimit)),
+                "Mcp.WebSocketLimitBounds",
+                ProtocolConstants.MaxWebSocketMessageLimit);
+        }
+
         return _bridgeClient.SendAsync<ListWebSocketMessagesRequest, ListWebSocketMessagesResponse>(
             Operations.ListWebSocketMessages,
             new ListWebSocketMessagesRequest { SessionId = requestId, Offset = offset, Limit = limit },
@@ -445,17 +490,22 @@ internal sealed class FiddlerTools
     /// <param name="length">The bounded byte count.</param>
     /// <param name="cancellationToken">Cancels the bridge request.</param>
     [McpServerTool(Name = "get_websocket_message", ReadOnly = true, UseStructuredContent = true)]
-    [Description("Read up to 64 KiB from one WebSocket frame payload with direction, opcode, total length, EOF, and text/base64 metadata.")]
+    [ResourceDescription("Mcp.FiddlerTools.ReadUpTo64KiBFromOne")]
     public async Task<McpWebSocketMessageChunk> GetWebSocketMessage(
-        [Description("Request ID whose session contains the WebSocket tunnel.")] int requestId,
-        [Description("Message ID returned by list_websocket_messages.")] int messageId,
-        [Description("Zero-based payload offset.")] long offset = 0,
-        [Description("Bytes to read, from 1 through 65536.")] int length = ProtocolConstants.McpMaxBodyChunkBytes,
+        [ResourceDescription("Mcp.FiddlerTools.RequestIDWhoseSessionContainsTheWebSocket")] int requestId,
+        [ResourceDescription("Mcp.FiddlerTools.MessageIDReturnedByListWebsocketMessages")] int messageId,
+        [ResourceDescription("Mcp.FiddlerTools.ZeroBasedPayloadOffset")] long offset = 0,
+        [ResourceDescription("Mcp.FiddlerTools.BytesToReadFrom1Through65536")] int length = ProtocolConstants.McpMaxBodyChunkBytes,
         CancellationToken cancellationToken = default)
     {
+        if (offset < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(offset), ResourceText.English("Mcp.BodyOffset"));
+        }
+
         if (length < 1 || length > ProtocolConstants.McpMaxBodyChunkBytes)
         {
-            throw new ArgumentOutOfRangeException(nameof(length));
+            throw new ArgumentOutOfRangeException(nameof(length), ResourceText.English("Mcp.BodyLengthBounds", ProtocolConstants.McpMaxBodyChunkBytes));
         }
 
         var chunk = await _bridgeClient.SendAsync<GetWebSocketMessageRequest, WebSocketMessageChunk>(
@@ -468,7 +518,14 @@ internal sealed class FiddlerTools
                 Length = length
             },
             cancellationToken).ConfigureAwait(false);
-        return McpWebSocketMessageChunk.Create(chunk);
+        var bytes = ChunkValidation.ValidateWebSocketChunk(
+            chunk,
+            requestId,
+            messageId,
+            offset,
+            length,
+            "CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket");
+        return McpWebSocketMessageChunk.Create(chunk, bytes);
     }
 
     /// <summary>
@@ -484,34 +541,22 @@ internal sealed class FiddlerTools
         int timeoutMs,
         CancellationToken cancellationToken)
     {
-        if (!wait)
-        {
-            return new McpQueuedRequestResult { Queued = queued };
-        }
-
-        var response = await _bridgeClient.SendAsync<WaitForSessionRequest, WaitForSessionResponse>(
-            Operations.WaitForSession,
-            new WaitForSessionRequest
-            {
-                AfterId = queued.BaselineSessionId,
-                TimeoutMilliseconds = timeoutMs,
-                Filters = new ListSessionsRequest
-                {
-                    Method = queued.ExpectedMethod,
-                    UrlContains = queued.ExpectedUrl
-                }
-            },
+        var (timedOut, session) = await RequestInput.WaitForQueuedRequestAsync(
+            _bridgeClient,
+            queued,
+            wait,
+            timeoutMs,
             cancellationToken).ConfigureAwait(false);
         return new McpQueuedRequestResult
         {
             Queued = queued,
-            TimedOut = !response.Matched,
-            CapturedRequest = response.Session == null ? null : McpNetworkRequestSummary.Create(response.Session)
+            TimedOut = timedOut,
+            CapturedRequest = session is null ? null : McpNetworkRequestSummary.Create(session)
         };
     }
 
     /// <summary>
-    /// Decodes bytes only for textual media types declared as UTF-8 and rejects invalid byte sequences.
+    /// Decodes bytes only for textual media types declared as UTF-8 and rejects invalid or ambiguous declarations.
     /// </summary>
     /// <param name="contentType">The captured Content-Type header.</param>
     /// <param name="bytes">The exact body chunk bytes.</param>
@@ -519,43 +564,63 @@ internal sealed class FiddlerTools
     private static bool TryDecodeUtf8(string? contentType, byte[] bytes, out string text)
     {
         text = string.Empty;
-        if (string.IsNullOrWhiteSpace(contentType))
+        if (string.IsNullOrWhiteSpace(contentType)
+            || !MediaTypeHeaderValue.TryParse(contentType, out var parsed)
+            || !IsTextualMediaType(parsed.MediaType))
         {
             return false;
         }
 
-        var isText = contentType.StartsWith("text/", StringComparison.OrdinalIgnoreCase)
-            || contentType.Contains("json", StringComparison.OrdinalIgnoreCase)
-            || contentType.Contains("xml", StringComparison.OrdinalIgnoreCase)
-            || contentType.Contains("javascript", StringComparison.OrdinalIgnoreCase)
-            || contentType.Contains("x-www-form-urlencoded", StringComparison.OrdinalIgnoreCase);
-        if (!isText)
+        string? charset = null;
+        var charsetCount = 0;
+        foreach (var parameter in parsed.Parameters)
         {
-            return false;
-        }
-
-        var charsetIndex = contentType.IndexOf("charset=", StringComparison.OrdinalIgnoreCase);
-        if (charsetIndex >= 0)
-        {
-            var charset = contentType[(charsetIndex + "charset=".Length)..]
-                .Split(';')[0]
-                .Trim()
-                .Trim('"');
-            if (!string.Equals(charset, "utf-8", StringComparison.OrdinalIgnoreCase)
-                && !string.Equals(charset, "utf8", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(parameter.Name, "charset", StringComparison.OrdinalIgnoreCase))
             {
-                return false;
+                charsetCount++;
+                charset = parameter.Value?.Trim().Trim('"');
             }
+        }
+
+        // Treat duplicate or non-UTF-8 charset declarations as binary so bytes are preserved losslessly.
+        if (charsetCount > 1)
+        {
+            return false;
+        }
+
+        if (charsetCount == 1
+            && !string.Equals(charset, "utf-8", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(charset, "utf8", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
         }
 
         try
         {
-            text = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true).GetString(bytes);
+            text = RequestInput.StrictUtf8.GetString(bytes);
             return true;
         }
         catch (DecoderFallbackException)
         {
             return false;
         }
+    }
+
+    private static bool IsTextualMediaType(string? mediaType)
+    {
+        if (string.IsNullOrWhiteSpace(mediaType))
+        {
+            return false;
+        }
+
+        return mediaType.StartsWith("text/", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(mediaType, "application/json", StringComparison.OrdinalIgnoreCase)
+            || mediaType.EndsWith("+json", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(mediaType, "application/xml", StringComparison.OrdinalIgnoreCase)
+            || mediaType.EndsWith("+xml", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(mediaType, "application/javascript", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(mediaType, "application/x-javascript", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(mediaType, "application/ecmascript", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(mediaType, "application/x-www-form-urlencoded", StringComparison.OrdinalIgnoreCase);
     }
 }

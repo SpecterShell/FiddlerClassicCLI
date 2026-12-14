@@ -8,6 +8,7 @@ using FiddlerClassicCLI.Host.Cli;
 using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
+using FiddlerClassicCLI.Localization;
 
 namespace FiddlerClassicCLI.Tests;
 
@@ -151,6 +152,7 @@ public sealed partial class ManagedHttpCliTests : IDisposable
 
     private (RootCommand Root, ConfigStore Store) CreateRoot(string? pipeName = null)
     {
+        ResourceText.Locale = "en-US";
         var bridge = new TestBridgeClient();
         var environment = new FiddlerEnvironment();
         var store = new ConfigStore(_directory);

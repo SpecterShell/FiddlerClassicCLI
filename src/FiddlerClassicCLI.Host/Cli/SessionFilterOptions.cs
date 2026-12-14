@@ -1,5 +1,6 @@
 // Defines reusable session filter options and their shared protocol mapping.
 using System.CommandLine;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 using static FiddlerClassicCLI.Host.Cli.CommandHelpers;
 
@@ -11,32 +12,32 @@ namespace FiddlerClassicCLI.Host.Cli;
 internal sealed class SessionFilterOptions
 {
     private readonly bool _includeIdBounds;
-    private readonly Option<int?> _minId = NullableIntOption("--min-id", "Minimum session ID, inclusive.");
-    private readonly Option<int?> _maxId = NullableIntOption("--max-id", "Maximum session ID, inclusive.");
-    private readonly Option<string?> _method = NullableStringOption("--method", "Exact HTTP method.");
-    private readonly Option<string?> _host = NullableStringOption("--host", "Host substring.");
-    private readonly Option<string?> _url = NullableStringOption("--url", "Full URL substring.");
-    private readonly Option<int?> _status = NullableIntOption("--status", "Exact status code.");
-    private readonly Option<string?> _contentType = NullableStringOption("--content-type", "Response content-type substring.");
-    private readonly Option<string?> _process = NullableStringOption("--process", "Client process substring.");
-    private readonly Option<string?> _headerName = NullableStringOption("--header-name", "Exact request or response header name.");
-    private readonly Option<string?> _headerValue = NullableStringOption("--header-value", "Request or response header value substring.");
-    private readonly Option<double?> _minDuration = new("--min-duration-ms") { Description = "Minimum duration in milliseconds." };
-    private readonly Option<double?> _maxDuration = new("--max-duration-ms") { Description = "Maximum duration in milliseconds." };
-    private readonly Option<string?> _protocol = NullableStringOption("--protocol", "Exact HTTP protocol, such as HTTP/1.1.");
-    private readonly Option<long?> _minBodyBytes = new("--min-body-bytes") { Description = "Minimum combined body bytes." };
-    private readonly Option<long?> _maxBodyBytes = new("--max-body-bytes") { Description = "Maximum combined body bytes." };
-    private readonly Option<bool> _errorsOnly = new("--errors-only") { Description = "Include only aborted or HTTP 400+ sessions." };
-    private readonly Option<bool> _successfulOnly = new("--successful-only") { Description = "Exclude aborted and HTTP 400+ sessions." };
-    private readonly Option<string?> _bodyContains = NullableStringOption("--body-contains", "Exact UTF-8 bytes in a bounded body prefix.");
+    private readonly Option<int?> _minId = NullableIntOption("--min-id", ResourceText.Current("CliSession.SessionFilterOptions.MinimumSessionIDInclusive"));
+    private readonly Option<int?> _maxId = NullableIntOption("--max-id", ResourceText.Current("CliSession.SessionFilterOptions.MaximumSessionIDInclusive"));
+    private readonly Option<string?> _method = NullableStringOption("--method", ResourceText.Current("CliSession.SessionFilterOptions.ExactHTTPMethod"));
+    private readonly Option<string?> _host = NullableStringOption("--host", ResourceText.Current("CliSession.SessionFilterOptions.HostSubstring"));
+    private readonly Option<string?> _url = NullableStringOption("--url", ResourceText.Current("CliSession.SessionFilterOptions.FullURLSubstring"));
+    private readonly Option<int?> _status = NullableIntOption("--status", ResourceText.Current("CliSession.SessionFilterOptions.ExactStatusCode"));
+    private readonly Option<string?> _contentType = NullableStringOption("--content-type", ResourceText.Current("CliSession.SessionFilterOptions.ResponseContentTypeSubstring"));
+    private readonly Option<string?> _process = NullableStringOption("--process", ResourceText.Current("CliSession.SessionFilterOptions.ClientProcessSubstring"));
+    private readonly Option<string?> _headerName = NullableStringOption("--header-name", ResourceText.Current("CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName"));
+    private readonly Option<string?> _headerValue = NullableStringOption("--header-value", ResourceText.Current("CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring"));
+    private readonly Option<double?> _minDuration = new("--min-duration-ms") { Description = ResourceText.Current("CliSession.SessionFilterOptions.MinimumDurationInMilliseconds") };
+    private readonly Option<double?> _maxDuration = new("--max-duration-ms") { Description = ResourceText.Current("CliSession.SessionFilterOptions.MaximumDurationInMilliseconds") };
+    private readonly Option<string?> _protocol = NullableStringOption("--protocol", ResourceText.Current("CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1"));
+    private readonly Option<long?> _minBodyBytes = new("--min-body-bytes") { Description = ResourceText.Current("CliSession.SessionFilterOptions.MinimumCombinedBodyBytes") };
+    private readonly Option<long?> _maxBodyBytes = new("--max-body-bytes") { Description = ResourceText.Current("CliSession.SessionFilterOptions.MaximumCombinedBodyBytes") };
+    private readonly Option<bool> _errorsOnly = new("--errors-only") { Description = ResourceText.Current("CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions") };
+    private readonly Option<bool> _successfulOnly = new("--successful-only") { Description = ResourceText.Current("CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions") };
+    private readonly Option<string?> _bodyContains = NullableStringOption("--body-contains", ResourceText.Current("CliSession.SessionFilterOptions.ExactUTF8BytesInABounded"));
     private readonly Option<string> _bodyDirection = new("--body-direction")
     {
-        Description = "Body search direction: request or response.",
+        Description = ResourceText.Current("CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse"),
         DefaultValueFactory = _ => BodyDirections.Response
     };
     private readonly Option<int> _bodySearchBytes = new("--body-search-bytes")
     {
-        Description = "Maximum body prefix bytes searched per session (1-1048576).",
+        Description = ResourceText.Current("CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession"),
         DefaultValueFactory = _ => ProtocolConstants.DefaultBodySearchBytes
     };
 
@@ -108,29 +109,30 @@ internal sealed class SessionFilterOptions
 
             if (errorsOnly && successfulOnly)
             {
-                result.AddError("--errors-only and --successful-only cannot be combined.");
+                result.AddError(ResourceText.Current("CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe"));
             }
 
             if (_includeIdBounds && (minId < 0 || maxId < 0 || (minId.HasValue && maxId.HasValue && minId > maxId)))
             {
-                result.AddError("Session ID bounds are invalid.");
+                result.AddError(ResourceText.Current("CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid"));
             }
 
-            if (minDuration < 0 || maxDuration < 0
+            if ((minDuration.HasValue && (!double.IsFinite(minDuration.Value) || minDuration.Value < 0))
+                || (maxDuration.HasValue && (!double.IsFinite(maxDuration.Value) || maxDuration.Value < 0))
                 || (minDuration.HasValue && maxDuration.HasValue && minDuration > maxDuration))
             {
-                result.AddError("Duration bounds are invalid.");
+                result.AddError(ResourceText.Current("CliSession.SessionFilterOptions.DurationBoundsAreInvalid"));
             }
 
             if (minBody < 0 || maxBody < 0 || (minBody.HasValue && maxBody.HasValue && minBody > maxBody))
             {
-                result.AddError("Body-size bounds are invalid.");
+                result.AddError(ResourceText.Current("CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid"));
             }
 
             if (bodySearchBytes != 0
                 && (bodySearchBytes < 1 || bodySearchBytes > ProtocolConstants.MaxBodySearchBytes))
             {
-                result.AddError($"Body search bytes must be between 1 and {ProtocolConstants.MaxBodySearchBytes}.");
+                result.AddError(ResourceText.Current("CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1", ProtocolConstants.MaxBodySearchBytes));
             }
         });
     }

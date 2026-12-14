@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net462</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <AssemblyName>FiddlerClassicCLI.CompatibilityProbe</AssemblyName>
+    <IsPackable>false</IsPackable>
     <!-- The vendor reference has the same Framework metadata conflict handled by the bridge project. -->
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
     <FiddlerInstallDir Condition="'$(FiddlerInstallDir)' == ''">$(LOCALAPPDATA)\Programs\Fiddler</FiddlerInstallDir>

@@ -187,6 +187,24 @@ public sealed class HttpAccessPolicyTests
         Assert.DoesNotContain(query, logs.ToString());
         Assert.DoesNotContain("/mcp", logs.ToString());
     }
+
+    [Fact]
+    public async Task OriginBearingAuthenticatedRequestIsRejectedBeforeCredentialProcessingAndOmitsServerHeader()
+    {
+        await using var fixture = await HttpPolicyTestServer.StartAsync(anonymous: false);
+        using var request = HttpPolicyTestServer.Request(HttpPolicyTestServer.Credential);
+        Assert.True(request.Headers.TryAddWithoutValidation("Origin", "https://untrusted.example"));
+        using var response = await fixture.Client.SendAsync(request, fixture.Token);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.False(response.Headers.Contains("Server"));
+        Assert.Equal(0, fixture.Credentials.Calls);
+        await fixture.WaitForIdleAsync();
+        var record = Assert.Single(fixture.Connections.List().Connections);
+        Assert.Equal("rejected", record.AuthorizationState);
+        Assert.Empty(record.ClientIds);
+        Assert.Empty(record.ClientNames);
+    }
 }
 
 internal sealed class HttpPolicyTestServer : IAsyncDisposable

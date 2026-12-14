@@ -5,6 +5,7 @@ using FiddlerClassicCLI.Host.Cli;
 using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
+using FiddlerClassicCLI.Localization;
 
 namespace FiddlerClassicCLI.Tests;
 
@@ -108,6 +109,7 @@ public sealed class ReadOnlyFeatureCliTests : IDisposable
 
     private RootCommand CreateRoot(TestBridgeClient bridge)
     {
+        ResourceText.Locale = "en-US";
         var environment = new FiddlerEnvironment();
         var actions = new CliActions(bridge, new BridgeInstaller(environment), new ConfigStore(_directory),
             environment, new StatusService(bridge, environment));

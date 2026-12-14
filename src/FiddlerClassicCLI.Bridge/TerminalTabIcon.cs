@@ -60,19 +60,12 @@ internal static class TerminalTabIcon
     /// <returns>A bitmap owned by the caller.</returns>
     private static Bitmap Draw(Size size)
     {
-        var bitmap = new Bitmap(size.Width, size.Height);
-        for (var y = 0; y < size.Height; y++)
-            for (var x = 0; x < size.Width; x++)
-            {
-                var color = Pixels[y * 16 / size.Height][x * 16 / size.Width] switch
-                {
-                    'N' => Background,
-                    'T' => TitleBar,
-                    'W' => Color.White,
-                    _ => Color.Transparent
-                };
-                bitmap.SetPixel(x, y, color);
-            }
-        return bitmap;
+        return PixelGridBitmap.Render(Pixels, size, static cell => cell switch
+        {
+            'N' => Background,
+            'T' => TitleBar,
+            'W' => Color.White,
+            _ => Color.Transparent
+        });
     }
 }

@@ -1,6 +1,7 @@
 // Builds session inspection commands and composes the session command group.
 using System.CommandLine;
-using System.Text.Json;
+using System.Globalization;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
@@ -17,7 +18,7 @@ internal static class SessionCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     public static Command Create(CliActions actions, Option<bool> jsonOption)
     {
-        var sessions = new Command("sessions", "Inspect and manage captured Fiddler sessions.");
+        var sessions = new Command("sessions", ResourceText.Current("CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions"));
         sessions.Subcommands.Add(CreateList(actions, jsonOption));
         sessions.Subcommands.Add(CreateWatch(actions, jsonOption));
         sessions.Subcommands.Add(CreateShow(actions, jsonOption));
@@ -40,16 +41,16 @@ internal static class SessionCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateList(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("list", "List captured sessions without headers or bodies.");
+        var command = new Command("list", ResourceText.Current("CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies"));
         var filters = new SessionFilterOptions();
         var limit = new Option<int>("--limit", "-n")
         {
-            Description = "Maximum results (1-1000).",
+            Description = ResourceText.Current("CliSession.SessionCommands.MaximumResults11000"),
             DefaultValueFactory = _ => ProtocolConstants.DefaultSessionLimit
         };
         AddRangeValidator(limit, 1, ProtocolConstants.MaxSessionLimit, "Limit");
-        var oldestFirst = new Option<bool>("--oldest-first") { Description = "Sort by ascending session ID." };
-        var summary = new Option<bool>("--summary") { Description = "Aggregate the bounded metadata page by host, status, captured body bytes, and timing." };
+        var oldestFirst = new Option<bool>("--oldest-first") { Description = ResourceText.Current("CliSession.SessionCommands.SortByAscendingSessionID") };
+        var summary = new Option<bool>("--summary") { Description = ResourceText.Current("CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost") };
 
         filters.AddTo(command);
         AddOptions(command, limit, oldestFirst, summary);
@@ -69,7 +70,7 @@ internal static class SessionCommands
                     }
                     catch (ArgumentException exception)
                     {
-                        throw new BridgeClientException(ErrorCodes.InvalidRequest, exception.Message);
+                        throw InvalidRequest(exception);
                     }
                 }, json, WriteSummary);
             }
@@ -85,12 +86,12 @@ internal static class SessionCommands
     /// <param name="result">The metadata-only aggregates for returned sessions.</param>
     private static void WriteSummary(SessionSummaryResult result)
     {
-        Console.WriteLine($"Returned {result.Returned} of {result.TotalMatched} matches (limit {result.Limit}, truncated: {result.Truncated}).");
-        Console.WriteLine($"Captured body bytes: request {result.RequestBodyBytes}, response {result.ResponseBodyBytes}.");
-        foreach (var host in result.ByHost) Console.WriteLine($"Host {host.Host}: {host.Count}");
-        foreach (var status in result.ByStatus) Console.WriteLine($"Status {status.StatusCode?.ToString() ?? "unknown"}: {status.Count}");
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated", result.Returned, result.TotalMatched, result.Limit, result.Truncated));
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.CapturedBodyBytesRequestResponse", result.RequestBodyBytes, result.ResponseBodyBytes));
+        foreach (var host in result.ByHost) Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Host", CliTerminalText.Sanitize(host.Host), host.Count));
+        foreach (var status in result.ByStatus) Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Status", status.StatusCode?.ToString() ?? ResourceText.Current("CliSession.Unknown"), status.Count));
         var timing = result.DurationMilliseconds;
-        Console.WriteLine($"Completed timing samples: {timing.Count}, ms min {timing.Min?.ToString() ?? "-"}, median {timing.Median?.ToString() ?? "-"}, p95 {timing.P95?.ToString() ?? "-"}, max {timing.Max?.ToString() ?? "-"}.");
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95", timing.Count, timing.Min?.ToString() ?? "-", timing.Median?.ToString() ?? "-", timing.P95?.ToString() ?? "-", timing.Max?.ToString() ?? "-"));
     }
 
     /// <summary>
@@ -100,26 +101,31 @@ internal static class SessionCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateWatch(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("watch", "Watch newly completed sessions until timeout, count, or cancellation.");
+        var command = new Command("watch", ResourceText.Current("CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount"));
         var filters = new SessionFilterOptions(includeIdBounds: false);
-        var afterId = NullableIntOption("--after-id", "Exclusive session ID cursor. Defaults to the current newest session.");
+        var afterId = NullableIntOption("--after-id", ResourceText.Current("CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe"));
         var timeout = CreateTimeoutOption();
         var count = new Option<int>("--count")
         {
-            Description = "Stop after this many matches. Zero watches until timeout.",
+            Description = ResourceText.Current("CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches"),
             DefaultValueFactory = _ => 0
         };
-        var jsonl = new Option<bool>("--jsonl") { Description = "Write one JSON object per matched session." };
+        count.Validators.Add(result =>
+        {
+            if (result.Tokens.Count == 1
+                && int.TryParse(result.Tokens[0].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
+                && value < 0)
+            {
+                result.AddError(ResourceText.Current("CliSession.SessionCommands.CountCannotBeNegative"));
+            }
+        });
+        var jsonl = new Option<bool>("--jsonl") { Description = ResourceText.Current("CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession") };
         filters.AddTo(command);
         AddOptions(command, afterId, timeout, count, jsonl);
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var useJsonLines = parseResult.GetValue(jsonOption) || parseResult.GetValue(jsonl);
             var maximum = parseResult.GetValue(count);
-            if (maximum < 0)
-            {
-                return CliOutput.Error(new ArgumentOutOfRangeException("count", "Count cannot be negative."), useJsonLines);
-            }
 
             try
             {
@@ -130,9 +136,15 @@ internal static class SessionCommands
                     parseResult.GetValue(timeout) * 1000,
                     cancellationToken).ConfigureAwait(false))
                 {
-                    Console.WriteLine(useJsonLines
-                        ? JsonSerializer.Serialize(session)
-                        : $"{session.Id,6} {session.Method,8} {session.StatusCode?.ToString() ?? "-",6} {session.Url}");
+                    if (useJsonLines)
+                    {
+                        CliOutput.WriteJsonLine(session);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"{session.Id,6} {CliTerminalText.Sanitize(session.Method),8} {session.StatusCode?.ToString() ?? "-",6} {CliTerminalText.Sanitize(session.Url)}");
+                    }
+
                     written++;
                     if (maximum > 0 && written >= maximum)
                     {
@@ -142,7 +154,7 @@ internal static class SessionCommands
 
                 return ExitCodes.Success;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 return CliOutput.Error(exception, useJsonLines);
             }
@@ -157,8 +169,8 @@ internal static class SessionCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateShow(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("show", "Show session metadata and exact headers without bodies.");
-        var sessionId = new Argument<int>("session-id") { Description = "Fiddler session ID." };
+        var command = new Command("show", ResourceText.Current("CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout"));
+        var sessionId = new Argument<int>("session-id") { Description = ResourceText.Current("CliSession.SessionCommands.FiddlerSessionID") };
         command.Arguments.Add(sessionId);
         command.SetAction((parseResult, cancellationToken) =>
         {
@@ -178,17 +190,17 @@ internal static class SessionCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateBody(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("body", "Write a complete raw request or response body in chunks.");
-        var sessionId = new Argument<int>("session-id") { Description = "Fiddler session ID." };
+        var command = new Command("body", ResourceText.Current("CliSession.SessionCommands.WriteACompleteRawRequestOrResponse"));
+        var sessionId = new Argument<int>("session-id") { Description = ResourceText.Current("CliSession.SessionCommands.FiddlerSessionID") };
         var direction = new Option<string>("--direction", "-d")
         {
-            Description = "Body direction: request or response.",
+            Description = ResourceText.Current("CliSession.SessionCommands.BodyDirectionRequestOrResponse"),
             Required = true
         };
         direction.AcceptOnlyFromAmong(BodyDirections.Request, BodyDirections.Response);
         var output = new Option<string>("--output", "-o")
         {
-            Description = "Output file path, or '-' for stdout.",
+            Description = ResourceText.Current("CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout"),
             Required = true
         };
         command.Arguments.Add(sessionId);
@@ -206,16 +218,16 @@ internal static class SessionCommands
                     cancellationToken).ConfigureAwait(false);
                 if (outputPath == "-")
                 {
-                    Console.Error.WriteLine($"Wrote {result.BytesWritten} bytes.");
+                    Console.Error.WriteLine(ResourceText.Current("CliSession.SessionCommands.WroteBytes", result.BytesWritten));
                 }
                 else
                 {
-                    CliOutput.Write(result, json, () => Console.WriteLine($"Wrote {result.BytesWritten} bytes to {result.Path}"));
+                    CliOutput.Write(result, json, () => Console.WriteLine(ResourceText.Current("CliSession.SessionWebSocketCommands.WroteBytesTo", result.BytesWritten, result.Path)));
                 }
 
                 return ExitCodes.Success;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 return CliOutput.Error(exception, json);
             }
@@ -230,7 +242,7 @@ internal static class SessionCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     private static Command CreateDiff(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("diff", "Compare two captured sessions without displaying body content.");
+        var command = new Command("diff", ResourceText.Current("CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody"));
         var left = new Argument<int>("left-session-id");
         var right = new Argument<int>("right-session-id");
         command.Arguments.Add(left);
@@ -247,49 +259,59 @@ internal static class SessionCommands
     }
 
     /// <summary>
-    /// Writes a bounded tabular session summary with compact URLs.
+    /// Writes a bounded tabular session summary using Unicode-width-aware table layout.
     /// </summary>
     /// <param name="result">The filtered session-list response.</param>
     private static void WriteSessions(ListSessionsResponse result)
     {
-        Console.WriteLine($"Matched {result.TotalMatched}, showing {result.Sessions.Count}");
-        Console.WriteLine($"{"ID",6} {"METHOD",8} {"STATUS",6} {"PROCESS",18} URL");
-        foreach (var session in result.Sessions)
-        {
-            var url = session.Url.Length > 100 ? session.Url[..97] + "..." : session.Url;
-            Console.WriteLine($"{session.Id,6} {session.Method,8} {session.StatusCode?.ToString() ?? "-",6} {session.Process ?? "-",18} {url}");
-        }
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.MatchedShowing", result.TotalMatched, result.Sessions.Count));
+        CliTableRenderer.WriteTable(
+            [
+                new CliTableColumn(ResourceText.Current("Cli.Column.ID"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.METHOD"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.STATUS"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.PROCESS"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.URL"))
+            ],
+            result.Sessions.Select(session => (IReadOnlyList<string>)
+            [
+                session.Id.ToString(),
+                session.Method,
+                session.StatusCode?.ToString() ?? "-",
+                session.Process ?? "-",
+                session.Url
+            ]));
     }
 
     private static void WriteSessionDiff(SessionDiffResponse result)
     {
-        Console.WriteLine($"Compared sessions {result.LeftSessionId} and {result.RightSessionId}: {result.Differences.Count} difference(s)");
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.ComparedSessionsAndDifferenceS", result.LeftSessionId, result.RightSessionId, result.Differences.Count));
         foreach (var difference in result.Differences)
         {
-            Console.WriteLine($"{difference.Area}/{difference.Name}");
-            Console.WriteLine($"  left:  {string.Join(" | ", difference.LeftValues)}");
-            Console.WriteLine($"  right: {string.Join(" | ", difference.RightValues)}");
+            Console.WriteLine($"{CliTerminalText.Sanitize(difference.Area)}/{CliTerminalText.Sanitize(difference.Name)}");
+            Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Left", string.Join(" | ", difference.LeftValues.Select(CliTerminalText.Sanitize))));
+            Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Right", string.Join(" | ", difference.RightValues.Select(CliTerminalText.Sanitize))));
         }
     }
 
     /// <summary>
-    /// Writes one session's metadata followed by its exact request and response headers.
+    /// Writes one session's metadata followed by its ordered request and response headers with terminal control characters escaped.
     /// </summary>
     /// <param name="details">The session detail response.</param>
     private static void WriteSessionDetails(SessionDetails details)
     {
         var session = details.Summary;
-        Console.WriteLine($"Session: {session.Id} ({session.State})");
-        Console.WriteLine($"Request: {session.Method} {session.Url}");
-        Console.WriteLine($"Response: {session.StatusCode} {session.StatusDescription}");
-        Console.WriteLine($"Process: {session.Process} ({session.ProcessId})");
-        Console.WriteLine($"Bodies: request={session.RequestBodyBytes} bytes response={session.ResponseBodyBytes} bytes");
-        WriteHeaders("Request headers", details.RequestHeaders);
-        WriteHeaders("Response headers", details.ResponseHeaders);
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Session", session.Id, CliTerminalText.Sanitize(session.State)));
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Request", CliTerminalText.Sanitize(session.Method), CliTerminalText.Sanitize(session.Url)));
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Response", session.StatusCode, CliTerminalText.Sanitize(session.StatusDescription)));
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.Process", CliTerminalText.Sanitize(session.Process), session.ProcessId));
+        Console.WriteLine(ResourceText.Current("CliSession.SessionCommands.BodiesRequestBytesResponseBytes", session.RequestBodyBytes, session.ResponseBodyBytes));
+        WriteHeaders(ResourceText.Current("CliSession.SessionCommands.RequestHeaders"), details.RequestHeaders);
+        WriteHeaders(ResourceText.Current("CliSession.SessionCommands.ResponseHeaders"), details.ResponseHeaders);
     }
 
     /// <summary>
-    /// Writes an ordered header collection without redaction or normalization.
+    /// Writes an ordered header collection for human terminal display with control characters visibly escaped.
     /// </summary>
     /// <param name="title">The heading for the header collection.</param>
     /// <param name="headers">The optional ordered headers.</param>
@@ -299,7 +321,7 @@ internal static class SessionCommands
         Console.WriteLine(title + ":");
         foreach (var header in headers ?? Array.Empty<HeaderDto>())
         {
-            Console.WriteLine($"{header.Name}: {header.Value}");
+            Console.WriteLine($"{CliTerminalText.Sanitize(header.Name)}: {CliTerminalText.Sanitize(header.Value)}");
         }
     }
 }

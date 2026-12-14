@@ -12,8 +12,10 @@ internal static class HttpAccessPolicy
     /// <param name="authenticationMode">The validated listener policy.</param>
     /// <param name="credentialProvider">Checks credentials only for requests that require them.</param>
     /// <param name="connections">Records operational metadata without headers or token material.</param>
+    /// <param name="beginActivity">Optional operation admission gate for daemon idle shutdown.</param>
     internal static async Task InvokeAsync(HttpContext context, RequestDelegate next, string authenticationMode,
-        IHttpCredentialProvider credentialProvider, HttpConnectionRegistry connections)
+        IHttpCredentialProvider credentialProvider, HttpConnectionRegistry connections,
+        Func<IDisposable?>? beginActivity = null)
     {
         if (!context.Request.Path.StartsWithSegments("/mcp"))
         {
@@ -21,12 +23,14 @@ internal static class HttpAccessPolicy
             return;
         }
 
+        var hasOrigin = context.Request.Headers.ContainsKey("Origin");
         var requireAuthentication = RequiresAuthentication(authenticationMode,
             context.Connection.LocalIpAddress, context.Connection.RemoteIpAddress);
-        var identity = requireAuthentication
+        // Reject Origin-bearing requests before credential processing so browser requests never update
+        // credential last-seen timestamps or associate an identity with the connection.
+        var identity = !hasOrigin && requireAuthentication
             ? credentialProvider.Authenticate(context.Request.Headers.Authorization.ToString())
             : null;
-        var hasOrigin = context.Request.Headers.ContainsKey("Origin");
         var anonymous = !requireAuthentication && !hasOrigin && IsAllowedAnonymousHost(
             context.Request.Host, context.Connection.LocalIpAddress, context.Connection.LocalPort);
         connections.BeginRequest(context.Connection.Id, identity, anonymous);
@@ -47,6 +51,12 @@ internal static class HttpAccessPolicy
                 return;
             }
 
+            using var activity = beginActivity?.Invoke();
+            if (beginActivity is not null && activity is null)
+            {
+                context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                return;
+            }
             await next(context).ConfigureAwait(false);
         }
         finally

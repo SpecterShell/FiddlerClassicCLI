@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy" xml:space="preserve"><value>Get Fiddler Classic installation, process, bridge, proxy, and capture status. Works while Fiddler is offline.</value></data>
+  <data name="Mcp.FiddlerTools.ListCapturedNetworkRequestsAndObtainRequest" xml:space="preserve"><value>List captured network requests and obtain request IDs. Returns metadata and stable ID-bound continuation fields. Headers and bodies are never included.</value></data>
+  <data name="Mcp.FiddlerTools.MinimumRequestIDInclusive" xml:space="preserve"><value>Minimum request ID, inclusive.</value></data>
+  <data name="Mcp.FiddlerTools.MaximumRequestIDInclusive" xml:space="preserve"><value>Maximum request ID, inclusive.</value></data>
+  <data name="Mcp.FiddlerTools.ExactHTTPMethodFilter" xml:space="preserve"><value>Exact HTTP method filter.</value></data>
+  <data name="Mcp.FiddlerTools.CaseInsensitiveHostSubstringFilter" xml:space="preserve"><value>Case-insensitive host substring filter.</value></data>
+  <data name="Mcp.FiddlerTools.CaseInsensitiveFullURLSubstringFilter" xml:space="preserve"><value>Case-insensitive full URL substring filter.</value></data>
+  <data name="Mcp.FiddlerTools.ExactHTTPStatusCodeFilter" xml:space="preserve"><value>Exact HTTP status code filter.</value></data>
+  <data name="Mcp.FiddlerTools.CaseInsensitiveResponseContentTypeSubstringFilter" xml:space="preserve"><value>Case-insensitive response content-type substring filter.</value></data>
+  <data name="Mcp.FiddlerTools.CaseInsensitiveClientProcessSubstringFilter" xml:space="preserve"><value>Case-insensitive client process substring filter.</value></data>
+  <data name="Mcp.FiddlerTools.ExactCaseInsensitiveRequestOrResponseHeader" xml:space="preserve"><value>Exact case-insensitive request or response header name.</value></data>
+  <data name="Mcp.FiddlerTools.CaseInsensitiveRequestOrResponseHeaderValue" xml:space="preserve"><value>Case-insensitive request or response header value substring.</value></data>
+  <data name="Mcp.FiddlerTools.MinimumCompletedRequestDurationInMilliseconds" xml:space="preserve"><value>Minimum completed request duration in milliseconds.</value></data>
+  <data name="Mcp.FiddlerTools.MaximumCompletedRequestDurationInMilliseconds" xml:space="preserve"><value>Maximum completed request duration in milliseconds.</value></data>
+  <data name="Mcp.FiddlerTools.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>Exact HTTP protocol, such as HTTP/1.1.</value></data>
+  <data name="Mcp.FiddlerTools.MinimumCombinedRequestAndResponseBodyBytes" xml:space="preserve"><value>Minimum combined request and response body bytes.</value></data>
+  <data name="Mcp.FiddlerTools.MaximumCombinedRequestAndResponseBodyBytes" xml:space="preserve"><value>Maximum combined request and response body bytes.</value></data>
+  <data name="Mcp.FiddlerTools.FilterErrorsAbortedOrStatus400When" xml:space="preserve"><value>Filter errors (aborted or status 400+) when true, successful traffic when false.</value></data>
+  <data name="Mcp.FiddlerTools.ExactUTF8ByteSequenceToFind" xml:space="preserve"><value>Exact UTF-8 byte sequence to find in a bounded request or response body prefix.</value></data>
+  <data name="Mcp.FiddlerTools.BodyDirectionUsedByBodyContainsRequestOr" xml:space="preserve"><value>Body direction used by bodyContains: request or response.</value></data>
+  <data name="Mcp.FiddlerTools.MaximumBodyPrefixBytesSearchedPerRequest" xml:space="preserve"><value>Maximum body prefix bytes searched per request, from 1 through 1048576.</value></data>
+  <data name="Mcp.FiddlerTools.MaximumRequestsToReturnFrom1To" xml:space="preserve"><value>Maximum requests to return, from 1 to 1000.</value></data>
+  <data name="Mcp.FiddlerTools.ReturnNewestRequestsFirst" xml:space="preserve"><value>Return newest requests first.</value></data>
+  <data name="Mcp.FiddlerTools.WaitForTheFirstCompletedNetworkRequest" xml:space="preserve"><value>Wait for the first completed network request after an exclusive request ID. Returns matched=false on timeout and never includes headers or bodies.</value></data>
+  <data name="Mcp.FiddlerTools.ExclusiveRequestIDCursorUse0To" xml:space="preserve"><value>Exclusive request ID cursor. Use 0 to include the next completed request.</value></data>
+  <data name="Mcp.FiddlerTools.WaitDurationInMillisecondsFrom1Through" xml:space="preserve"><value>Wait duration in milliseconds, from 1 through 60000.</value></data>
+  <data name="Mcp.FiddlerTools.GetMetadataForARequestIDReturned" xml:space="preserve"><value>Get metadata for a request ID returned by list_network_requests. Raw headers are optional. Use get_network_request_body for payload bytes.</value></data>
+  <data name="Mcp.FiddlerTools.RequestIDReturnedByListNetworkRequests" xml:space="preserve"><value>Request ID returned by list_network_requests.</value></data>
+  <data name="Mcp.FiddlerTools.IncludeExactRequestAndResponseHeaders" xml:space="preserve"><value>Include exact request and response headers.</value></data>
+  <data name="Mcp.FiddlerTools.ReadUpTo64KiBFromA" xml:space="preserve"><value>Read up to 64 KiB from a captured request or response body. Continue with offset + bytesReturned until eof=true. Output may contain credentials, cookies, or tokens.</value></data>
+  <data name="Mcp.FiddlerTools.BodyDirectionRequestOrResponse" xml:space="preserve"><value>Body direction: request or response.</value></data>
+  <data name="Mcp.FiddlerTools.ZeroBasedByteOffset" xml:space="preserve"><value>Zero-based byte offset.</value></data>
+  <data name="Mcp.FiddlerTools.BytesToReadFrom1Through65536" xml:space="preserve"><value>Bytes to read, from 1 through 65536.</value></data>
+  <data name="Mcp.FiddlerTools.PermanentlyRemoveAllCapturedNetworkRequestsFrom" xml:space="preserve"><value>Permanently remove all captured network requests from Fiddler. Requires confirm=true.</value></data>
+  <data name="Mcp.FiddlerTools.MustBeTrueToConfirmDestructiveClearing" xml:space="preserve"><value>Must be true to confirm destructive clearing.</value></data>
+  <data name="Mcp.FiddlerTools.PermanentlyRemoveOnlyTheSpecifiedCapturedNetwork" xml:space="preserve"><value>Permanently remove only the specified captured network requests. Requires confirm=true and fails if any ID is missing.</value></data>
+  <data name="Mcp.FiddlerTools.OneTo1000RequestIDsReturnedBy" xml:space="preserve"><value>One to 1000 request IDs returned by list_network_requests.</value></data>
+  <data name="Mcp.FiddlerTools.MustBeTrueToConfirmDestructiveRemoval" xml:space="preserve"><value>Must be true to confirm destructive removal.</value></data>
+  <data name="Mcp.FiddlerTools.SaveCapturedNetworkRequestsToAnAbsolute" xml:space="preserve"><value>Save captured network requests to an absolute .saz archive path. Existing files require overwrite=true and confirmOverwrite=true.</value></data>
+  <data name="Mcp.FiddlerTools.AbsoluteDestinationPathEndingInSaz" xml:space="preserve"><value>Absolute destination path ending in .saz.</value></data>
+  <data name="Mcp.FiddlerTools.OptionalRequestIDsFromListNetworkRequests" xml:space="preserve"><value>Optional request IDs from list_network_requests. Omit to save all requests.</value></data>
+  <data name="Mcp.FiddlerTools.AllowReplacementOfAnExistingArchive" xml:space="preserve"><value>Allow replacement of an existing archive.</value></data>
+  <data name="Mcp.FiddlerTools.ExplicitlyConfirmReplacementOfAnExistingArchive" xml:space="preserve"><value>Explicitly confirm replacement of an existing archive.</value></data>
+  <data name="Mcp.FiddlerTools.LoadCapturedNetworkRequestsFromAnExisting" xml:space="preserve"><value>Load captured network requests from an existing absolute .saz archive path into Fiddler.</value></data>
+  <data name="Mcp.FiddlerTools.AbsoluteSourcePathEndingInSaz" xml:space="preserve"><value>Absolute source path ending in .saz.</value></data>
+  <data name="Mcp.FiddlerTools.QueueReplayOfACapturedNetworkRequest" xml:space="preserve"><value>Queue replay of a captured network request and optionally wait for the resulting completed transaction.</value></data>
+  <data name="Mcp.FiddlerTools.ReplayWithoutConditionalRequestHeaders" xml:space="preserve"><value>Replay without conditional request headers.</value></data>
+  <data name="Mcp.FiddlerTools.WaitForTheResultingCompletedNetworkRequest" xml:space="preserve"><value>Wait for the resulting completed network request.</value></data>
+  <data name="Mcp.FiddlerTools.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>Queue an HTTP or HTTPS request through Fiddler and optionally wait for the resulting completed transaction.</value></data>
+  <data name="Mcp.FiddlerTools.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>Absolute http or https URL.</value></data>
+  <data name="Mcp.FiddlerTools.HTTPMethod" xml:space="preserve"><value>HTTP method.</value></data>
+  <data name="Mcp.FiddlerTools.HeadersFormattedAsNameValueCRAnd" xml:space="preserve"><value>Headers formatted as 'Name: value'. CR and LF are rejected.</value></data>
+  <data name="Mcp.FiddlerTools.OptionalUTF8RequestBody" xml:space="preserve"><value>Optional UTF-8 request body.</value></data>
+  <data name="Mcp.FiddlerTools.OptionalBase64RequestBodyCannotBeCombined" xml:space="preserve"><value>Optional base64 request body. Cannot be combined with body.</value></data>
+  <data name="Mcp.FiddlerTools.CompareRequestMetadataExactOrderedHeadersTimings" xml:space="preserve"><value>Compare request metadata, exact ordered headers, timings, and SHA-256 body hashes without returning body content.</value></data>
+  <data name="Mcp.FiddlerTools.LeftRequestID" xml:space="preserve"><value>Left request ID.</value></data>
+  <data name="Mcp.FiddlerTools.RightRequestID" xml:space="preserve"><value>Right request ID.</value></data>
+  <data name="Mcp.FiddlerTools.ListWebSocketFrameMetadataForACaptured" xml:space="preserve"><value>List WebSocket frame metadata for a captured upgraded request. Payload bytes are never included.</value></data>
+  <data name="Mcp.FiddlerTools.RequestIDWhoseSessionContainsTheWebSocket" xml:space="preserve"><value>Request ID whose session contains the WebSocket tunnel.</value></data>
+  <data name="Mcp.FiddlerTools.ZeroBasedMessageOffset" xml:space="preserve"><value>Zero-based message offset.</value></data>
+  <data name="Mcp.FiddlerTools.MaximumMessagesToReturnFrom1Through" xml:space="preserve"><value>Maximum messages to return, from 1 through 1000.</value></data>
+  <data name="Mcp.FiddlerTools.ReadUpTo64KiBFromOne" xml:space="preserve"><value>Read up to 64 KiB from one WebSocket frame payload with direction, opcode, total length, EOF, and text/base64 metadata.</value></data>
+  <data name="Mcp.FiddlerTools.MessageIDReturnedByListWebsocketMessages" xml:space="preserve"><value>Message ID returned by list_websocket_messages.</value></data>
+  <data name="Mcp.FiddlerTools.ZeroBasedPayloadOffset" xml:space="preserve"><value>Zero-based payload offset.</value></data>
+  <data name="Mcp.AutoResponderTools.GetFiddlerAutoResponderSwitchesRuleCountAnd" xml:space="preserve"><value>Get Fiddler AutoResponder switches, rule count, and unsaved-change state.</value></data>
+  <data name="Mcp.AutoResponderTools.UpdateSuppliedAutoResponderSwitchesThisCanChange" xml:space="preserve"><value>Update supplied AutoResponder switches. This can change how future network traffic is handled.</value></data>
+  <data name="Mcp.AutoResponderTools.EnableOrDisableAutoResponderOmitToPreserve" xml:space="preserve"><value>Enable or disable AutoResponder. Omit to preserve the current value.</value></data>
+  <data name="Mcp.AutoResponderTools.PermitUnmatchedRequestsToReachTheNetwork" xml:space="preserve"><value>Permit unmatched requests to reach the network. Omit to preserve the current value.</value></data>
+  <data name="Mcp.AutoResponderTools.AcceptUnmatchedCONNECTTunnelsOmitToPreserve" xml:space="preserve"><value>Accept unmatched CONNECT tunnels. Omit to preserve the current value.</value></data>
+  <data name="Mcp.AutoResponderTools.ApplyPerRuleLatencyOmitToPreserve" xml:space="preserve"><value>Apply per-rule latency. Omit to preserve the current value.</value></data>
+  <data name="Mcp.AutoResponderTools.ListEveryAutoResponderRuleInEvaluationOrder" xml:space="preserve"><value>List every AutoResponder rule in evaluation order with a runtime-stable rule ID.</value></data>
+  <data name="Mcp.AutoResponderTools.AppendARawFiddlerAutoResponderRuleActions" xml:space="preserve"><value>Append a raw Fiddler AutoResponder rule. Actions may read local files, redirect, synthesize, delay, drop, or otherwise change network traffic.</value></data>
+  <data name="Mcp.AutoResponderTools.FiddlerAutoResponderMatchExpression" xml:space="preserve"><value>Fiddler AutoResponder match expression.</value></data>
+  <data name="Mcp.AutoResponderTools.FiddlerAutoResponderActionString" xml:space="preserve"><value>Fiddler AutoResponder action string.</value></data>
+  <data name="Mcp.AutoResponderTools.CreateTheRuleEnabled" xml:space="preserve"><value>Create the rule enabled.</value></data>
+  <data name="Mcp.AutoResponderTools.OptionalSingleLineRuleComment" xml:space="preserve"><value>Optional single-line rule comment.</value></data>
+  <data name="Mcp.AutoResponderTools.DisableTheRuleAfterItsFirstMatch" xml:space="preserve"><value>Disable the rule after its first match.</value></data>
+  <data name="Mcp.AutoResponderTools.RuleLatencyInMillisecondsFrom0Through" xml:space="preserve"><value>Rule latency in milliseconds, from 0 through 300000.</value></data>
+  <data name="Mcp.AutoResponderTools.UpdateSelectedFieldsOnOneAutoResponderRule" xml:space="preserve"><value>Update selected fields on one AutoResponder rule. Changed actions affect future matching network traffic.</value></data>
+  <data name="Mcp.AutoResponderTools.RuleIDReturnedByListAutoresponderRules" xml:space="preserve"><value>Rule ID returned by list_autoresponder_rules.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplacementMatchExpressionOmitToPreserve" xml:space="preserve"><value>Replacement match expression. Omit to preserve.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplacementActionStringOmitToPreserve" xml:space="preserve"><value>Replacement action string. Omit to preserve.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplacementEnabledStateOmitToPreserve" xml:space="preserve"><value>Replacement enabled state. Omit to preserve.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplacementCommentUseSetCommentTrueWithNull" xml:space="preserve"><value>Replacement comment. Use setComment=true with null to clear.</value></data>
+  <data name="Mcp.AutoResponderTools.ApplyTheCommentArgumentIncludingNullTo" xml:space="preserve"><value>Apply the comment argument, including null to clear it.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplacementDisableAfterMatchStateOmitTo" xml:space="preserve"><value>Replacement disable-after-match state. Omit to preserve.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplacementLatencyInMillisecondsOmitToPreserve" xml:space="preserve"><value>Replacement latency in milliseconds. Omit to preserve.</value></data>
+  <data name="Mcp.AutoResponderTools.MoveOneAutoResponderRuleToAZero" xml:space="preserve"><value>Move one AutoResponder rule to a zero-based evaluation index. Rule order changes which action handles matching traffic.</value></data>
+  <data name="Mcp.AutoResponderTools.ZeroBasedDestinationIndex" xml:space="preserve"><value>Zero-based destination index.</value></data>
+  <data name="Mcp.AutoResponderTools.PermanentlyRemoveOneAutoResponderRuleRequiresConfirm" xml:space="preserve"><value>Permanently remove one AutoResponder rule. Requires confirm=true.</value></data>
+  <data name="Mcp.AutoResponderTools.MustBeTrueToConfirmRuleRemoval" xml:space="preserve"><value>Must be true to confirm rule removal.</value></data>
+  <data name="Mcp.AutoResponderTools.PermanentlyRemoveEveryAutoResponderRuleRequiresConfirm" xml:space="preserve"><value>Permanently remove every AutoResponder rule. Requires confirm=true.</value></data>
+  <data name="Mcp.AutoResponderTools.MustBeTrueToConfirmClearingEvery" xml:space="preserve"><value>Must be true to confirm clearing every rule.</value></data>
+  <data name="Mcp.AutoResponderTools.SaveEveryRuleToAnAbsoluteFarx" xml:space="preserve"><value>Save every rule to an absolute .farx path. Existing files require overwrite=true and confirmOverwrite=true.</value></data>
+  <data name="Mcp.AutoResponderTools.AbsoluteDestinationPathEndingInFarx" xml:space="preserve"><value>Absolute destination path ending in .farx.</value></data>
+  <data name="Mcp.AutoResponderTools.AllowReplacementOfAnExistingFile" xml:space="preserve"><value>Allow replacement of an existing file.</value></data>
+  <data name="Mcp.AutoResponderTools.ExplicitlyConfirmReplacementOfAnExistingFile" xml:space="preserve"><value>Explicitly confirm replacement of an existing file.</value></data>
+  <data name="Mcp.AutoResponderTools.ImportAnAbsoluteFarxFileOrReplace" xml:space="preserve"><value>Import an absolute .farx file, or replace every current rule when replace=true and confirmReplace=true.</value></data>
+  <data name="Mcp.AutoResponderTools.AbsoluteSourcePathEndingInFarx" xml:space="preserve"><value>Absolute source path ending in .farx.</value></data>
+  <data name="Mcp.AutoResponderTools.ReplaceAllCurrentRulesWhenTrueFalse" xml:space="preserve"><value>Replace all current rules when true. False imports into the current rules.</value></data>
+  <data name="Mcp.AutoResponderTools.MustBeTrueWhenReplaceTrue" xml:space="preserve"><value>Must be true when replace=true.</value></data>
+  <data name="Mcp.BreakpointTools.ListActiveRequestAndResponseBreakpointArms" xml:space="preserve"><value>List active request and response breakpoint arms in creation order.</value></data>
+  <data name="Mcp.BreakpointTools.ArmAFutureRequestOrResponsePause" xml:space="preserve"><value>Arm a future request or response pause. Managed pauses automatically resume after holdMs. One-shot arms are recommended.</value></data>
+  <data name="Mcp.BreakpointTools.BreakpointStageRequestOrResponse" xml:space="preserve"><value>Breakpoint stage: request or response.</value></data>
+  <data name="Mcp.BreakpointTools.ExactResponseStatusFilterForTheResponse" xml:space="preserve"><value>Exact response status filter for the response stage only.</value></data>
+  <data name="Mcp.BreakpointTools.ResponseContentTypeSubstringForTheResponse" xml:space="preserve"><value>Response content-type substring for the response stage only.</value></data>
+  <data name="Mcp.BreakpointTools.ClientProcessSubstringFilter" xml:space="preserve"><value>Client process substring filter.</value></data>
+  <data name="Mcp.BreakpointTools.ExactRequestOrResponseHeaderNameFor" xml:space="preserve"><value>Exact request or response header name for the selected stage.</value></data>
+  <data name="Mcp.BreakpointTools.HeaderValueSubstringRequiresHeaderName" xml:space="preserve"><value>Header value substring. Requires headerName.</value></data>
+  <data name="Mcp.BreakpointTools.RemoveTheArmAfterItsFirstMatch" xml:space="preserve"><value>Remove the arm after its first match.</value></data>
+  <data name="Mcp.BreakpointTools.AutomaticHoldTimeoutInMillisecondsFrom1" xml:space="preserve"><value>Automatic hold timeout in milliseconds, from 1 through 300000.</value></data>
+  <data name="Mcp.BreakpointTools.RemoveOneBreakpointArmSessionsAlreadyPaused" xml:space="preserve"><value>Remove one breakpoint arm. Sessions already paused by it remain paused until resumed, aborted, or timed out.</value></data>
+  <data name="Mcp.BreakpointTools.ArmIDReturnedByArmNetworkBreakpoint" xml:space="preserve"><value>Arm ID returned by arm_network_breakpoint or list_network_breakpoint_arms.</value></data>
+  <data name="Mcp.BreakpointTools.ListSessionsCurrentlyPausedAtRequestOr" xml:space="preserve"><value>List sessions currently paused at request or response breakpoints. Headers and bodies are not included.</value></data>
+  <data name="Mcp.BreakpointTools.OptionalBreakpointStageRequestOrResponse" xml:space="preserve"><value>Optional breakpoint stage: request or response.</value></data>
+  <data name="Mcp.BreakpointTools.OptionalExactFiddlerRequestSessionID" xml:space="preserve"><value>Optional exact Fiddler request/session ID.</value></data>
+  <data name="Mcp.BreakpointTools.WaitForTheFirstCurrentlyPausedBreakpoint" xml:space="preserve"><value>Wait for the first currently paused breakpoint after an exclusive sequence cursor. Returns matched=false on timeout.</value></data>
+  <data name="Mcp.BreakpointTools.ExclusiveSequenceCursorUse0ForThe" xml:space="preserve"><value>Exclusive sequence cursor. Use 0 for the next available managed pause.</value></data>
+  <data name="Mcp.BreakpointTools.GetOneCurrentlyPausedBreakpointExactHeaders" xml:space="preserve"><value>Get one currently paused breakpoint. Exact headers are included only when includeHeaders=true. Use get_network_request_body for body bytes.</value></data>
+  <data name="Mcp.BreakpointTools.BreakpointIDReturnedByListPendingNetwork" xml:space="preserve"><value>Breakpoint ID returned by list_pending_network_breakpoints or wait_for_network_breakpoint.</value></data>
+  <data name="Mcp.BreakpointTools.MutateAPausedRequestOrResponseBefore" xml:space="preserve"><value>Mutate a paused request or response before resuming it. Method/URL apply only to request pauses. Status applies only to response pauses. Body is complete base64, maximum 4 MiB.</value></data>
+  <data name="Mcp.BreakpointTools.ReplacementRequestMethod" xml:space="preserve"><value>Replacement request method.</value></data>
+  <data name="Mcp.BreakpointTools.ReplacementAbsoluteHTTPOrHTTPSRequestURL" xml:space="preserve"><value>Replacement absolute HTTP or HTTPS request URL.</value></data>
+  <data name="Mcp.BreakpointTools.ReplacementResponseStatusCode" xml:space="preserve"><value>Replacement response status code.</value></data>
+  <data name="Mcp.BreakpointTools.ReplacementResponseStatusDescription" xml:space="preserve"><value>Replacement response status description.</value></data>
+  <data name="Mcp.BreakpointTools.StageHeadersInNameValueForm" xml:space="preserve"><value>Stage headers in 'Name: value' form.</value></data>
+  <data name="Mcp.BreakpointTools.StageHeaderNamesToRemove" xml:space="preserve"><value>Stage header names to remove.</value></data>
+  <data name="Mcp.BreakpointTools.CompleteReplacementBodyEncodedAsBase64Omit" xml:space="preserve"><value>Complete replacement body encoded as base64. Omit to preserve the body.</value></data>
+  <data name="Mcp.BreakpointTools.ResumeOneCurrentlyPausedRequestOrResponse" xml:space="preserve"><value>Resume one currently paused request or response so Fiddler can continue processing it.</value></data>
+  <data name="Mcp.BreakpointTools.AbortOneCurrentlyPausedNetworkSessionRequires" xml:space="preserve"><value>Abort one currently paused network session. Requires confirm=true.</value></data>
+  <data name="Mcp.BreakpointTools.MustBeTrueToConfirmAbortingThe" xml:space="preserve"><value>Must be true to confirm aborting the network session.</value></data>
+  <data name="Mcp.SessionSummaryTools.SummarizeOneBoundedPageOfCapturedNetwork" xml:space="preserve"><value>Summarize one bounded page of captured network-request metadata. Reports scope, limit, truncation, host/status counts, captured body bytes, and available completed timings in milliseconds with median and nearest-rank p95. Wire byte counts are unavailable. Performs no header or body reads or searches, pagination, or outgoing network requests. Totals cover only returned requests. Filters may match more.</value></data>
+  <data name="Mcp.SessionSummaryTools.MinimumCompletedDurationInMillisecondsFiniteAnd" xml:space="preserve"><value>Minimum completed duration in milliseconds, finite and nonnegative.</value></data>
+  <data name="Mcp.SessionSummaryTools.MaximumCompletedDurationInMillisecondsFiniteAnd" xml:space="preserve"><value>Maximum completed duration in milliseconds, finite and nonnegative.</value></data>
+  <data name="Mcp.SessionSummaryTools.MinimumCombinedCapturedRequestAndResponseBody" xml:space="preserve"><value>Minimum combined captured request and response body bytes.</value></data>
+  <data name="Mcp.SessionSummaryTools.MaximumCombinedCapturedRequestAndResponseBody" xml:space="preserve"><value>Maximum combined captured request and response body bytes.</value></data>
+  <data name="Mcp.SessionSummaryTools.MaximumRequestsToAggregateFrom1Through" xml:space="preserve"><value>Maximum requests to aggregate, from 1 through 1000. Default 100. Does not bound the bridge's metadata filter scan.</value></data>
+  <data name="Mcp.SessionSummaryTools.SelectNewestRequestsFirstFalseSelectsOldest" xml:space="preserve"><value>Select newest requests first. False selects oldest first.</value></data>
+  <data name="Mcp.PageSizeBounds" xml:space="preserve"><value>pageSize must be between 1 and {0}.</value></data>
+  <data name="Mcp.RequestIdBounds" xml:space="preserve"><value>minRequestId cannot be greater than maxRequestId.</value></data>
+  <data name="Mcp.BodyDirection" xml:space="preserve"><value>Direction must be 'request' or 'response'.</value></data>
+  <data name="Mcp.BodyOffset" xml:space="preserve"><value>Offset cannot be negative.</value></data>
+  <data name="Mcp.BodyLengthBounds" xml:space="preserve"><value>Length must be between 1 and {0}.</value></data>
+  <data name="Mcp.BodyConflict" xml:space="preserve"><value>body and bodyBase64 cannot be combined.</value></data>
+  <data name="Mcp.WaitTimeoutBounds" xml:space="preserve"><value>timeoutMs must be between 1 and {0}.</value></data>
+  <data name="Mcp.HoldBounds" xml:space="preserve"><value>holdMs must be between 1 and {0}.</value></data>
+  <data name="Mcp.CursorNonNegative" xml:space="preserve"><value>Cursor cannot be negative.</value></data>
+  <data name="Mcp.WebSocketLimitBounds" xml:space="preserve"><value>limit must be between 1 and {0}.</value></data>
+  <data name="Mcp.BodySearchBytesBounds" xml:space="preserve"><value>bodySearchBytes must be between 1 and {0}.</value></data>
+</root>

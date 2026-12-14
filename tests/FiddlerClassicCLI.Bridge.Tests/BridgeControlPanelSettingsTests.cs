@@ -21,7 +21,8 @@ public sealed partial class BridgeControlPanelTests
             AvailableInterfaces = new[] { new HttpInterfaceAddressDto { Address = "127.0.0.1", AdapterName = "Loopback" },
                 new HttpInterfaceAddressDto { Address = "10.0.0.1", AdapterName = "Ethernet adapter" } }
         } };
-        using var panel = new BridgeControlPanel(client) { Font = font };
+        using var panel = CreatePanel(client);
+        panel.Font = font;
         CompleteRefresh(panel);
         foreach (var width in new[] { 900, 456, 320 })
         {
@@ -49,7 +50,9 @@ public sealed partial class BridgeControlPanelTests
     [Fact]
     public void NativeSubtabsSeparateManagementDiagnosticsAndSettings() => RunOnSta(() =>
     {
-        using var panel = new BridgeControlPanel(new FakeHostControlClient()) { Size = new Size(640, 900) };
+        using var panel = CreatePanel(new FakeHostControlClient());
+        panel.Size = new Size(640, 900);
+
         CompleteRefresh(panel);
         var tabs = Assert.Single(panel.Controls.OfType<TabControl>());
         Assert.Equal(new[] { "MCP", "Named pipes", "Settings" }, tabs.TabPages.Cast<TabPage>().Select(page => page.Text));
@@ -104,7 +107,7 @@ public sealed partial class BridgeControlPanelTests
         {
             BindMode = mode, AuthenticationMode = authenticationMode, BindAddresses = new[] { "192.168.1.8" }
         } };
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
         CompleteRefresh(panel);
         var enabled = Named<CheckBox>(panel, "Enable MCP HTTP service");
         enabled.Checked = true;
@@ -127,7 +130,7 @@ public sealed partial class BridgeControlPanelTests
             Enabled = initiallyEnabled, BindMode = HttpBindModes.All, ActiveConnectionCount = 1
         } };
         var prompts = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { prompts.Add(message); return false; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return false; });
         CompleteRefresh(panel);
         var enabled = Named<CheckBox>(panel, "Enable MCP HTTP service");
         enabled.Checked = !initiallyEnabled;
@@ -146,7 +149,7 @@ public sealed partial class BridgeControlPanelTests
         var errors = new List<string>();
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = initiallyEnabled },
             MutationFailure = new IOException("Synthetic control failure") };
-        using var panel = new BridgeControlPanel(client, showError: errors.Add);
+        using var panel = CreatePanel(client, showError: errors.Add);
         CompleteRefresh(panel);
         var enabled = Named<CheckBox>(panel, "Enable MCP HTTP service");
         enabled.Checked = !initiallyEnabled;
@@ -166,7 +169,7 @@ public sealed partial class BridgeControlPanelTests
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = changed == "connections" } };
         var errors = new List<string>();
         var warnings = new List<string>();
-        using var panel = new BridgeControlPanel(client, showError: errors.Add,
+        using var panel = CreatePanel(client, showError: errors.Add,
             confirm: (message, _) => { warnings.Add(message); return true; });
         CompleteRefresh(panel);
         client.BeforeMutation = () => client.Service = new HttpServiceStatus
@@ -203,7 +206,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient();
         var prompts = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { prompts.Add(message); return approve; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return approve; });
         CompleteRefresh(panel);
         Named<NumericUpDown>(panel, "Listener port").Value = 9500;
         SelectTab(panel, "Settings");
@@ -236,7 +239,7 @@ public sealed partial class BridgeControlPanelTests
     public void FailedPeerRefreshDisablesSettingsAndKeepsPendingEdits() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         var authentication = Named<ComboBox>(panel, "MCP authentication mode");
@@ -259,7 +262,7 @@ public sealed partial class BridgeControlPanelTests
     public void StartupAndBindingStayEditableWhileRunningButAuthenticationDoesNot() => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = true } };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         Named<ComboBox>(panel, "MCP startup mode").SelectedItem = HttpStartupModes.Disabled;
@@ -279,7 +282,7 @@ public sealed partial class BridgeControlPanelTests
     public void DesiredOrActualActiveStateStaysCheckedAndCanBeDisabled(bool enabled, bool running) => RunOnSta(() =>
     {
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = enabled, Running = running } };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var checkbox = Named<CheckBox>(panel, "Enable MCP HTTP service");
         Assert.True(checkbox.Checked);
@@ -301,7 +304,7 @@ public sealed partial class BridgeControlPanelTests
     public void StartupOnlySavePreservesPendingAuthenticationWhenAnotherClientEnables(bool savedDisabled) => RunOnSta(() =>
     {
         var client = new FakeHostControlClient();
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         var authentication = Named<ComboBox>(panel, "MCP authentication mode");
@@ -326,7 +329,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient();
         var prompts = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         var startup = Named<ComboBox>(panel, "MCP startup mode");
@@ -357,7 +360,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Service = new HttpServiceStatus { AuthenticationMode = HttpAuthenticationModes.None } };
         var warnings = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         var authentication = Named<ComboBox>(panel, "MCP authentication mode");
@@ -375,7 +378,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Service = AllInterfaceStatus() };
         var prompts = new List<string>();
-        using var panel = new BridgeControlPanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
+        using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
         CompleteRefresh(panel);
         SelectTab(panel, "Settings");
         Named<ComboBox>(panel, "MCP startup mode").SelectedItem = HttpStartupModes.Enabled;
@@ -400,7 +403,7 @@ public sealed partial class BridgeControlPanelTests
             AvailableInterfaces = new[] { new HttpInterfaceAddressDto { Address = "10.0.0.1", AdapterName = "Ethernet" },
                 new HttpInterfaceAddressDto { Address = "10.0.0.2", AdapterName = "Wi-Fi" } }
         } };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var list = Named<InterfaceAddressList>(panel, "Selected IPv4 interfaces");
         Assert.True(list.Visible);

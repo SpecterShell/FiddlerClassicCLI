@@ -8,6 +8,8 @@ internal sealed class EndpointRow : Panel
 {
     private readonly SelectableAddress _endpoint;
     private readonly ClipboardButton _copy;
+    private Font? _minimumTextFont;
+    private int _minimumTextWidth;
     private bool _layingOut;
     /// <summary>Transfers ownership of a selectable address and its adjacent copy button to this row.</summary>
     /// <param name="endpoint">The full read-only address. Its text can wrap as the pane narrows.</param>
@@ -55,12 +57,17 @@ internal sealed class EndpointRow : Panel
 
     private Size MeasureCopy(int availableWidth, out bool compact)
     {
-        var fullSize = _copy.GetPreferredSizeForText(_copy.MnemonicText);
-        var minimumText = TextRenderer.MeasureText("MMMMMM", _endpoint.Font).Width;
+        var fullSize = _copy.GetPresentationSize(compact: false);
+        var font = _endpoint.Font;
+        if (!ReferenceEquals(_minimumTextFont, font))
+        {
+            _minimumTextWidth = TextRenderer.MeasureText("MMMMMM", font).Width;
+            _minimumTextFont = font;
+        }
         // Keep a readable address beside the action in a narrow, high-DPI pane.
-        compact = availableWidth > 0 && availableWidth < fullSize.Width + minimumText
+        compact = availableWidth > 0 && availableWidth < fullSize.Width + _minimumTextWidth
             + _copy.Margin.Horizontal + _endpoint.Margin.Horizontal;
-        return _copy.GetPresentationSize(compact);
+        return compact ? _copy.GetPresentationSize(compact: true) : fullSize;
     }
 
     private Size MeasureEndpoint(int availableWidth, int copyWidth)

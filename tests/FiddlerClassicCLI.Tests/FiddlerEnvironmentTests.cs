@@ -141,6 +141,9 @@ public sealed class FiddlerEnvironmentTests
     [InlineData(@"C:\Bad*\Fiddler.exe")]
     [InlineData(@"C:\Bad:Folder\Fiddler.exe")]
     [InlineData("C:\\Bad\0\\Fiddler.exe")]
+    [InlineData(@"\\server\share\Fiddler.exe")]
+    [InlineData(@"\\?\C:\Tools\Fiddler\Fiddler.exe")]
+    [InlineData(@"\\.\C:\Tools\Fiddler\Fiddler.exe")]
     public void RejectsMalformedExplicitPaths(string path)
     {
         var exception = Assert.Throws<ArgumentException>(() => new FiddlerEnvironment().FindInstallations(path));

@@ -1,5 +1,6 @@
 // Formats CLI results, confirmations, and stable process errors.
 using System.Text.Json;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Host.Services;
@@ -11,6 +12,10 @@ internal static class CliOutput
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true
+    };
+    private static readonly JsonSerializerOptions JsonLineOptions = new(JsonSerializerDefaults.Web)
+    {
+        WriteIndented = false
     };
 
     /// <summary>
@@ -28,6 +33,15 @@ internal static class CliOutput
         }
 
         humanWriter();
+    }
+
+    /// <summary>
+    /// Writes one compact camelCase JSON record on a single stdout line for streaming commands.
+    /// </summary>
+    /// <param name="value">The record to serialize.</param>
+    public static void WriteJsonLine(object value)
+    {
+        Console.Out.WriteLine(JsonSerializer.Serialize(value, JsonLineOptions));
     }
 
     /// <summary>
@@ -54,7 +68,7 @@ internal static class CliOutput
         }
         else
         {
-            Console.Error.WriteLine($"Error [{code}]: {exception.Message}");
+            Console.Error.WriteLine(ResourceText.Current("Cli.Error", code, CliTerminalText.Sanitize(ResourceErrors.Localize(exception, ResourceText.Locale))));
         }
 
         return exitCode;
@@ -116,7 +130,7 @@ internal static class CliOutput
             return false;
         }
 
-        Console.Error.Write($"{prompt} [y/N] ");
+        Console.Error.Write(ResourceText.Current("Cli.ConfirmationPrompt", prompt));
         var answer = Console.ReadLine();
         return string.Equals(answer, "y", StringComparison.OrdinalIgnoreCase)
             || string.Equals(answer, "yes", StringComparison.OrdinalIgnoreCase);

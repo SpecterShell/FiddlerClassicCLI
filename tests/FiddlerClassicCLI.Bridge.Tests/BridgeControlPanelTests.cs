@@ -14,7 +14,8 @@ public sealed partial class BridgeControlPanelTests
         {
             try
             {
-                using var panel = new BridgeControlPanel(new FakeHostControlClient());
+                using var languageContext = new PanelTestLocaleContext();
+                using var panel = CreatePanel(new FakeHostControlClient());
                 Assert.Single(panel.Controls);
             }
             catch (Exception exception)
@@ -36,6 +37,7 @@ public sealed partial class BridgeControlPanelTests
         {
             try
             {
+                using var languageContext = new PanelTestLocaleContext();
                 var client = new FakeHostControlClient
                 {
                     Service = new HttpServiceStatus
@@ -54,7 +56,7 @@ public sealed partial class BridgeControlPanelTests
                         Connections = new List<HttpConnectionDto> { new HttpConnectionDto { ConnectionId = "connection-1" } }
                     }
                 };
-                using var panel = new BridgeControlPanel(client);
+                using var panel = CreatePanel(client);
 
                 PumpUntilCompleted(panel.RefreshForTestingAsync());
 
@@ -97,8 +99,9 @@ public sealed partial class BridgeControlPanelTests
         {
             try
             {
+                using var languageContext = new PanelTestLocaleContext();
                 var client = new FakeHostControlClient { WaitForCancellation = true };
-                var panel = new BridgeControlPanel(client);
+                var panel = CreatePanel(client);
                 var refresh = panel.RefreshForTestingAsync();
 
                 panel.Dispose();
@@ -126,14 +129,22 @@ public sealed partial class BridgeControlPanelTests
         public Exception? Failure { get; set; }
         public Exception? DaemonFailure { get; set; }
         public Exception? ServiceFailure { get; set; }
+        public Exception? ClientsFailure { get; set; }
+        public Exception? ConnectionsFailure { get; set; }
         public bool WaitForCancellation { get; set; }
         public TaskCompletionSource<HttpServiceStatus>? PendingService { get; set; }
         public DaemonStatus Daemon { get; set; } = new DaemonStatus { HostVersion = "test-v1" };
         public HostLaunchRecord? LaunchRecord { get; set; }
         public int StartCount { get; private set; }
+        public int StopCount { get; private set; }
+        public ConfigureDaemonShutdownRequest? LastShutdownConfiguration { get; private set; }
         public int StartupCount { get; private set; }
         public TaskCompletionSource<HostStartResult>? PendingStart { get; set; }
         public int CredentialActionCount { get; private set; }
+        public int DeauthorizeCount { get; private set; }
+        public string? LastDeauthorizedClientId { get; private set; }
+        public int DisconnectCount { get; private set; }
+        public string? LastDisconnectedConnectionId { get; private set; }
         public ConfigureHttpServiceRequest? LastConfiguration { get; private set; }
         public bool? LastConfirmation { get; private set; }
         public Exception? MutationFailure { get; set; }
@@ -157,6 +168,60 @@ public sealed partial class BridgeControlPanelTests
         {
             DaemonStatusCount++;
             return DaemonFailure is null ? Complete(Daemon, cancellationToken) : Task.FromException<DaemonStatus>(DaemonFailure);
+        }
+
+        public async Task<PanelStatusSnapshot> GetPanelStatusAsync(CancellationToken cancellationToken)
+        {
+            var serviceTask = GetServiceStatusAsync(cancellationToken);
+            var daemonTask = GetDaemonStatusAsync(cancellationToken);
+
+            DaemonStatus? daemon = null;
+            Exception? daemonError = null;
+            try
+            {
+                daemon = await daemonTask;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                daemonError = exception;
+            }
+
+            HttpServiceStatus? service = null;
+            Exception? serviceError = null;
+            try
+            {
+                service = await serviceTask;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                serviceError = exception;
+            }
+
+            return new PanelStatusSnapshot(daemon, daemonError, service, serviceError);
+        }
+
+        public Task<DaemonStopResult> StopDaemonAsync(CancellationToken cancellationToken)
+        {
+            if (MutationFailure is not null) return Task.FromException<DaemonStopResult>(MutationFailure);
+            StopCount++;
+            Daemon.Running = false;
+            return Complete(new DaemonStopResult { WasRunning = true }, cancellationToken);
+        }
+
+        public Task<DaemonShutdownSettings> ConfigureShutdownAsync(ConfigureDaemonShutdownRequest request, CancellationToken cancellationToken)
+        {
+            if (MutationFailure is not null) return Task.FromException<DaemonShutdownSettings>(MutationFailure);
+            LastShutdownConfiguration = request;
+            Daemon.Shutdown = new DaemonShutdownSettings { Mode = request.Mode!, IdleTimeoutMinutes = request.IdleTimeoutMinutes!.Value };
+            return Complete(Daemon.Shutdown, cancellationToken);
         }
 
         public Task<HttpServiceStatus> GetServiceStatusAsync(CancellationToken cancellationToken)
@@ -228,7 +293,8 @@ public sealed partial class BridgeControlPanelTests
         }
 
         public Task<ListHttpClientsResponse> ListClientsAsync(CancellationToken cancellationToken) =>
-            Complete(Clients, cancellationToken);
+            ClientsFailure is null ? Complete(Clients, cancellationToken)
+                : Task.FromException<ListHttpClientsResponse>(ClientsFailure);
 
         public Task<AuthorizeHttpClientResponse> AuthorizeClientAsync(
             string name,
@@ -243,6 +309,8 @@ public sealed partial class BridgeControlPanelTests
             CancellationToken cancellationToken)
         {
             CredentialActionCount++;
+            DeauthorizeCount++;
+            LastDeauthorizedClientId = clientId;
             return Task.FromResult(new DeauthorizeHttpClientResponse());
         }
 
@@ -258,11 +326,17 @@ public sealed partial class BridgeControlPanelTests
                 !System.Net.IPAddress.IsLoopback(System.Net.IPAddress.Parse(value)));
 
         public Task<ListHttpConnectionsResponse> ListConnectionsAsync(CancellationToken cancellationToken) =>
-            Complete(Connections, cancellationToken);
+            ConnectionsFailure is null ? Complete(Connections, cancellationToken)
+                : Task.FromException<ListHttpConnectionsResponse>(ConnectionsFailure);
 
         public Task<DisconnectHttpConnectionResponse> DisconnectAsync(
             string connectionId,
-            CancellationToken cancellationToken) => Task.FromResult(new DisconnectHttpConnectionResponse());
+            CancellationToken cancellationToken)
+        {
+            DisconnectCount++;
+            LastDisconnectedConnectionId = connectionId;
+            return Task.FromResult(new DisconnectHttpConnectionResponse());
+        }
 
         private Task<T> Complete<T>(T value, CancellationToken cancellationToken)
         {

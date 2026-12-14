@@ -7,6 +7,8 @@ public static class DaemonProtocol
     public const string Relay = "bridge.relay";
     public const string Status = "daemon.status";
     public const string Stop = "daemon.stop";
+    public const string ConfigureShutdown = "daemon.shutdown.configure";
+    public const string ShutdownCapability = "daemon-shutdown-v1";
     public const string HttpServiceStatus = "http.service.status";
     public const string ConfigureHttpService = "http.service.configure";
     public const string EnableHttpService = "http.service.enable";
@@ -75,6 +77,9 @@ public sealed class DaemonStatus
     public string HostVersion { get; set; } = string.Empty;
     public string[] Capabilities { get; set; } = Array.Empty<string>();
     public HttpServiceStatus? HttpService { get; set; }
+    public DaemonShutdownSettings? Shutdown { get; set; }
+    public int ActiveOperationCount { get; set; }
+    public double IdleSeconds { get; set; }
 }
 
 public sealed class DaemonStopResult
@@ -101,6 +106,7 @@ public sealed class HttpServiceStatus
     public string[] LanEndpoints { get; set; } = Array.Empty<string>();
     public int ActiveConnectionCount { get; set; }
     public string? LastError { get; set; }
+    public BridgeError? LastErrorInfo { get; set; }
 }
 
 public sealed class ConfigureHttpServiceRequest

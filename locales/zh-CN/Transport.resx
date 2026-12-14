@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Fiddler 桥接操作失败。</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>CLI 守护进程操作失败。</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>不支持协议版本 {0}，需要版本 {1}。</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>不支持 CLI 守护进程协议版本 {0}，需要版本 {1}。</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>必须提供 CLI 守护进程请求 ID。</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>CLI 守护进程正在关闭，请重新启动后继续。</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>未知的 CLI 守护进程方法“{0}”。</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>等待 Fiddler Classic 超时。请检查 Fiddler 是否正在运行，以及桥接是否已安装。</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic 不可用。请启动 Fiddler，并运行 'fiddler-classic-cli doctor' 检查桥接。</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>运行中的 CLI 守护进程（{0}）不支持当前 MCP HTTP 设置。请安装匹配的 CLI 和桥接，运行 'fiddler-classic-cli daemon stop' 后重启 Fiddler。</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>启动 Fiddler Classic CLI 守护进程超时，子进程退出代码为 {0}。请运行 'fiddler-classic-cli daemon status' 查看诊断信息。</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>启动 Fiddler Classic CLI 守护进程超时。请运行 'fiddler-classic-cli daemon status' 查看诊断信息。</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>请重启运行中的 CLI 守护进程，以管理 MCP HTTP。</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>会话 {0} 已加入重放队列。</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>{0} {1} 已加入队列。</value></data>
+</root>

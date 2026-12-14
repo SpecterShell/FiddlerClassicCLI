@@ -1,4 +1,5 @@
 // Sends typed host operations to Fiddler through the secured bridge named pipe.
+using FiddlerClassicCLI.Localization;
 using System.Text.Json;
 using FiddlerClassicCLI.Protocol;
 
@@ -6,16 +7,20 @@ namespace FiddlerClassicCLI.Host.Bridge;
 
 internal sealed class NamedPipeBridgeClient : IBridgeClient
 {
+    internal static readonly TimeSpan DefaultConnectTimeout = TimeSpan.FromSeconds(2);
     private readonly TimeSpan _timeout;
+    private readonly TimeSpan _connectTimeout;
 
     public NamedPipeBridgeClient()
-        : this(TimeSpan.FromSeconds(70))
+        : this(TimeSpan.FromSeconds(70), DefaultConnectTimeout)
     {
     }
 
-    internal NamedPipeBridgeClient(TimeSpan timeout)
+    internal NamedPipeBridgeClient(TimeSpan timeout, TimeSpan? connectTimeout = null)
     {
         _timeout = timeout;
+        var candidate = connectTimeout ?? DefaultConnectTimeout;
+        _connectTimeout = candidate < timeout ? candidate : timeout;
     }
 
     /// <summary>
@@ -35,13 +40,16 @@ internal sealed class NamedPipeBridgeClient : IBridgeClient
         timeoutSource.CancelAfter(_timeout);
 
         var encodedRequest = BridgeMessageCodec.CreateRequest(operation, request);
+        var connected = false;
 
         try
         {
             var responseJson = await NamedPipeFrameClient.ExchangeAsync(
                 PipeNames.ForCurrentUser(),
                 encodedRequest.Json,
-                timeoutSource.Token).ConfigureAwait(false);
+                timeoutSource.Token,
+                onConnected: () => connected = true,
+                connectTimeout: _connectTimeout).ConfigureAwait(false);
             return BridgeMessageCodec.ParseResponse<TResponse>(responseJson, encodedRequest.RequestId);
         }
         catch (BridgeClientException)
@@ -50,25 +58,35 @@ internal sealed class NamedPipeBridgeClient : IBridgeClient
         }
         catch (OperationCanceledException exception) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new BridgeClientException(
+            if (!connected)
+            {
+                throw Unavailable(exception);
+            }
+
+            throw ResourceErrors.Attach(new BridgeClientException(
                 ErrorCodes.Timeout,
-                "Timed out waiting for Fiddler Classic. Verify that Fiddler is running and the bridge is installed.",
-                exception);
+                ResourceText.English("HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic"),
+                exception), "HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic");
         }
         catch (TimeoutException exception)
         {
-            throw new BridgeClientException(
+            if (!connected)
+            {
+                throw Unavailable(exception);
+            }
+
+            throw ResourceErrors.Attach(new BridgeClientException(
                 ErrorCodes.Timeout,
-                "Timed out waiting for Fiddler Classic. Verify that Fiddler is running and the bridge is installed.",
-                exception);
+                ResourceText.English("HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic"),
+                exception), "HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic");
         }
         catch (JsonException exception)
         {
-            throw new BridgeClientException(ErrorCodes.InvalidRequest, "The Fiddler bridge returned malformed JSON.", exception);
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON"), exception), "HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON");
         }
         catch (InvalidDataException exception)
         {
-            throw new BridgeClientException(ErrorCodes.InvalidRequest, "The Fiddler bridge returned an invalid frame.", exception);
+            throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.InvalidRequest, ResourceText.English("HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid"), exception), "HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid");
         }
         catch (IOException exception)
         {
@@ -82,9 +100,9 @@ internal sealed class NamedPipeBridgeClient : IBridgeClient
 
     private static BridgeClientException Unavailable(Exception exception)
     {
-        return new BridgeClientException(
+        return ResourceErrors.Attach(new BridgeClientException(
             ErrorCodes.Unavailable,
-            "Fiddler Classic is unavailable. Start Fiddler and verify the bridge with 'fiddler-classic-cli doctor'.",
-            exception);
+            ResourceText.English("HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler"),
+            exception), "HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler");
     }
 }

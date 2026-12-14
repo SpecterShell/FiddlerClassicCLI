@@ -1,0 +1,8 @@
+CreateNamedPipeW
+GetComboBoxInfo
+SendMessageW
+GetDC
+ReleaseDC
+SelectObject
+GetTextExtentPoint32W
+GetUserDefaultUILanguage

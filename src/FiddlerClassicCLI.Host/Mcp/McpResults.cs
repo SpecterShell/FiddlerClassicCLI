@@ -239,7 +239,11 @@ internal sealed class McpWebSocketMessageChunk
     /// <param name="chunk">The exact WebSocket payload bytes and frame metadata.</param>
     public static McpWebSocketMessageChunk Create(WebSocketMessageChunk chunk)
     {
-        var bytes = Convert.FromBase64String(chunk.Base64Data);
+        return Create(chunk, Convert.FromBase64String(chunk.Base64Data));
+    }
+
+    internal static McpWebSocketMessageChunk Create(WebSocketMessageChunk chunk, byte[] bytes)
+    {
         var isTextFrame = string.Equals(chunk.Opcode, "text", StringComparison.OrdinalIgnoreCase);
         var text = string.Empty;
         var isUtf8 = isTextFrame && TryDecodeUtf8(bytes, out text);
@@ -264,7 +268,7 @@ internal sealed class McpWebSocketMessageChunk
     {
         try
         {
-            text = new System.Text.UTF8Encoding(false, true).GetString(bytes);
+            text = RequestInput.StrictUtf8.GetString(bytes);
             return true;
         }
         catch (System.Text.DecoderFallbackException)

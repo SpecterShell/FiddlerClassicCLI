@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} may contain only letters, digits, periods, underscores, and hyphens.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Frame length {0} is outside the allowed range.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>The frame payload is not valid UTF-8.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Frame length {0} is outside the allowed range.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>The outbound frame payload cannot be encoded as valid UTF-8.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>The stream ended before the frame was complete.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME may contain only letters, digits, periods, underscores, and hyphens.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>The archive path must be absolute.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>The archive path is invalid.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>The archive path must use the .saz extension.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>Archive not found: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>Archive directory not found: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>The AutoResponder path must be absolute.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>The AutoResponder path is invalid.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>The AutoResponder path must use the .farx extension.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>AutoResponder file not found: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>AutoResponder directory not found: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>Header name '{0}' is invalid.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>Header '{0}' contains a line break.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>Header '{0}' contains a disallowed control character.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>The body is not valid base64.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>Bodies are limited to {0} bytes.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>The request is required.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>The HTTP method is invalid.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>The URL must be an absolute HTTP or HTTPS URL.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding is reserved by the bridge.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>The request body is not valid base64.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>Request bodies are limited to {0} bytes.</value></data>
+</root>

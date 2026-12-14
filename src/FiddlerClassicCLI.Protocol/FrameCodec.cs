@@ -1,10 +1,12 @@
 // Reads and writes bounded length-prefixed UTF-8 JSON frames.
+using FiddlerClassicCLI.Localization;
 using System.Text;
 
 namespace FiddlerClassicCLI.Protocol;
 
 public static class FrameCodec
 {
+    private static readonly UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
     /// <summary>
     /// Reads one length-prefixed JSON frame, returning <see langword="null"/> for a clean EOF before a frame begins.
     /// </summary>
@@ -27,12 +29,23 @@ public static class FrameCodec
             | (lengthBuffer[3] << 24);
         if (length <= 0 || length > ProtocolConstants.MaxFrameBytes)
         {
-            throw new InvalidDataException($"Frame length {length} is outside the allowed range.");
+            throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed", length)), "Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed", length);
         }
 
         var payload = new byte[length];
         await ReadExactlyAsync(stream, payload, allowCleanEof: false, cancellationToken).ConfigureAwait(false);
-        return Encoding.UTF8.GetString(payload);
+        try
+        {
+            return StrictUtf8.GetString(payload);
+        }
+        catch (DecoderFallbackException exception)
+        {
+            throw ResourceErrors.Attach(
+                new InvalidDataException(
+                    ResourceText.English("Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8"),
+                    exception),
+                "Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8");
+        }
     }
 
     /// <summary>
@@ -53,19 +66,44 @@ public static class FrameCodec
             throw new ArgumentNullException(nameof(json));
         }
 
-        var payload = Encoding.UTF8.GetBytes(json);
-        if (payload.Length == 0 || payload.Length > ProtocolConstants.MaxFrameBytes)
+        int byteCount;
+        try
         {
-            throw new InvalidDataException($"Frame length {payload.Length} is outside the allowed range.");
+            byteCount = StrictUtf8.GetByteCount(json);
+        }
+        catch (EncoderFallbackException exception)
+        {
+            throw ResourceErrors.Attach(
+                new InvalidDataException(
+                    ResourceText.English("Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8"),
+                    exception),
+                "Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8");
         }
 
-        var lengthBuffer = new byte[sizeof(int)];
-        lengthBuffer[0] = (byte)payload.Length;
-        lengthBuffer[1] = (byte)(payload.Length >> 8);
-        lengthBuffer[2] = (byte)(payload.Length >> 16);
-        lengthBuffer[3] = (byte)(payload.Length >> 24);
-        await stream.WriteAsync(lengthBuffer, 0, lengthBuffer.Length, cancellationToken).ConfigureAwait(false);
-        await stream.WriteAsync(payload, 0, payload.Length, cancellationToken).ConfigureAwait(false);
+        if (byteCount == 0 || byteCount > ProtocolConstants.MaxFrameBytes)
+        {
+            throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed", byteCount)), "Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed", byteCount);
+        }
+
+        // Validate size before allocating, then emit the 4-byte little-endian length and UTF-8 body in one write.
+        var frame = new byte[sizeof(int) + byteCount];
+        frame[0] = (byte)byteCount;
+        frame[1] = (byte)(byteCount >> 8);
+        frame[2] = (byte)(byteCount >> 16);
+        frame[3] = (byte)(byteCount >> 24);
+        try
+        {
+            StrictUtf8.GetBytes(json, 0, json.Length, frame, sizeof(int));
+        }
+        catch (EncoderFallbackException exception)
+        {
+            throw ResourceErrors.Attach(
+                new InvalidDataException(
+                    ResourceText.English("Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8"),
+                    exception),
+                "Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8");
+        }
+        await stream.WriteAsync(frame, 0, frame.Length, cancellationToken).ConfigureAwait(false);
         await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
     }
 
@@ -95,7 +133,7 @@ public static class FrameCodec
                     return 0;
                 }
 
-                throw new EndOfStreamException("The stream ended before the frame was complete.");
+                throw ResourceErrors.Attach(new EndOfStreamException(ResourceText.English("Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame")), "Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame");
             }
 
             offset += read;

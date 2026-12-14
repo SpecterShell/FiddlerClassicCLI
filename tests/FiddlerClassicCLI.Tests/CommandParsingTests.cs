@@ -3,6 +3,7 @@ using FiddlerClassicCLI.Host.Cli;
 using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Protocol;
+using FiddlerClassicCLI.Localization;
 
 namespace FiddlerClassicCLI.Tests;
 
@@ -139,11 +140,74 @@ public sealed class CommandParsingTests
         Assert.Equal(expected, ExitCodes.ForBridgeError(error));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void SharedFiltersMapEveryFieldAndKeepWatchIdBoundsSeparate(bool includeIdBounds)
+    {
+        var command = new System.CommandLine.RootCommand();
+        var filters = new SessionFilterOptions(includeIdBounds);
+        filters.AddTo(command);
+        var arguments = "--method POST --host example.test --url /path --status 201 --content-type json --process test-process "
+            + "--header-name X-Test --header-value value --min-duration-ms 10 --max-duration-ms 500 --protocol HTTP/1.1 "
+            + "--min-body-bytes 1 --max-body-bytes 4096 --errors-only --body-contains needle --body-direction request --body-search-bytes 2048";
+        if (includeIdBounds)
+        {
+            arguments += " --min-id 1 --max-id 10";
+        }
+
+        var parsed = command.Parse(arguments.Split(' '));
+        Assert.Empty(parsed.Errors);
+        var request = filters.CreateRequest(parsed);
+        Assert.Equal(includeIdBounds ? 1 : (int?)null, request.MinId);
+        Assert.Equal(includeIdBounds ? 10 : (int?)null, request.MaxId);
+        Assert.Equal("POST", request.Method);
+        Assert.Equal("example.test", request.Host);
+        Assert.Equal("/path", request.UrlContains);
+        Assert.Equal(201, request.StatusCode);
+        Assert.Equal("json", request.ContentType);
+        Assert.Equal("test-process", request.Process);
+        Assert.Equal("X-Test", request.HeaderName);
+        Assert.Equal("value", request.HeaderValue);
+        Assert.Equal(10, request.MinDurationMilliseconds);
+        Assert.Equal(500, request.MaxDurationMilliseconds);
+        Assert.Equal("HTTP/1.1", request.Protocol);
+        Assert.Equal(1, request.MinBodyBytes);
+        Assert.Equal(4096, request.MaxBodyBytes);
+        Assert.True(request.IsError);
+        Assert.Equal("needle", request.BodyContains);
+        Assert.Equal(BodyDirections.Request, request.BodyDirection);
+        Assert.Equal(2048, request.BodySearchBytes);
+        Assert.Equal(includeIdBounds, command.Options.Any(option => option.Name == "--min-id"));
+        Assert.Equal(includeIdBounds, command.Options.Any(option => option.Name == "--max-id"));
+    }
+
+    [Theory]
+    [InlineData("", null)]
+    [InlineData("--errors-only", true)]
+    [InlineData("--successful-only", false)]
+    public void SharedFiltersPreserveDefaultsAndTriStateErrorSelection(string arguments, bool? expectedError)
+    {
+        var command = new System.CommandLine.RootCommand();
+        var filters = new SessionFilterOptions();
+        filters.AddTo(command);
+        var parsed = command.Parse(arguments.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        Assert.Empty(parsed.Errors);
+        var request = filters.CreateRequest(parsed);
+        Assert.Null(request.MinId);
+        Assert.Null(request.MaxId);
+        Assert.Null(request.BodyContains);
+        Assert.Equal(expectedError, request.IsError);
+        Assert.Equal(BodyDirections.Response, request.BodyDirection);
+        Assert.Equal(ProtocolConstants.DefaultBodySearchBytes, request.BodySearchBytes);
+    }
+
     /// <summary>
     /// Builds a complete command tree with isolated test dependencies and short daemon timeouts.
     /// </summary>
     private static System.CommandLine.RootCommand CreateRoot()
     {
+        ResourceText.Locale = "en-US";
         var bridge = new TestBridgeClient();
         var environment = new FiddlerEnvironment();
         var config = new ConfigStore(Path.Combine(Path.GetTempPath(), "FiddlerClassicCLITests", Guid.NewGuid().ToString("N")));

@@ -16,7 +16,7 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient { Service = AllInterfaceStatus() };
         client.Service.Enabled = enabled;
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         Assert.False(Named<Button>(panel, "Copy loopback endpoint").Enabled);
         CompleteRefresh(panel);
         Assert.Equal("http://127.0.0.1:9101/mcp", Named<SelectableAddress>(panel, "Loopback endpoint").Text);
@@ -42,7 +42,7 @@ public sealed partial class BridgeControlPanelTests
         {
             Service = serializer.Deserialize<HttpServiceStatus>("{\"BindMode\":\"all\",\"Port\":9101,\"Endpoint\":\"http://0.0.0.0:9101/mcp\"}")
         };
-        using var panel = new BridgeControlPanel(client);
+        using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         Assert.Equal("http://127.0.0.1:9101/mcp", Named<SelectableAddress>(panel, "Loopback endpoint").Text);
         Assert.DoesNotContain(Descendants(panel).OfType<Button>(), button => button.AccessibleName.StartsWith("Copy LAN"));
@@ -67,7 +67,7 @@ public sealed partial class BridgeControlPanelTests
             "http://224.0.0.1:9101/mcp", "http://192.168.1.4:9000/mcp", "https://192.168.1.4:9101/mcp",
             "http://secret@192.168.1.4:9101/mcp", "http://192.168.1.4:9101/mcp?token=secret"
         }.Concat(Enumerable.Range(1, 20).SelectMany(index => new[] { $"http://10.0.0.{index}:9101/mcp", $"http://10.0.0.{index}:9101/mcp" })).ToArray();
-        using var panel = new BridgeControlPanel(new FakeHostControlClient { Service = status });
+        using var panel = CreatePanel(new FakeHostControlClient { Service = status });
         CompleteRefresh(panel);
         var copies = Descendants(panel).OfType<Button>().Where(button => button.AccessibleName.StartsWith("Copy LAN")).ToArray();
         Assert.Equal(8, copies.Length);
@@ -78,17 +78,19 @@ public sealed partial class BridgeControlPanelTests
     [Fact]
     public void ControlsHaveExplicitNamesAndLogicalKeyboardOrder() => RunOnSta(() =>
     {
-        using var panel = new BridgeControlPanel(new FakeHostControlClient { Service = AllInterfaceStatus() });
+        using var panel = CreatePanel(new FakeHostControlClient { Service = AllInterfaceStatus() });
         CompleteRefresh(panel);
         var focusable = KeyboardControls(panel).Where(control => control is System.Windows.Forms.Button or CheckBox or SelectableAddress or ComboBox or NumericUpDown or DataGridView or LinkLabel).ToArray();
         Assert.Equal(new[]
         {
-            "Enable MCP HTTP service", "Listener bind mode", "Listener port", "Apply listener settings",
+            "Enable MCP HTTP service", "Listener bind mode", "Listener port", "Apply listener settings", "Discard listener edits",
             "Refresh service status", "Loopback endpoint", "Copy loopback endpoint", "LAN endpoint 1", "Copy LAN endpoint 1", "LAN endpoint 2", "Copy LAN endpoint 2",
             "Authorized clients", "Authorize HTTP client", "Deauthorize selected HTTP client", "Rotate default CLI token",
             "Active connections", "Disconnect selected HTTP connection",
             "Bridge pipe path", "Copy bridge pipe path", "Daemon pipe path", "Copy daemon pipe path", "Refresh named pipes",
-            "MCP startup mode", "MCP authentication mode", "Save MCP settings", "Project link", "Documentation link"
+            "Panel language", "Apply language", "MCP startup mode", "MCP authentication mode", "Save MCP settings", "Discard MCP settings edits",
+            "Daemon shutdown mode", "Daemon idle timeout in minutes", "Save daemon shutdown policy", "Discard daemon shutdown edits", "Start daemon", "Stop daemon",
+            "Project link", "Documentation link"
         }, focusable.Select(control => control.AccessibleName));
         Assert.All(Descendants(panel).Where(control => control is Label or GroupBox), control => Assert.False(string.IsNullOrWhiteSpace(control.AccessibleName)));
         Assert.All(focusable.OfType<Button>(), button => Assert.Contains("&",
@@ -107,7 +109,8 @@ public sealed partial class BridgeControlPanelTests
     public void LanRowsFitNarrowPanesAtLargeFonts(float fontSize) => RunOnSta(() =>
     {
         using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, fontSize);
-        using var panel = new BridgeControlPanel(new FakeHostControlClient { Service = AllInterfaceStatus() }) { Font = font };
+        using var panel = CreatePanel(new FakeHostControlClient { Service = AllInterfaceStatus() });
+        panel.Font = font;
         CompleteRefresh(panel);
         foreach (var width in new[] { 456, 320 })
         {

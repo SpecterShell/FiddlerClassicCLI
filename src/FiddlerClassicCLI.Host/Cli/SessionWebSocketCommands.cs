@@ -1,5 +1,6 @@
 // Builds WebSocket frame inspection and bounded payload export commands.
 using System.CommandLine;
+using FiddlerClassicCLI.Localization;
 using FiddlerClassicCLI.Protocol;
 using static FiddlerClassicCLI.Host.Cli.CommandHelpers;
 
@@ -14,15 +15,15 @@ internal static class SessionWebSocketCommands
     /// <param name="jsonOption">The inherited machine-readable output option.</param>
     public static Command Create(CliActions actions, Option<bool> jsonOption)
     {
-        var command = new Command("websocket", "Inspect WebSocket frames captured in a session.");
-        var sessionId = new Argument<int>("session-id") { Description = "Fiddler WebSocket tunnel session ID." };
+        var command = new Command("websocket", ResourceText.Current("CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession"));
+        var sessionId = new Argument<int>("session-id") { Description = ResourceText.Current("CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID") };
         command.Arguments.Add(sessionId);
 
-        var list = new Command("list", "List WebSocket frame metadata without payload bytes.");
-        var offset = new Option<int>("--offset") { Description = "Zero-based message offset." };
+        var list = new Command("list", ResourceText.Current("CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes"));
+        var offset = new Option<int>("--offset") { Description = ResourceText.Current("CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset") };
         var limit = new Option<int>("--limit", "-n")
         {
-            Description = "Maximum messages (1-1000).",
+            Description = ResourceText.Current("CliSession.SessionWebSocketCommands.MaximumMessages11000"),
             DefaultValueFactory = _ => ProtocolConstants.DefaultSessionLimit
         };
         AddRangeValidator(limit, 1, ProtocolConstants.MaxWebSocketMessageLimit, "Limit");
@@ -40,12 +41,12 @@ internal static class SessionWebSocketCommands
                 WriteWebSocketMessages);
         });
 
-        var get = new Command("get", "Write a complete WebSocket frame payload in bounded chunks.");
-        var messageId = new Argument<int>("message-id") { Description = "Message ID returned by list." };
-        var payloadOffset = new Option<long>("--offset") { Description = "Initial payload byte offset." };
+        var get = new Command("get", ResourceText.Current("CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn"));
+        var messageId = new Argument<int>("message-id") { Description = ResourceText.Current("CliSession.SessionWebSocketCommands.MessageIDReturnedByList") };
+        var payloadOffset = new Option<long>("--offset") { Description = ResourceText.Current("CliSession.SessionWebSocketCommands.InitialPayloadByteOffset") };
         var output = new Option<string>("--output", "-o")
         {
-            Description = "Output file path, or '-' for stdout.",
+            Description = ResourceText.Current("CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout"),
             Required = true
         };
         get.Arguments.Add(messageId);
@@ -64,16 +65,16 @@ internal static class SessionWebSocketCommands
                     cancellationToken).ConfigureAwait(false);
                 if (outputPath == "-")
                 {
-                    Console.Error.WriteLine($"Wrote {result.BytesWritten} WebSocket payload bytes.");
+                    Console.Error.WriteLine(ResourceText.Current("CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes", result.BytesWritten));
                 }
                 else
                 {
-                    CliOutput.Write(result, json, () => Console.WriteLine($"Wrote {result.BytesWritten} bytes to {result.Path}"));
+                    CliOutput.Write(result, json, () => Console.WriteLine(ResourceText.Current("CliSession.SessionWebSocketCommands.WroteBytesTo", result.BytesWritten, result.Path)));
                 }
 
                 return ExitCodes.Success;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 return CliOutput.Error(exception, json);
             }
@@ -86,11 +87,24 @@ internal static class SessionWebSocketCommands
 
     private static void WriteWebSocketMessages(ListWebSocketMessagesResponse result)
     {
-        Console.WriteLine($"Session {result.SessionId}: {result.TotalMessages} WebSocket message(s)");
-        Console.WriteLine($"{"ID",6} {"DIRECTION",9} {"OPCODE",12} {"BYTES",10} {"FINAL",5} TIMESTAMP");
-        foreach (var message in result.Messages)
-        {
-            Console.WriteLine($"{message.MessageId,6} {message.Direction,9} {message.Opcode,12} {message.PayloadLength,10} {message.IsFinal,5} {message.TimestampUtc}");
-        }
+        Console.WriteLine(ResourceText.Current("CliSession.SessionWebSocketCommands.SessionWebSocketMessageS", result.SessionId, result.TotalMessages));
+        CliTableRenderer.WriteTable(
+            [
+                new CliTableColumn(ResourceText.Current("Cli.Column.ID"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.DIRECTION"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.OPCODE"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.BYTES"), RightAlign: true, NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.FINAL"), NoWrap: true),
+                new CliTableColumn(ResourceText.Current("Cli.Column.TIMESTAMP"), NoWrap: true)
+            ],
+            result.Messages.Select(message => (IReadOnlyList<string>)
+            [
+                message.MessageId.ToString(),
+                message.Direction,
+                message.Opcode,
+                message.PayloadLength.ToString(),
+                message.IsFinal.ToString(),
+                message.TimestampUtc ?? "-"
+            ]));
     }
 }

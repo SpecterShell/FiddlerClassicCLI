@@ -46,7 +46,9 @@ public sealed partial class BridgeControlPanelTests
         Assert.NotEqual(IntPtr.Zero, previous);
         try
         {
-            using var panel = new BridgeControlPanel(new FakeHostControlClient()) { Size = new Size(640, 1000) };
+            using var panel = CreatePanel(new FakeHostControlClient());
+            panel.Size = new Size(640, 1000);
+
             panel.CreateControl();
             PumpUntilIdle(panel);
             CompleteRefresh(panel);
@@ -70,7 +72,7 @@ public sealed partial class BridgeControlPanelTests
         {
             foreach (var choice in bind.Items.Cast<object>())
             {
-                var item = choice.ToString()!;
+                var item = bind.GetItemText(choice);
                 Assert.True(GetTextExtentPoint32(dc, item, item.Length, out var size));
                 Assert.True(size.Width + 4 <= info.Item.Right - info.Item.Left,
                     $"'{item}' uses {size.Width}px of native GDI text plus padding, but only {info.Item.Right - info.Item.Left}px is available.");

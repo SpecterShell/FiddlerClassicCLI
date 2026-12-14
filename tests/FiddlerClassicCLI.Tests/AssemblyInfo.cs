@@ -1,8 +1,9 @@
 // Configures host tests and initializes the test assembly resolver.
 using System.Runtime.CompilerServices;
-using Xunit;
+using Xunit.Sdk;
+using Xunit.v3;
 
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Parallelization(Mode = ParallelMode.None)]
 
 internal static class TestEnvironment
 {

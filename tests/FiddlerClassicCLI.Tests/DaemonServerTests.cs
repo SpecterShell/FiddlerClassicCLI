@@ -249,6 +249,75 @@ public sealed class DaemonServerTests
         return await client.SendAsync(request, cancellationToken);
     }
 
+    [Fact]
+    public async Task DaemonRejectsQuotedNumbersAndDuplicatePropertiesInTransportJson()
+    {
+        var pipeName = "fiddler-classic-cli.daemon.strict." + Guid.NewGuid().ToString("N");
+        var configDirectory = Path.Combine(Path.GetTempPath(), "fiddler-classic-daemon-strict-" + Guid.NewGuid().ToString("N"));
+        using var cancellationSource = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var server = new DaemonServer(pipeName, TimeSpan.FromSeconds(2), new ConfigStore(configDirectory));
+        var serverTask = server.RunAsync(cancellationSource.Token);
+
+        try
+        {
+            var client = new DaemonClient(Environment.ProcessPath!, pipeName, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(2));
+            _ = await WaitForStatus(client, cancellationSource.Token);
+
+            // Outer DaemonRequest envelopes with quoted numbers or duplicate keys fail deserialization and close the pipe.
+            await Assert.ThrowsAsync<IOException>(() => NamedPipeFrameClient.ExchangeAsync(
+                pipeName,
+                "{\"protocolVersion\":\"1\",\"requestId\":\"r1\",\"method\":\"status\",\"payloadJson\":\"{}\"}",
+                cancellationSource.Token));
+
+            await Assert.ThrowsAsync<IOException>(() => NamedPipeFrameClient.ExchangeAsync(
+                pipeName,
+                "{\"protocolVersion\":1,\"ProtocolVersion\":1,\"requestId\":\"r2\",\"method\":\"status\",\"payloadJson\":\"{}\"}",
+                cancellationSource.Token));
+
+            // Quoted numeric port inside configure_http_service payload must return invalid_request.
+            var quotedPortPayload = JsonSerializer.Serialize(new DaemonRequest
+            {
+                ProtocolVersion = DaemonProtocol.Version,
+                RequestId = "r3",
+                Method = DaemonProtocol.ConfigureHttpService,
+                PayloadJson = "{\"port\":\"8888\"}"
+            });
+            var quotedPortResponse = await NamedPipeFrameClient.ExchangeAsync(
+                pipeName,
+                quotedPortPayload,
+                cancellationSource.Token);
+            using (var doc = JsonDocument.Parse(quotedPortResponse))
+            {
+                Assert.False(doc.RootElement.GetProperty("success").GetBoolean());
+                Assert.Equal(ErrorCodes.InvalidRequest, doc.RootElement.GetProperty("error").GetProperty("code").GetString());
+            }
+
+            // Relayed Bridge envelope with quoted protocolVersion or duplicate keys must return invalid_request.
+            var quotedBridgeRelay = JsonSerializer.Serialize(new DaemonRequest
+            {
+                ProtocolVersion = DaemonProtocol.Version,
+                RequestId = "r4",
+                Method = DaemonProtocol.Relay,
+                PayloadJson = "{\"protocolVersion\":\"3\",\"requestId\":\"b1\",\"operation\":\"get_status\"}"
+            });
+            var quotedBridgeResponse = await NamedPipeFrameClient.ExchangeAsync(
+                pipeName,
+                quotedBridgeRelay,
+                cancellationSource.Token);
+            using (var doc = JsonDocument.Parse(quotedBridgeResponse))
+            {
+                Assert.False(doc.RootElement.GetProperty("success").GetBoolean());
+                Assert.Equal(ErrorCodes.InvalidRequest, doc.RootElement.GetProperty("error").GetProperty("code").GetString());
+            }
+        }
+        finally
+        {
+            cancellationSource.Cancel();
+            try { await serverTask; } catch (OperationCanceledException) { }
+            if (Directory.Exists(configDirectory)) Directory.Delete(configDirectory, recursive: true);
+        }
+    }
+
     private static int GetFreePort()
     {
         var listener = new TcpListener(IPAddress.Loopback, 0);
