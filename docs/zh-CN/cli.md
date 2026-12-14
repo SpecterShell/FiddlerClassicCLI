@@ -21,97 +21,143 @@
 
 ## 语言
 
+配置 CLI 与 Fiddler 面板共用的显示语言（`system`、`en-US` 或 `zh-CN`），保存于 `%LOCALAPPDATA%\FiddlerClassicCLI\locale.txt`。
+
 ```powershell
+# 查看已保存及当前生效的显示语言
 fiddler-classic-cli config locale show
+
+# 将默认语言保存为简体中文
 fiddler-classic-cli config locale set zh-CN
+
+# 仅对单次命令覆盖显示语言
 fiddler-classic-cli status --locale en-US
 ```
 
-可选值为 `system`、`en-US` 和 `zh-CN`。保存后的偏好写入 `%LOCALAPPDATA%\FiddlerClassicCLI\locale.txt`，同时作用于 CLI 与 Fiddler 面板。
-
 ## 诊断
 
+检查本地 Fiddler Classic 环境、连接状态与当前抓包情况。
+
 ```powershell
+# 执行全部本地环境与连接检查
 fiddler-classic-cli doctor
+
+# 将仅含元数据的诊断报告写入新文件（不含流量或令牌）
 fiddler-classic-cli doctor --output report.json
+
+# 查看当前抓包状态、代理端口与会话计数
 fiddler-classic-cli status
 ```
 
-`doctor` 检查 Fiddler 安装、扩展文件、运行进程、本地连接和已保存配置。`--output` 将仅包含元数据的报告写入新文件，不包含抓包流量或令牌。
-
 ## Fiddler 应用
 
+管理当前用户的 Fiddler Classic 进程，不会强制结束进程或自动点掉原生弹窗。
+
 ```powershell
+# 列出已安装的 Fiddler Classic 程序与运行中的进程
 fiddler-classic-cli app detect [--path C:\path\to\Fiddler.exe]
+
+# 以 -noattach 方式启动 Fiddler Classic
 fiddler-classic-cli app open [--path C:\path\to\Fiddler.exe] [--timeout 30]
+
+# 请求正常关闭运行中的 Fiddler Classic 窗口
 fiddler-classic-cli app close [--pid 1234] [--timeout 30] --yes
+
+# 正常关闭并以 -noattach 重新启动 Fiddler Classic
 fiddler-classic-cli app restart [--path C:\path\to\Fiddler.exe] [--pid 1234] [--timeout 30] --yes
 ```
 
-`app open` 使用 `-noattach` 启动 Fiddler Classic，启动时不会修改 Windows 系统代理。`app close` 与 `app restart` 会校验进程归属并请求正常关闭窗口，不会强制结束进程或自动点掉原生弹窗。
-
 ## 抓包
 
+通过 Fiddler Classic 切换 Windows 系统代理抓包，不会安装或信任任何证书。
+
 ```powershell
+# 将 Fiddler Classic 挂接为 Windows 系统代理
 fiddler-classic-cli capture start
+
+# 取消 Fiddler Classic 的 Windows 系统代理挂接
 fiddler-classic-cli capture stop
 ```
 
-`capture start` 与 `capture stop` 通过 Fiddler Classic 切换 Windows 系统代理，不会安装或信任任何证书。
-
 ## 会话
 
+查看、监听、重放、归档与管理捕获的 HTTP(S) 会话和 WebSocket 帧。载荷不做解码或脱敏，`.saz` 路径须为绝对路径。
+
 ```powershell
+# 列出捕获会话，或按当前页汇总计数、大小与耗时（--summary）
 fiddler-classic-cli sessions list [filters] [--limit 100] [--oldest-first] [--summary]
+
+# 监听新完成的会话直到超时或达到条数上限
 fiddler-classic-cli sessions watch [filters] [--after-id N] [--count 0] [--timeout 10] [--jsonl]
+
+# 查看会话元数据与原始顺序标头（不读取正文）
 fiddler-classic-cli sessions show <session-id>
+
+# 将原始请求或响应正文写入文件或 stdout（-）
 fiddler-classic-cli sessions body <session-id> --direction request|response --output <path|->
+
+# 对比两条会话的元数据、标头、耗时与正文哈希
 fiddler-classic-cli sessions diff <left-id> <right-id>
+
+# 清空 Fiddler Classic 中的全部会话
 fiddler-classic-cli sessions clear --yes
+
+# 从 Fiddler Classic 中删除指定会话 ID
 fiddler-classic-cli sessions remove --ids 1 2 --yes
+
+# 将全部或指定会话保存为 SAZ 归档
 fiddler-classic-cli sessions save <absolute-path.saz> [--ids 1 2] [--overwrite --yes]
+
+# 从 SAZ 归档加载会话到 Fiddler Classic
 fiddler-classic-cli sessions load <absolute-path.saz>
+
+# 通过 Fiddler Classic 重放指定会话
 fiddler-classic-cli sessions replay <session-id> [--unconditional] [--wait] [--timeout 10]
+
+# 列出指定 WebSocket 隧道会话的帧列表
 fiddler-classic-cli sessions websocket <session-id> list [--offset 0] [--limit 100]
+
+# 将原始 WebSocket 帧载荷写入文件或 stdout（-）
 fiddler-classic-cli sessions websocket <session-id> get <message-id> [--offset 0] --output <path|->
 ```
 
 示例：
 
 ```powershell
-# 查找耗时超过 500ms 的异常 API 响应并查看其中一条
+# 查找耗时超过 500ms 的异常 API 响应
 fiddler-classic-cli sessions list --host api.example.test --errors-only --min-duration-ms 500
+
+# 查看会话 42 的元数据与标头
 fiddler-classic-cli sessions show 42
+
+# 将会话 42 的原始响应正文保存到文件
 fiddler-classic-cli sessions body 42 --direction response --output response.json
 
-# 将原始响应字节直接输出到 stdout
+# 将会话 42 的原始响应字节直接输出到 stdout
 fiddler-classic-cli sessions body 42 --direction response --output -
 
-# 以 JSON Lines 监听接下来 3 条 POST 请求
+# 以 JSON Lines 监听接下来 3 条完成的 POST 请求
 fiddler-classic-cli sessions watch --host api.example.test --method POST --count 3 --timeout 30 --jsonl
 
-# 去除条件请求头后重放，并对比前后两条会话
+# 去除条件请求头后重放会话 42 并等待完成
 fiddler-classic-cli sessions replay 42 --unconditional --wait
+
+# 对比原会话与重放后的新会话
 fiddler-classic-cli sessions diff 42 43
 
 # 将指定会话保存为 SAZ 归档
 fiddler-classic-cli sessions save C:\temp\incident.saz --ids 42 43
 
-# 查看 WebSocket 隧道中的帧列表并导出第 0 帧
+# 列出隧道会话 50 的前 20 个 WebSocket 帧
 fiddler-classic-cli sessions websocket 50 list --limit 20
+
+# 导出会话 50 第 0 帧的原始载荷
 fiddler-classic-cli sessions websocket 50 get 0 --output frame-0.bin
 ```
 
-说明：
-
-- `sessions list` 默认返回 100 条会话（上限 1,000），不读取标头或正文。加 `--summary` 可按当前页汇总计数、大小和耗时。
-- `sessions show` 按原始捕获顺序输出元数据与标头（保留重复标头），不读取正文。
-- `sessions body` 与 `sessions websocket ... get` 直接输出原始字节，不解码也不脱敏。同时传 `--output <file> --json` 时，stdout 仅输出元数据。
-- `sessions save` 和 `sessions load` 要求使用 `.saz` 绝对路径。
-
 ## 过滤器
 
-适用于 `sessions list`、`sessions watch` 以及多会话 HAR `sessions export`：
+`sessions list`、`sessions watch` 与 HAR `sessions export` 共用的过滤选项：
 
 | 选项 | 含义 |
 | --- | --- |
@@ -133,32 +179,35 @@ fiddler-classic-cli sessions websocket 50 get 0 --output frame-0.bin
 
 ## 导出
 
+将捕获流量导出为 `curl`、`raw-http` 或 HAR 1.2，不对标头或正文做脱敏处理。
+
 ```powershell
+# 将单条会话导出为 cURL 命令或原始 HTTP 报文
 fiddler-classic-cli sessions export <session-id> --format curl|raw-http --output <path|-> [--overwrite --yes]
+
+# 将筛选后的会话集合导出为 HAR 1.2 文件
 fiddler-classic-cli sessions export --format har [filters] [--limit 100] --output <path|-> [--overwrite --yes]
 ```
 
 示例：
 
 ```powershell
-# 将 cURL 命令输出到 stdout
+# 将会话 42 的 cURL 命令输出到 stdout
 fiddler-classic-cli sessions export 42 --format curl --output -
 
-# 保存原始 HTTP 请求报文
+# 保存会话 42 的原始 HTTP 请求报文
 fiddler-classic-cli sessions export 42 --format raw-http --output request.http
 
-# 导出筛选后的 HAR 1.2 文件（省略 session-id；单条会话使用 --min-id/--max-id）
+# 导出最多 50 条匹配会话到 HAR 1.2 文件
 fiddler-classic-cli sessions export --format har --host api.example.test --limit 50 --output trace.har
+
+# 使用包含边界的 ID 范围导出单条会话到 HAR 1.2
 fiddler-classic-cli sessions export --format har --min-id 42 --max-id 42 --output single.har
 ```
 
-格式规则：
-
-- `curl`：必须提供 `<session-id>`。使用 `--globoff --path-as-is --data-raw`，空值标头以 `Name;` 保留，结尾为 LF；拒绝 `CONNECT` 隧道、仅含空白的标头值和二进制正文。
-- `raw-http`：必须提供 `<session-id>`。输出捕获的请求行、原始标头和原始正文字节。
-- `har`：省略 `<session-id>` 并配合会话过滤器使用（HAR 1.2）。保留原始标头与字节计数，正文采用 Base64 编码，输出空 `cookies` 数组并省略空的 `postData`。
-
 ## 发送请求
+
+通过 Fiddler Classic 发送 `http://` 或 `https://` 请求（`--body` 与 `--body-file` 互斥，上限 4 MiB）。
 
 ```powershell
 fiddler-classic-cli request send <url> [--method GET] [-H "Name: Value"] [--body "..."] [--body-file path] [--wait] [--timeout 10]
@@ -167,98 +216,173 @@ fiddler-classic-cli request send <url> [--method GET] [-H "Name: Value"] [--body
 示例：
 
 ```powershell
+# 发送 GET 请求并等待捕获完成
 fiddler-classic-cli request send https://api.example.test/health --wait
+
+# 发送带内联 JSON 正文的 POST 请求
 fiddler-classic-cli request send https://api.example.test/items --method POST -H "Content-Type: application/json" --body '{"name":"demo"}' --wait
+
+# 使用 PUT 上传二进制文件
 fiddler-classic-cli request send https://api.example.test/upload --method PUT -H "Content-Type: application/octet-stream" --body-file .\payload.bin --wait
 ```
 
-通过 Fiddler Classic 发送 `http://` 或 `https://` 请求。`--body` 与 `--body-file` 互斥（正文上限 4 MiB）。
-
 ## AutoResponder
 
+管理 Fiddler Classic 的 AutoResponder 开关与有序规则（上限 5,000 条，直接由 Fiddler 执行）。
+
 ```powershell
+# 查看 AutoResponder 开关与规则数量
 fiddler-classic-cli autoresponder status
+
+# 更新 AutoResponder 全局开关
 fiddler-classic-cli autoresponder configure [--enable|--disable] [--permit-fallthrough|--block-unmatched] [--accept-connects|--reject-connects] [--use-latency|--ignore-latency]
+
+# 按匹配顺序查看规则列表
 fiddler-classic-cli autoresponder rules list
+
+# 追加一条匹配与动作规则
 fiddler-classic-cli autoresponder rules add <match> <action> [--disabled] [--comment "..."] [--disable-on-match] [--latency-ms 0]
+
+# 修改指定规则的字段
 fiddler-classic-cli autoresponder rules update <rule-id> [--match ...] [--action ...] [--enable|--disable] [--comment ...|--clear-comment] [--disable-on-match|--keep-enabled] [--latency-ms N]
+
+# 将规则移动到指定的从 0 开始位置
 fiddler-classic-cli autoresponder rules move <rule-id> <index>
+
+# 删除单条规则
 fiddler-classic-cli autoresponder rules remove <rule-id> --yes
+
+# 清空全部 AutoResponder 规则
 fiddler-classic-cli autoresponder rules clear --yes
+
+# 将全部规则保存为 FARX 文件
 fiddler-classic-cli autoresponder rules save <absolute-path.farx> [--overwrite --yes]
+
+# 从 FARX 文件导入或替换规则
 fiddler-classic-cli autoresponder rules load <absolute-path.farx> [--replace --yes]
 ```
 
 示例：
 
 ```powershell
-# 添加规则、开启 AutoResponder 并将规则备份为 FARX
+# 添加返回本地文件并附带 150ms 延迟的规则
 fiddler-classic-cli autoresponder rules add "EXACT:https://api.example.test/feature-flags" "C:\temp\flags.json" --comment "Local flags" --latency-ms 150
+
+# 开启 AutoResponder，允许未匹配流量直通并启用规则延迟
 fiddler-classic-cli autoresponder configure --enable --permit-fallthrough --use-latency
+
+# 查看当前生效的规则及其 ID
 fiddler-classic-cli autoresponder rules list
+
+# 将所有 AutoResponder 规则备份到 FARX 文件
 fiddler-classic-cli autoresponder rules save C:\temp\rules.farx
 ```
 
-匹配表达式与动作直接交由 Fiddler Classic 执行。规则列表上限 5,000 条。
-
 ## 断点
 
+在 Fiddler Classic 中暂停、修改、放行或中止实时流量（默认一次性，默认暂停 30 秒 / 上限 300 秒，最多 128 个已布防断点与 128 个暂停会话）。
+
 ```powershell
+# 查看当前已布防断点与暂停中的会话
 fiddler-classic-cli breakpoints status
+
+# 列出已布防的断点触发器
 fiddler-classic-cli breakpoints arms
+
+# 布防请求或响应断点
 fiddler-classic-cli breakpoints arm request|response [--method ...] [--host ...] [--url ...] [--status N] [--content-type ...] [--process ...] [--header-name ...] [--header-value ...] [--persistent] [--hold 30]
+
+# 移除已布防断点（不放行已暂停会话）
 fiddler-classic-cli breakpoints disarm <arm-id>
+
+# 列出当前暂停中的断点
 fiddler-classic-cli breakpoints list [--stage request|response] [--session-id N]
+
+# 等待序号游标之后新触发的断点
 fiddler-classic-cli breakpoints wait [--after-sequence 0] [--timeout 10] [--stage request|response] [--session-id N]
+
+# 查看暂停断点的元数据与标头
 fiddler-classic-cli breakpoints show <breakpoint-id>
+
+# 在放行前修改暂停的请求或响应
 fiddler-classic-cli breakpoints update <breakpoint-id> [--method ...] [--url ...] [--status N] [--reason ...] [-H "Name: Value"] [--remove-header Name] [--body "..."] [--body-file path]
+
+# 放行暂停中的会话
 fiddler-classic-cli breakpoints resume <breakpoint-id>
+
+# 中止暂停中的会话
 fiddler-classic-cli breakpoints abort <breakpoint-id> --yes
 ```
 
 示例：
 
 ```powershell
-# 暂停下一条发往 api.example.test 的 POST 请求，修改标头后放行
+# 针对 POST 请求布防一次性请求断点
 fiddler-classic-cli breakpoints arm request --host api.example.test --method POST --hold 60
+
+# 最多等待 30 秒直到匹配请求暂停
 fiddler-classic-cli breakpoints wait --timeout 30
+
+# 查看暂停请求的标头与元数据
 fiddler-classic-cli breakpoints show bp-1
+
+# 注入自定义标头并移除 If-None-Match
 fiddler-classic-cli breakpoints update bp-1 -H "X-Test: true" --remove-header If-None-Match
+
+# 放行修改后的请求
 fiddler-classic-cli breakpoints resume bp-1
 
-# 在测试中改写 500 响应正文
+# 针对 HTTP 500 响应布防响应断点
 fiddler-classic-cli breakpoints arm response --host api.example.test --status 500 --hold 60
+
+# 等待 500 响应触发暂停
 fiddler-classic-cli breakpoints wait --timeout 30
+
+# 改写响应状态码与正文
 fiddler-classic-cli breakpoints update bp-2 --status 200 --reason OK --body '{"recovered":true}'
+
+# 放行修改后的响应
 fiddler-classic-cli breakpoints resume bp-2
 ```
 
-断点默认触发一次后失效（传 `--persistent` 保持生效），默认暂停流量 30 秒后自动放行（上限 300 秒）。最多同时存在 128 个已布防断点和 128 个暂停中的会话。
-
 ## 后台进程
 
+控制负责请求中继与托管 HTTP 的后台进程（自动关闭默认为 `never`；`idle` 支持 `1` 到 `10080` 分钟）。
+
 ```powershell
+# 若后台进程未运行则启动
 fiddler-classic-cli daemon start
+
+# 查看后台进程、管道与自动关闭策略状态
 fiddler-classic-cli daemon status
+
+# 停止后台进程及其 MCP HTTP 监听
 fiddler-classic-cli daemon stop
+
+# 配置空闲自动关闭策略
 fiddler-classic-cli daemon configure [--shutdown never|idle] [--idle-minutes 30]
 ```
 
-后台进程承载持久 MCP HTTP 监听。自动关闭策略默认为 `never`；`idle` 支持 `1` 到 `10080` 分钟（默认 `30`）。
-
 ## MCP
 
-供本地 MCP 客户端使用的前台 stdio 服务器：
+通过 stdio 或回环 HTTP 运行前台 MCP 服务器（正文与 WebSocket 工具每次最多返回 64 KiB）。
+
+前台 stdio 服务器：
 
 ```powershell
 fiddler-classic-cli mcp stdio
 ```
 
-前台回环 HTTP 服务器（始终需要 `config token show` 中的 Bearer 令牌）：
+前台回环 HTTP 服务器与令牌管理：
 
 ```powershell
+# 启动前台回环 HTTP MCP 服务器
 fiddler-classic-cli mcp http [--port 8877]
+
+# 查看默认 HTTP Bearer 令牌
 fiddler-classic-cli config token show
+
+# 生成并保存新的默认 HTTP Bearer 令牌
 fiddler-classic-cli config token rotate
 ```
 
@@ -269,65 +393,90 @@ MCP 工具分组（共 36 个）：
 - AutoResponder：`get_autoresponder_status`、`configure_autoresponder`、`list_autoresponder_rules`、`add_autoresponder_rule`、`update_autoresponder_rule`、`move_autoresponder_rule`、`remove_autoresponder_rule`、`clear_autoresponder_rules`、`save_autoresponder_rules`、`load_autoresponder_rules`
 - 断点：`list_network_breakpoint_arms`、`arm_network_breakpoint`、`disarm_network_breakpoint`、`list_pending_network_breakpoints`、`wait_for_network_breakpoint`、`get_network_breakpoint`、`update_network_breakpoint`、`resume_network_breakpoint`、`abort_network_breakpoint`
 
-正文与 WebSocket 载荷工具每次最多返回 64 KiB。
-
 ## 后台 HTTP
 
-由后台进程管理的持久 HTTP 监听，默认关闭且仅绑定回环地址：
+管理由后台进程承载的 MCP HTTP 监听、客户端与连接（默认关闭且仅绑定回环，`--authentication non-loopback`，始终拒绝浏览器 `Origin` 标头）。
 
 ```powershell
+# 查看已保存与运行中的后台 HTTP 监听状态
 fiddler-classic-cli mcp service status
+
+# 配置绑定模式、监听地址、端口、启动策略与认证模式
 fiddler-classic-cli mcp service configure [--bind loopback|all|selected] [--address IPv4...] [--port 8877] [--startup last-state|enabled|disabled] [--authentication required|non-loopback|none] [--yes]
+
+# 启用并启动后台 HTTP 监听
 fiddler-classic-cli mcp service enable [--yes]
+
+# 停用并关闭后台 HTTP 监听
 fiddler-classic-cli mcp service disable [--yes]
+
+# 列出已授权的命名客户端（不显示令牌）
 fiddler-classic-cli mcp clients list
+
+# 授权命名客户端并一次性输出其 Bearer 令牌
 fiddler-classic-cli mcp clients authorize --name "Local agent"
+
+# 撤销命名客户端并断开其活动连接
 fiddler-classic-cli mcp clients deauthorize <client-id> --yes
+
+# 列出当前活动的后台 HTTP 连接
 fiddler-classic-cli mcp connections list
+
+# 断开指定活动连接
 fiddler-classic-cli mcp connections disconnect <connection-id> --yes
 ```
 
 示例：
 
 ```powershell
-# 即使在回环地址也强制要求 Bearer 令牌，启动服务并授权一个客户端
+# 即使在回环地址也强制要求令牌并设为自动启动
 fiddler-classic-cli mcp service configure --bind loopback --port 8877 --authentication required --startup enabled
+
+# 启动后台 HTTP 监听
 fiddler-classic-cli mcp service enable
+
+# 为自动化脚本授权一个命名客户端
 fiddler-classic-cli mcp clients authorize --name "CI runner"
 ```
 
-安全默认值：
-
-- `--authentication` 默认为 `non-loopback`，仅当连接两端均为回环地址时免令牌。在多用户共享主机上建议设为 `required`，防止其他本地账户无令牌访问。
-- 绑定 `all` 或非回环 `selected` 地址，或将 `--authentication` 设为 `none`，均需要 `--yes` 确认。
-- 携带浏览器 `Origin` 标头的请求一律拒绝。
-
 ## 脚本示例
 
-在 PowerShell 中解析 `--json` 输出，自动排查最新一条失败请求：
+结合 `--json` 与 PowerShell 管道自动化排查会话与处理断点。
+
+排查最新一条失败请求：
 
 ```powershell
+# 以 JSON 获取最新一条错误会话
 $page = fiddler-classic-cli sessions list --host api.example.test --errors-only --limit 1 --json | ConvertFrom-Json
 if ($page.sessions.Count -gt 0) {
     $id = $page.sessions[0].id
+    # 输出该失败会话的标头与元数据
     fiddler-classic-cli sessions show $id
+    # 将原始响应正文保存到本地文件
     fiddler-classic-cli sessions body $id --direction response --output "error-$id.bin"
 }
 ```
 
-结合 `breakpoints wait --json` 在脚本中动态获取断点 ID 并改写请求：
+动态改写暂停中的请求：
 
 ```powershell
+# 布防一次性请求断点
 fiddler-classic-cli breakpoints arm request --host api.example.test --method POST --hold 60 | Out-Null
+
+# 等待下一条暂停请求并解析其断点 ID
 $bp = fiddler-classic-cli breakpoints wait --timeout 30 --json | ConvertFrom-Json
 if ($bp.matched) {
     $id = $bp.breakpoint.breakpointId
+    # 为暂停中的请求添加追踪标头
     fiddler-classic-cli breakpoints update $id -H "X-Trace: script"
+    # 放行修改后的请求
     fiddler-classic-cli breakpoints resume $id
 }
 ```
 
 ## 退出码
+
+所有命令通用的进程退出码：
 
 | 退出码 | 含义 |
 | --- | --- |

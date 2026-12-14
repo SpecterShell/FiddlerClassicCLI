@@ -24,7 +24,10 @@ irm https://raw.githubusercontent.com/SpecterShell/FiddlerClassicCLI/main/script
 安装完成后重启 Fiddler Classic。首次启动时，Fiddler 可能会对两个未签名扩展文件（`FiddlerClassicCLI.Bridge.dll` 和 `FiddlerClassicCLI.Protocol.dll`）弹出确认提示。允许加载后检查连接状态：
 
 ```powershell
+# 检查 Fiddler 安装、扩展文件和本地连接
 fiddler-classic-cli doctor
+
+# 查看 Fiddler 抓包状态与当前会话计数
 fiddler-classic-cli status
 ```
 
@@ -32,47 +35,80 @@ fiddler-classic-cli status
 
 ## 快速开始
 
+抓取并查看流量：
+
 ```powershell
+# 启动 Fiddler Classic（启动时不挂接系统代理）
 fiddler-classic-cli app open
+
+# 将 Fiddler Classic 挂接为 Windows 系统代理
 fiddler-classic-cli capture start
+
+# 列出匹配指定主机名的已捕获会话
 fiddler-classic-cli sessions list --host example.test
+
+# 查看会话 1 的元数据与按原始顺序排列的标头
 fiddler-classic-cli sessions show 1
+
+# 将会话 1 的原始响应正文保存到文件
 fiddler-classic-cli sessions body 1 --direction response --output response.bin
+
+# 取消 Fiddler Classic 的 Windows 系统代理挂接
 fiddler-classic-cli capture stop
 ```
-
-## 示例
 
 筛选失败请求并监听新流量：
 
 ```powershell
+# 列出指定主机最多 20 条中止或 HTTP 400+ 会话
 fiddler-classic-cli sessions list --host api.example.test --errors-only --limit 20
+
+# 仅按元数据汇总计数、大小和耗时，不读取正文
 fiddler-classic-cli sessions list --host api.example.test --summary
+
+# 以 JSON Lines 监听接下来 5 条完成的 POST 会话
 fiddler-classic-cli sessions watch --host api.example.test --method POST --count 5 --jsonl
 ```
 
 重放、对比与导出会话：
 
 ```powershell
+# 去除条件请求头后重放会话 42 并等待完成
 fiddler-classic-cli sessions replay 42 --unconditional --wait
+
+# 对比两条会话的元数据、标头、耗时与正文哈希
 fiddler-classic-cli sessions diff 41 42
+
+# 将会话 42 导出为 cURL 命令
 fiddler-classic-cli sessions export 42 --format curl --output request.sh
+
+# 将匹配的会话导出为 HAR 1.2 归档
 fiddler-classic-cli sessions export --format har --host api.example.test --output trace.har
 ```
 
 使用 AutoResponder 拦截并返回本地桩响应：
 
 ```powershell
+# 添加精确匹配 URL 并返回 HTTP 200 的规则
 fiddler-classic-cli autoresponder rules add "EXACT:https://api.example.test/health" "200" --comment "Local stub"
+
+# 启用 AutoResponder，同时允许未匹配请求继续访问网络
 fiddler-classic-cli autoresponder configure --enable --permit-fallthrough
 ```
 
 使用断点暂停并修改实时请求：
 
 ```powershell
+# 布防一次性请求断点，最长保持 60 秒
 fiddler-classic-cli breakpoints arm request --host api.example.test --method POST --hold 60
+
+# 最多等待 30 秒，直到匹配的请求被暂停
 fiddler-classic-cli breakpoints wait --timeout 30
+
+# 为暂停中的断点 bp-1 添加标头并替换正文
 fiddler-classic-cli breakpoints update bp-1 -H "X-Debug: 1" --body '{"override":true}'
+
+# 放行暂停中的断点 bp-1
 fiddler-classic-cli breakpoints resume bp-1
 ```
 
@@ -133,8 +169,13 @@ fiddler-classic-cli mcp http
 或启用后台持久监听（默认关闭且仅绑定回环）：
 
 ```powershell
+# 将后台 MCP HTTP 监听配置为回环端口 8877
 fiddler-classic-cli mcp service configure --bind loopback --port 8877
+
+# 启用后台 MCP HTTP 监听
 fiddler-classic-cli mcp service enable
+
+# 创建命名客户端凭据并一次性输出 Bearer 令牌
 fiddler-classic-cli mcp clients authorize --name "Local agent"
 ```
 

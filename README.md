@@ -24,7 +24,10 @@ This downloads `fiddler-classic-cli.exe` from the latest GitHub release, checks 
 Restart Fiddler Classic after installing. On first launch, Fiddler may ask you to confirm two unverified extension files (`FiddlerClassicCLI.Bridge.dll` and `FiddlerClassicCLI.Protocol.dll`). Allow them, then check the connection:
 
 ```powershell
+# Check Fiddler installation, extension files, and local connection
 fiddler-classic-cli doctor
+
+# Show Fiddler capture state and current session counts
 fiddler-classic-cli status
 ```
 
@@ -32,47 +35,80 @@ See [installation](docs/en-US/installation.md) for offline installs, custom path
 
 ## Quick start
 
+Capture and inspect traffic:
+
 ```powershell
+# Launch Fiddler Classic without attaching the system proxy
 fiddler-classic-cli app open
+
+# Attach Fiddler Classic to the Windows system proxy
 fiddler-classic-cli capture start
+
+# List captured sessions matching a host
 fiddler-classic-cli sessions list --host example.test
+
+# Show metadata and ordered headers for session 1
 fiddler-classic-cli sessions show 1
+
+# Save the raw response body of session 1 to disk
 fiddler-classic-cli sessions body 1 --direction response --output response.bin
+
+# Detach Fiddler Classic from the Windows system proxy
 fiddler-classic-cli capture stop
 ```
-
-## Examples
 
 Filter failed calls and watch new traffic:
 
 ```powershell
+# List up to 20 aborted or HTTP 400+ sessions for a host
 fiddler-classic-cli sessions list --host api.example.test --errors-only --limit 20
+
+# Summarize session counts, sizes, and timings without reading bodies
 fiddler-classic-cli sessions list --host api.example.test --summary
+
+# Stream the next 5 completed POST sessions as JSON Lines
 fiddler-classic-cli sessions watch --host api.example.test --method POST --count 5 --jsonl
 ```
 
 Replay, compare, and export sessions:
 
 ```powershell
+# Replay session 42 without conditional headers and wait for completion
 fiddler-classic-cli sessions replay 42 --unconditional --wait
+
+# Compare metadata, headers, timings, and body hashes of two sessions
 fiddler-classic-cli sessions diff 41 42
+
+# Export session 42 as a cURL command
 fiddler-classic-cli sessions export 42 --format curl --output request.sh
+
+# Export matching sessions as a HAR 1.2 archive
 fiddler-classic-cli sessions export --format har --host api.example.test --output trace.har
 ```
 
 Stub an endpoint with AutoResponder:
 
 ```powershell
+# Add a rule returning HTTP 200 for an exact URL
 fiddler-classic-cli autoresponder rules add "EXACT:https://api.example.test/health" "200" --comment "Local stub"
+
+# Enable AutoResponder while letting unmatched requests reach the network
 fiddler-classic-cli autoresponder configure --enable --permit-fallthrough
 ```
 
 Pause and modify a live request with a breakpoint:
 
 ```powershell
+# Arm a one-shot request breakpoint held for up to 60 seconds
 fiddler-classic-cli breakpoints arm request --host api.example.test --method POST --hold 60
+
+# Wait up to 30 seconds for a matching request to pause
 fiddler-classic-cli breakpoints wait --timeout 30
+
+# Add a header and replace the body of paused breakpoint bp-1
 fiddler-classic-cli breakpoints update bp-1 -H "X-Debug: 1" --body '{"override":true}'
+
+# Resume paused breakpoint bp-1
 fiddler-classic-cli breakpoints resume bp-1
 ```
 
@@ -133,8 +169,13 @@ fiddler-classic-cli mcp http
 Or run the persistent daemon listener (disabled and loopback-only by default):
 
 ```powershell
+# Configure the managed MCP HTTP listener on loopback port 8877
 fiddler-classic-cli mcp service configure --bind loopback --port 8877
+
+# Start the managed MCP HTTP listener
 fiddler-classic-cli mcp service enable
+
+# Create a named client credential and print its bearer token once
 fiddler-classic-cli mcp clients authorize --name "Local agent"
 ```
 

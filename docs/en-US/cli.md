@@ -21,97 +21,143 @@ Output streams:
 
 ## Language
 
+Configure the display language (`system`, `en-US`, or `zh-CN`) stored in `%LOCALAPPDATA%\FiddlerClassicCLI\locale.txt` for both the CLI and the Fiddler panel.
+
 ```powershell
+# Show the saved and active display language
 fiddler-classic-cli config locale show
+
+# Save Simplified Chinese as the default language
 fiddler-classic-cli config locale set zh-CN
+
+# Override the display language for a single command
 fiddler-classic-cli status --locale en-US
 ```
 
-Valid preferences are `system`, `en-US`, and `zh-CN`. Saved preferences live in `%LOCALAPPDATA%\FiddlerClassicCLI\locale.txt` and apply to both the CLI and the Fiddler panel.
-
 ## Diagnostics
 
+Inspect local Fiddler Classic setup, connection health, and capture status.
+
 ```powershell
+# Run all local environment and connection checks
 fiddler-classic-cli doctor
+
+# Write a metadata-only diagnostic report without traffic or tokens
 fiddler-classic-cli doctor --output report.json
+
+# Show live capture state, proxy port, and session counts
 fiddler-classic-cli status
 ```
 
-`doctor` checks Fiddler installation, extension files, running process, local connection, and saved configuration. `--output` writes a metadata-only report to a new file without captured traffic or tokens.
-
 ## Fiddler app
 
+Manage current-user Fiddler Classic processes without force-killing or dismissing native dialogs.
+
 ```powershell
+# List installed Fiddler Classic executables and running processes
 fiddler-classic-cli app detect [--path C:\path\to\Fiddler.exe]
+
+# Start Fiddler Classic with -noattach
 fiddler-classic-cli app open [--path C:\path\to\Fiddler.exe] [--timeout 30]
+
+# Request a normal window close for a running Fiddler Classic process
 fiddler-classic-cli app close [--pid 1234] [--timeout 30] --yes
+
+# Close and relaunch Fiddler Classic with -noattach
 fiddler-classic-cli app restart [--path C:\path\to\Fiddler.exe] [--pid 1234] [--timeout 30] --yes
 ```
 
-`app open` launches Fiddler Classic with `-noattach` so it does not change the Windows system proxy on startup. `app close` and `app restart` check process ownership, request a normal window close, and never force-kill Fiddler or dismiss native dialogs.
-
 ## Capture
 
+Toggle Windows system proxy capture through Fiddler Classic without installing or trusting certificates.
+
 ```powershell
+# Attach Fiddler Classic to the Windows system proxy
 fiddler-classic-cli capture start
+
+# Detach Fiddler Classic from the Windows system proxy
 fiddler-classic-cli capture stop
 ```
 
-`capture start` and `capture stop` toggle the Windows system proxy through Fiddler Classic. They do not install or trust certificates.
-
 ## Sessions
 
+Inspect, watch, replay, archive, and manage captured HTTP(S) sessions and WebSocket frames. Payloads are never decoded or redacted, and `.saz` paths must be absolute.
+
 ```powershell
+# List captured sessions or aggregate counts, sizes, and timings (--summary)
 fiddler-classic-cli sessions list [filters] [--limit 100] [--oldest-first] [--summary]
+
+# Watch newly completed sessions until timeout or count
 fiddler-classic-cli sessions watch [filters] [--after-id N] [--count 0] [--timeout 10] [--jsonl]
+
+# Show session metadata and ordered headers without reading bodies
 fiddler-classic-cli sessions show <session-id>
+
+# Write a raw request or response body to a file or stdout (-)
 fiddler-classic-cli sessions body <session-id> --direction request|response --output <path|->
+
+# Compare metadata, headers, timings, and body hashes of two sessions
 fiddler-classic-cli sessions diff <left-id> <right-id>
+
+# Clear all sessions from Fiddler Classic
 fiddler-classic-cli sessions clear --yes
+
+# Remove specific session IDs from Fiddler Classic
 fiddler-classic-cli sessions remove --ids 1 2 --yes
+
+# Save all or selected sessions to a SAZ archive
 fiddler-classic-cli sessions save <absolute-path.saz> [--ids 1 2] [--overwrite --yes]
+
+# Load sessions from a SAZ archive into Fiddler Classic
 fiddler-classic-cli sessions load <absolute-path.saz>
+
+# Replay a captured session through Fiddler Classic
 fiddler-classic-cli sessions replay <session-id> [--unconditional] [--wait] [--timeout 10]
+
+# List captured WebSocket frames for a tunnel session
 fiddler-classic-cli sessions websocket <session-id> list [--offset 0] [--limit 100]
+
+# Write a raw WebSocket frame payload to a file or stdout (-)
 fiddler-classic-cli sessions websocket <session-id> get <message-id> [--offset 0] --output <path|->
 ```
 
 Examples:
 
 ```powershell
-# Find slow 5xx API responses and inspect one
+# Find slow failing API responses
 fiddler-classic-cli sessions list --host api.example.test --errors-only --min-duration-ms 500
+
+# Inspect metadata and headers for session 42
 fiddler-classic-cli sessions show 42
+
+# Save the raw response body of session 42 to disk
 fiddler-classic-cli sessions body 42 --direction response --output response.json
 
-# Stream raw response bytes to stdout
+# Stream raw response bytes of session 42 to stdout
 fiddler-classic-cli sessions body 42 --direction response --output -
 
-# Watch the next 3 POST requests as JSON Lines
+# Watch the next 3 completed POST requests as JSON Lines
 fiddler-classic-cli sessions watch --host api.example.test --method POST --count 3 --timeout 30 --jsonl
 
-# Replay without conditional headers, then diff the old and new sessions
+# Replay session 42 without conditional headers and wait for completion
 fiddler-classic-cli sessions replay 42 --unconditional --wait
+
+# Compare the original and replayed sessions
 fiddler-classic-cli sessions diff 42 43
 
 # Save selected sessions to a SAZ archive
 fiddler-classic-cli sessions save C:\temp\incident.saz --ids 42 43
 
-# Inspect WebSocket frames on a tunnel session
+# List the first 20 WebSocket frames on session 50
 fiddler-classic-cli sessions websocket 50 list --limit 20
+
+# Export frame 0 payload from session 50
 fiddler-classic-cli sessions websocket 50 get 0 --output frame-0.bin
 ```
 
-Notes:
-
-- `sessions list` returns 100 sessions by default (max 1,000) without reading headers or bodies. Add `--summary` to aggregate counts, sizes, and timings over that page.
-- `sessions show` returns metadata and headers in captured order, including duplicates, without reading bodies.
-- `sessions body` and `sessions websocket ... get` write raw bytes without decoding or redaction. With `--output <file> --json`, stdout prints metadata only.
-- `sessions save` and `sessions load` require absolute `.saz` paths.
-
 ## Filters
 
-Supported by `sessions list`, `sessions watch`, and multi-session HAR `sessions export`:
+Filter options shared by `sessions list`, `sessions watch`, and HAR `sessions export`:
 
 | Option | Meaning |
 | --- | --- |
@@ -133,32 +179,35 @@ Supported by `sessions list`, `sessions watch`, and multi-session HAR `sessions 
 
 ## Exports
 
+Export captured traffic to `curl`, `raw-http`, or HAR 1.2 without redacting headers or bodies.
+
 ```powershell
+# Export one session as a cURL command or raw HTTP request
 fiddler-classic-cli sessions export <session-id> --format curl|raw-http --output <path|-> [--overwrite --yes]
+
+# Export filtered sessions as a HAR 1.2 file
 fiddler-classic-cli sessions export --format har [filters] [--limit 100] --output <path|-> [--overwrite --yes]
 ```
 
 Examples:
 
 ```powershell
-# Print a cURL command to stdout
+# Print a cURL command for session 42 to stdout
 fiddler-classic-cli sessions export 42 --format curl --output -
 
-# Save the exact wire request
+# Save the exact captured wire request for session 42
 fiddler-classic-cli sessions export 42 --format raw-http --output request.http
 
-# Export a filtered HAR 1.2 file (omit session-id; use --min-id/--max-id for one session)
+# Export up to 50 matching sessions to a HAR 1.2 file
 fiddler-classic-cli sessions export --format har --host api.example.test --limit 50 --output trace.har
+
+# Export a single session to HAR 1.2 using inclusive ID bounds
 fiddler-classic-cli sessions export --format har --min-id 42 --max-id 42 --output single.har
 ```
 
-Format rules:
-
-- `curl`: requires `<session-id>`. Uses `--globoff --path-as-is --data-raw`, preserves empty headers as `Name;`, and ends with LF. Rejects `CONNECT` tunnels, whitespace-only header values, and binary bodies.
-- `raw-http`: requires `<session-id>`. Writes the captured request line, exact headers, and raw body bytes.
-- `har`: omits `<session-id>` and uses session filters (HAR 1.2). Preserves raw headers and byte counts, base64-encodes bodies, emits empty `cookies` arrays, and omits empty `postData`.
-
 ## Requests
+
+Send `http://` or `https://` requests through Fiddler Classic (`--body` and `--body-file` are mutually exclusive, max 4 MiB).
 
 ```powershell
 fiddler-classic-cli request send <url> [--method GET] [-H "Name: Value"] [--body "..."] [--body-file path] [--wait] [--timeout 10]
@@ -167,98 +216,173 @@ fiddler-classic-cli request send <url> [--method GET] [-H "Name: Value"] [--body
 Examples:
 
 ```powershell
+# Send a GET request and wait for the captured session
 fiddler-classic-cli request send https://api.example.test/health --wait
+
+# Send a JSON POST request with an inline body
 fiddler-classic-cli request send https://api.example.test/items --method POST -H "Content-Type: application/json" --body '{"name":"demo"}' --wait
+
+# Upload a binary file with PUT
 fiddler-classic-cli request send https://api.example.test/upload --method PUT -H "Content-Type: application/octet-stream" --body-file .\payload.bin --wait
 ```
 
-Sends an `http://` or `https://` request through Fiddler Classic. `--body` and `--body-file` are mutually exclusive (max 4 MiB).
-
 ## AutoResponder
 
+Manage Fiddler Classic AutoResponder switches and ordered rules (max 5,000 rules, evaluated directly by Fiddler).
+
 ```powershell
+# Show AutoResponder switches and rule count
 fiddler-classic-cli autoresponder status
+
+# Update AutoResponder global switches
 fiddler-classic-cli autoresponder configure [--enable|--disable] [--permit-fallthrough|--block-unmatched] [--accept-connects|--reject-connects] [--use-latency|--ignore-latency]
+
+# List rules in evaluation order
 fiddler-classic-cli autoresponder rules list
+
+# Append a match/action rule
 fiddler-classic-cli autoresponder rules add <match> <action> [--disabled] [--comment "..."] [--disable-on-match] [--latency-ms 0]
+
+# Update fields on an existing rule
 fiddler-classic-cli autoresponder rules update <rule-id> [--match ...] [--action ...] [--enable|--disable] [--comment ...|--clear-comment] [--disable-on-match|--keep-enabled] [--latency-ms N]
+
+# Move a rule to a zero-based index
 fiddler-classic-cli autoresponder rules move <rule-id> <index>
+
+# Remove a single rule
 fiddler-classic-cli autoresponder rules remove <rule-id> --yes
+
+# Clear all AutoResponder rules
 fiddler-classic-cli autoresponder rules clear --yes
+
+# Save all rules to a FARX file
 fiddler-classic-cli autoresponder rules save <absolute-path.farx> [--overwrite --yes]
+
+# Load or replace rules from a FARX file
 fiddler-classic-cli autoresponder rules load <absolute-path.farx> [--replace --yes]
 ```
 
 Examples:
 
 ```powershell
-# Add a rule, turn AutoResponder on, and back up rules to FARX
+# Add a local file response rule with 150 ms latency
 fiddler-classic-cli autoresponder rules add "EXACT:https://api.example.test/feature-flags" "C:\temp\flags.json" --comment "Local flags" --latency-ms 150
+
+# Enable AutoResponder with fallthrough and per-rule latency
 fiddler-classic-cli autoresponder configure --enable --permit-fallthrough --use-latency
+
+# Inspect active rules and their IDs
 fiddler-classic-cli autoresponder rules list
+
+# Back up all AutoResponder rules to a FARX file
 fiddler-classic-cli autoresponder rules save C:\temp\rules.farx
 ```
 
-Matches and actions are evaluated by Fiddler Classic directly. Rule lists hold up to 5,000 rules.
-
 ## Breakpoints
 
+Pause, edit, resume, or abort live traffic in Fiddler Classic (one-shot by default, 30s default / 300s max hold, max 128 arms and 128 pending pauses).
+
 ```powershell
+# Show active arms and currently paused sessions
 fiddler-classic-cli breakpoints status
+
+# List active breakpoint arms
 fiddler-classic-cli breakpoints arms
+
+# Arm a request or response breakpoint
 fiddler-classic-cli breakpoints arm request|response [--method ...] [--host ...] [--url ...] [--status N] [--content-type ...] [--process ...] [--header-name ...] [--header-value ...] [--persistent] [--hold 30]
+
+# Remove an active arm without resuming already paused sessions
 fiddler-classic-cli breakpoints disarm <arm-id>
+
+# List currently paused breakpoints
 fiddler-classic-cli breakpoints list [--stage request|response] [--session-id N]
+
+# Wait for a newly paused breakpoint after a sequence cursor
 fiddler-classic-cli breakpoints wait [--after-sequence 0] [--timeout 10] [--stage request|response] [--session-id N]
+
+# Show metadata and headers for a paused breakpoint
 fiddler-classic-cli breakpoints show <breakpoint-id>
+
+# Modify a paused request or response before resuming
 fiddler-classic-cli breakpoints update <breakpoint-id> [--method ...] [--url ...] [--status N] [--reason ...] [-H "Name: Value"] [--remove-header Name] [--body "..."] [--body-file path]
+
+# Resume a paused session
 fiddler-classic-cli breakpoints resume <breakpoint-id>
+
+# Abort a paused session
 fiddler-classic-cli breakpoints abort <breakpoint-id> --yes
 ```
 
 Examples:
 
 ```powershell
-# Pause the next POST request to api.example.test, inject a header, and resume
+# Arm a one-shot request breakpoint for POST calls
 fiddler-classic-cli breakpoints arm request --host api.example.test --method POST --hold 60
+
+# Wait up to 30 seconds for a matching request to pause
 fiddler-classic-cli breakpoints wait --timeout 30
+
+# Inspect the paused request
 fiddler-classic-cli breakpoints show bp-1
+
+# Inject a header and remove If-None-Match
 fiddler-classic-cli breakpoints update bp-1 -H "X-Test: true" --remove-header If-None-Match
+
+# Resume the modified request
 fiddler-classic-cli breakpoints resume bp-1
 
-# Override a 500 response body during testing
+# Arm a response breakpoint on HTTP 500
 fiddler-classic-cli breakpoints arm response --host api.example.test --status 500 --hold 60
+
+# Wait for the 500 response to pause
 fiddler-classic-cli breakpoints wait --timeout 30
+
+# Replace the status and response body
 fiddler-classic-cli breakpoints update bp-2 --status 200 --reason OK --body '{"recovered":true}'
+
+# Resume the modified response
 fiddler-classic-cli breakpoints resume bp-2
 ```
 
-Arms default to one-shot (`--persistent` keeps them active) and hold paused traffic for 30 seconds by default (max 300 seconds) before releasing it. Max 128 active arms and 128 pending breakpoints.
-
 ## Daemon
 
+Control the background daemon that relays requests and hosts managed HTTP (auto-shutdown defaults to `never`; `idle` takes `1` to `10080` minutes).
+
 ```powershell
+# Start the background daemon if it is not running
 fiddler-classic-cli daemon start
+
+# Show daemon process, pipe, and shutdown policy status
 fiddler-classic-cli daemon status
+
+# Stop the background daemon and its MCP HTTP listener
 fiddler-classic-cli daemon stop
+
+# Configure automatic idle shutdown policy
 fiddler-classic-cli daemon configure [--shutdown never|idle] [--idle-minutes 30]
 ```
 
-The background daemon owns the managed MCP HTTP listener. Automatic shutdown defaults to `never`; `idle` accepts `1` to `10080` minutes (default `30`).
-
 ## MCP
 
-Foreground stdio server for local MCP clients:
+Run foreground MCP servers over stdio or loopback HTTP (body and WebSocket tools return at most 64 KiB per call).
+
+Foreground stdio server:
 
 ```powershell
 fiddler-classic-cli mcp stdio
 ```
 
-Foreground loopback HTTP server (always requires the bearer token from `config token show`):
+Foreground loopback HTTP server and token management:
 
 ```powershell
+# Start the foreground loopback HTTP MCP server
 fiddler-classic-cli mcp http [--port 8877]
+
+# Print the default HTTP bearer token
 fiddler-classic-cli config token show
+
+# Generate and store a new default HTTP bearer token
 fiddler-classic-cli config token rotate
 ```
 
@@ -269,65 +393,90 @@ MCP tool groups (36 tools total):
 - AutoResponder: `get_autoresponder_status`, `configure_autoresponder`, `list_autoresponder_rules`, `add_autoresponder_rule`, `update_autoresponder_rule`, `move_autoresponder_rule`, `remove_autoresponder_rule`, `clear_autoresponder_rules`, `save_autoresponder_rules`, `load_autoresponder_rules`
 - Breakpoints: `list_network_breakpoint_arms`, `arm_network_breakpoint`, `disarm_network_breakpoint`, `list_pending_network_breakpoints`, `wait_for_network_breakpoint`, `get_network_breakpoint`, `update_network_breakpoint`, `resume_network_breakpoint`, `abort_network_breakpoint`
 
-Body and WebSocket payload tools return at most 64 KiB per call.
-
 ## Managed HTTP
 
-Persistent daemon-owned HTTP listener, disabled and loopback-only by default:
+Manage the daemon-owned MCP HTTP listener, clients, and connections (disabled and loopback-only by default, `--authentication non-loopback`, always rejects browser `Origin` headers).
 
 ```powershell
+# Show saved and live managed HTTP listener status
 fiddler-classic-cli mcp service status
+
+# Configure bind mode, addresses, port, startup policy, and authentication
 fiddler-classic-cli mcp service configure [--bind loopback|all|selected] [--address IPv4...] [--port 8877] [--startup last-state|enabled|disabled] [--authentication required|non-loopback|none] [--yes]
+
+# Enable and start the managed HTTP listener
 fiddler-classic-cli mcp service enable [--yes]
+
+# Disable and stop the managed HTTP listener
 fiddler-classic-cli mcp service disable [--yes]
+
+# List authorized named clients without printing tokens
 fiddler-classic-cli mcp clients list
+
+# Authorize a named client and print its bearer token once
 fiddler-classic-cli mcp clients authorize --name "Local agent"
+
+# Revoke a named client and disconnect its active connections
 fiddler-classic-cli mcp clients deauthorize <client-id> --yes
+
+# List active managed HTTP connections
 fiddler-classic-cli mcp connections list
+
+# Disconnect one active managed HTTP connection
 fiddler-classic-cli mcp connections disconnect <connection-id> --yes
 ```
 
 Example:
 
 ```powershell
-# Require a bearer token even on loopback, start the service, and authorize one client
+# Require bearer tokens even on loopback and start automatically
 fiddler-classic-cli mcp service configure --bind loopback --port 8877 --authentication required --startup enabled
+
+# Start the managed HTTP listener
 fiddler-classic-cli mcp service enable
+
+# Authorize a named client for automation
 fiddler-classic-cli mcp clients authorize --name "CI runner"
 ```
 
-Security defaults:
-
-- `--authentication` defaults to `non-loopback`, which skips the bearer token only when both ends of the socket are loopback. Use `required` on shared machines so other local accounts cannot connect without a token.
-- Binding to `all` or `selected` non-loopback addresses, or setting `--authentication none`, requires `--yes`.
-- Requests carrying a browser `Origin` header are always rejected.
-
 ## Scripting examples
 
-Parse `--json` output in PowerShell to inspect the latest failing session automatically:
+Combine `--json` with PowerShell pipelines to automate session inspection and breakpoints.
+
+Inspect the latest failing session:
 
 ```powershell
+# Fetch the newest error session as JSON
 $page = fiddler-classic-cli sessions list --host api.example.test --errors-only --limit 1 --json | ConvertFrom-Json
 if ($page.sessions.Count -gt 0) {
     $id = $page.sessions[0].id
+    # Print headers and metadata for the failed session
     fiddler-classic-cli sessions show $id
+    # Save its raw response body for analysis
     fiddler-classic-cli sessions body $id --direction response --output "error-$id.bin"
 }
 ```
 
-Use `--json` with `breakpoints wait` to script a request rewrite without hardcoding a breakpoint ID:
+Rewrite a paused request dynamically:
 
 ```powershell
+# Arm a one-shot request breakpoint
 fiddler-classic-cli breakpoints arm request --host api.example.test --method POST --hold 60 | Out-Null
+
+# Wait for the next paused request and parse its breakpoint ID
 $bp = fiddler-classic-cli breakpoints wait --timeout 30 --json | ConvertFrom-Json
 if ($bp.matched) {
     $id = $bp.breakpoint.breakpointId
+    # Add a trace header to the paused request
     fiddler-classic-cli breakpoints update $id -H "X-Trace: script"
+    # Resume the modified request
     fiddler-classic-cli breakpoints resume $id
 }
 ```
 
 ## Exit codes
+
+Process exit codes returned by all commands:
 
 | Code | Meaning |
 | --- | --- |
