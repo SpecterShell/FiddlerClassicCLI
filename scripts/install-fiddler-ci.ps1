@@ -40,19 +40,28 @@ $installedBy = $null
 $winget = Get-Command winget -ErrorAction SilentlyContinue
 if ($winget) {
     Write-Host "Installing Fiddler Classic $Version with WinGet..."
-    & $winget.Source install `
-        --id $WingetPackageId `
-        --version $Version `
-        --exact `
-        --source winget `
-        --scope user `
-        --architecture x64 `
-        --silent `
-        --accept-package-agreements `
-        --accept-source-agreements `
-        --disable-interactivity
-
-    $wingetExitCode = $LASTEXITCODE
+    $hadNativePreference = Test-Path variable:PSNativeCommandUseErrorActionPreference
+    $previousNativePreference = if ($hadNativePreference) { $PSNativeCommandUseErrorActionPreference } else { $null }
+    try {
+        $PSNativeCommandUseErrorActionPreference = $false
+        & $winget.Source install `
+            --id $WingetPackageId `
+            --version $Version `
+            --exact `
+            --source winget `
+            --scope user `
+            --architecture x64 `
+            --silent `
+            --accept-package-agreements `
+            --accept-source-agreements `
+            --disable-interactivity
+        $wingetExitCode = $LASTEXITCODE
+    }
+    finally {
+        if ($hadNativePreference) {
+            $PSNativeCommandUseErrorActionPreference = $previousNativePreference
+        }
+    }
     if (Test-FiddlerInstallation) {
         $installedBy = "WinGet"
     }

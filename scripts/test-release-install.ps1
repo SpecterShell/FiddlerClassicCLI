@@ -32,11 +32,14 @@ if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
 foreach ($function in $ast.FindAll({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] }, $false)) {
     Invoke-Expression $function.Extent.Text
 }
+Initialize-InstallerLocale -InvocationOverride 'en-US' -ScriptDirectory $PSScriptRoot -JsonOutput
 $utf8 = New-Object Text.UTF8Encoding($false)
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) ('fiddler-installer-test-' + [guid]::NewGuid().ToString('N'))
 New-PrivateDirectory $testRoot
 $originalUserPath = [Environment]::GetEnvironmentVariable('Path', 'User')
 $originalProcessPath = $env:Path
+$originalLocalAppData = $env:LOCALAPPDATA
+$originalAppData = $env:APPDATA
 $unicodeName = 'installed ' + [char]0x6D4B + [char]0x8BD5
 $destination = Join-Path $testRoot $unicodeName
 
@@ -80,19 +83,32 @@ public static class $typeName {
 
 # Captures the complete JSON receipt and stderr from a real PS5.1 process.
 function Invoke-TestInstaller {
-    param([string]$Package, [string]$Target = $destination, [switch]$SkipBridge, [switch]$Fail,
-        [string]$ErrorContains, [switch]$ViaExpression, [string]$WorkingDirectory)
+    param([string]$Package, [string]$Target = $destination, [switch]$SkipBridge, [switch]$SkipSkills = $true,
+        [switch]$Fail, [string]$ErrorContains, [switch]$ViaExpression, [string]$WorkingDirectory,
+        [string]$CustomPath, [switch]$HumanOutput, [string]$Locale)
     $Target = [IO.Path]::GetFullPath($Target)
     $arguments = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass')
     if ($ViaExpression) {
-        $command = '& ([scriptblock]::Create([IO.File]::ReadAllText(''' + $installer.Replace("'", "''") +
-            '''))) -PackagePath ''' + $Package.Replace("'", "''") + ''' -InstallDirectory ''' +
-            $Target.Replace("'", "''") + ''' -NoPathUpdate -Json'
+        # Supply this checkout's catalog path to the scriptblock fixture without network access.
+        # The localization suite separately exercises standalone use with fake remote data.
+        $initializer = 'Initialize-InstallerLocale -InvocationOverride $Locale -JsonOutput:$Json'
+        $fixtureInitializer = $initializer + " -ScriptDirectory '" + $PSScriptRoot.Replace("'", "''") + "'"
+        $command = '$source = [IO.File]::ReadAllText(''' + $installer.Replace("'", "''") + '''); ' +
+            '$source = $source.Replace(''' + $initializer + ''', ''' + $fixtureInitializer.Replace("'", "''") + '''); ' +
+            '& ([scriptblock]::Create($source)) -PackagePath ''' +
+            $Package.Replace("'", "''") + ''' -InstallDirectory ''' +
+            $Target.Replace("'", "''") + ''' -NoPathUpdate'
+        if (-not $HumanOutput) { $command += ' -Json' }
         if ($SkipBridge) { $command += ' -SkipBridge' }
+        if ($SkipSkills) { $command += ' -SkipSkills' }
+        if ($Locale) { $command += " -Locale '" + $Locale.Replace("'", "''") + "'" }
         $arguments += @('-EncodedCommand', [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command)))
     } else {
-        $arguments += @('-File', $installer, '-PackagePath', $Package, '-InstallDirectory', $Target, '-NoPathUpdate', '-Json')
+        $arguments += @('-File', $installer, '-PackagePath', $Package, '-InstallDirectory', $Target, '-NoPathUpdate')
+        if (-not $HumanOutput) { $arguments += '-Json' }
         if ($SkipBridge) { $arguments += '-SkipBridge' }
+        if ($SkipSkills) { $arguments += '-SkipSkills' }
+        if ($Locale) { $arguments += @('-Locale', $Locale) }
     }
     $start = New-Object Diagnostics.ProcessStartInfo
     $start.FileName = "$PSHOME/powershell.exe"
@@ -107,6 +123,12 @@ function Invoke-TestInstaller {
     $start.RedirectStandardError = $true
     $start.StandardOutputEncoding = $utf8
     $start.StandardErrorEncoding = $utf8
+    $start.EnvironmentVariables['LOCALAPPDATA'] = Join-Path $testRoot 'local-app-data'
+    $start.EnvironmentVariables['APPDATA'] = Join-Path $testRoot 'app-data'
+    $start.EnvironmentVariables['USERPROFILE'] = Join-Path $testRoot 'profile'
+    $start.EnvironmentVariables['PSModuleAnalysisCachePath'] = Join-Path $testRoot 'ModuleAnalysisCache'
+    $start.EnvironmentVariables['DOTNET_BUNDLE_EXTRACT_BASE_DIR'] = Join-Path $testRoot 'bundles'
+    if ($PSBoundParameters.ContainsKey('CustomPath')) { $start.EnvironmentVariables['PATH'] = $CustomPath }
     $process = [Diagnostics.Process]::Start($start)
     try {
         $output = $process.StandardOutput.ReadToEndAsync()
@@ -114,6 +136,9 @@ function Invoke-TestInstaller {
         if (-not $process.WaitForExit(60000)) { $process.Kill(); throw 'Installer fixture timed out.' }
         $stdout = $output.GetAwaiter().GetResult()
         $stderr = $errors.GetAwaiter().GetResult()
+        if ($HumanOutput) {
+            return [pscustomobject]@{ ExitCode = $process.ExitCode; Stdout = $stdout; Stderr = $stderr }
+        }
         if ($Fail) {
             Assert ($process.ExitCode -ne 0 -and -not $stdout) "Expected a failure with empty stdout. Received: $stdout $stderr"
             Assert (-not $stderr.Contains('Rollback failed')) $stderr
@@ -123,11 +148,12 @@ function Invoke-TestInstaller {
         Assert ($process.ExitCode -eq 0 -and -not $stderr) "Installer failed: $stderr"
         Assert (-not $stdout.StartsWith([string][char]0xFEFF, [StringComparison]::Ordinal)) 'JSON output contains a BOM.'
         $receipt = $stdout | ConvertFrom-Json
-        Assert (($receipt.PSObject.Properties.Name -join ',') -ceq 'installDirectory,executablePath,version,bridgeInstalled,pathUpdated') 'Unexpected JSON receipt fields or extra output.'
+        Assert (($receipt.PSObject.Properties.Name -join ',') -ceq 'installDirectory,executablePath,version,bridgeInstalled,pathUpdated,skillsInstalled') 'Unexpected JSON receipt fields or extra output.'
         Assert ($receipt.installDirectory -ceq $Target) 'Unicode installation path was corrupted.'
         Assert ($receipt.executablePath -ceq (Join-Path $Target 'fiddler-classic-cli.exe')) 'Incorrect installed filename.'
         Assert (-not $receipt.pathUpdated) 'NoPathUpdate reported a PATH change.'
         Assert ($receipt.bridgeInstalled -eq (-not $SkipBridge)) 'Incorrect bridge installation receipt.'
+        if ($SkipSkills) { Assert (-not $receipt.skillsInstalled) 'SkipSkills reported skills installed.' }
         return $receipt
     } finally { $process.Dispose() }
 }
@@ -236,6 +262,9 @@ function Invoke-ReleaseFixture {
 }
 
 try {
+    foreach ($name in @('local-app-data', 'app-data', 'profile')) { New-PrivateDirectory (Join-Path $testRoot $name) }
+    $env:LOCALAPPDATA = Join-Path $testRoot 'local-app-data'
+    $env:APPDATA = Join-Path $testRoot 'app-data'
     New-CliFixture "$testRoot/prior payload" '1.0.0-fixture'
     New-CliFixture "$testRoot/current payload" '2.0.0-fixture'
     New-CliFixture "$testRoot/rebuilt payload" '2.0.0-fixture'
@@ -405,6 +434,56 @@ try {
     Assert (@(Get-ChildItem -LiteralPath $destination -Force -Directory | Where-Object Name -like '.fiddler-classic-cli-install-*').Count -eq 0) 'Successful rollback left staging directories.'
     Write-Host 'PASS idempotent PATH mapping and NoPathUpdate without registry writes'
 
+    # Exercise skill runner discovery, local/repo sources, graceful skip, fake shims, and failure handling.
+    $repoRoot = Split-Path -Parent $PSScriptRoot
+    Assert ((Get-InstallerSkillsSource -Repository 'SpecterShell/FiddlerClassicCLI' -ExplicitRepository $false -ScriptDirectory $PSScriptRoot) -ceq $repoRoot) 'Local checkout did not resolve as skills source.'
+    Assert ((Get-InstallerSkillsSource -Repository 'other/repo' -ExplicitRepository $true -ScriptDirectory $PSScriptRoot) -ceq 'other/repo') 'Explicit -Repository did not override local skills source.'
+    Assert ((Get-InstallerSkillsSource -Repository 'SpecterShell/FiddlerClassicCLI' -ExplicitRepository $false -ScriptDirectory '') -ceq 'SpecterShell/FiddlerClassicCLI') 'Standalone invocation did not fall back to repository.'
+    $fakeRunner = [pscustomobject]@{ Name = 'pnpx'; Executable = 'C:\fake\pnpx.cmd'; PrefixArgs = @('skills', 'add') }
+    Assert (((Get-InstallerSkillsArguments $fakeRunner 'SpecterShell/FiddlerClassicCLI' $false) -join '|') -ceq 'skills|add|SpecterShell/FiddlerClassicCLI|--skill|fiddler-classic-cli') 'Interactive skills args were unexpected.'
+    Assert (((Get-InstallerSkillsArguments $fakeRunner 'SpecterShell/FiddlerClassicCLI' $true) -join '|') -ceq 'skills|add|SpecterShell/FiddlerClassicCLI|--skill|fiddler-classic-cli|--global|--yes') 'Non-interactive skills args were unexpected.'
+
+    $systemOnlyPath = "$env:WINDIR\System32"
+    $noRunnerReceipt = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills none" -SkipBridge -SkipSkills:$false -CustomPath $systemOnlyPath
+    Assert (-not $noRunnerReceipt.skillsInstalled) 'Missing runner reported skillsInstalled = true.'
+    $noRunnerHuman = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills none" -SkipBridge -SkipSkills:$false -CustomPath $systemOnlyPath -HumanOutput -Locale 'en-US'
+    Assert ($noRunnerHuman.ExitCode -eq 0 -and -not $noRunnerHuman.Stderr -and $noRunnerHuman.Stdout.Contains('Skipped agent skill installation')) "Unexpected human skip output: $($noRunnerHuman.Stdout) $($noRunnerHuman.Stderr)"
+
+    foreach ($spec in @(
+            @{ Name = 'pnpx'; ExpectedPrefix = '"skills" "add"' },
+            @{ Name = 'pnpm'; ExpectedPrefix = '"dlx" "skills" "add"' },
+            @{ Name = 'npx'; ExpectedPrefix = '"--yes" "skills" "add"' },
+            @{ Name = 'corepack'; ExpectedPrefix = '"pnpm" "dlx" "skills" "add"'; CheckCorepackEnv = $true })) {
+        $shimDir = Join-Path $testRoot ("shim $($spec.Name)")
+        New-PrivateDirectory $shimDir
+        $logFile = Join-Path $shimDir 'invocation.txt'
+        $cmdBody = "@echo off`r`necho ARGS=%* > `"$logFile`"`r`necho COREPACK=%COREPACK_ENABLE_DOWNLOAD_PROMPT% >> `"$logFile`"`r`nexit /b 0`r`n"
+        [IO.File]::WriteAllText((Join-Path $shimDir "$($spec.Name).cmd"), $cmdBody, $utf8)
+        $shimReceipt = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills $($spec.Name)" -SkipBridge -SkipSkills:$false -CustomPath "$shimDir;$systemOnlyPath"
+        Assert $shimReceipt.skillsInstalled "Runner $($spec.Name) did not report skillsInstalled = true."
+        $recorded = [IO.File]::ReadAllText($logFile)
+        Assert ($recorded.Contains($spec.ExpectedPrefix)) "Runner $($spec.Name) missing expected prefix: $recorded"
+        Assert ($recorded.Contains('"--skill" "fiddler-classic-cli" "--global" "--yes"')) "Runner $($spec.Name) missing non-interactive skills flags: $recorded"
+        if ($spec.CheckCorepackEnv) { Assert ($recorded.Contains('COREPACK=0')) "Corepack runner did not disable download prompt: $recorded" }
+    }
+    # Verify pnpx wins over npx when both exist on PATH.
+    $priorityDir = Join-Path $testRoot 'shim priority'
+    New-PrivateDirectory $priorityDir
+    $priorityLog = Join-Path $priorityDir 'winner.txt'
+    [IO.File]::WriteAllText((Join-Path $priorityDir 'pnpx.cmd'), "@echo off`r`necho pnpx > `"$priorityLog`"`r`nexit /b 0`r`n", $utf8)
+    [IO.File]::WriteAllText((Join-Path $priorityDir 'npx.cmd'), "@echo off`r`necho npx > `"$priorityLog`"`r`nexit /b 0`r`n", $utf8)
+    $priorityReceipt = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills priority" -SkipBridge -SkipSkills:$false -CustomPath "$priorityDir;$systemOnlyPath"
+    Assert ($priorityReceipt.skillsInstalled -and [IO.File]::ReadAllText($priorityLog).Trim() -ceq 'pnpx') 'Runner priority did not prefer pnpx over npx.'
+
+    $failShimDir = Join-Path $testRoot 'shim fail'
+    New-PrivateDirectory $failShimDir
+    [IO.File]::WriteAllText((Join-Path $failShimDir 'pnpx.cmd'), "@echo off`r`necho synthetic skills failure 1>&2`r`nexit /b 7`r`n", $utf8)
+    Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills fail json" -SkipBridge -SkipSkills:$false -CustomPath "$failShimDir;$systemOnlyPath" -Fail -ErrorContains 'Agent skill installation failed'
+    Assert ([IO.File]::Exists("$testRoot/skills fail json/fiddler-classic-cli.exe")) 'Skills failure rolled back the verified CLI.'
+    $failHuman = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills fail human" -SkipBridge -SkipSkills:$false -CustomPath "$failShimDir;$systemOnlyPath" -HumanOutput -Locale 'zh-CN'
+    Assert ($failHuman.ExitCode -eq 0 -and $failHuman.Stdout -match '[\u4e00-\u9fff]' -and $failHuman.Stderr.Contains('synthetic skills failure')) "Unexpected human skills failure output: $($failHuman.Stdout) $($failHuman.Stderr)"
+    Write-Host 'PASS skills runner priority, local/repo source, graceful skip, fake shims, and failure handling'
+
     if ($LegacyPackage) {
         $legacyTarget = "$testRoot/historical apphost"
         $null = Invoke-TestInstaller ([IO.Path]::GetFullPath($LegacyPackage)) -Target $legacyTarget -SkipBridge
@@ -415,6 +494,8 @@ try {
         Write-Host 'PASS historical apphost renamed while companion DLL and metadata filenames are preserved'
     }
 } finally {
+    $env:LOCALAPPDATA = $originalLocalAppData
+    $env:APPDATA = $originalAppData
     $full = [IO.Path]::GetFullPath($testRoot)
     $tempPrefix = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\', '/') + '\'
     if (-not $full.StartsWith($tempPrefix, [StringComparison]::OrdinalIgnoreCase) -or

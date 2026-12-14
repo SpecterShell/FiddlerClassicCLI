@@ -66,9 +66,13 @@ try {
     Copy-Item -LiteralPath (Join-Path $releaseRoot 'fiddler-classic-cli.exe') -Destination $standalone
     $version = Invoke-IsolatedProcess '--version'
     if ($version -notmatch '^\d+\.\d+\.\d+') { throw 'The standalone version response is invalid.' }
-    $help = Invoke-IsolatedProcess '--help'
+    $help = Invoke-IsolatedProcess @('--help', '--locale', 'en-US')
     if ($help -notmatch 'Usage:' -or $help -notmatch 'fiddler-classic-cli') {
         throw 'The standalone help response is invalid.'
+    }
+    $localizedHelp = Invoke-IsolatedProcess @('config', 'locale', '--help', '--locale', 'zh-CN')
+    if ($localizedHelp -notmatch '[\u4e00-\u9fff]' -or $localizedHelp -notmatch '--locale') {
+        throw 'The standalone executable did not load its Chinese help catalogs.'
     }
     # CoreCLR is statically linked into the Windows single-file host. The ASP.NET native library extracts.
     if (-not (Get-ChildItem -LiteralPath (Join-Path $testRoot 'native') -Filter 'aspnetcorev2_inprocess.dll' -Force -Recurse -File)) {
@@ -77,7 +81,7 @@ try {
 
     $expected = @{}
     foreach ($name in @('FiddlerClassicCLI.Bridge.dll', 'FiddlerClassicCLI.Protocol.dll')) {
-        $source = "$PSScriptRoot/../src/FiddlerClassicCLI.Bridge/bin/Release/net462/$name"
+        $source = "$PSScriptRoot/../src/FiddlerClassicCLI.Bridge/bin/Release/net48/$name"
         $expected[$name] = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
     }
 
@@ -99,9 +103,9 @@ try {
     try {
         [Environment]::SetEnvironmentVariable('FIDDLER_CLASSIC_TEST_HOST_EXE', $standalone, 'Process')
         [Environment]::SetEnvironmentVariable('DOTNET_BUNDLE_EXTRACT_BASE_DIR', (Join-Path $testRoot 'native'), 'Process')
-        & dotnet test "$PSScriptRoot/../tests/FiddlerClassicCLI.Tests/FiddlerClassicCLI.Tests.csproj" `
-            --configuration Release --no-build --no-restore `
-            --filter 'FullyQualifiedName~CliProcessTests|FullyQualifiedName~McpStdioProtocolTests|FullyQualifiedName~StdioTransportTests'
+        & dotnet test --project "$PSScriptRoot/../tests/FiddlerClassicCLI.Tests/FiddlerClassicCLI.Tests.csproj" `
+            --configuration Release --no-build --no-restore -- `
+            --filter-class '*CliProcessTests*' --filter-class '*McpStdioProtocolTests*' --filter-class '*StdioTransportTests*'
         if ($LASTEXITCODE -ne 0) { throw 'The standalone executable failed the offline CLI/stdio transport tests.' }
     }
     finally {
@@ -119,20 +123,22 @@ try {
     Copy-Item -LiteralPath $installer -Destination (Join-Path $localScripts 'install.ps1')
     $localInstaller = Join-Path $localScripts 'install-local.ps1'
     Copy-Item -LiteralPath "$PSScriptRoot/install-local.ps1" -Destination $localInstaller
+    # A complete development checkout supplies data catalogs without any network request.
+    Copy-Item -LiteralPath "$PSScriptRoot/../locales" -Destination (Join-Path $localCheckout 'locales') -Recurse
     $localArguments = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $localInstaller,
-        '-InstallDirectory', $installDirectory, '-NoPathUpdate', '-SkipBridge', '-Json')
+        '-InstallDirectory', $installDirectory, '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Json', '-Locale', 'en-US')
     try {
         $null = Invoke-IsolatedProcess -Arguments $localArguments -Executable $powershell
         throw 'The development installer accepted a missing local publish output.'
     }
     catch {
-        if ($_.Exception.Message -notlike '*Local publish output is missing:*') { throw }
+        if ($_.Exception.Message -notlike '*PackagePath does not exist:*') { throw }
     }
     $localPublish = (New-Item -ItemType Directory -Path (Join-Path $localCheckout 'artifacts/publish/win-x64') -Force).FullName
     Copy-Item -LiteralPath $standalone -Destination (Join-Path $localPublish 'fiddler-classic-cli.exe')
     try {
         $null = Invoke-IsolatedProcess -Arguments @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-            '-File', $localInstaller, '-InstallDirectory', 'relative-path', '-NoPathUpdate', '-SkipBridge') -Executable $powershell
+            '-File', $localInstaller, '-InstallDirectory', 'relative-path', '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Locale', 'en-US') -Executable $powershell
         throw 'The development installer did not propagate the shared installer failure.'
     }
     catch {
@@ -143,11 +149,11 @@ try {
     foreach ($source in @($standalone, $installedExecutable, $null)) {
         $installArguments = if ($source) {
             @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $installer,
-                '-PackagePath', $source, '-InstallDirectory', $installDirectory, '-NoPathUpdate', '-SkipBridge', '-Json')
+                '-PackagePath', $source, '-InstallDirectory', $installDirectory, '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Json')
         } else { $localArguments }
         $receipt = Invoke-IsolatedProcess -Arguments $installArguments -Executable $powershell | ConvertFrom-Json
         if ($receipt.InstallDirectory -ne $installDirectory -or $receipt.ExecutablePath -ne $installedExecutable -or
-            $receipt.BridgeInstalled -ne $false -or $receipt.PathUpdated -ne $false) {
+            $receipt.BridgeInstalled -ne $false -or $receipt.PathUpdated -ne $false -or $receipt.SkillsInstalled -ne $false) {
             throw 'The temporary PowerShell installation receipt does not match the requested isolated operation.'
         }
         if ((Get-FileHash -LiteralPath $installedExecutable -Algorithm SHA256).Hash -ne $expectedExecutableHash) {

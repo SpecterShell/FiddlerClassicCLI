@@ -15,7 +15,7 @@ if ($Version) {
     $commonArguments += "-p:Version=$Version"
 }
 
-& dotnet test "$repositoryRoot/FiddlerClassicCLI.slnx" @commonArguments
+& dotnet test --solution "$repositoryRoot/FiddlerClassicCLI.slnx" @commonArguments
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet test failed with exit code $LASTEXITCODE."
 }

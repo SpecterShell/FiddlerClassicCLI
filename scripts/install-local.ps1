@@ -16,23 +16,29 @@ Preserves the user and process PATH.
 .PARAMETER SkipBridge
 Installs only the CLI, leaving the existing bridge and host launch record unchanged.
 
+.PARAMETER SkipSkills
+Skips installing the agent skill with pnpx, pnpm, npx, or corepack.
+
 .PARAMETER Json
 Writes the shared installer's structured installation receipt to stdout.
+
+.PARAMETER Locale
+Uses system, en-US, or zh-CN for human output without saving a preference.
 #>
 [CmdletBinding()]
 param(
     [string]$InstallDirectory,
     [switch]$NoPathUpdate,
     [switch]$SkipBridge,
-    [switch]$Json
+    [switch]$SkipSkills,
+    [switch]$Json,
+    [string]$Locale
 )
 
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $executable = Join-Path $repositoryRoot 'artifacts/publish/win-x64/fiddler-classic-cli.exe'
-if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
-    throw "Local publish output is missing: '$executable'. Run scripts/build.ps1 first."
-}
-
+# The shared installer owns localized validation and keeps JSON errors in English.
 & "$PSScriptRoot/install.ps1" -PackagePath $executable @PSBoundParameters
 if (-not $?) { exit 1 }

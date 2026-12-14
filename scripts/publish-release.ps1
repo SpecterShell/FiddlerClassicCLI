@@ -57,7 +57,10 @@ else {
     $existing = @($release.assets | Where-Object { $_.name -ceq $assetName })
     if ($existing.Count -ne 0) {
         $digest = 'sha256:' + $ExpectedSha256.ToLowerInvariant()
-        if ($existing.Count -ne 1 -or $existing[0].state -ne 'uploaded' -or $existing[0].digest -ne $digest) {
+        $actualDigest = [string]$existing[0].digest
+        if ($existing.Count -ne 1 -or $existing[0].state -cne 'uploaded' -or
+            -not $actualDigest.StartsWith('sha256:', [StringComparison]::Ordinal) -or
+            $actualDigest -ine $digest) {
             throw "Release asset '$assetName' differs or has no verifiable SHA-256 digest. Existing files were not replaced."
         }
         Write-Host "Release '$Tag' already contains the verified executable."
