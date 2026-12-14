@@ -489,8 +489,7 @@ public sealed partial class ManagedHttpCliTests
         {
             while (!lifetime.IsCancellationRequested)
             {
-                await using var server = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-                    PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+                await using var server = FakePipeServer.CreateServer(pipeName);
                 await server.WaitForConnectionAsync(lifetime.Token);
                 var request = JsonSerializer.Deserialize<DaemonRequest>((await FrameCodec.ReadAsync(server, lifetime.Token))!, WebJson)!;
                 requests.Add(request);

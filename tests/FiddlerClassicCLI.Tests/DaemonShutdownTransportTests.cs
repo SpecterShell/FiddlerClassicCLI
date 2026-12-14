@@ -19,8 +19,7 @@ public sealed class DaemonShutdownTransportTests
         await fixture.ReadyAsync();
         await fixture.Client.ConfigureShutdownAsync(fixture.Store,
             new ConfigureDaemonShutdownRequest { Mode = DaemonShutdownModes.Idle, IdleTimeoutMinutes = 1 }, fixture.Token);
-        await using var bridge = new NamedPipeServerStream(PipeNames.ForCurrentUser(), PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var bridge = FakePipeServer.CreateServer(PipeNames.ForCurrentUser());
         var relay = fixture.Client.RelayAsync(JsonSerializer.Serialize(new BridgeRequest
             { ProtocolVersion = ProtocolConstants.Version, RequestId = "idle-relay", Operation = Operations.GetStatus }), fixture.Token);
         await bridge.WaitForConnectionAsync(fixture.Token);

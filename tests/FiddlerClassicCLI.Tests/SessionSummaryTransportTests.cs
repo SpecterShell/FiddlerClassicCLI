@@ -85,9 +85,7 @@ public sealed class SessionSummaryTransportTests
     /// <param name="cancellationToken">Bounds the fake pipe exchange and MCP invocation.</param>
     private static async Task AssertSummaryInvocationAsync(McpClient client, CancellationToken cancellationToken)
     {
-        await using var pipe = new NamedPipeServerStream(
-            GetTestPipeName(), PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var pipe = FakePipeServer.CreateServer(GetTestPipeName());
         using var exchange = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         var responseTask = ServeSummaryOnceAsync(pipe, exchange.Token);
         try

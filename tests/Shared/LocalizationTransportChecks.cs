@@ -20,8 +20,16 @@ public sealed class LocalizationTransportChecks
     public async Task ClientRetainsCanonicalEnglishAndLocalizesOnlyKnownMetadata(bool includeMetadata)
     {
         var pipeName = "locale-contract-" + Guid.NewGuid().ToString("N");
+#if NETFRAMEWORK
         using var server = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+            PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 0, 0, BridgeServer.CreateCurrentUserPipeSecurity());
+#else
+        using var server = OperatingSystem.IsWindows()
+            ? NamedPipeServerStreamAcl.Create(pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
+                PipeOptions.Asynchronous, 0, 0, DaemonServer.CreateCurrentUserPipeSecurity())
+            : new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
+                PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+#endif
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
 #if NETFRAMEWORK
         var serializer = new JavaScriptSerializer();

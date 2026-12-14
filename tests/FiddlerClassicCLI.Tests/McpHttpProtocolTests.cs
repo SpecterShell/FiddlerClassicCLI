@@ -157,8 +157,7 @@ public sealed class McpHttpProtocolTests
         await using var fixture = await McpHttpTestServer.StartAsync();
         var pipeName = PipeNames.ForCurrentUser();
         Assert.StartsWith($"fiddler-classic-cli.tests.{Environment.ProcessId}.", pipeName, StringComparison.Ordinal);
-        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var pipe = FakePipeServer.CreateServer(pipeName);
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(fixture.Token);
         using var request = McpHttpTestServer.Request("tools/call", "list_network_requests");
         var send = fixture.Client.SendAsync(request, cancellation.Token);
@@ -208,8 +207,7 @@ public sealed class McpHttpProtocolTests
     {
         await using var fixture = await McpHttpTestServer.StartAsync();
         var pipeName = PipeNames.ForCurrentUser();
-        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var pipe = FakePipeServer.CreateServer(pipeName);
         var connectTask = pipe.WaitForConnectionAsync(fixture.Token);
 
         using var request = McpHttpTestServer.Request(
@@ -234,8 +232,7 @@ public sealed class McpHttpProtocolTests
     {
         await using var fixture = await McpHttpTestServer.StartAsync();
         var pipeName = PipeNames.ForCurrentUser();
-        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var pipe = FakePipeServer.CreateServer(pipeName);
 
         var serverTask = Task.Run(async () =>
         {
@@ -279,8 +276,7 @@ public sealed class McpHttpProtocolTests
         await using var fixture = await McpHttpTestServer.StartAsync();
         var pipeName = PipeNames.ForCurrentUser();
         Assert.StartsWith($"fiddler-classic-cli.tests.{Environment.ProcessId}.", pipeName, StringComparison.Ordinal);
-        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var pipe = FakePipeServer.CreateServer(pipeName);
 
         // 0xFB, 0xEF, 0xBE encodes to "++++" in base64, exercising worst-case JSON '+' escaping.
         var maxBytes = new byte[ProtocolConstants.MaxComposeBodyBytes];

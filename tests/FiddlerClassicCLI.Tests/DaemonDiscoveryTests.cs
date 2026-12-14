@@ -144,8 +144,7 @@ public sealed class DaemonDiscoveryTests : IDisposable
     }
 
     private DaemonClient CreateClient() => new("must-not-launch.exe", _pipeName, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
-    private NamedPipeServerStream CreateServer() => new(_pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-        PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+    private NamedPipeServerStream CreateServer() => FakePipeServer.CreateServer(_pipeName);
 
     public void Dispose()
     {

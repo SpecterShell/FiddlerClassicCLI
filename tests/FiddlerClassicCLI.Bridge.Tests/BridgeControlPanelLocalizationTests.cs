@@ -61,7 +61,7 @@ public sealed partial class BridgeControlPanelTests
             ConnectionId = "connection-1", AuthorizationState = "authorized", RemoteEndpoint = "10.0.0.4:1234"
         });
         using var panel = CreatePanel(client);
-        panel.Size = new Size(640, 600);
+        panel.Size = new Size(640, 450);
         CompleteRefresh(panel);
         ById<ComboBox>(panel, "ListenerBindMode").SelectedItem = HttpBindModes.Selected;
         ById<NumericUpDown>(panel, "ListenerPort").Value = 9991;
@@ -82,7 +82,7 @@ public sealed partial class BridgeControlPanelTests
         var tabs = ById<TabControl>(panel, "ManagementSections");
         var settings = ById<TabPage>(panel, "Settings");
         tabs.SelectedTab = settings;
-        settings.AutoScrollPosition = new Point(0, 100);
+        settings.AutoScrollPosition = new Point(0, 40);
         var scroll = settings.AutoScrollPosition;
         var controls = Descendants(panel).ToArray();
         var flags = new[] { "_settingsDirty", "_startupDirty", "_authenticationDirty", "_shutdownDirty" };

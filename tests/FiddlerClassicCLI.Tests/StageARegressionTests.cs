@@ -260,8 +260,7 @@ public sealed class StageARegressionTests : IDisposable
     {
         // 1. Explicit null Capabilities in DaemonStatus -> InvalidRequest.
         var pipeName1 = "daemon-null-caps-" + Guid.NewGuid().ToString("N");
-        using (var server = new NamedPipeServerStream(pipeName1, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly))
+        using (var server = FakePipeServer.CreateServer(pipeName1))
         using (var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5)))
         {
             var client = new DaemonClient("must-not-launch.exe", pipeName1, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
@@ -277,8 +276,7 @@ public sealed class StageARegressionTests : IDisposable
 
         // 2. Explicit null PayloadJson in DaemonResponse -> InvalidRequest.
         var pipeName2 = "daemon-null-payload-" + Guid.NewGuid().ToString("N");
-        using (var server = new NamedPipeServerStream(pipeName2, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly))
+        using (var server = FakePipeServer.CreateServer(pipeName2))
         using (var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5)))
         {
             var client = new DaemonClient("must-not-launch.exe", pipeName2, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
@@ -295,8 +293,7 @@ public sealed class StageARegressionTests : IDisposable
         // 3. Malformed relayed bridge JSON -> BridgeClientException(InvalidRequest) via DaemonBridgeClient,
         //    and direct relay connects in one round trip without launching or retrying after disconnect.
         var pipeName3 = "daemon-malformed-relay-" + Guid.NewGuid().ToString("N");
-        using (var server = new NamedPipeServerStream(pipeName3, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly))
+        using (var server = FakePipeServer.CreateServer(pipeName3))
         using (var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5)))
         {
             var bridgeClient = new DaemonBridgeClient(new DaemonClient("must-not-launch.exe", pipeName3, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1)));
@@ -331,8 +328,7 @@ public sealed class StageARegressionTests : IDisposable
             using var lifetime = new CancellationTokenSource(TimeSpan.FromSeconds(15));
             var daemonTask = server.RunAsync(lifetime.Token);
 
-            using var fakeBridge = new NamedPipeServerStream(bridgePipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-                PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+            using var fakeBridge = FakePipeServer.CreateServer(bridgePipeName);
             var bridgeResponder = Task.Run(async () =>
             {
                 await fakeBridge.WaitForConnectionAsync(lifetime.Token);

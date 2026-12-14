@@ -276,8 +276,7 @@ public sealed class McpStdioProtocolTests
     /// <param name="cancellationToken">Bounds the entire exchange, including accepting a connection.</param>
     private static async Task AssertListCallAsync(Process process, string pipeName, bool modern, CancellationToken cancellationToken)
     {
-        await using var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await using var pipe = FakePipeServer.CreateServer(pipeName);
         using var exchange = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         var bridgeTask = ServeListOnceAsync(pipe, exchange.Token);
         try

@@ -1,9 +1,21 @@
 // Composes host services and dispatches the requested CLI, daemon, or MCP command.
+using System.Text;
 using FiddlerClassicCLI.Host.Bridge;
 using FiddlerClassicCLI.Host.Cli;
 using FiddlerClassicCLI.Host.Daemon;
 using FiddlerClassicCLI.Host.Services;
 using FiddlerClassicCLI.Localization;
+
+try
+{
+    var utf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+    Console.InputEncoding = utf8;
+    Console.OutputEncoding = utf8;
+}
+catch (IOException)
+{
+    // Detached/windowless processes may not have an attached console handle.
+}
 
 var localeStore = new LocalePreferenceStore();
 CliLocale.Initialize(args, localeStore);

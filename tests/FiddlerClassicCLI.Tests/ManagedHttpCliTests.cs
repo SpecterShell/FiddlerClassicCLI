@@ -62,8 +62,7 @@ public sealed partial class ManagedHttpCliTests : IDisposable
         var (root, store) = CreateRoot(pipeName);
         store.SetHttpServiceEnabled(true);
         var before = File.ReadAllText(store.ConfigPath);
-        using var server = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
-            PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        using var server = FakePipeServer.CreateServer(pipeName);
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         string[] arguments = operation == "configure"
             ? ["mcp", "service", "configure", "--startup", "disabled", "--yes", "--json"]

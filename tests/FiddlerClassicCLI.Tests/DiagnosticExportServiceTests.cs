@@ -227,8 +227,7 @@ public sealed class DiagnosticExportServiceTests : IDisposable
     public async Task ReadsOnlyStatusFromAnIsolatedDaemonPeer()
     {
         var pipeName = "diagnostic-export-tests-" + Guid.NewGuid().ToString("N");
-        using var server = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        using var server = FakePipeServer.CreateServer(pipeName);
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
         deadline.CancelAfter(TimeSpan.FromSeconds(5));
         var daemon = new DaemonClient("must-never-launch.exe", pipeName, TimeSpan.FromMilliseconds(100), TimeSpan.FromSeconds(1));

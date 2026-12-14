@@ -495,7 +495,7 @@ internal sealed class BridgeServer : IDisposable
         }
     }
 
-    private static PipeSecurity CreateCurrentUserPipeSecurity()
+    internal static PipeSecurity CreateCurrentUserPipeSecurity()
     {
         using var currentIdentity = WindowsIdentity.GetCurrent();
         var identity = currentIdentity.User

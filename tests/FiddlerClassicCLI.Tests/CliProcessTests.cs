@@ -1,5 +1,6 @@
 // Exercises the published CLI process against fake bridge and daemon peers.
 using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 using FiddlerClassicCLI.Protocol;
 
@@ -112,6 +113,8 @@ public sealed partial class CliProcessTests
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8,
             UseShellExecute = false,
             CreateNoWindow = true
         };
