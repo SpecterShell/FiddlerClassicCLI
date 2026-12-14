@@ -40,12 +40,16 @@ public sealed partial class BridgeControlPanelTests
     [InlineData("connections")]
     public void CancellingAnApplyWarningLeavesTheListenerUntouched(string reason) => RunOnSta(() =>
     {
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            Enabled = true, Running = true,
-            AuthenticationMode = reason == "anonymous" ? HttpAuthenticationModes.None : HttpAuthenticationModes.NonLoopback,
-            ActiveConnectionCount = reason == "connections" ? 1 : 0
-        } };
+            Service = new HttpServiceStatus
+            {
+                Enabled = true,
+                Running = true,
+                AuthenticationMode = reason == "anonymous" ? HttpAuthenticationModes.None : HttpAuthenticationModes.NonLoopback,
+                ActiveConnectionCount = reason == "connections" ? 1 : 0
+            }
+        };
         var warnings = new List<string>();
         using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return false; });
         CompleteRefresh(panel);

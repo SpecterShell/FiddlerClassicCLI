@@ -18,7 +18,7 @@ public sealed partial class HostControlClientTests
         var client = new HostControlClient(pipeName, TimeSpan.FromSeconds(5));
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         var exchange = client.ConfigureShutdownAsync(new ConfigureDaemonShutdownRequest
-            { Mode = DaemonShutdownModes.Idle }, deadline.Token);
+        { Mode = DaemonShutdownModes.Idle }, deadline.Token);
         await RespondToCapabilityCheckAsync(server, DaemonProtocol.ManagedHttpCapability, deadline.Token);
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => exchange);
         Assert.Contains("does not support shutdown settings", error.Message);
@@ -42,7 +42,7 @@ public sealed partial class HostControlClientTests
         {
             "status" => client.GetServiceStatusAsync(deadline.Token),
             "configure" => client.ConfigureServiceAsync(new ConfigureHttpServiceRequest
-                { AuthenticationMode = HttpAuthenticationModes.None, Confirm = true }, deadline.Token),
+            { AuthenticationMode = HttpAuthenticationModes.None, Confirm = true }, deadline.Token),
             "startup" => client.ApplyStartupAsync(deadline.Token),
             "enable" => client.EnableServiceAsync(true, deadline.Token),
             "disable" => client.DisableServiceAsync(true, deadline.Token),
@@ -67,7 +67,7 @@ public sealed partial class HostControlClientTests
         var client = new HostControlClient(pipeName, TimeSpan.FromSeconds(5));
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         var exchange = client.ConfigureServiceAsync(new ConfigureHttpServiceRequest
-            { AuthenticationMode = mode, Confirm = mode == HttpAuthenticationModes.None }, deadline.Token);
+        { AuthenticationMode = mode, Confirm = mode == HttpAuthenticationModes.None }, deadline.Token);
         await RespondToCapabilityCheckAsync(server, DaemonProtocol.ManagedHttpCapability, deadline.Token);
         await server.WaitForConnectionAsync(deadline.Token);
         var serializer = new JavaScriptSerializer();
@@ -84,7 +84,8 @@ public sealed partial class HostControlClientTests
         Assert.Equal(mode == HttpAuthenticationModes.None, settings.Confirm);
         await FrameCodec.WriteAsync(server, serializer.Serialize(new DaemonResponse
         {
-            RequestId = request.RequestId, Success = true,
+            RequestId = request.RequestId,
+            Success = true,
             PayloadJson = serializer.Serialize(new HttpServiceStatus { AuthenticationMode = mode })
         }), deadline.Token);
         Assert.Equal(mode, (await exchange).AuthenticationMode);
@@ -255,10 +256,13 @@ public sealed partial class HostControlClientTests
         Assert.Equal(DaemonProtocol.Status, request.Method);
         await FrameCodec.WriteAsync(server, serializer.Serialize(new DaemonResponse
         {
-            RequestId = request.RequestId, Success = true,
+            RequestId = request.RequestId,
+            Success = true,
             PayloadJson = serializer.Serialize(new DaemonStatus
             {
-                HostVersion = "test-daemon", Capabilities = new[] { capability }, HttpService = new HttpServiceStatus()
+                HostVersion = "test-daemon",
+                Capabilities = new[] { capability },
+                HttpService = new HttpServiceStatus()
             })
         }), cancellationToken);
         server.WaitForPipeDrain();

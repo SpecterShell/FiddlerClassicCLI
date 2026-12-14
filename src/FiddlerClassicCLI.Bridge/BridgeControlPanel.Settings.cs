@@ -27,18 +27,27 @@ internal sealed partial class BridgeControlPanel
         AddRow(layout, "Startup", _startup);
         AddFullRow(layout, new Label
         {
-            AutoSize = true, UseMnemonic = false, Name = "StartupInstructions",
+            AutoSize = true,
+            UseMnemonic = false,
+            Name = "StartupInstructions",
             Text = T("StartupInstructions.Text")
         });
         var authenticationRow = new FlowLayoutPanel
         {
-            AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = true, Margin = Padding.Empty, TabStop = false
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            Margin = Padding.Empty,
+            TabStop = false
         };
         authenticationRow.Controls.Add(new Label
         {
-            Text = T("Authentication.Text"), Name = "Authentication", AutoSize = true,
-            Anchor = AnchorStyles.Left, Margin = PanelStyle.CaptionMargin, TabIndex = 0
+            Text = T("Authentication.Text"),
+            Name = "Authentication",
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            Margin = PanelStyle.CaptionMargin,
+            TabIndex = 0
         });
         _authenticationMode.Anchor = AnchorStyles.Left;
         _authenticationMode.Margin = PanelStyle.ValueMargin;
@@ -47,7 +56,9 @@ internal sealed partial class BridgeControlPanel
         AddFullRow(layout, authenticationRow);
         AddFullRow(layout, new Label
         {
-            AutoSize = true, UseMnemonic = false, Name = "AuthenticationInstructions",
+            AutoSize = true,
+            UseMnemonic = false,
+            Name = "AuthenticationInstructions",
             Text = T("AuthenticationInstructions.Text")
         });
         AddFullRow(layout, PanelStyle.CreateActions(_applyPreferences, _discardPreferences));

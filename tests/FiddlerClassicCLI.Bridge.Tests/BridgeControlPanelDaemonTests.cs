@@ -99,7 +99,9 @@ public sealed partial class BridgeControlPanelTests
     {
         Daemon = new DaemonStatus
         {
-            Running = true, HostVersion = "test", Shutdown = new DaemonShutdownSettings(),
+            Running = true,
+            HostVersion = "test",
+            Shutdown = new DaemonShutdownSettings(),
             Capabilities = new[] { DaemonProtocol.ManagedHttpCapability, DaemonProtocol.ShutdownCapability }
         }
     };

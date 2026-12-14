@@ -166,51 +166,51 @@ internal sealed partial class BreakpointController
         var resumeDisposedManaged = false;
         lock (_gate)
         {
-        var armFlag = stage == BreakpointStages.Request ? RequestArmFlag : ResponseArmFlag;
-        var holdFlag = stage == BreakpointStages.Request ? RequestHoldFlag : ResponseHoldFlag;
-        var breakFlag = stage == BreakpointStages.Request ? "x-breakrequest" : "x-breakresponse";
-        var armId = EmptyToNull(session.GetFlag(armFlag));
-        var managed = armId != null && OwnsOrPreservedBreakFlag(session, breakFlag);
+            var armFlag = stage == BreakpointStages.Request ? RequestArmFlag : ResponseArmFlag;
+            var holdFlag = stage == BreakpointStages.Request ? RequestHoldFlag : ResponseHoldFlag;
+            var breakFlag = stage == BreakpointStages.Request ? "x-breakrequest" : "x-breakresponse";
+            var armId = EmptyToNull(session.GetFlag(armFlag));
+            var managed = armId != null && OwnsOrPreservedBreakFlag(session, breakFlag);
 
-        if (_disposed)
-        {
-            // A Bridge-armed session entered hand-tamper concurrently with unload; resume it once
-            // unless another component replaced the native break flag, while leaving manual pauses untouched.
-            if (managed
-                && TryMarkUnloadResumedLocked(session.Id, stage))
+            if (_disposed)
             {
-                resumeDisposedManaged = true;
+                // A Bridge-armed session entered hand-tamper concurrently with unload; resume it once
+                // unless another component replaced the native break flag, while leaving manual pauses untouched.
+                if (managed
+                    && TryMarkUnloadResumedLocked(session.Id, stage))
+                {
+                    resumeDisposedManaged = true;
+                }
             }
-        }
-        else if (_pending.Values.Any(candidate => candidate.Session.Id == session.Id && candidate.Stage == stage))
-        {
-            return;
-        }
-        else if (_pending.Count >= ProtocolConstants.MaxPendingBreakpoints)
-        {
-            limitReached = true;
-            managedLimitReached = managed;
-        }
-        else
-        {
-            var hold = managed && int.TryParse(session.GetFlag(holdFlag), NumberStyles.None, CultureInfo.InvariantCulture, out var parsed)
-                ? parsed
-                : 0;
-            var pausedAt = DateTime.UtcNow;
-            entry = new PendingEntry
+            else if (_pending.Values.Any(candidate => candidate.Session.Id == session.Id && candidate.Stage == stage))
             {
-                BreakpointId = Guid.NewGuid().ToString("N"),
-                Sequence = ++_sequence,
-                Session = session,
-                Stage = stage,
-                ArmId = managed ? armId : null,
-                IsManaged = managed,
-                PausedAtUtc = pausedAt,
-                ExpiresAtUtc = managed ? pausedAt.AddMilliseconds(hold) : (DateTime?)null
-            };
-            _pending.Add(entry.BreakpointId, entry);
-            Monitor.PulseAll(_gate);
-        }
+                return;
+            }
+            else if (_pending.Count >= ProtocolConstants.MaxPendingBreakpoints)
+            {
+                limitReached = true;
+                managedLimitReached = managed;
+            }
+            else
+            {
+                var hold = managed && int.TryParse(session.GetFlag(holdFlag), NumberStyles.None, CultureInfo.InvariantCulture, out var parsed)
+                    ? parsed
+                    : 0;
+                var pausedAt = DateTime.UtcNow;
+                entry = new PendingEntry
+                {
+                    BreakpointId = Guid.NewGuid().ToString("N"),
+                    Sequence = ++_sequence,
+                    Session = session,
+                    Stage = stage,
+                    ArmId = managed ? armId : null,
+                    IsManaged = managed,
+                    PausedAtUtc = pausedAt,
+                    ExpiresAtUtc = managed ? pausedAt.AddMilliseconds(hold) : (DateTime?)null
+                };
+                _pending.Add(entry.BreakpointId, entry);
+                Monitor.PulseAll(_gate);
+            }
         }
 
         if (resumeDisposedManaged)

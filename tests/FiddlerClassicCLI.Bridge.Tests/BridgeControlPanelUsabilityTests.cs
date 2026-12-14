@@ -54,10 +54,10 @@ public sealed partial class BridgeControlPanelTests
             tokenBox.Copy();
             Assert.Single(writes);
 
-        tokenBox.SelectionStart = 10;
-        tokenBox.SelectionLength = 6;
-        tokenBox.Copy();
-        Assert.Equal(new[] { "synthetic-secret-value", "secret" }, writes);
+            tokenBox.SelectionStart = 10;
+            tokenBox.SelectionLength = 6;
+            tokenBox.Copy();
+            Assert.Equal(new[] { "synthetic-secret-value", "secret" }, writes);
         }
         finally
         {

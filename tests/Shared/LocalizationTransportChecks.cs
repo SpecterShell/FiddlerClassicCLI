@@ -53,7 +53,9 @@ public sealed class LocalizationTransportChecks
         }
         await FrameCodec.WriteAsync(server, Serialize(new DaemonResponse
         {
-            RequestId = request.RequestId, Success = false, Error = error
+            RequestId = request.RequestId,
+            Success = false,
+            Error = error
         }), deadline.Token);
         var received = await Assert.ThrowsAnyAsync<Exception>(() => exchange);
         Assert.Equal(error.Message, received.Message);

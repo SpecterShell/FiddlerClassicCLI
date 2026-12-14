@@ -21,7 +21,7 @@ public sealed class DaemonShutdownTransportTests
             new ConfigureDaemonShutdownRequest { Mode = DaemonShutdownModes.Idle, IdleTimeoutMinutes = 1 }, fixture.Token);
         await using var bridge = FakePipeServer.CreateServer(PipeNames.ForCurrentUser());
         var relay = fixture.Client.RelayAsync(JsonSerializer.Serialize(new BridgeRequest
-            { ProtocolVersion = ProtocolConstants.Version, RequestId = "idle-relay", Operation = Operations.GetStatus }), fixture.Token);
+        { ProtocolVersion = ProtocolConstants.Version, RequestId = "idle-relay", Operation = Operations.GetStatus }), fixture.Token);
         await bridge.WaitForConnectionAsync(fixture.Token);
         Assert.NotNull(await FrameCodec.ReadAsync(bridge, fixture.Token));
         fixture.Clock.Advance(TimeSpan.FromMinutes(2));
@@ -29,7 +29,7 @@ public sealed class DaemonShutdownTransportTests
         Assert.False(fixture.Server.IsCompleted);
         Assert.Equal(1, (await fixture.Client.TryGetStatusAsync(fixture.Token))!.ActiveOperationCount);
         await FrameCodec.WriteAsync(bridge, JsonSerializer.Serialize(new BridgeResponse
-            { ProtocolVersion = ProtocolConstants.Version, RequestId = "idle-relay", Success = true }), fixture.Token);
+        { ProtocolVersion = ProtocolConstants.Version, RequestId = "idle-relay", Success = true }), fixture.Token);
         await relay;
         await fixture.WaitForNoOperationsAsync();
         fixture.Clock.Advance(TimeSpan.FromMinutes(1));

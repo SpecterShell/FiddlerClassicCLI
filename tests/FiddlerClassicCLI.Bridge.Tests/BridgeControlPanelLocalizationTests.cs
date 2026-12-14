@@ -58,7 +58,9 @@ public sealed partial class BridgeControlPanelTests
         client.Clients.Clients.Add(new AuthorizedHttpClientDto { ClientId = "client-1", Name = "A&B client" });
         client.Connections.Connections.Add(new HttpConnectionDto
         {
-            ConnectionId = "connection-1", AuthorizationState = "authorized", RemoteEndpoint = "10.0.0.4:1234"
+            ConnectionId = "connection-1",
+            AuthorizationState = "authorized",
+            RemoteEndpoint = "10.0.0.4:1234"
         });
         using var panel = CreatePanel(client);
         panel.Size = new Size(640, 450);
@@ -160,11 +162,14 @@ public sealed partial class BridgeControlPanelTests
         var client = new FakeHostControlClient();
         client.Clients.Clients = Enumerable.Range(0, 30).Select(index => new AuthorizedHttpClientDto
         {
-            ClientId = "client-" + index.ToString("D2"), Name = "A&B client " + index
+            ClientId = "client-" + index.ToString("D2"),
+            Name = "A&B client " + index
         }).ToList();
         client.Clients.Clients.Add(new AuthorizedHttpClientDto
         {
-            ClientId = "default", IsDefault = true, Name = ResourceText.English("HostSettings.DefaultClientName")
+            ClientId = "default",
+            IsDefault = true,
+            Name = ResourceText.English("HostSettings.DefaultClientName")
         });
         using var panel = CreatePanel(client);
         panel.Size = new Size(900, 1000);

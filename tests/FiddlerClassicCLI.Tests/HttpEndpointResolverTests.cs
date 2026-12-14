@@ -98,7 +98,9 @@ public sealed class HttpEndpointResolverTests
     {
         var status = HttpEndpointResolver.Populate(new HttpServiceStatus
         {
-            BindMode = HttpBindModes.Selected, BindAddresses = ["10.0.0.4", "192.168.1.2"], Port = 9001
+            BindMode = HttpBindModes.Selected,
+            BindAddresses = ["10.0.0.4", "192.168.1.2"],
+            Port = 9001
         }, () => [Adapter("10.0.0.4", "192.168.1.2", "10.0.0.9")]);
         Assert.Empty(status.LoopbackEndpoint);
         Assert.Equal(new[] { "http://10.0.0.4:9001/mcp", "http://192.168.1.2:9001/mcp" }, status.Endpoints);

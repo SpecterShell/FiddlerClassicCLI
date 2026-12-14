@@ -44,13 +44,20 @@ internal sealed partial class BridgeControlPanel
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         var choices = new FlowLayoutPanel
         {
-            AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = true, Margin = Padding.Empty, TabStop = false
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            Margin = Padding.Empty,
+            TabStop = false
         };
         choices.Controls.Add(new Label
         {
-            Name = "LanguageCaption", Text = T("LanguageCaption.Text"), AutoSize = true,
-            Anchor = AnchorStyles.Left, Margin = PanelStyle.CaptionMargin, TabIndex = 0
+            Name = "LanguageCaption",
+            Text = T("LanguageCaption.Text"),
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            Margin = PanelStyle.CaptionMargin,
+            TabIndex = 0
         });
         _language.Anchor = AnchorStyles.Left;
         _language.Margin = PanelStyle.ValueMargin;

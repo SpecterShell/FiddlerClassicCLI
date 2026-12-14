@@ -23,11 +23,13 @@ public sealed partial class BridgeControlPanelTests
         var label = new SelectableAddress { Text = value };
         var copy = new ClipboardButton(copied.Add)
         {
-            AccessibleName = "Copy test endpoint", GetCopyText = () => value
+            AccessibleName = "Copy test endpoint",
+            GetCopyText = () => value
         };
         using var row = new EndpointRow(label, copy)
         {
-            Font = font, Size = new Size(compact ? (int)(100 * scale) : 700, 300)
+            Font = font,
+            Size = new Size(compact ? (int)(100 * scale) : 700, 300)
         };
         row.CreateControl();
         row.PerformLayout();
@@ -91,7 +93,8 @@ public sealed partial class BridgeControlPanelTests
         using var copy = new ClipboardButton(_ =>
         {
             if (fail) throw new ExternalException("Synthetic clipboard contention");
-        }) { GetCopyText = () => "synthetic-value" };
+        })
+        { GetCopyText = () => "synthetic-value" };
         copy.PerformClick();
         Assert.Equal("Copied!", copy.Text);
         fail = true;

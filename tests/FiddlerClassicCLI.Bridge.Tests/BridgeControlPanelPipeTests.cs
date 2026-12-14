@@ -140,6 +140,9 @@ public sealed partial class BridgeControlPanelTests
 
     private static DaemonStatus RunningDaemon() => new DaemonStatus
     {
-        Running = true, ProcessId = 1234, StartedAtUtc = "2026-09-23T10:00:00Z", HostVersion = "test-v1"
+        Running = true,
+        ProcessId = 1234,
+        StartedAtUtc = "2026-09-23T10:00:00Z",
+        HostVersion = "test-v1"
     };
 }

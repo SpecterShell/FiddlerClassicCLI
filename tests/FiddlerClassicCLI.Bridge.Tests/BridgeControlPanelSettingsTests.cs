@@ -14,13 +14,17 @@ public sealed partial class BridgeControlPanelTests
     public void SubtabsKeepSettingsAndInterfaceControlsReadableAtNarrowWidths(float scale) => RunOnSta(() =>
     {
         using var font = new Font(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.SizeInPoints * scale);
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            BindMode = HttpBindModes.Selected, BindAddresses = new[] { "127.0.0.1", "10.0.0.1" },
-            LoopbackEndpoint = "http://127.0.0.1:8877/mcp",
-            AvailableInterfaces = new[] { new HttpInterfaceAddressDto { Address = "127.0.0.1", AdapterName = "Loopback" },
+            Service = new HttpServiceStatus
+            {
+                BindMode = HttpBindModes.Selected,
+                BindAddresses = new[] { "127.0.0.1", "10.0.0.1" },
+                LoopbackEndpoint = "http://127.0.0.1:8877/mcp",
+                AvailableInterfaces = new[] { new HttpInterfaceAddressDto { Address = "127.0.0.1", AdapterName = "Loopback" },
                 new HttpInterfaceAddressDto { Address = "10.0.0.1", AdapterName = "Ethernet adapter" } }
-        } };
+            }
+        };
         using var panel = CreatePanel(client);
         panel.Font = font;
         CompleteRefresh(panel);
@@ -103,10 +107,15 @@ public sealed partial class BridgeControlPanelTests
     public void EnablingAcknowledgesRemoteAndUnauthenticatedAccess(string mode, string authenticationMode, bool expectsWarning) => RunOnSta(() =>
     {
         var prompts = new List<string>();
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            BindMode = mode, AuthenticationMode = authenticationMode, BindAddresses = new[] { "192.168.1.8" }
-        } };
+            Service = new HttpServiceStatus
+            {
+                BindMode = mode,
+                AuthenticationMode = authenticationMode,
+                BindAddresses = new[] { "192.168.1.8" }
+            }
+        };
         using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return true; });
         CompleteRefresh(panel);
         var enabled = Named<CheckBox>(panel, "Enable MCP HTTP service");
@@ -125,10 +134,15 @@ public sealed partial class BridgeControlPanelTests
     [InlineData(true)]
     public void CancelledCheckboxActionsRestoreAuthoritativeState(bool initiallyEnabled) => RunOnSta(() =>
     {
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            Enabled = initiallyEnabled, BindMode = HttpBindModes.All, ActiveConnectionCount = 1
-        } };
+            Service = new HttpServiceStatus
+            {
+                Enabled = initiallyEnabled,
+                BindMode = HttpBindModes.All,
+                ActiveConnectionCount = 1
+            }
+        };
         var prompts = new List<string>();
         using var panel = CreatePanel(client, confirm: (message, _) => { prompts.Add(message); return false; });
         CompleteRefresh(panel);
@@ -147,8 +161,11 @@ public sealed partial class BridgeControlPanelTests
     public void FailedCheckboxActionsRestoreAuthoritativeStateAndReportError(bool initiallyEnabled) => RunOnSta(() =>
     {
         var errors = new List<string>();
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus { Enabled = initiallyEnabled },
-            MutationFailure = new IOException("Synthetic control failure") };
+        var client = new FakeHostControlClient
+        {
+            Service = new HttpServiceStatus { Enabled = initiallyEnabled },
+            MutationFailure = new IOException("Synthetic control failure")
+        };
         using var panel = CreatePanel(client, showError: errors.Add);
         CompleteRefresh(panel);
         var enabled = Named<CheckBox>(panel, "Enable MCP HTTP service");
@@ -174,7 +191,8 @@ public sealed partial class BridgeControlPanelTests
         CompleteRefresh(panel);
         client.BeforeMutation = () => client.Service = new HttpServiceStatus
         {
-            Enabled = changed == "connections", ActiveConnectionCount = changed == "connections" ? 1 : 0,
+            Enabled = changed == "connections",
+            ActiveConnectionCount = changed == "connections" ? 1 : 0,
             BindMode = changed is "remote" or "startup" ? HttpBindModes.All : HttpBindModes.Loopback,
             AuthenticationMode = changed == "anonymous" ? HttpAuthenticationModes.None : HttpAuthenticationModes.NonLoopback
         };
@@ -397,12 +415,17 @@ public sealed partial class BridgeControlPanelTests
     [Fact]
     public void InterfaceChecksSurviveAdapterChangesAndConfigureMultipleExactAddresses() => RunOnSta(() =>
     {
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            BindMode = HttpBindModes.Selected, BindAddresses = new[] { "10.0.0.1" }, LoopbackEndpoint = string.Empty,
-            AvailableInterfaces = new[] { new HttpInterfaceAddressDto { Address = "10.0.0.1", AdapterName = "Ethernet" },
+            Service = new HttpServiceStatus
+            {
+                BindMode = HttpBindModes.Selected,
+                BindAddresses = new[] { "10.0.0.1" },
+                LoopbackEndpoint = string.Empty,
+                AvailableInterfaces = new[] { new HttpInterfaceAddressDto { Address = "10.0.0.1", AdapterName = "Ethernet" },
                 new HttpInterfaceAddressDto { Address = "10.0.0.2", AdapterName = "Wi-Fi" } }
-        } };
+            }
+        };
         using var panel = CreatePanel(client);
         CompleteRefresh(panel);
         var list = Named<InterfaceAddressList>(panel, "Selected IPv4 interfaces");
@@ -432,8 +455,11 @@ public sealed partial class BridgeControlPanelTests
         for (var index = 0; index < 20; index++) list.SetItemChecked(index, true);
         Assert.Equal(HttpListenerLimits.MaximumSelectedAddresses, list.SelectedAddresses.Length);
         using var endpoints = new LanEndpointList();
-        endpoints.UpdateEndpoints(new HttpServiceStatus { BindMode = HttpBindModes.Selected,
-            LanEndpoints = list.SelectedAddresses.Select(address => $"http://{address}:8877/mcp").ToArray() });
+        endpoints.UpdateEndpoints(new HttpServiceStatus
+        {
+            BindMode = HttpBindModes.Selected,
+            LanEndpoints = list.SelectedAddresses.Select(address => $"http://{address}:8877/mcp").ToArray()
+        });
         Assert.Equal(HttpListenerLimits.MaximumSelectedAddresses, Descendants(endpoints).OfType<SelectableAddress>().Count());
     });
 }

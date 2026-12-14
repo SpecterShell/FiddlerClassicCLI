@@ -43,7 +43,8 @@ internal static class DaemonShutdownCommands
         command.SetAction((result, cancellationToken) => CliOutput.RunAsync(
             () => client.ConfigureShutdownAsync(store, new ConfigureDaemonShutdownRequest
             {
-                Mode = result.GetValue(mode), IdleTimeoutMinutes = result.GetValue(minutes)
+                Mode = result.GetValue(mode),
+                IdleTimeoutMinutes = result.GetValue(minutes)
             }, cancellationToken), result.GetValue(json), WriteSettings));
         return command;
     }

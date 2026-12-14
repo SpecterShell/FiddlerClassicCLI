@@ -17,15 +17,18 @@ internal sealed partial class BridgeControlPanel
     private readonly Label _daemonProcessId = PipeLabel("DaemonProcessID");
     private readonly ClipboardButton _copyBridgePipe = new ClipboardButton
     {
-        AutoSize = true, Name = "CopyBridgePipePath"
+        AutoSize = true,
+        Name = "CopyBridgePipePath"
     };
     private readonly ClipboardButton _copyDaemonPipe = new ClipboardButton
     {
-        AutoSize = true, Name = "CopyDaemonPipePath"
+        AutoSize = true,
+        Name = "CopyDaemonPipePath"
     };
     private readonly Button _refreshPipes = new PanelButton
     {
-        AutoSize = true, Name = "RefreshNamedPipes"
+        AutoSize = true,
+        Name = "RefreshNamedPipes"
     };
 
     /// <summary>Builds a width-constrained diagnostics section with wrapping text and copy actions.</summary>
@@ -111,6 +114,9 @@ internal sealed partial class BridgeControlPanel
 
     private static Label PipeLabel(string name, string text = "") => new Label
     {
-        AutoSize = true, Name = name, UseMnemonic = false, Text = text
+        AutoSize = true,
+        Name = name,
+        UseMnemonic = false,
+        Text = text
     };
 }

@@ -10,8 +10,11 @@ internal sealed partial class BridgeControlPanel
     private readonly ContentSizedComboBox _shutdownMode = new ContentSizedComboBox { Name = "DaemonShutdownMode" };
     private readonly NumericUpDown _idleMinutes = new NumericUpDown
     {
-        Minimum = 1, Maximum = DaemonShutdownModes.MaximumIdleMinutes,
-        Value = DaemonShutdownModes.DefaultIdleMinutes, Width = 90, Name = "DaemonIdleTimeoutInMinutes"
+        Minimum = 1,
+        Maximum = DaemonShutdownModes.MaximumIdleMinutes,
+        Value = DaemonShutdownModes.DefaultIdleMinutes,
+        Width = 90,
+        Name = "DaemonIdleTimeoutInMinutes"
     };
     private readonly Label _daemonState = new Label { AutoSize = true, UseMnemonic = false, Name = "DaemonState" };
     private readonly Button _saveShutdown = new PanelButton { AutoSize = true, Name = "SaveDaemonShutdownPolicy" };
@@ -35,7 +38,9 @@ internal sealed partial class BridgeControlPanel
         AddRow(layout, "IdleMin", _idleMinutes);
         AddFullRow(layout, new Label
         {
-            AutoSize = true, UseMnemonic = false, Name = "DaemonShutdownInstructions",
+            AutoSize = true,
+            UseMnemonic = false,
+            Name = "DaemonShutdownInstructions",
             Text = T("DaemonShutdownInstructions.Text")
         });
         AddFullRow(layout, PanelStyle.CreateActions(_saveShutdown, _discardShutdown, _startDaemon, _stopDaemon));
@@ -52,7 +57,8 @@ internal sealed partial class BridgeControlPanel
         {
             var request = new ConfigureDaemonShutdownRequest
             {
-                Mode = _shutdownMode.SelectedItem?.ToString(), IdleTimeoutMinutes = decimal.ToInt32(_idleMinutes.Value)
+                Mode = _shutdownMode.SelectedItem?.ToString(),
+                IdleTimeoutMinutes = decimal.ToInt32(_idleMinutes.Value)
             };
             await RunOperationAsync(async () =>
             {

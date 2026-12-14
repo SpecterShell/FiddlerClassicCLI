@@ -230,18 +230,18 @@ public sealed class CliLocalizationTests : IDisposable
         Assert.Equal(ResourceText.English("Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy"),
             new LocaleCatalog("zh-CN").Get("Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy"));
         foreach (var type in types)
-        foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
-        {
-            if (method.GetCustomAttribute<DescriptionAttribute>() is not { } description) continue;
-            Assert.IsType<ResourceDescriptionAttribute>(description);
-            Assert.DoesNotContain(description.Description, character => character >= '\u4e00' && character <= '\u9fff');
-            foreach (var parameter in method.GetParameters())
+            foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
             {
-                if (parameter.GetCustomAttribute<DescriptionAttribute>() is not { } parameterDescription) continue;
-                Assert.IsType<ResourceDescriptionAttribute>(parameterDescription);
-                Assert.DoesNotContain(parameterDescription.Description, character => character >= '\u4e00' && character <= '\u9fff');
+                if (method.GetCustomAttribute<DescriptionAttribute>() is not { } description) continue;
+                Assert.IsType<ResourceDescriptionAttribute>(description);
+                Assert.DoesNotContain(description.Description, character => character >= '\u4e00' && character <= '\u9fff');
+                foreach (var parameter in method.GetParameters())
+                {
+                    if (parameter.GetCustomAttribute<DescriptionAttribute>() is not { } parameterDescription) continue;
+                    Assert.IsType<ResourceDescriptionAttribute>(parameterDescription);
+                    Assert.DoesNotContain(parameterDescription.Description, character => character >= '\u4e00' && character <= '\u9fff');
+                }
             }
-        }
         Assert.Equal(CaptureGuidance.Start, ResourceText.Current(CaptureGuidance.StartKey));
         Assert.Equal(ResourceText.English(CaptureGuidance.StartKey),
             typeof(FiddlerTools).GetMethod(nameof(FiddlerTools.StartCapture))!.GetCustomAttribute<DescriptionAttribute>()!.Description);

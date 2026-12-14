@@ -19,8 +19,12 @@ public sealed partial class ManagedHttpServiceTests : IDisposable
     {
         var port = GetFreePort();
         var store = new ConfigStore(_directory);
-        store.ConfigureHttpService(new ConfigureHttpServiceRequest { BindMode = HttpBindModes.All, Port = port,
-            AuthenticationMode = HttpAuthenticationModes.Required });
+        store.ConfigureHttpService(new ConfigureHttpServiceRequest
+        {
+            BindMode = HttpBindModes.All,
+            Port = port,
+            AuthenticationMode = HttpAuthenticationModes.Required
+        });
         await using var manager = new HttpServiceManager(store);
         var authorized = manager.AuthorizeClient(new AuthorizeHttpClientRequest { Name = "Integration test" });
 
@@ -72,8 +76,12 @@ public sealed partial class ManagedHttpServiceTests : IDisposable
     {
         var port = GetFreePort();
         var store = new ConfigStore(_directory);
-        store.ConfigureHttpService(new ConfigureHttpServiceRequest { BindMode = HttpBindModes.Loopback, Port = port,
-            AuthenticationMode = HttpAuthenticationModes.Required });
+        store.ConfigureHttpService(new ConfigureHttpServiceRequest
+        {
+            BindMode = HttpBindModes.Loopback,
+            Port = port,
+            AuthenticationMode = HttpAuthenticationModes.Required
+        });
         var initialToken = store.GetOrCreate().HttpBearerToken;
         await using var manager = new HttpServiceManager(store);
         await manager.EnableAsync(confirmRemote: false, TestContext.Current.CancellationToken);

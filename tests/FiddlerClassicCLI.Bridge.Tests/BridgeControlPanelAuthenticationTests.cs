@@ -14,10 +14,13 @@ public sealed partial class BridgeControlPanelTests
     [InlineData(2, HttpAuthenticationModes.None)]
     public void AuthenticationChoicesSaveExactModesWithoutSavingStagedBindings(int index, string mode) => RunOnSta(() =>
     {
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            AuthenticationMode = mode == HttpAuthenticationModes.NonLoopback ? HttpAuthenticationModes.Required : HttpAuthenticationModes.NonLoopback
-        } };
+            Service = new HttpServiceStatus
+            {
+                AuthenticationMode = mode == HttpAuthenticationModes.NonLoopback ? HttpAuthenticationModes.Required : HttpAuthenticationModes.NonLoopback
+            }
+        };
         var warnings = new List<string>();
         using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return true; });
         CompleteRefresh(panel);
@@ -49,11 +52,15 @@ public sealed partial class BridgeControlPanelTests
     [InlineData(HttpBindModes.Selected)]
     public void NonLoopbackModeCanSaveAutomaticStartupAndEnableOnLoopbackWithoutWarnings(string bindMode) => RunOnSta(() =>
     {
-        var client = new FakeHostControlClient { Service = new HttpServiceStatus
+        var client = new FakeHostControlClient
         {
-            BindMode = bindMode, BindAddresses = new[] { "127.0.0.1", "127.0.0.2" },
-            AuthenticationMode = HttpAuthenticationModes.Required
-        } };
+            Service = new HttpServiceStatus
+            {
+                BindMode = bindMode,
+                BindAddresses = new[] { "127.0.0.1", "127.0.0.2" },
+                AuthenticationMode = HttpAuthenticationModes.Required
+            }
+        };
         var warnings = new List<string>();
         using var panel = CreatePanel(client, confirm: (message, _) => { warnings.Add(message); return false; });
         CompleteRefresh(panel);
@@ -78,10 +85,13 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient
         {
-            Clients = new ListHttpClientsResponse { Clients = new List<AuthorizedHttpClientDto>
+            Clients = new ListHttpClientsResponse
+            {
+                Clients = new List<AuthorizedHttpClientDto>
             {
                 new AuthorizedHttpClientDto { ClientId = "default", Name = "Default CLI" }
-            } }
+            }
+            }
         };
         using var panel = CreatePanel(client);
         CompleteRefresh(panel);

@@ -28,7 +28,7 @@ public sealed class HttpListenerConfigurationTests : IDisposable
         var store = new ConfigStore(_directory);
         var initial = store.GetOrCreate();
         store.ConfigureHttpService(new ConfigureHttpServiceRequest
-            { AuthenticationMode = mode, Confirm = mode == HttpAuthenticationModes.None });
+        { AuthenticationMode = mode, Confirm = mode == HttpAuthenticationModes.None });
         var saved = new ConfigStore(_directory).GetOrCreate();
         Assert.Equal(mode, saved.HttpAuthenticationMode);
         Assert.Equal(initial.HttpPort, saved.HttpPort);
@@ -139,7 +139,9 @@ public sealed class HttpListenerConfigurationTests : IDisposable
             new ConfigureHttpServiceRequest { BindMode = HttpBindModes.Selected, BindAddresses = ["10.0.0.1"] })).Code);
         var configuration = store.ConfigureHttpService(new ConfigureHttpServiceRequest
         {
-            BindMode = HttpBindModes.Selected, BindAddresses = ["10.0.0.1"], Confirm = true
+            BindMode = HttpBindModes.Selected,
+            BindAddresses = ["10.0.0.1"],
+            Confirm = true
         });
         Assert.Equal(HttpStartupModes.Enabled, configuration.HttpStartupMode);
         Assert.False(configuration.HttpServiceEnabled);

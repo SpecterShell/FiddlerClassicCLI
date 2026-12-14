@@ -31,7 +31,7 @@ public sealed partial class ManagedHttpServiceTests
         Assert.Equal(ErrorCodes.Conflict, error.Code);
         await manager.DisableAsync(true, TestContext.Current.CancellationToken);
         var stopped = await manager.ConfigureAsync(new ConfigureHttpServiceRequest
-            { AuthenticationMode = HttpAuthenticationModes.Required }, TestContext.Current.CancellationToken);
+        { AuthenticationMode = HttpAuthenticationModes.Required }, TestContext.Current.CancellationToken);
         Assert.Equal(HttpAuthenticationModes.Required, stopped.AuthenticationMode);
     }
 
@@ -75,7 +75,9 @@ public sealed partial class ManagedHttpServiceTests
         var store = new ConfigStore(_directory);
         store.ConfigureHttpService(new ConfigureHttpServiceRequest
         {
-            Port = port, BindMode = HttpBindModes.Selected, BindAddresses = ["127.0.0.1", "192.0.2.10"]
+            Port = port,
+            BindMode = HttpBindModes.Selected,
+            BindAddresses = ["127.0.0.1", "192.0.2.10"]
         });
         await using var manager = new HttpServiceManager(store, () => [new() { Address = "127.0.0.1", AdapterName = "Test loopback" }]);
         var error = await Assert.ThrowsAsync<HttpAdministrationException>(() => manager.EnableAsync(true, TestContext.Current.CancellationToken));
@@ -98,7 +100,9 @@ public sealed partial class ManagedHttpServiceTests
         var store = new ConfigStore(_directory);
         store.ConfigureHttpService(new ConfigureHttpServiceRequest
         {
-            Port = port, AuthenticationMode = HttpAuthenticationModes.None, Confirm = true
+            Port = port,
+            AuthenticationMode = HttpAuthenticationModes.None,
+            Confirm = true
         });
         await using var manager = new HttpServiceManager(store);
         await manager.EnableAsync(true, token);
@@ -144,7 +148,8 @@ public sealed partial class ManagedHttpServiceTests
         var store = new ConfigStore(_directory);
         store.ConfigureHttpService(new ConfigureHttpServiceRequest
         {
-            Port = ((IPEndPoint)occupied.LocalEndpoint).Port, StartupMode = HttpStartupModes.Enabled
+            Port = ((IPEndPoint)occupied.LocalEndpoint).Port,
+            StartupMode = HttpStartupModes.Enabled
         });
         await using var manager = new HttpServiceManager(store);
         await manager.InitializeAsync(TestContext.Current.CancellationToken);

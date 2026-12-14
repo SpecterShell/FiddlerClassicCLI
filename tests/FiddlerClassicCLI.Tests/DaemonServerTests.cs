@@ -28,7 +28,7 @@ public sealed class DaemonServerTests
             Assert.Contains(DaemonProtocol.ManagedHttpCapability, initial.Capabilities);
             // Match Save settings: authentication alone must be accepted without resending bindings.
             var preferences = await client.ConfigureHttpServiceAsync(new ConfigureHttpServiceRequest
-                { AuthenticationMode = HttpAuthenticationModes.None, Confirm = true }, lifetime.Token);
+            { AuthenticationMode = HttpAuthenticationModes.None, Confirm = true }, lifetime.Token);
             Assert.Equal(HttpAuthenticationModes.None, preferences.AuthenticationMode);
             Assert.False(preferences.Enabled);
             Assert.False(preferences.Running);
@@ -36,8 +36,12 @@ public sealed class DaemonServerTests
             Assert.Equal(initial.HttpService.Port, preferences.Port);
             var configured = await client.ConfigureHttpServiceAsync(new ConfigureHttpServiceRequest
             {
-                BindMode = HttpBindModes.Selected, BindAddresses = ["127.0.0.1"], Port = GetFreePort(),
-                StartupMode = HttpStartupModes.Enabled, AuthenticationMode = HttpAuthenticationModes.None, Confirm = true
+                BindMode = HttpBindModes.Selected,
+                BindAddresses = ["127.0.0.1"],
+                Port = GetFreePort(),
+                StartupMode = HttpStartupModes.Enabled,
+                AuthenticationMode = HttpAuthenticationModes.None,
+                Confirm = true
             }, lifetime.Token);
             Assert.False(configured.Enabled);
             Assert.Equal(HttpAuthenticationModes.None, configured.AuthenticationMode);
@@ -60,7 +64,9 @@ public sealed class DaemonServerTests
             Assert.False((await client.ApplyHttpStartupAsync(lifetime.Token)).Running);
             var malformed = await NamedPipeFrameClient.ExchangeAsync(pipeName, JsonSerializer.Serialize(new DaemonRequest
             {
-                RequestId = "malformed-startup", Method = DaemonProtocol.ApplyHttpStartup, PayloadJson = "null"
+                RequestId = "malformed-startup",
+                Method = DaemonProtocol.ApplyHttpStartup,
+                PayloadJson = "null"
             }), lifetime.Token);
             Assert.Equal(ErrorCodes.InvalidRequest, JsonSerializer.Deserialize<DaemonResponse>(malformed,
                 new JsonSerializerOptions(JsonSerializerDefaults.Web))!.Error!.Code);
@@ -145,8 +151,12 @@ public sealed class DaemonServerTests
 
             var httpPort = GetFreePort();
             var configured = await daemonClient.ConfigureHttpServiceAsync(
-                new ConfigureHttpServiceRequest { BindMode = HttpBindModes.Loopback, Port = httpPort,
-                    AuthenticationMode = HttpAuthenticationModes.Required },
+                new ConfigureHttpServiceRequest
+                {
+                    BindMode = HttpBindModes.Loopback,
+                    Port = httpPort,
+                    AuthenticationMode = HttpAuthenticationModes.Required
+                },
                 TestContext.Current.CancellationToken);
             Assert.Equal(HttpBindModes.Loopback, configured.BindMode);
             Assert.Equal(httpPort, configured.Port);

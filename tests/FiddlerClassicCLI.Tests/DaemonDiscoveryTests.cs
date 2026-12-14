@@ -78,7 +78,8 @@ public sealed class DaemonDiscoveryTests : IDisposable
             new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
         await FrameCodec.WriteAsync(server, JsonSerializer.Serialize(new DaemonResponse
         {
-            RequestId = request.RequestId, Success = true,
+            RequestId = request.RequestId,
+            Success = true,
             PayloadJson = JsonSerializer.Serialize(new DaemonStatus { Running = true })
         }), deadline.Token);
         var error = await Assert.ThrowsAsync<DaemonClientException>(() => configure);

@@ -98,8 +98,12 @@ public sealed partial class HostControlClientTests
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         var configuration = new ConfigureHttpServiceRequest
         {
-            BindMode = HttpBindModes.Selected, BindAddresses = new[] { "127.0.0.1", "10.0.0.2" }, Port = 9012,
-            StartupMode = HttpStartupModes.Enabled, AuthenticationMode = HttpAuthenticationModes.None, Confirm = true
+            BindMode = HttpBindModes.Selected,
+            BindAddresses = new[] { "127.0.0.1", "10.0.0.2" },
+            Port = 9012,
+            StartupMode = HttpStartupModes.Enabled,
+            AuthenticationMode = HttpAuthenticationModes.None,
+            Confirm = true
         };
         var exchange = startup ? client.ApplyStartupAsync(deadline.Token) : client.ConfigureServiceAsync(configuration, deadline.Token);
         await RespondToCapabilityCheckAsync(server, DaemonProtocol.ManagedHttpCapability, deadline.Token);
@@ -119,7 +123,8 @@ public sealed partial class HostControlClientTests
         }
         await FrameCodec.WriteAsync(server, serializer.Serialize(new DaemonResponse
         {
-            RequestId = request.RequestId, Success = true,
+            RequestId = request.RequestId,
+            Success = true,
             PayloadJson = serializer.Serialize(new HttpServiceStatus { AuthenticationMode = HttpAuthenticationModes.None, StartupMode = HttpStartupModes.Enabled })
         }), deadline.Token);
         var result = await exchange;

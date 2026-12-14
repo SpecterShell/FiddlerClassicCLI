@@ -16,14 +16,20 @@ public sealed partial class BridgeControlPanelTests
     {
         var client = new FakeHostControlClient
         {
-            Clients = new ListHttpClientsResponse { Clients = new List<AuthorizedHttpClientDto>
+            Clients = new ListHttpClientsResponse
+            {
+                Clients = new List<AuthorizedHttpClientDto>
             {
                 new AuthorizedHttpClientDto { ClientId = "first", Name = "Test client" }
-            } },
-            Connections = new ListHttpConnectionsResponse { Connections = new List<HttpConnectionDto>
+            }
+            },
+            Connections = new ListHttpConnectionsResponse
+            {
+                Connections = new List<HttpConnectionDto>
             {
                 new HttpConnectionDto { ConnectionId = "first", RemoteEndpoint = "127.0.0.1:1234" }
-            } }
+            }
+            }
         };
         using var panel = CreatePanel(client);
         CompleteRefresh(panel);

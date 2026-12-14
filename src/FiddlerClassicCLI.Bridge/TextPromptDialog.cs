@@ -70,18 +70,23 @@ internal static class TextPromptDialog
             {
                 copyHint.Show(T("ClipboardBusy"), value, 2000);
             }
-        }) { Text = token, Name = "BearerToken", AccessibleName = T("BearerToken.Name") };
+        })
+        { Text = token, Name = "BearerToken", AccessibleName = T("BearerToken.Name") };
         var copy = new ClipboardButton(secretWriter, catalog)
         {
-            Name = "CopyBearerToken", AccessibleName = T("CopyBearerToken.Name"), Enabled = !string.IsNullOrEmpty(token),
-            ToolTipText = T("SecretCopyHint"), GetCopyText = () => token
+            Name = "CopyBearerToken",
+            AccessibleName = T("CopyBearerToken.Name"),
+            Enabled = !string.IsNullOrEmpty(token),
+            ToolTipText = T("SecretCopyHint"),
+            GetCopyText = () => token
         };
         var close = new PanelButton { Text = T("DialogClose"), Name = "CloseTokenDialog", AccessibleName = T("CloseTokenDialog.Name"), DialogResult = DialogResult.OK, AutoSize = true };
         var form = CreateForm(T("SecretTitle"), 560,
             new Label
             {
                 Text = T("SecretInstructions", clientName),
-                Name = "OneTimeTokenInstructions", AccessibleName = T("OneTimeTokenInstructions.Name"),
+                Name = "OneTimeTokenInstructions",
+                AccessibleName = T("OneTimeTokenInstructions.Name"),
                 UseMnemonic = false,
                 AutoSize = true
             },
