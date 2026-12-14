@@ -25,11 +25,11 @@
   <data name="Panel.AuthenticationNoneWarning" xml:space="preserve"><value>Authentication is disabled. Anyone who can reach the listener has full MCP access.</value></data>
   <data name="Panel.AuthenticationRequired" xml:space="preserve"><value>Require for all</value></data>
   <data name="Panel.AuthenticationWarning.Name" xml:space="preserve"><value>Authentication warning</value></data>
-  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>anonymous</value></data>
-  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>authorized</value></data>
-  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>mixed</value></data>
-  <data name="Panel.Authorization.pending" xml:space="preserve"><value>pending</value></data>
-  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>rejected</value></data>
+  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>Anonymous</value></data>
+  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>Authorized</value></data>
+  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>Mixed</value></data>
+  <data name="Panel.Authorization.pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>Rejected</value></data>
   <data name="Panel.AuthorizeClient.Name" xml:space="preserve"><value>Authorize client</value></data>
   <data name="Panel.AuthorizeHTTPClient.Name" xml:space="preserve"><value>Authorize HTTP client</value></data>
   <data name="Panel.AuthorizeHTTPClient.Text" xml:space="preserve"><value>A&amp;uthorize client</value></data>
@@ -40,9 +40,9 @@
   <data name="Panel.BearerToken.Name" xml:space="preserve"><value>Bearer token</value></data>
   <data name="Panel.Bind.Name" xml:space="preserve"><value>Bind</value></data>
   <data name="Panel.Bind.Text" xml:space="preserve"><value>&amp;Bind</value></data>
-  <data name="Panel.BindChoice.all" xml:space="preserve"><value>all</value></data>
-  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>loopback</value></data>
-  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>selected</value></data>
+  <data name="Panel.BindChoice.all" xml:space="preserve"><value>All IPv4</value></data>
+  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>Selected</value></data>
   <data name="Panel.Bridge.Name" xml:space="preserve"><value>Bridge</value></data>
   <data name="Panel.Bridge.Text" xml:space="preserve"><value>Bridge</value></data>
   <data name="Panel.BridgeListenerError.Name" xml:space="preserve"><value>Bridge listener error</value></data>
@@ -100,7 +100,7 @@
   <data name="Panel.DaemonSettings.Name" xml:space="preserve"><value>Daemon settings</value></data>
   <data name="Panel.DaemonSettings.Text" xml:space="preserve"><value>Daemon</value></data>
   <data name="Panel.DaemonShutdownInstructions.Name" xml:space="preserve"><value>Daemon shutdown instructions</value></data>
-  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>never keeps the daemon running until you stop it. idle stops it after the chosen period without CLI work or accepted MCP requests. Status refreshes and idle connections do not reset the timer. Active operations finish before automatic shutdown. Stopping also closes MCP HTTP. Fiddler and saved settings remain unchanged.</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>Never keeps the daemon running until you stop it. On idle stops it after the chosen period without CLI work or accepted MCP requests. Status refreshes and idle connections do not reset the timer. Active operations finish before automatic shutdown. Stopping also closes MCP HTTP. Fiddler and saved settings remain unchanged.</value></data>
   <data name="Panel.DaemonShutdownMode.Name" xml:space="preserve"><value>Daemon shutdown mode</value></data>
   <data name="Panel.DaemonShutdownReconnect" xml:space="preserve"><value>Daemon shutdown requested. Use Start daemon in Settings to reconnect.</value></data>
   <data name="Panel.DaemonShutdownRequested" xml:space="preserve"><value>Daemon shutdown requested</value></data>
@@ -237,16 +237,16 @@
   <data name="Panel.Settings.Text" xml:space="preserve"><value>Settings</value></data>
   <data name="Panel.Shutdown.Name" xml:space="preserve"><value>Shutdown</value></data>
   <data name="Panel.Shutdown.Text" xml:space="preserve"><value>Sh&amp;utdown</value></data>
-  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>idle</value></data>
-  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>never</value></data>
+  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>On idle</value></data>
+  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>Never</value></data>
   <data name="Panel.StartDaemon.Name" xml:space="preserve"><value>Start daemon</value></data>
   <data name="Panel.StartDaemon.Text" xml:space="preserve"><value>Start &amp;daemon</value></data>
   <data name="Panel.Startup.Name" xml:space="preserve"><value>Startup</value></data>
   <data name="Panel.Startup.Text" xml:space="preserve"><value>&amp;Startup</value></data>
   <data name="Panel.StartupAccessTitle" xml:space="preserve"><value>MCP HTTP startup access</value></data>
-  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>disabled</value></data>
-  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>enabled</value></data>
-  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>last-state</value></data>
+  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>Last state</value></data>
   <data name="Panel.StartupInstructions.Name" xml:space="preserve"><value>Startup instructions</value></data>
   <data name="Panel.StartupInstructions.Text" xml:space="preserve"><value>Choose whether MCP HTTP starts enabled, disabled, or in its last saved state. This applies when Fiddler loads and when the daemon starts.</value></data>
   <data name="Panel.StatusUnavailable" xml:space="preserve"><value>Status unavailable</value></data>
@@ -278,7 +278,7 @@
   <data name="Panel.refreshPipesHint" xml:space="preserve"><value>Check named-pipe status without starting the daemon or changing listeners.</value></data>
   <data name="Panel.rotateDefaultHint" xml:space="preserve"><value>Replace the default CLI token and disconnect connections using it.</value></data>
   <data name="Panel.saveShutdownHint" xml:space="preserve"><value>Save automatic shutdown settings. The idle timer restarts when the policy is applied.</value></data>
-  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>never disables automatic shutdown. idle uses the timeout below. Manual shutdown is always available.</value></data>
+  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>Never disables automatic shutdown. On idle uses the timeout below. Manual shutdown is always available.</value></data>
   <data name="Panel.startDaemonHint" xml:space="preserve"><value>Start or reconnect to the daemon. Its saved MCP startup policy applies on a new start.</value></data>
   <data name="Panel.startupHint" xml:space="preserve"><value>Choose whether MCP HTTP starts enabled, disabled, or in its last saved state when Fiddler loads or the daemon starts.</value></data>
   <data name="Panel.stopDaemonHint" xml:space="preserve"><value>Stop the daemon and MCP HTTP after confirmation. Fiddler stays open.</value></data>

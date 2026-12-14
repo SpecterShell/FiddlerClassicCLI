@@ -105,7 +105,9 @@ Once loaded, the extension adds a `Fiddler Classic CLI` tab inside Fiddler Class
 
 - `MCP`: configure and toggle the persistent MCP HTTP listener, manage authorized clients, and inspect or disconnect active connections.
 - `Named pipes`: inspect the bridge and daemon pipe status.
-- `Settings`: switch language (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configure daemon shutdown policy, view installed versions, and open documentation.
+- `Settings`: switch language (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configure MCP startup/authentication and daemon shutdown policy, view installed versions, and open documentation.
+
+See the [Fiddler panel guide](gui.md) for screenshots and detailed control descriptions.
 
 ## Build
 

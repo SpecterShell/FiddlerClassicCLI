@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 As ferramentas de payload retornam blocos de 64 KiB separadamente dos metadados.
 
+## Painel no Fiddler
+
+A extensão adiciona uma aba `Fiddler Classic CLI` dentro do Fiddler Classic (`Tools -> Fiddler Classic CLI`) para gerenciar o listener persistente MCP HTTP, clientes autorizados, conexões ativas, pipes nomeados, idioma e política de encerramento do daemon.
+
+![Aba MCP no painel do Fiddler Classic CLI](../images/gui-mcp-tab.webp)
+
+![Aba Opções no painel do Fiddler Classic CLI](../images/gui-settings-tab.webp)
+
+Consulte o [guia do painel no Fiddler](./gui.md) para ver todos os controles das abas `MCP`, `Pipes nomeados` e `Opções`.
+
 ## Skills
 
 Uma skill de agente está disponível em [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md). O `install.ps1` a instala automaticamente quando `pnpx`, `pnpm`, `npx` ou `corepack` está no `PATH` (use `-SkipSkills` para pular), ou você pode instalá-la diretamente:
@@ -209,6 +219,7 @@ Veja [SECURITY.md](./SECURITY.md) para a política de segurança e [PRIVACY.md](
 ## Documentação
 
 - [Instalação](./installation.md)
+- [Painel no Fiddler](./gui.md)
 - [Referência da CLI](./cli.md)
 - [Tipos de recursos](./feature-types.md)
 - [Guia de contribuição](./CONTRIBUTING.md)

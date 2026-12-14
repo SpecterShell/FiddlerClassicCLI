@@ -30,12 +30,11 @@ internal sealed partial class BridgeControlPanel
         _shutdownMode.Items.AddRange(new object[] { DaemonShutdownModes.Never, DaemonShutdownModes.Idle });
         _shutdownMode.SelectedItem = DaemonShutdownModes.Never;
         _shutdownMode.FitChoices();
-        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2 };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 1 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         AddFullRow(layout, _daemonState);
-        AddRow(layout, "Shutdown", _shutdownMode);
-        AddRow(layout, "IdleMin", _idleMinutes);
+        AddFullRow(layout, CreateWrappingFieldRow("Shutdown", _shutdownMode));
+        AddFullRow(layout, CreateWrappingFieldRow("IdleMin", _idleMinutes));
         AddFullRow(layout, new Label
         {
             AutoSize = true,

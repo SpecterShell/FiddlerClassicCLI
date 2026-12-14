@@ -2,7 +2,7 @@
 
 [English](../en/installation.md) | [简体中文](../zh-Hans/installation.md) | [繁體中文](../zh-Hant/installation.md) | [日本語](../ja/installation.md) | [한국어](../ko/installation.md) | [Deutsch](../de/installation.md) | [Français](../fr/installation.md) | [Español](../es/installation.md) | [Português (Brasil)](../pt-BR/installation.md) | [Русский](../ru/installation.md) | [Italiano](../it/installation.md) | [Polski](../pl/installation.md) | [Türkçe](../tr/installation.md) | **Čeština**
 
-[Přehled](./README.md) | [Přehled CLI](./cli.md) | [Typy funkcí](./feature-types.md)
+[Přehled](./README.md) | [Panel ve Fiddleru](./gui.md) | [Přehled CLI](./cli.md) | [Typy funkcí](./feature-types.md)
 
 ## Požadavky
 
@@ -110,7 +110,9 @@ Po načtení přidá rozšíření do Fiddler Classic kartu `Fiddler Classic CLI
 
 - `MCP`: konfigurace a přepínání trvalého posluchače MCP HTTP, správa autorizovaných klientů a kontrola nebo odpojení aktivních připojení.
 - `Pojmenované roury`: kontrola stavu rour mostu a démona.
-- `Nastavení`: přepnutí jazyka (`system` a 14 podporovaných jazyků: `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), nastavení zásady vypnutí démona, přehled nainstalovaných verzí a odkaz na dokumentaci.
+- `Nastavení`: přepínání jazyka (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), nastavení spuštění a ověřování MCP a zásady vypnutí démona, přehled nainstalovaných verzí a odkaz na dokumentaci.
+
+Snímky obrazovky a podrobný popis ovládacích prvků najdete v [průvodci panelem ve Fiddleru](gui.md).
 
 ## Sestavení
 

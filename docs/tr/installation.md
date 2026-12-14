@@ -2,7 +2,7 @@
 
 [English](../en/installation.md) | [简体中文](../zh-Hans/installation.md) | [繁體中文](../zh-Hant/installation.md) | [日本語](../ja/installation.md) | [한국어](../ko/installation.md) | [Deutsch](../de/installation.md) | [Français](../fr/installation.md) | [Español](../es/installation.md) | [Português (Brasil)](../pt-BR/installation.md) | [Русский](../ru/installation.md) | [Italiano](../it/installation.md) | [Polski](../pl/installation.md) | **Türkçe** | [Čeština](../cs/installation.md)
 
-[Genel bakış](./README.md) | [CLI başvurusu](./cli.md) | [Özellik türleri](./feature-types.md)
+[Genel bakış](./README.md) | [Fiddler paneli](./gui.md) | [CLI başvurusu](./cli.md) | [Özellik türleri](./feature-types.md)
 
 ## Gereksinimler
 
@@ -110,7 +110,9 @@ Yüklendikten sonra uzantı, Fiddler Classic içine üç alt sekmeli bir `Fiddle
 
 - `MCP`: kalıcı MCP HTTP dinleyicisini yapılandırır ve açıp kapatır, yetkili istemcileri yönetir ve etkin bağlantıları inceler veya keser.
 - `Adlandırılmış kanallar`: köprü ve daemon kanal durumunu inceler.
-- `Ayarlar`: dili değiştirir (`system` ve desteklenen 14 dil: `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), daemon kapatma ilkesini yapılandırır, kurulu sürümleri gösterir ve belgeleri açar.
+- `Ayarlar`: dili değiştirir (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), MCP başlangıç/kimlik doğrulama ayarlarını ve daemon kapatma ilkesini yapılandırır, kurulu sürümleri gösterir ve belgeleri açar.
+
+Ekran görüntüleri ve ayrıntılı denetim açıklamaları için [Fiddler paneli kılavuzuna](gui.md) bakın.
 
 ## Derleme
 

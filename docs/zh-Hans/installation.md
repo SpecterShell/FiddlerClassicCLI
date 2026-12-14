@@ -105,7 +105,9 @@ gh attestation verify fiddler-classic-cli.exe --owner SpecterShell
 
 - `MCP`：配置并启停后台 MCP HTTP 监听，管理已授权客户端，查看或断开当前连接。
 - `命名管道`：查看桥接扩展与后台进程的管道状态。
-- `设置`：切换语言（`system`、`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`、`fr`、`es`、`pt-BR`、`ru`、`it`、`pl`、`tr`、`cs`）、配置后台进程自动退出策略、查看版本信息并打开文档。
+- `设置`：切换语言（`system`、`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`、`fr`、`es`、`pt-BR`、`ru`、`it`、`pl`、`tr`、`cs`）、配置 MCP 启动与身份验证以及守护进程关闭策略、查看已安装版本并打开文档。
+
+界面截图和详细控件说明见 [Fiddler 面板指南](gui.md)。
 
 ## 从源码构建
 

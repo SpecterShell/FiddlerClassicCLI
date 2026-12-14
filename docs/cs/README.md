@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 Nástroje pro datové části vracejí bloky po 64 KiB odděleně od metadat.
 
+## Panel ve Fiddleru
+
+Rozšíření přidá do Fiddler Classic kartu `Fiddler Classic CLI` (`Tools -> Fiddler Classic CLI`) pro správu trvalého posluchače MCP HTTP, autorizovaných klientů, aktivních připojení, pojmenovaných rour, jazyka a zásady vypnutí démona.
+
+![Karta MCP v panelu Fiddler Classic CLI](../images/gui-mcp-tab.webp)
+
+![Karta Nastavení v panelu Fiddler Classic CLI](../images/gui-settings-tab.webp)
+
+Přehled všech ovládacích prvků na kartách `MCP`, `Pojmenované roury` a `Nastavení` najdete v [průvodci panelem ve Fiddleru](./gui.md).
+
 ## Dovednosti
 
 Dovednost pro agenty je uložena v [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md). Skript `install.ps1` ji nainstaluje automaticky, pokud je v `PATH` dostupné `pnpx`, `pnpm`, `npx` nebo `corepack` (přeskočte pomocí `-SkipSkills`), případně ji můžete nainstalovat přímo:
@@ -209,6 +219,7 @@ Zásady zabezpečení najdete v [SECURITY.md](./SECURITY.md), informace o soukro
 ## Dokumentace
 
 - [Instalace](./installation.md)
+- [Panel ve Fiddleru](./gui.md)
 - [Přehled CLI](./cli.md)
 - [Typy funkcí](./feature-types.md)
 

@@ -108,7 +108,9 @@ gh attestation verify fiddler-classic-cli.exe --owner SpecterShell
 
 - `MCP`: 상주 MCP HTTP 리스너 구성 및 전환, 승인된 클라이언트 관리, 활성 연결 조회 및 해제.
 - `명명된 파이프`: 브리지 및 데몬 파이프 상태 확인.
-- `설정`: 언어 전환(`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), 데몬 종료 정책 구성, 설치 버전 확인 및 문서 열기.
+- `설정`: 언어 전환(`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), MCP 시작/인증 및 데몬 종료 정책 구성, 설치 버전 확인 및 문서 열기.
+
+스크린샷과 상세 컨트롤 설명은 [Fiddler 패널 가이드](gui.md)를 참고하세요.
 
 ## 빌드
 
@@ -129,4 +131,4 @@ dotnet test --solution ./FiddlerClassicCLI.slnx
 
 ---
 
-참고: [README](./README.md) | [CLI 레퍼런스](./cli.md) | [기능 유형](./feature-types.md)
+참고: [README](./README.md) | [Fiddler 패널](./gui.md) | [CLI 레퍼런스](./cli.md) | [기능 유형](./feature-types.md)

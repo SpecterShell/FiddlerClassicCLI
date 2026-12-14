@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 Yük araçları 64 KiB parçaları üstverilerden ayrı döndürür.
 
+## Fiddler paneli
+
+Uzantı, kalıcı MCP HTTP dinleyicisini, yetkili istemcileri, etkin bağlantıları, adlandırılmış kanalları, dili ve daemon kapatma ilkesini yönetmek için Fiddler Classic içine bir `Fiddler Classic CLI` sekmesi (`Tools -> Fiddler Classic CLI`) ekler.
+
+![Fiddler Classic CLI panelindeki MCP sekmesi](../images/gui-mcp-tab.webp)
+
+![Fiddler Classic CLI panelindeki Ayarlar sekmesi](../images/gui-settings-tab.webp)
+
+`MCP`, `Adlandırılmış kanallar` ve `Ayarlar` sekmelerindeki tüm denetimler için [Fiddler paneli kılavuzuna](./gui.md) bakın.
+
 ## Beceriler
 
 [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md) konumunda bir Aracı Becerisi bulunur. `PATH` üzerinde `pnpx`, `pnpm`, `npx` veya `corepack` varsa `install.ps1` bunu otomatik kurar (`-SkipSkills` ile atlayın) veya doğrudan kurabilirsiniz:
@@ -209,6 +219,7 @@ Güvenlik ilkesi için [SECURITY.md](./SECURITY.md), gizlilik ayrıntıları iç
 ## Belgeler
 
 - [Kurulum](./installation.md)
+- [Fiddler paneli](./gui.md)
 - [CLI başvurusu](./cli.md)
 - [Özellik türleri](./feature-types.md)
 

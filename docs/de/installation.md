@@ -108,7 +108,9 @@ Nach dem Laden ergänzt die Erweiterung in Fiddler Classic die Registerkarte `Fi
 
 - `MCP`: Dauerhaften MCP HTTP-Listener konfigurieren und umschalten, autorisierte Clients verwalten und aktive Verbindungen prüfen oder trennen.
 - `Named Pipes`: Status der Bridge- und Daemon-Pipes prüfen.
-- `Einstellungen`: Sprache umschalten (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), Daemon-Abschaltrichtlinie festlegen, installierte Versionen anzeigen und Dokumentation öffnen.
+- `Einstellungen`: Sprache umschalten (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), MCP-Start/Authentifizierung und Daemon-Abschaltrichtlinie konfigurieren, installierte Versionen anzeigen und Dokumentation öffnen.
+
+Siehe die [Anleitung zum Fiddler-Panel](gui.md) für Screenshots und detaillierte Beschreibungen der Steuerelemente.
 
 ## Build
 

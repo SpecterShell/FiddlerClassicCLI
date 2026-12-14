@@ -2,7 +2,7 @@
 
 [English](../en/installation.md) | [简体中文](../zh-Hans/installation.md) | [繁體中文](../zh-Hant/installation.md) | [日本語](../ja/installation.md) | [한국어](../ko/installation.md) | [Deutsch](../de/installation.md) | [Français](../fr/installation.md) | [Español](../es/installation.md) | [Português (Brasil)](../pt-BR/installation.md) | [Русский](../ru/installation.md) | **Italiano** | [Polski](../pl/installation.md) | [Türkçe](../tr/installation.md) | [Čeština](../cs/installation.md)
 
-Torna a [README](./README.md) | [Riferimento CLI](./cli.md) | [Tipi di funzionalità](./feature-types.md)
+Torna a [README](./README.md) | [Pannello Fiddler](./gui.md) | [Riferimento CLI](./cli.md) | [Tipi di funzionalità](./feature-types.md)
 
 ## Requisiti
 
@@ -110,7 +110,9 @@ Una volta caricata, l'estensione aggiunge una scheda `Fiddler Classic CLI` dentr
 
 - `MCP`: configura e attiva il listener MCP HTTP persistente, gestisce i client autorizzati e ispeziona o disconnette le connessioni attive.
 - `Named pipe`: controlla lo stato delle pipe del bridge e del daemon.
-- `Impostazioni`: cambia lingua (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configura il criterio di arresto del daemon, visualizza le versioni installate e apre la documentazione.
+- `Impostazioni`: cambia lingua (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configura avvio e autenticazione MCP e il criterio di arresto del daemon, visualizza le versioni installate e apre la documentazione.
+
+Consulta la [guida al pannello Fiddler](gui.md) per schermate e descrizioni dettagliate dei controlli.
 
 ## Compilazione
 

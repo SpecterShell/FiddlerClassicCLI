@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 페이로드 도구는 메타데이터와 분리해 64 KiB 청크 단위로 반환합니다.
 
+## Fiddler 패널
+
+확장은 Fiddler Classic 내부에 `Fiddler Classic CLI` 탭(`Tools -> Fiddler Classic CLI`)을 추가해 상주 MCP HTTP 리스너, 승인된 클라이언트, 활성 연결, 명명된 파이프, 언어 및 데몬 종료 정책을 관리합니다.
+
+![Fiddler Classic CLI 패널의 MCP 탭](../images/gui-mcp-tab.webp)
+
+![Fiddler Classic CLI 패널의 설정 탭](../images/gui-settings-tab.webp)
+
+`MCP`, `명명된 파이프`, `설정` 탭의 전체 컨트롤은 [Fiddler 패널 가이드](./gui.md)를 참고하세요.
+
 ## 스킬
 
 에이전트 스킬은 [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md)에 있습니다. `PATH`에 `pnpx`, `pnpm`, `npx` 또는 `corepack`이 있으면 `install.ps1`이 자동으로 설치하며(`-SkipSkills`로 건너뛸 수 있음), 직접 설치할 수도 있습니다:
@@ -209,6 +219,7 @@ npx skills add SpecterShell/FiddlerClassicCLI --skill fiddler-classic-cli
 ## 문서
 
 - [설치 가이드](./installation.md)
+- [Fiddler 패널](./gui.md)
 - [CLI 레퍼런스](./cli.md)
 - [기능 유형](./feature-types.md)
 

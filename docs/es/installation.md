@@ -105,7 +105,9 @@ Una vez cargada, la extensión agrega una pestaña `Fiddler Classic CLI` dentro 
 
 - `MCP`: configurar y activar o desactivar el servicio persistente MCP HTTP, administrar clientes autorizados e inspeccionar o desconectar conexiones activas.
 - `Pipes con nombre`: inspeccionar el estado de los pipes del puente y del daemon.
-- `Ajustes`: cambiar el idioma (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configurar la política de apagado del daemon, ver las versiones instaladas y abrir la documentación.
+- `Ajustes`: cambiar el idioma (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configurar el inicio y la autenticación de MCP y la política de apagado del daemon, ver las versiones instaladas y abrir la documentación.
+
+Consulte la [guía del panel de Fiddler](gui.md) para ver capturas de pantalla y descripciones detalladas de los controles.
 
 ## Compilar
 

@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 正文和 WebSocket 载荷工具以 64 KiB 分块返回，与元数据分离。
 
+## Fiddler 面板
+
+扩展会在 Fiddler Classic 中添加 `Fiddler Classic CLI` 选项卡（`Tools -> Fiddler Classic CLI`），用于管理后台持久 MCP HTTP 监听服务、已授权客户端、活动连接、命名管道、界面语言以及守护进程关闭策略。
+
+![Fiddler Classic CLI 面板中的 MCP 选项卡](../images/gui-mcp-tab.webp)
+
+![Fiddler Classic CLI 面板中的设置选项卡](../images/gui-settings-tab.webp)
+
+`MCP`、`命名管道` 和 `设置` 选项卡的全部控件说明见 [Fiddler 面板指南](./gui.md)。
+
 ## Skills
 
 Agent Skill 位于 [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md)。若 `PATH` 中有 `pnpx`、`pnpm`、`npx` 或 `corepack`，`install.ps1` 会自动调用它进行安装（传 `-SkipSkills` 可跳过）；也可以手动运行：
@@ -209,6 +219,7 @@ npx skills add SpecterShell/FiddlerClassicCLI --skill fiddler-classic-cli
 ## 文档
 
 - [安装指南](./installation.md)
+- [Fiddler 面板](./gui.md)
 - [CLI 参考](./cli.md)
 - [功能类型](./feature-types.md)
 

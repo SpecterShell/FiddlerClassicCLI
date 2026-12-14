@@ -107,8 +107,10 @@ gh attestation verify fiddler-classic-cli.exe --owner SpecterShell
 拡張機能が読み込まれると、Fiddler Classic 内に `Fiddler Classic CLI` タブが追加され、次の 3 つのサブタブを利用できます。
 
 - `MCP`: 常駐 MCP HTTP リスナーの設定と有効化/無効化、承認済みクライアントの管理、アクティブ接続の確認と切断を行います。
-- `Named pipes`: ブリッジおよびデーモンの名前付きパイプ状態を確認します。
-- `Settings`: 言語（`system`、`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`、`fr`、`es`、`pt-BR`、`ru`、`it`、`pl`、`tr`、`cs`）の切り替え、デーモン終了ポリシーの設定、インストール済みバージョンの表示、ドキュメントの表示を行います。
+- `名前付きパイプ`: ブリッジおよびデーモンの名前付きパイプ状態を確認します。
+- `設定`: 言語（`system`、`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`、`fr`、`es`、`pt-BR`、`ru`、`it`、`pl`、`tr`、`cs`）の切り替え、MCP の起動と認証およびデーモン終了ポリシーの設定、インストール済みバージョンの表示、ドキュメントの表示を行います。
+
+スクリーンショットと各コントロールの詳細は [Fiddler パネル ガイド](gui.md) を参照してください。
 
 ## ビルド
 
@@ -130,5 +132,6 @@ dotnet test --solution ./FiddlerClassicCLI.slnx
 ## 関連ドキュメント
 
 - [README](./README.md)
+- [Fiddler パネル](./gui.md)
 - [CLI リファレンス](./cli.md)
 - [機能種別](./feature-types.md)

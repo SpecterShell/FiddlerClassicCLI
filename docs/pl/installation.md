@@ -2,7 +2,7 @@
 
 [English](../en/installation.md) | [简体中文](../zh-Hans/installation.md) | [繁體中文](../zh-Hant/installation.md) | [日本語](../ja/installation.md) | [한국어](../ko/installation.md) | [Deutsch](../de/installation.md) | [Français](../fr/installation.md) | [Español](../es/installation.md) | [Português (Brasil)](../pt-BR/installation.md) | [Русский](../ru/installation.md) | [Italiano](../it/installation.md) | **Polski** | [Türkçe](../tr/installation.md) | [Čeština](../cs/installation.md)
 
-Powrót do [README](./README.md) | [Dokumentacja CLI](./cli.md) | [Typy funkcji](./feature-types.md)
+Powrót do [README](./README.md) | [Panel Fiddler](./gui.md) | [Dokumentacja CLI](./cli.md) | [Typy funkcji](./feature-types.md)
 
 ## Wymagania
 
@@ -110,7 +110,9 @@ Po załadowaniu rozszerzenie dodaje kartę `Fiddler Classic CLI` w Fiddler Class
 
 - `MCP`: konfiguracja i przełączanie trwałego nasłuchu MCP HTTP, zarządzanie autoryzowanymi klientami oraz przeglądanie i rozłączanie aktywnych połączeń.
 - `Potoki nazwane`: podgląd stanu potoków mostu i demona.
-- `Ustawienia`: zmiana języka (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), konfiguracja zasady zamykania demona, podgląd wersji i otwieranie dokumentacji.
+- `Ustawienia`: zmiana języka (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), konfiguracja uruchamiania i uwierzytelniania MCP oraz zasady zamykania demona, podgląd wersji i otwieranie dokumentacji.
+
+Zobacz [przewodnik po panelu Fiddler](gui.md), aby zobaczyć zrzuty ekranu i szczegółowe opisy kontrolek.
 
 ## Kompilacja
 

@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 Инструменты для тел и WebSocket возвращают фрагменты по 64 KiB отдельно от метаданных.
 
+## Панель Fiddler
+
+Расширение добавляет вкладку `Fiddler Classic CLI` внутри Fiddler Classic (`Tools -> Fiddler Classic CLI`) для управления постоянным прослушивателем MCP HTTP, авторизованными клиентами, активными подключениями, именованными каналами, языком и политикой завершения демона.
+
+![Вкладка MCP в панели Fiddler Classic CLI](../images/gui-mcp-tab.webp)
+
+![Вкладка Настройки в панели Fiddler Classic CLI](../images/gui-settings-tab.webp)
+
+Описание всех элементов вкладок `MCP`, `Каналы` и `Настройки` смотрите в [руководстве по панели Fiddler](./gui.md).
+
 ## Навыки
 
 Навык агента расположен в [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md). Скрипт `install.ps1` устанавливает его автоматически при наличии `pnpx`, `pnpm`, `npx` или `corepack` в `PATH` (можно пропустить через `-SkipSkills`), либо установите его вручную:
@@ -209,6 +219,7 @@ npx skills add SpecterShell/FiddlerClassicCLI --skill fiddler-classic-cli
 ## Документация
 
 - [Установка](./installation.md)
+- [Панель Fiddler](./gui.md)
 - [Справочник CLI](./cli.md)
 - [Типы функций](./feature-types.md)
 

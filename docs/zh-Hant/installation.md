@@ -108,7 +108,9 @@ gh attestation verify fiddler-classic-cli.exe --owner SpecterShell
 
 - `MCP`：設定並切換常駐 MCP HTTP 監聽器、管理已授權用戶端，以及檢視或中斷作用中連線。
 - `具名管道`：檢視橋接擴充與背景程式的管道狀態。
-- `設定`：切換語言（`system`、`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`、`fr`、`es`、`pt-BR`、`ru`、`it`、`pl`、`tr`、`cs`）、設定背景程式關閉原則、檢視已安裝版本並開啟說明文件。
+- `設定`：切換語言（`system`、`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`、`fr`、`es`、`pt-BR`、`ru`、`it`、`pl`、`tr`、`cs`）、設定 MCP 啟動與驗證以及背景程式關閉原則、檢視已安裝版本並開啟說明文件。
+
+畫面截圖與詳細控制項說明請參閱 [Fiddler 面板指南](gui.md)。
 
 ## 建置
 
@@ -130,5 +132,6 @@ dotnet test --solution ./FiddlerClassicCLI.slnx
 ## 相關文件
 
 - [README](./README.md)
+- [Fiddler 面板](./gui.md)
 - [CLI 參考](./cli.md)
 - [功能類型](./feature-types.md)

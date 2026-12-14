@@ -108,7 +108,9 @@ Une fois chargée, l'extension ajoute un onglet `Fiddler Classic CLI` dans Fiddl
 
 - `MCP` : configurer et activer l'écouteur MCP HTTP persistant, gérer les clients autorisés et inspecter ou déconnecter les connexions actives.
 - `Tubes nommés` : inspecter l'état des tubes du pont et du démon.
-- `Paramètres` : changer de langue (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configurer la stratégie d'arrêt du démon, consulter les versions installées et ouvrir la documentation.
+- `Paramètres` : changer de langue (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`), configurer le démarrage et l'authentification MCP ainsi que la stratégie d'arrêt du démon, consulter les versions installées et ouvrir la documentation.
+
+Consultez le [guide du panneau Fiddler](gui.md) pour les captures d'écran et la description détaillée des contrôles.
 
 ## Compilation
 

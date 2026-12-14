@@ -188,6 +188,16 @@ fiddler-classic-cli mcp clients authorize --name "Local agent"
 
 ペイロード系ツールはメタデータとは別に 64 KiB チャンクでデータを返します。
 
+## Fiddler パネル
+
+拡張機能により Fiddler Classic 内に `Fiddler Classic CLI` タブ（`Tools -> Fiddler Classic CLI`）が追加され、常駐 MCP HTTP リスナー、承認済みクライアント、アクティブ接続、名前付きパイプ、表示言語、デーモンの終了ポリシーを管理できます。
+
+![Fiddler Classic CLI パネルの MCP タブ](../images/gui-mcp-tab.webp)
+
+![Fiddler Classic CLI パネルの設定タブ](../images/gui-settings-tab.webp)
+
+`MCP`、`名前付きパイプ`、`設定` の各タブのコントロール詳細は [Fiddler パネル ガイド](./gui.md) を参照してください。
+
 ## スキル
 
 エージェント スキルは [skills/fiddler-classic-cli](../../skills/fiddler-classic-cli/SKILL.md) にあります。`PATH` に `pnpx`、`pnpm`、`npx`、または `corepack` がある場合は `install.ps1` が自動で導入します（省略するには `-SkipSkills` を指定）。直接インストールすることもできます。
@@ -209,6 +219,7 @@ npx skills add SpecterShell/FiddlerClassicCLI --skill fiddler-classic-cli
 ## ドキュメント
 
 - [インストール](./installation.md)
+- [Fiddler パネル](./gui.md)
 - [CLI リファレンス](./cli.md)
 - [機能種別](./feature-types.md)
 

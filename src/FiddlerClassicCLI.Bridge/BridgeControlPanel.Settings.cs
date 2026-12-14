@@ -21,10 +21,9 @@ internal sealed partial class BridgeControlPanel
         });
         _authenticationMode.SelectedIndex = 1;
         _authenticationMode.FitChoices();
-        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2 };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 1 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        AddRow(layout, "Startup", _startup);
+        AddFullRow(layout, CreateWrappingFieldRow("Startup", _startup));
         AddFullRow(layout, new Label
         {
             AutoSize = true,
@@ -32,28 +31,7 @@ internal sealed partial class BridgeControlPanel
             Name = "StartupInstructions",
             Text = T("StartupInstructions.Text")
         });
-        var authenticationRow = new FlowLayoutPanel
-        {
-            AutoSize = true,
-            AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = true,
-            Margin = Padding.Empty,
-            TabStop = false
-        };
-        authenticationRow.Controls.Add(new Label
-        {
-            Text = T("Authentication.Text"),
-            Name = "Authentication",
-            AutoSize = true,
-            Anchor = AnchorStyles.Left,
-            Margin = PanelStyle.CaptionMargin,
-            TabIndex = 0
-        });
-        _authenticationMode.Anchor = AnchorStyles.Left;
-        _authenticationMode.Margin = PanelStyle.ValueMargin;
-        _authenticationMode.TabIndex = 1;
-        authenticationRow.Controls.Add(_authenticationMode);
-        AddFullRow(layout, authenticationRow);
+        AddFullRow(layout, CreateWrappingFieldRow("Authentication", _authenticationMode));
         AddFullRow(layout, new Label
         {
             AutoSize = true,
@@ -63,6 +41,33 @@ internal sealed partial class BridgeControlPanel
         });
         AddFullRow(layout, PanelStyle.CreateActions(_applyPreferences, _discardPreferences));
         return new ContentGroupBox(T("MCPSettings.Text"), layout) { Name = "MCPSettings", TabStop = false };
+    }
+
+    private FlowLayoutPanel CreateWrappingFieldRow(string key, Control control)
+    {
+        var row = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            Margin = Padding.Empty,
+            TabStop = false
+        };
+        row.Controls.Add(new Label
+        {
+            Text = T(key + ".Text"),
+            Name = key,
+            AccessibleName = T(key + ".Name"),
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            Margin = PanelStyle.CaptionMargin,
+            TabIndex = 0
+        });
+        control.Anchor = AnchorStyles.Left;
+        control.Margin = PanelStyle.ValueMargin;
+        control.TabIndex = 1;
+        row.Controls.Add(control);
+        return row;
     }
 
     private string? SelectedAuthenticationMode => (_authenticationMode.SelectedItem as AuthenticationChoice)?.Mode;

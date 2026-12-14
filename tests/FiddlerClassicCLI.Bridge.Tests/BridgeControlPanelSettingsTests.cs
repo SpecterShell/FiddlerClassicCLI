@@ -73,13 +73,15 @@ public sealed partial class BridgeControlPanelTests
         var settings = tabs.SelectedTab!;
         var startup = Named<ComboBox>(settings, "MCP startup mode");
         var authentication = Named<ComboBox>(settings, "MCP authentication mode");
-        var preferences = Assert.IsType<TableLayoutPanel>(startup.Parent);
+        var startupLabel = Named<Label>(settings, "Startup");
+        Assert.Same(startupLabel.Parent, startup.Parent);
+        var preferences = Assert.IsType<TableLayoutPanel>(startup.Parent!.Parent);
         var authenticationLabel = Named<Label>(settings, "Authentication");
         Assert.Same(authenticationLabel.Parent, authentication.Parent);
         Assert.True(authentication.Left >= authenticationLabel.Right);
         Assert.InRange(Math.Abs(authenticationLabel.Top + authenticationLabel.Height / 2
             - authentication.Top - authentication.Height / 2), 0, 1);
-        Assert.Equal(preferences.GetRow(startup) + 1, preferences.GetRow(Named<Label>(settings, "Startup instructions")));
+        Assert.Equal(preferences.GetRow(startup.Parent!) + 1, preferences.GetRow(Named<Label>(settings, "Startup instructions")));
         Assert.Equal(preferences.GetRow(authentication.Parent!) + 1, preferences.GetRow(Named<Label>(settings, "Authentication instructions")));
         Assert.NotNull(Named<GroupBox>(settings, "Versions"));
         var links = Descendants(Named<GroupBox>(settings, "Documentation")).OfType<LinkLabel>().ToArray();
