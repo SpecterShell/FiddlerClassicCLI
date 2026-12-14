@@ -1,0 +1,72 @@
+name: Release
+
+# Push a tag of the form v<major>.<minor>.<patch> (with optional prerelease suffix) to release.
+# Provenance attestations live in the repository's attestation store; the release itself carries
+# only the verified standalone Windows x64 executable.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-package:
+    uses: ./.github/workflows/ci.yml
+
+  attest:
+    name: Attest release executable
+    needs: check-and-package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Download tested release executable
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: "fiddler-classic-release-${{ github.sha }}"
+          path: artifacts/release
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: artifacts/release/fiddler-classic-cli.exe
+
+  release:
+    name: Create the GitHub Release
+    needs: [check-and-package, attest]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out release scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download tested release executable
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: "fiddler-classic-release-${{ github.sha }}"
+          path: artifacts/release
+
+      - name: Test release publication on the publishing platform
+        shell: pwsh
+        run: ./scripts/test-release-publication.ps1
+
+      - name: Publish verified release executable
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASED_EXECUTABLE_SHA256: ${{ needs.check-and-package.outputs.executable-sha256 }}
+        run: |
+          ./scripts/publish-release.ps1 -Tag $env:GITHUB_REF_NAME -Repository $env:GITHUB_REPOSITORY `
+            -ExpectedSha256 $env:RELEASED_EXECUTABLE_SHA256

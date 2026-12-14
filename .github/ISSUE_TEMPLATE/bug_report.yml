@@ -1,0 +1,98 @@
+name: Bug report / 问题反馈
+description: Report a bug in Fiddler Classic CLI, MCP server, bridge extension, or installer.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy & security notice / 隐私与安全提示:**
+        Do **not** attach captured traffic, bearer tokens, cookies, credentials, `.saz` / `.farx` files, or unreviewed console logs. Use synthetic reproduction data only. For security vulnerabilities, use [GitHub Private Vulnerability Reporting](https://github.com/SpecterShell/FiddlerClassicCLI/security/advisories/new).
+        请勿上传真实抓包流量、令牌、Cookie、凭据、`.saz`/`.farx` 文件或未经检查的日志，请仅使用合成复现数据。
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected surface / 涉及模块
+      options:
+        - CLI command
+        - MCP stdio transport
+        - MCP HTTP / managed HTTP service
+        - Fiddler Classic bridge extension / Control Panel UI
+        - Installer / packaging (`install.ps1`)
+        - Documentation / localization
+    validations:
+      required: true
+
+  - type: input
+    id: cli_version
+    attributes:
+      label: CLI version / CLI 版本
+      description: Output of `fiddler-classic-cli --version` (or commit SHA if built from source).
+      placeholder: "e.g. 0.3.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation method / 安装方式
+      options:
+        - PowerShell installer (`scripts/install.ps1`)
+        - Direct GitHub Release EXE
+        - Built from source (`dotnet` / `scripts/build.ps1`)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fiddler_version
+    attributes:
+      label: Fiddler Classic version / Fiddler Classic 版本
+      description: Only Fiddler Classic 5.x and 6.x on Windows x64 are supported.
+      options:
+        - Fiddler Classic 6.x
+        - Fiddler Classic 5.x
+        - Not installed
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows x64 version / Windows 版本
+      placeholder: "e.g. Windows 11 24H2 x64"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps (synthetic data only) / 复现步骤（仅使用合成数据）
+      description: Exact commands, flags, or MCP tool calls needed to reproduce the issue.
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. actual behavior / 预期结果与实际结果
+      description: Include exit codes or structured error codes (without secrets or real traffic).
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional reviewed diagnostic report / 可选诊断报告（分享前请检查）
+      description: >-
+        Optionally run `fiddler-classic-cli doctor --output C:\Temp\fiddler-diagnostics.json`.
+        Review the generated report before sharing it. Do not attach captured traffic, credentials,
+        cookies, SAZ or FARX files, or raw diagnostic logs.
+      render: json
+    validations:
+      required: false

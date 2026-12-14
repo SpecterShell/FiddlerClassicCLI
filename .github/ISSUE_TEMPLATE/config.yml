@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately / 私下报告安全漏洞
+    url: https://github.com/SpecterShell/FiddlerClassicCLI/security/advisories/new
+    about: Use GitHub Private Vulnerability Reporting instead of public issues. 请勿公开提交安全漏洞。
+  - name: Security policy / 安全策略
+    url: https://github.com/SpecterShell/FiddlerClassicCLI/blob/main/SECURITY.md
+    about: Trust boundaries, managed HTTP authentication, and sensitive traffic handling.
+  - name: Documentation / 文档索引
+    url: https://github.com/SpecterShell/FiddlerClassicCLI/blob/main/docs/README.md
+    about: Installation, CLI reference, MCP guide, feature types, and design notes (en-US / zh-CN).

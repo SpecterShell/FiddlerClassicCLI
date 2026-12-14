@@ -1,11 +1,9 @@
-name: Build and Release
+name: CI
 
 on:
   push:
     branches:
       - main
-    tags:
-      - "v*"
   pull_request:
   workflow_dispatch:
     inputs:
@@ -13,6 +11,14 @@ on:
         description: Launch native Fiddler 5.x and 6.x on disposable runners to test the shipped bridge
         type: boolean
         default: false
+  workflow_call:
+    outputs:
+      bridge-sha256:
+        description: SHA-256 digest of the shipped bridge assembly
+        value: ${{ jobs.build.outputs.bridge-sha256 }}
+      executable-sha256:
+        description: SHA-256 digest of the standalone release executable
+        value: ${{ jobs.build.outputs.executable-sha256 }}
 
 permissions:
   contents: read
@@ -37,12 +43,12 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up .NET SDK
-        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
@@ -80,6 +86,14 @@ jobs:
         shell: pwsh
         run: ./scripts/test-release-install.ps1
 
+      - name: Test installer localization on PowerShell 7
+        shell: pwsh
+        run: ./scripts/test-installer-localization.ps1 -ExecutablePath ./artifacts/release/fiddler-classic-cli.exe
+
+      - name: Test installer localization on Windows PowerShell 5.1
+        shell: powershell
+        run: ./scripts/test-installer-localization.ps1 -ExecutablePath ./artifacts/release/fiddler-classic-cli.exe
+
       - name: Record the tested executable digest and extract test-only assets
         id: executable-hash
         shell: pwsh
@@ -103,9 +117,9 @@ jobs:
           "sha256=$hash" >> $env:GITHUB_OUTPUT
 
       - name: Upload release executable
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fiddler-classic-release
+          name: "fiddler-classic-release-${{ github.sha }}"
           path: artifacts/release/fiddler-classic-cli.exe
           if-no-files-found: error
           compression-level: 0
@@ -122,21 +136,22 @@ jobs:
         # Pin exact versions verified in microsoft/winget-pkgs.
         # manifests/t/Telerik/Fiddler/Classic/<version>/Telerik.Fiddler.Classic.installer.yaml
         fiddler-version: ['5.0.20253.3311', '6.0.20261.7291']
+
     steps:
       - name: Check out test harness
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up .NET SDK for the probe only
-        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
       - name: Download the same release executable in each job
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: fiddler-classic-release
+          name: "fiddler-classic-release-${{ github.sha }}"
           path: artifacts/release
 
       - name: Install the exact native compatibility reference
@@ -170,37 +185,3 @@ jobs:
             -ExpectedExecutableSha256 $env:RELEASED_EXECUTABLE_SHA256 `
             -ExpectedBridgeSha256 $env:RELEASED_BRIDGE_SHA256
       # Never upload installed native references, profile directories, traffic, or probe build output.
-
-  release:
-    name: Publish GitHub release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build, compatibility]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-
-    steps:
-      - name: Check out release scripts
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-        with:
-          persist-credentials: false
-
-      - name: Download tested release executable
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
-        with:
-          name: fiddler-classic-release
-          path: artifacts/release
-
-      - name: Test release publication on the publishing platform
-        shell: pwsh
-        run: ./scripts/test-release-publication.ps1
-
-      - name: Publish verified release executable
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASED_EXECUTABLE_SHA256: ${{ needs.build.outputs.executable-sha256 }}
-        run: |
-          ./scripts/publish-release.ps1 -Tag $env:GITHUB_REF_NAME -Repository $env:GITHUB_REPOSITORY `
-            -ExpectedSha256 $env:RELEASED_EXECUTABLE_SHA256

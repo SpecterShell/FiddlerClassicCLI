@@ -1,0 +1,46 @@
+name: Feature request / 功能建议
+description: Suggest a new capability or enhancement for Windows x64 and Fiddler Classic 5.x / 6.x.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Project scope / 项目范围:**
+        Fiddler Classic CLI targets **Windows x64** and **Fiddler Classic 5.x / 6.x** only (not Fiddler Everywhere, Fiddler Classic 4.x, or non-Windows capture engines). It does not auto-launch Fiddler, install services/MSIs, or generate/trust certificates.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case / 需求背景与场景
+      description: Describe the workflow or limitation you want to solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed CLI / MCP / UI behavior / 期望的 CLI、MCP 或界面行为
+      description: Include any proposed commands, flags, MCP tools, limits, or confirmation rules.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature_type
+    attributes:
+      label: Expected feature category / 预期功能分类
+      description: See `docs/en-US/feature-types.md`. Native, Native adapter, Custom, Hybrid, and Host features are all valid categories.
+      options:
+        - Native or Native adapter (delegates to Fiddler Classic API)
+        - Custom or Hybrid (adds bounded orchestration or UI behavior)
+        - Host (CLI, daemon, MCP transport, diagnostics, or packaging)
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds considered / 备选方案或当前绕过方式
+    validations:
+      required: false
