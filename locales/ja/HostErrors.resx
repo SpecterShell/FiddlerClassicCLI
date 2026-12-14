@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler ブリッジが無効な応答を返しました。</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>ブリッジ プロトコル バージョン {0} はサポートされていません。{1} が必要です。</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>Fiddler ブリッジの応答がリクエストと一致しませんでした。</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler ブリッジが空のペイロードを返しました。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>Fiddler Classic の応答待機がタイムアウトしました。Fiddler が起動しており、ブリッジがインストールされているか確認してください。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>Fiddler ブリッジが不正な形式の JSON を返しました。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler ブリッジが無効なフレームを返しました。</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic を利用できません。Fiddler を起動し、'fiddler-classic-cli doctor' でブリッジを確認してください。</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>名前付きパイプの接続先が応答せずに接続を閉じました。</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>現在の実行ファイル パスを取得できません。</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI デーモンを起動できませんでした。</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>デーモンの所有権を取得できません。状態確認中に起動した可能性があります。操作を再試行してください。</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI デーモンの停止がタイムアウトしました。</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI デーモンは実行されていません。</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>実行中の CLI デーモンは現在の MCP HTTP 設定をサポートしていません。一致する CLI とブリッジをインストールし、デーモンを停止して再起動してください。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>CLI デーモンが無効な応答を返しました。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>CLI デーモン プロトコル バージョン {0} はサポートされていません。{1} が必要です。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>CLI デーモンの応答がリクエストと一致しませんでした。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>CLI デーモンが空のペイロードを返しました。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>Fiddler Classic CLI デーモンの応答待機がタイムアウトしました。</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI デーモンを利用できません。'fiddler-classic-cli daemon stop' を実行して再試行してください。</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>実行中のデーモンは終了設定をサポートしていません。CLI を更新してからデーモンを停止し再起動してください。</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>CLI デーモンのリクエストが無効です。</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>'{0}' のペイロードが無効です。</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>中継されたブリッジ リクエストが無効です。</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>ブリッジ プロトコル バージョン {0} はサポートされていません。{1} が必要です。</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>中継されたブリッジ リクエストにリクエスト ID または操作がありません。</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>デーモンの所有権を取得できません。別のデーモンまたはオフライン設定操作が実行中の可能性があります。起動を再試行してください。</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>HTTP クライアントの承認を取り消すには明示的な確認が必要です。</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>アクティブなマネージド MCP HTTP 接続はありません。</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>実行中の CLI デーモンは現在の MCP HTTP 設定をサポートしていません。デーモンを停止して再起動してください。</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>バインド、ポート、または認証を変更する前にマネージド MCP HTTP サービスを無効にしてください。</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>マネージド MCP HTTP サービスを起動できませんでした: {0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>マネージド MCP HTTP サービスを無効にするとアクティブなクライアントが切断されるため、確認が必要です。</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>HTTP クライアントの承認を取り消すには明示的な確認が必要です。</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>HTTP 接続を切断するには明示的な確認が必要です。</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>HTTP 接続 '{0}' が見つかりません。</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>選択された IPv4 アドレスを利用できません: {0}。MCP HTTP を無効にして有効なローカル アドレスを選択してください。</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>サポートされていない HTTP 認証モードです。</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>ローカル IP アドレスを少なくとも 1 つ指定してください。</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>ヘッダー値に CR または LF 文字を含めることはできません。</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>位置 {0} のヘッダーは 'Name: value' 形式で指定してください。</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>位置 {0} のヘッダー名が無効です。</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>リクエスト ボディは有効な Base64 ではありません。</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>リクエスト ボディは {0} バイトを超えることはできません。</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>不明なブリッジ アーティファクトです。</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>ブリッジ アーティファクトが見つかりませんでした。配布パッケージを使用するか、先に FiddlerClassicCLI.Bridge をビルドしてください。</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>現在の Fiddler Classic CLI 実行ファイル パスを取得できません。</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>別の CLI またはデーモンによる設定更新の待機がタイムアウトしました。操作を再試行してください。</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>クライアント名は 1 から {0} 文字で指定してください。</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>承認できる名前付き HTTP クライアントは最大 {0} 件です。</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>'{0}' という名前の HTTP クライアントは既に存在します。</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>クライアント ID が必要です。</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>承認済み HTTP クライアント '{0}' が見つかりません。</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>ポートは 1 から 65535 の範囲で指定してください。</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>Fiddler Classic CLI の設定が空です。</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>デフォルト HTTP Bearer トークンがありません。</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>HTTP クライアント一覧が上限の {0} 件を超えています。</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>承認済み HTTP クライアント設定が無効です。</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>終了モードまたはアイドル タイムアウトを指定してください。</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>デーモンの終了モードは never または idle で指定してください。</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>デーモンのアイドル タイムアウトは 1 から {0} 分の範囲で指定してください。</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>HTTP サービス設定を少なくとも 1 つ指定してください。</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>バインド、ポート、または認証を変更する前にマネージド MCP HTTP サービスを無効にしてください。</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>診断出力先は既に存在します。新しいファイル パスを指定してください。</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>診断ファイルを作成できませんでした。既存の書き込み可能なディレクトリ内の新しいファイルを指定してください。</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Fiddler アプリケーション コマンドには Windows が必要です。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>タイムアウトは 1-60 秒、PID は正の整数を指定してください。--pid と --path は同時に指定できません。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>Fiddler の終了または再起動には確認が必要です。先にキャプチャを保存してから --yes を使用してください。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler は通常の終了要求を受け付けられません。Fiddler で開いているダイアログを閉じて再試行してください。プロセスは強制終了されていません。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler は終了していません。保留中のダイアログを保存または閉じて、再試行前に app detect を確認してください。新しいプロセスは起動されていません。</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler のライフサイクル操作を完了できませんでした。再試行前に app detect と Fiddler のダイアログを確認してください。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>Fiddler Classic が見つかりません。別途インストールするか、--path で Fiddler.exe の絶対パスを指定してください。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>Fiddler Classic 5.x および 6.x の実行ファイルのみサポートされています。</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>指定された PID は、この Windows セッション内で現在のユーザーが所有するアクセス可能な Fiddler プロセスではありません。</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>複数の Fiddler プロセスが実行中です。app detect で確認してから --pid で 1 つ指定して終了または再起動してください。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>実行中の実行ファイルが Fiddler Classic 5.x または 6.x であることを検証できませんでした。</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>別の Fiddler インストールが実行中です。選択したインストールを起動する前に明示的に終了してください。</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows が Fiddler を起動できませんでした。実行ファイル パスと権限を確認してください。再起動中の場合、Fiddler は既に終了している可能性があります。</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>パスは Fiddler.exe という名前の絶対ファイル パスで指定してください。</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>形式は 'curl' または 'raw-http' で指定してください。</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>HAR 出力先は .har で終わる絶対パスで指定してください。</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler ブリッジが EOF 前に空のボディ チャンクを返しました。</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>バイナリ リクエスト ボディは 1 つの cURL コマンドで表現できません。--format raw-http を使用してください。</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>このリクエストのメソッド、URL、またはヘッダーは 1 つの cURL コマンドとして安全に表現できません。--format raw-http を使用してください。</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>Fiddler ブリッジが無効なセッション一覧メタデータを返しました。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>件数上限は 1 から {0} の範囲で指定してください。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>セッション ID の範囲指定が無効です。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>所要時間の範囲は有限かつ 0 以上で、昇順に指定してください。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>ボディ サイズの範囲指定が無効です。</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>セッション集計はメタデータ フィルターのみサポートします。ヘッダー検索とボディ検索はサポートされていません。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>Fiddler の実行ファイル パスを検証できませんでした。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>Fiddler プロセスへのアクセスを検証できません。Fiddler と同じ Windows ユーザーおよび権限レベルを使用してください。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>別の Fiddler app コマンドが実行中か、その所有権パイプにアクセスできません。完了後に再試行してください。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows から Fiddler プロセス ハンドルが返されませんでした。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>現在の Windows ユーザー SID を取得できません。</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>プロセス所有者の SID を取得できません。</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>名前付きパイプの接続先は現在の Windows ユーザーが所有していません。</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>Fiddler ブリッジが整合性のないボディ チャンク メタデータを返しました。</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>Fiddler ブリッジが整合性のない WebSocket チャンク メタデータを返しました。</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>ファイル '{0}' は既に存在します。</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>パス '{0}' には親ディレクトリがありません。</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>'{0}' の置き換えに失敗しました。復元可能なコピーが '{1}' に保持されています。</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>ブリッジのインストールに失敗し、ロールバックですべてのファイルを復元できませんでした。バックアップ ファイルがディスク上に保持されています。</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>'{0}' の置き換えに失敗し、自動復元にも失敗しました。バックアップ コピーが '{1}' に保持されています。</value></data>
+</root>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Operace mostu Fiddler selhala.</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>Operace démona CLI selhala.</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>Verze protokolu {0} není podporována. Očekává se {1}.</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>Verze protokolu démona CLI {0} není podporována. Očekává se {1}.</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>Je vyžadováno ID požadavku démona CLI.</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>Démon CLI se ukončuje. Pro pokračování jej znovu spusťte.</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>Neznámá metoda démona CLI '{0}'.</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Vypršel časový limit čekání na Fiddler Classic. Ověřte, že Fiddler běží a most je nainstalován.</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic není dostupný. Spusťte Fiddler a ověřte most příkazem 'fiddler-classic-cli doctor'.</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>Běžící démon CLI ({0}) nepodporuje aktuální nastavení MCP HTTP. Nainstalujte odpovídající CLI a most, pak spusťte 'fiddler-classic-cli daemon stop' a restartujte Fiddler.</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Vypršel časový limit při spouštění démona Fiddler Classic CLI. Spuštěný proces skončil s kódem {0}. Pro diagnostiku spusťte 'fiddler-classic-cli daemon status'.</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Vypršel časový limit při spouštění démona Fiddler Classic CLI. Pro diagnostiku spusťte 'fiddler-classic-cli daemon status'.</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>Pro správu MCP HTTP je nutné restartovat běžícího démona CLI.</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>Relace {0} byla zařazena k opakovanému odeslání.</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>Požadavek {0} {1} byl zařazen.</value></data>
+</root>

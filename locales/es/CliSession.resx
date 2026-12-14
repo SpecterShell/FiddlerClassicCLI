@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession" xml:space="preserve"><value>Inspeccionar tramas WebSocket capturadas en una sesión.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID" xml:space="preserve"><value>ID de sesión del túnel WebSocket de Fiddler.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes" xml:space="preserve"><value>Listar metadatos de tramas WebSocket sin los bytes de carga útil.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset" xml:space="preserve"><value>Desplazamiento de mensajes basado en cero.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MaximumMessages11000" xml:space="preserve"><value>Máximo de mensajes (1-1000).</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn" xml:space="preserve"><value>Escribir la carga útil completa de una trama WebSocket en bloques acotados.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MessageIDReturnedByList" xml:space="preserve"><value>ID de mensaje devuelto por list.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.InitialPayloadByteOffset" xml:space="preserve"><value>Desplazamiento inicial en bytes de la carga útil.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout" xml:space="preserve"><value>Ruta del archivo de salida, o '-' para stdout.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes" xml:space="preserve"><value>Se escribieron {0} bytes de carga útil WebSocket.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteBytesTo" xml:space="preserve"><value>Se escribieron {0} bytes en {1}</value></data>
+  <data name="CliSession.SessionWebSocketCommands.SessionWebSocketMessageS" xml:space="preserve"><value>Sesión {0}: {1} mensaje(s) WebSocket</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumSessionIDInclusive" xml:space="preserve"><value>ID de sesión mínimo, inclusivo.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumSessionIDInclusive" xml:space="preserve"><value>ID de sesión máximo, inclusivo.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPMethod" xml:space="preserve"><value>Método HTTP exacto.</value></data>
+  <data name="CliSession.SessionFilterOptions.HostSubstring" xml:space="preserve"><value>Subcadena del host.</value></data>
+  <data name="CliSession.SessionFilterOptions.FullURLSubstring" xml:space="preserve"><value>Subcadena de la URL completa.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactStatusCode" xml:space="preserve"><value>Código de estado exacto.</value></data>
+  <data name="CliSession.SessionFilterOptions.ResponseContentTypeSubstring" xml:space="preserve"><value>Subcadena de content-type de la respuesta.</value></data>
+  <data name="CliSession.SessionFilterOptions.ClientProcessSubstring" xml:space="preserve"><value>Subcadena del proceso cliente.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName" xml:space="preserve"><value>Nombre exacto de encabezado de solicitud o respuesta.</value></data>
+  <data name="CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring" xml:space="preserve"><value>Subcadena del valor de encabezado de solicitud o respuesta.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumDurationInMilliseconds" xml:space="preserve"><value>Duración mínima en milisegundos.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumDurationInMilliseconds" xml:space="preserve"><value>Duración máxima en milisegundos.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>Protocolo HTTP exacto, como HTTP/1.1.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumCombinedBodyBytes" xml:space="preserve"><value>Mínimo de bytes combinados de cuerpo.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumCombinedBodyBytes" xml:space="preserve"><value>Máximo de bytes combinados de cuerpo.</value></data>
+  <data name="CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions" xml:space="preserve"><value>Incluir solo sesiones canceladas o con HTTP 400+.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions" xml:space="preserve"><value>Excluir sesiones canceladas y con HTTP 400+.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactUTF8BytesInABounded" xml:space="preserve"><value>Bytes UTF-8 exactos en un prefijo acotado del cuerpo.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse" xml:space="preserve"><value>Dirección de búsqueda en el cuerpo: request o response.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession" xml:space="preserve"><value>Máximo de bytes del prefijo del cuerpo buscados por sesión (1-1048576).</value></data>
+  <data name="CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe" xml:space="preserve"><value>--errors-only y --successful-only no se pueden combinar.</value></data>
+  <data name="CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Los límites de ID de sesión no son válidos.</value></data>
+  <data name="CliSession.SessionFilterOptions.DurationBoundsAreInvalid" xml:space="preserve"><value>Los límites de duración no son válidos.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Los límites de tamaño del cuerpo no son válidos.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1" xml:space="preserve"><value>Los bytes de búsqueda del cuerpo deben estar entre 1 y {0}.</value></data>
+  <data name="CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions" xml:space="preserve"><value>Inspeccionar y administrar sesiones capturadas por Fiddler.</value></data>
+  <data name="CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies" xml:space="preserve"><value>Listar sesiones capturadas sin encabezados ni cuerpos.</value></data>
+  <data name="CliSession.SessionCommands.MaximumResults11000" xml:space="preserve"><value>Máximo de resultados (1-1000).</value></data>
+  <data name="CliSession.SessionCommands.SortByAscendingSessionID" xml:space="preserve"><value>Ordenar por ID de sesión ascendente.</value></data>
+  <data name="CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost" xml:space="preserve"><value>Agregar la página de metadatos acotada por host, estado, bytes de cuerpo capturados y tiempos.</value></data>
+  <data name="CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated" xml:space="preserve"><value>Se devolvieron {0} de {1} coincidencias (límite {2}, truncado: {3}).</value></data>
+  <data name="CliSession.SessionCommands.CapturedBodyBytesRequestResponse" xml:space="preserve"><value>Bytes de cuerpo capturados: solicitud {0}, respuesta {1}.</value></data>
+  <data name="CliSession.SessionCommands.Host" xml:space="preserve"><value>Host {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.Status" xml:space="preserve"><value>Estado {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95" xml:space="preserve"><value>Muestras de tiempo completas: {0}, ms mín {1}, mediana {2}, p95 {3}, máx {4}.</value></data>
+  <data name="CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount" xml:space="preserve"><value>Observar sesiones recién completadas hasta el tiempo límite, cantidad o cancelación.</value></data>
+  <data name="CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe" xml:space="preserve"><value>Cursor exclusivo de ID de sesión. Por defecto usa la sesión más reciente.</value></data>
+  <data name="CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches" xml:space="preserve"><value>Detener tras esta cantidad de coincidencias. Cero observa hasta agotar el tiempo.</value></data>
+  <data name="CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession" xml:space="preserve"><value>Escribir un objeto JSON por cada sesión coincidente.</value></data>
+  <data name="CliSession.SessionCommands.CountCannotBeNegative" xml:space="preserve"><value>La cantidad no puede ser negativa.</value></data>
+  <data name="CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout" xml:space="preserve"><value>Mostrar metadatos de la sesión y encabezados exactos sin cuerpos.</value></data>
+  <data name="CliSession.SessionCommands.FiddlerSessionID" xml:space="preserve"><value>ID de sesión de Fiddler.</value></data>
+  <data name="CliSession.SessionCommands.WriteACompleteRawRequestOrResponse" xml:space="preserve"><value>Escribir un cuerpo completo sin procesar de solicitud o respuesta en bloques.</value></data>
+  <data name="CliSession.SessionCommands.BodyDirectionRequestOrResponse" xml:space="preserve"><value>Dirección del cuerpo: request o response.</value></data>
+  <data name="CliSession.SessionCommands.WroteBytes" xml:space="preserve"><value>Se escribieron {0} bytes.</value></data>
+  <data name="CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody" xml:space="preserve"><value>Comparar dos sesiones capturadas sin mostrar el contenido de los cuerpos.</value></data>
+  <data name="CliSession.SessionCommands.MatchedShowing" xml:space="preserve"><value>Coincidencias {0}, mostrando {1}</value></data>
+  <data name="CliSession.SessionCommands.ComparedSessionsAndDifferenceS" xml:space="preserve"><value>Sesiones comparadas {0} y {1}: {2} diferencia(s)</value></data>
+  <data name="CliSession.SessionCommands.Left" xml:space="preserve"><value>  izq.:  {0}</value></data>
+  <data name="CliSession.SessionCommands.Right" xml:space="preserve"><value>  der.:  {0}</value></data>
+  <data name="CliSession.SessionCommands.Session" xml:space="preserve"><value>Sesión: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.Request" xml:space="preserve"><value>Solicitud: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Response" xml:space="preserve"><value>Respuesta: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Process" xml:space="preserve"><value>Proceso: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.BodiesRequestBytesResponseBytes" xml:space="preserve"><value>Cuerpos: solicitud={0} bytes respuesta={1} bytes</value></data>
+  <data name="CliSession.SessionCommands.RequestHeaders" xml:space="preserve"><value>Encabezados de solicitud</value></data>
+  <data name="CliSession.SessionCommands.ResponseHeaders" xml:space="preserve"><value>Encabezados de respuesta</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyClearAllSessionsFromFiddler" xml:space="preserve"><value>Borrar permanentemente todas las sesiones de Fiddler.</value></data>
+  <data name="CliSession.SessionActionCommands.ClearAllCapturedFiddlerSessions" xml:space="preserve"><value>¿Borrar todas las sesiones capturadas de Fiddler?</value></data>
+  <data name="CliSession.SessionActionCommands.ClearedSessions" xml:space="preserve"><value>Se borraron {0} sesiones.</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyRemoveOnlyTheSpecifiedSessions" xml:space="preserve"><value>Eliminar permanentemente solo las sesiones especificadas.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToRemove" xml:space="preserve"><value>IDs de sesión a eliminar.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveCapturedFiddlerSessions" xml:space="preserve"><value>¿Eliminar {0} sesiones capturadas de Fiddler?</value></data>
+  <data name="CliSession.SessionActionCommands.RemovedSessions" xml:space="preserve"><value>Se eliminaron {0} sesiones.</value></data>
+  <data name="CliSession.SessionActionCommands.SaveSessionsToAnAbsoluteSazArchive" xml:space="preserve"><value>Guardar sesiones en una ruta absoluta de archivo .saz.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteDestinationSazPath" xml:space="preserve"><value>Ruta absoluta de destino .saz.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToSaveOmitToSave" xml:space="preserve"><value>IDs de sesión a guardar. Omita para guardar todas.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingArchive" xml:space="preserve"><value>Permitir reemplazar un archivo existente.</value></data>
+  <data name="CliSession.SessionActionCommands.ConfirmArchiveReplacementWithoutPrompting" xml:space="preserve"><value>Confirmar el reemplazo del archivo sin preguntar.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingArchive" xml:space="preserve"><value>¿Reemplazar el archivo existente '{0}'?</value></data>
+  <data name="CliSession.SessionActionCommands.SavedSessionsTo" xml:space="preserve"><value>Se guardaron {0} sesiones en {1}</value></data>
+  <data name="CliSession.SessionActionCommands.LoadSessionsFromAnAbsoluteSazArchive" xml:space="preserve"><value>Cargar sesiones desde una ruta absoluta de archivo .saz.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteSourceSazPath" xml:space="preserve"><value>Ruta absoluta de origen .saz.</value></data>
+  <data name="CliSession.SessionActionCommands.LoadedSessionsFrom" xml:space="preserve"><value>Se cargaron {0} sesiones desde {1}</value></data>
+  <data name="CliSession.SessionActionCommands.QueueReplayOfACapturedSessionThrough" xml:space="preserve"><value>Poner en cola la repetición de una sesión capturada mediante Fiddler.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveConditionalRequestHeadersBeforeReplay" xml:space="preserve"><value>Quitar encabezados condicionales de solicitud antes de repetir.</value></data>
+  <data name="CliSession.SessionActionCommands.WaitForTheResultingCompletedSession" xml:space="preserve"><value>Esperar a que se complete la sesión resultante.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportSensitiveCapturedEvidenceAsCURLRaw" xml:space="preserve"><value>Exportar evidencia capturada sensible como cURL, HTTP sin procesar o HAR.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDForCurlOrRawHttp" xml:space="preserve"><value>ID de sesión para curl o raw-http. Omita para HAR.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportFormatCurlRawHttpOrHar" xml:space="preserve"><value>Formato de exportación: curl, raw-http o har.</value></data>
+  <data name="CliSession.SessionActionCommands.DestinationPathOrForSingleSessionOutput" xml:space="preserve"><value>Ruta de destino, o '-' para salida de una sola sesión.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingOutputFile" xml:space="preserve"><value>Permitir reemplazar un archivo de salida existente.</value></data>
+  <data name="CliSession.SessionActionCommands.MaximumHAREntries11000" xml:space="preserve"><value>Máximo de entradas HAR (1-1000).</value></data>
+  <data name="CliSession.SessionActionCommands.HARExportOmitsSessionIdCurlAnd" xml:space="preserve"><value>La exportación HAR omite session-id. curl y raw-http requieren session-id.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingExport" xml:space="preserve"><value>¿Reemplazar la exportación existente '{0}'?</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionAs" xml:space="preserve"><value>Se exportó {0} sesión como {1}.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionSAsTo" xml:space="preserve"><value>Se exportaron {0} sesión(es) como {1} en {2}</value></data>
+  <data name="CliSession.RequestCommands.ComposeRequestsThroughFiddler" xml:space="preserve"><value>Componer solicitudes a través de Fiddler.</value></data>
+  <data name="CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>Poner en cola una solicitud HTTP o HTTPS mediante Fiddler.</value></data>
+  <data name="CliSession.RequestCommands.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>URL absoluta http o https.</value></data>
+  <data name="CliSession.RequestCommands.HTTPMethod" xml:space="preserve"><value>Método HTTP.</value></data>
+  <data name="CliSession.RequestCommands.HeaderInNameValueFormRepeatAs" xml:space="preserve"><value>Encabezado en formato 'Nombre: valor'. Repita según sea necesario.</value></data>
+  <data name="CliSession.RequestCommands.UTF8RequestBody" xml:space="preserve"><value>Cuerpo de solicitud UTF-8.</value></data>
+  <data name="CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB" xml:space="preserve"><value>Archivo binario de cuerpo de solicitud, máximo 4 MiB.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody" xml:space="preserve"><value>El puente de Fiddler devolvió un bloque de cuerpo vacío antes de EOF.</value></data>
+  <data name="CliSession.CliActions.BodyAndBodyFileCannotBeCombined" xml:space="preserve"><value>--body y --body-file no se pueden combinar.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyFileWasNotFound" xml:space="preserve"><value>No se encontró el archivo de cuerpo de solicitud.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>El cuerpo de la solicitud no puede superar {0} bytes.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket" xml:space="preserve"><value>El puente de Fiddler devolvió un bloque WebSocket vacío antes de EOF.</value></data>
+  <data name="CliSession.CapturedSession" xml:space="preserve"><value>Capturada como sesión {0}: {1} {2}</value></data>
+  <data name="CliSession.RequestWaitTimedOut" xml:space="preserve"><value>La solicitud fue aceptada. Se agotó el tiempo esperando una sesión completada coincidente.</value></data>
+  <data name="CliSession.Unknown" xml:space="preserve"><value>desconocido</value></data>
+</root>

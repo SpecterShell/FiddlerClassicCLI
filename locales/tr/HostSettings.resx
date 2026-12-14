@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>Bağlama modu 'loopback', 'all' veya 'selected' olmalıdır.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>Başlangıç modu 'enabled', 'disabled' veya 'last-state' olmalıdır.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>Kimlik doğrulama modu 'required', 'non-loopback' veya 'none' olmalıdır.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>En fazla {0} IPv4 dinleyici adresi seçin.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Açık adresler için 'selected' bağlama modu gereklidir.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>'selected' bağlama modu için en az bir IPv4 adresi seçin.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Seçili adresler benzersiz, noktalı ondalık biçimli tekil yayın IPv4 adresleri olmalıdır.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>Uzak MCP HTTP erişimi açık onay gerektirir. Taşıyıcı kimlik bilgileri şifrelenmeden iletilir ve ağda izlenirse yeniden kullanılabilir.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>Kimlik doğrulamasız MCP HTTP erişimi açık onay gerektirir. Dinleyiciye ulaşabilen her istemci yakalanan trafiği okuyabilir ve belirteç olmadan tüm MCP işlemlerini kullanabilir.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Varsayılan CLI belirteci</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Ağ bağdaştırıcısı</value></data>
+</root>

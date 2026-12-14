@@ -207,7 +207,7 @@ public sealed class CommandParsingTests
     /// </summary>
     private static System.CommandLine.RootCommand CreateRoot()
     {
-        ResourceText.Locale = "en-US";
+        ResourceText.Locale = "en";
         var bridge = new TestBridgeClient();
         var environment = new FiddlerEnvironment();
         var config = new ConfigStore(Path.Combine(Path.GetTempPath(), "FiddlerClassicCLITests", Guid.NewGuid().ToString("N")));

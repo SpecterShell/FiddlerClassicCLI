@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Locale.InvalidPreference" xml:space="preserve"><value>ロケールは system、en、zh-Hans、zh-Hant、ja、ko、de、fr、es、pt-BR、ru、it、pl、tr、または cs で指定してください。</value></data>
+  <data name="Locale.PathHasNoParent" xml:space="preserve"><value>出力先パスに親ディレクトリがありません。</value></data>
+  <data name="Locale.UserSidUnavailable" xml:space="preserve"><value>現在の Windows ユーザー SID を取得できません。</value></data>
+</root>

@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Panel.Access.Name" xml:space="preserve"><value>Dostęp</value></data>
+  <data name="Panel.Access.Text" xml:space="preserve"><value>Dostęp</value></data>
+  <data name="Panel.ActiveConnections.Name" xml:space="preserve"><value>Aktywne połączenia</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Name" xml:space="preserve"><value>Aktywne połączenia</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Text" xml:space="preserve"><value>Aktywne połączenia</value></data>
+  <data name="Panel.ApplyHttpTitle" xml:space="preserve"><value>Zastosuj ustawienia MCP HTTP</value></data>
+  <data name="Panel.ApplyLanguage.Name" xml:space="preserve"><value>Zastosuj język</value></data>
+  <data name="Panel.ApplyLanguage.Text" xml:space="preserve"><value>Zastosuj jęz&amp;yk</value></data>
+  <data name="Panel.ApplyLanguageHint" xml:space="preserve"><value>Zapisuje preferencję języka i od razu aktualizuje ten panel.</value></data>
+  <data name="Panel.ApplyListenerSettings.Name" xml:space="preserve"><value>Zastosuj ustawienia nasłuchu</value></data>
+  <data name="Panel.ApplyListenerSettings.Text" xml:space="preserve"><value>&amp;Zastosuj</value></data>
+  <data name="Panel.Authentication.Name" xml:space="preserve"><value>Uwierzytelnianie</value></data>
+  <data name="Panel.Authentication.Text" xml:space="preserve"><value>U&amp;wierzytelnianie</value></data>
+  <data name="Panel.AuthenticationInstructions.Name" xml:space="preserve"><value>Instrukcje uwierzytelniania</value></data>
+  <data name="Panel.AuthenticationInstructions.Text" xml:space="preserve"><value>Poza loopback to ustawienie domyślne. Połączenia używające adresów loopback po obu stronach nie wymagają tokena bearer. Inne połączenia muszą się uwierzytelnić. Dla wszystkich uwierzytelnia także połączenia loopback. Brak daje pełny dostęp MCP każdemu osiągalnemu klientowi. Wyłącz MCP HTTP przed zmianą tego ustawienia.</value></data>
+  <data name="Panel.AuthenticationNonLoopback" xml:space="preserve"><value>Poza loopback</value></data>
+  <data name="Panel.AuthenticationNonLoopbackWarning" xml:space="preserve"><value>Połączenia z adresami loopback po obu stronach mają pełny dostęp MCP bez uwierzytelniania. Inne połączenia wymagają tokena bearer.</value></data>
+  <data name="Panel.AuthenticationNone" xml:space="preserve"><value>Brak</value></data>
+  <data name="Panel.AuthenticationNoneWarning" xml:space="preserve"><value>Uwierzytelnianie jest wyłączone. Każdy klient z dostępem do nasłuchu ma pełny dostęp MCP.</value></data>
+  <data name="Panel.AuthenticationRequired" xml:space="preserve"><value>Dla wszystkich</value></data>
+  <data name="Panel.AuthenticationWarning.Name" xml:space="preserve"><value>Ostrzeżenie uwierzytelniania</value></data>
+  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>anonimowe</value></data>
+  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>autoryzowane</value></data>
+  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>mieszane</value></data>
+  <data name="Panel.Authorization.pending" xml:space="preserve"><value>oczekujące</value></data>
+  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>odrzucone</value></data>
+  <data name="Panel.AuthorizeClient.Name" xml:space="preserve"><value>Autoryzuj klienta</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Name" xml:space="preserve"><value>Autoryzuj klienta HTTP</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Text" xml:space="preserve"><value>&amp;Autoryzuj klienta</value></data>
+  <data name="Panel.AuthorizeTitle" xml:space="preserve"><value>Autoryzuj klienta MCP HTTP</value></data>
+  <data name="Panel.AuthorizedClients.Name" xml:space="preserve"><value>Autoryzowani klienci</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Name" xml:space="preserve"><value>Autoryzowani klienci</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Text" xml:space="preserve"><value>Autoryzowani klienci</value></data>
+  <data name="Panel.BearerToken.Name" xml:space="preserve"><value>Token bearer</value></data>
+  <data name="Panel.Bind.Name" xml:space="preserve"><value>Nasłuch</value></data>
+  <data name="Panel.Bind.Text" xml:space="preserve"><value>&amp;Nasłuch</value></data>
+  <data name="Panel.BindChoice.all" xml:space="preserve"><value>wszystkie</value></data>
+  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>loopback</value></data>
+  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>wybrane</value></data>
+  <data name="Panel.Bridge.Name" xml:space="preserve"><value>Most</value></data>
+  <data name="Panel.Bridge.Text" xml:space="preserve"><value>Most</value></data>
+  <data name="Panel.BridgeListenerError.Name" xml:space="preserve"><value>Błąd nasłuchu mostu</value></data>
+  <data name="Panel.BridgeListenerStatus.Name" xml:space="preserve"><value>Stan nasłuchu mostu</value></data>
+  <data name="Panel.BridgePipePath.Name" xml:space="preserve"><value>Ścieżka potoku mostu</value></data>
+  <data name="Panel.BridgeState.Listening" xml:space="preserve"><value>Nasłuchuje</value></data>
+  <data name="Panel.BridgeState.Retrying" xml:space="preserve"><value>Ponawia</value></data>
+  <data name="Panel.BridgeState.Starting" xml:space="preserve"><value>Uruchamianie</value></data>
+  <data name="Panel.BridgeState.Stopped" xml:space="preserve"><value>Zatrzymany</value></data>
+  <data name="Panel.BridgeState.Unavailable" xml:space="preserve"><value>Niedostępny</value></data>
+  <data name="Panel.BridgeVersion" xml:space="preserve"><value>Most: {0}</value></data>
+  <data name="Panel.CancelAuthorization.Name" xml:space="preserve"><value>Anuluj autoryzację</value></data>
+  <data name="Panel.ClientActive" xml:space="preserve"><value>Aktywne</value></data>
+  <data name="Panel.ClientCreatedUTC" xml:space="preserve"><value>Utworzono (UTC)</value></data>
+  <data name="Panel.ClientID" xml:space="preserve"><value>ID</value></data>
+  <data name="Panel.ClientLastseenUTC" xml:space="preserve"><value>Ostatnio (UTC)</value></data>
+  <data name="Panel.ClientName" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="Panel.ClientName.Name" xml:space="preserve"><value>Nazwa klienta</value></data>
+  <data name="Panel.ClientNamePrompt" xml:space="preserve"><value>Nazwa klienta (1-64 znaki)</value></data>
+  <data name="Panel.ClientNamePrompt.Name" xml:space="preserve"><value>Monit nazwy klienta</value></data>
+  <data name="Panel.ClipboardBusy" xml:space="preserve"><value>Schowek jest zajęty. Spróbuj ponownie.</value></data>
+  <data name="Panel.CloseTokenDialog.Name" xml:space="preserve"><value>Zamknij okno tokena</value></data>
+  <data name="Panel.ComponentVersions.Name" xml:space="preserve"><value>Wersje składników</value></data>
+  <data name="Panel.ConfiguredHostVersion" xml:space="preserve"><value>Skonfigurowany host: {0}</value></data>
+  <data name="Panel.ConfirmStopDaemon" xml:space="preserve"><value>Zatrzymać demona i zamknąć MCP HTTP? Aktywne operacje mogą zostać przerwane, a wysłana już operacja mogła się zakończyć. Fiddler pozostanie otwarty, a zapisane ustawienia zostaną zachowane.</value></data>
+  <data name="Panel.ConnectionActive" xml:space="preserve"><value>Aktywne</value></data>
+  <data name="Panel.ConnectionAuthorization" xml:space="preserve"><value>Autoryzacja</value></data>
+  <data name="Panel.ConnectionClients" xml:space="preserve"><value>Klienci</value></data>
+  <data name="Panel.ConnectionConnectedUTC" xml:space="preserve"><value>Połączono (UTC)</value></data>
+  <data name="Panel.ConnectionConnectionID" xml:space="preserve"><value>ID połączenia</value></data>
+  <data name="Panel.ConnectionLastactivityUTC" xml:space="preserve"><value>Ostatnia aktywność (UTC)</value></data>
+  <data name="Panel.ConnectionRemoteendpoint" xml:space="preserve"><value>Zdalny punkt końcowy</value></data>
+  <data name="Panel.ConnectionRequests" xml:space="preserve"><value>Żądania</value></data>
+  <data name="Panel.Copied" xml:space="preserve"><value>Skopiowano!</value></data>
+  <data name="Panel.Copy" xml:space="preserve"><value>&amp;Kopiuj</value></data>
+  <data name="Panel.CopyBearerToken.Name" xml:space="preserve"><value>Kopiuj token bearer</value></data>
+  <data name="Panel.CopyBridgePipePath.Name" xml:space="preserve"><value>Kopiuj ścieżkę potoku mostu</value></data>
+  <data name="Panel.CopyBridgePipePath.Text" xml:space="preserve"><value>Kopiuj potok &amp;mostu</value></data>
+  <data name="Panel.CopyDaemonPipePath.Name" xml:space="preserve"><value>Kopiuj ścieżkę potoku demona</value></data>
+  <data name="Panel.CopyDaemonPipePath.Text" xml:space="preserve"><value>Kopiuj potok &amp;demona</value></data>
+  <data name="Panel.CopyHint" xml:space="preserve"><value>Kopiuj do schowka.</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Name" xml:space="preserve"><value>Kopiuj adres loopback</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Text" xml:space="preserve"><value>&amp;Kopiuj</value></data>
+  <data name="Panel.Daemon.Name" xml:space="preserve"><value>Demon</value></data>
+  <data name="Panel.Daemon.Text" xml:space="preserve"><value>Demon</value></data>
+  <data name="Panel.DaemonIdleTimeoutInMinutes.Name" xml:space="preserve"><value>Limit bezczynności demona w minutach</value></data>
+  <data name="Panel.DaemonPipeError.Name" xml:space="preserve"><value>Błąd potoku demona</value></data>
+  <data name="Panel.DaemonPipePath.Name" xml:space="preserve"><value>Ścieżka potoku demona</value></data>
+  <data name="Panel.DaemonPipeStatus.Name" xml:space="preserve"><value>Stan potoku demona</value></data>
+  <data name="Panel.DaemonPipeStatus.Text" xml:space="preserve"><value>Nie sprawdzono</value></data>
+  <data name="Panel.DaemonProcessID.Name" xml:space="preserve"><value>PID procesu demona</value></data>
+  <data name="Panel.DaemonProcessID.Text" xml:space="preserve"><value>Nieznany</value></data>
+  <data name="Panel.DaemonResponding" xml:space="preserve"><value>Odpowiada</value></data>
+  <data name="Panel.DaemonRunning" xml:space="preserve"><value>Działa. Bezczynność: {0} s. Aktywne operacje: {1}.</value></data>
+  <data name="Panel.DaemonSettings.Name" xml:space="preserve"><value>Ustawienia demona</value></data>
+  <data name="Panel.DaemonSettings.Text" xml:space="preserve"><value>Demon</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Name" xml:space="preserve"><value>Instrukcje zamykania demona</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>nigdy utrzymuje działanie demona do ręcznego zatrzymania. bezczynność zatrzymuje go po wybranym czasie bez pracy CLI lub przyjętych żądań MCP. Odświeżenia stanu i bezczynne połączenia nie resetują licznika. Aktywne operacje kończą się przed automatycznym zamknięciem. Zatrzymanie zamyka też MCP HTTP. Fiddler i zapisane ustawienia pozostają bez zmian.</value></data>
+  <data name="Panel.DaemonShutdownMode.Name" xml:space="preserve"><value>Tryb zamykania demona</value></data>
+  <data name="Panel.DaemonShutdownReconnect" xml:space="preserve"><value>Zażądano zamknięcia demona. Użyj Uruchom demona w Ustawieniach, aby połączyć ponownie.</value></data>
+  <data name="Panel.DaemonShutdownRequested" xml:space="preserve"><value>Zażądano zamknięcia demona</value></data>
+  <data name="Panel.DaemonShutdownStart" xml:space="preserve"><value>Zażądano zamknięcia. Użyj Uruchom demona w razie potrzeby.</value></data>
+  <data name="Panel.DaemonState.Name" xml:space="preserve"><value>Stan demona</value></data>
+  <data name="Panel.DaemonStoppedReported" xml:space="preserve"><value>Zatrzymany (zgłoszono)</value></data>
+  <data name="Panel.DaemonTimedOut" xml:space="preserve"><value>Przekroczono czas (stan nieznany)</value></data>
+  <data name="Panel.DaemonUnavailableStart" xml:space="preserve"><value>Demon niedostępny. Użyj Uruchom demona, aby połączyć.</value></data>
+  <data name="Panel.DaemonUnavailableState" xml:space="preserve"><value>Niedostępny (stan nieznany)</value></data>
+  <data name="Panel.DaemonUpdateShutdown" xml:space="preserve"><value> Zaktualizuj CLI i uruchom ponownie demona, aby skonfigurować automatyczne zamykanie.</value></data>
+  <data name="Panel.DeauthorizeConfirm" xml:space="preserve"><value>Cofnąć autoryzację klienta '{0}' i rozłączyć jego aktywne połączenia? Wysłana już operacja mogła się zakończyć.</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Name" xml:space="preserve"><value>Cofnij autoryzację wybranego klienta HTTP</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Text" xml:space="preserve"><value>&amp;Cofnij</value></data>
+  <data name="Panel.DeauthorizeTitle" xml:space="preserve"><value>Cofnij autoryzację klienta MCP HTTP</value></data>
+  <data name="Panel.DialogCancel" xml:space="preserve"><value>&amp;Anuluj</value></data>
+  <data name="Panel.DialogClose" xml:space="preserve"><value>&amp;Zamknij</value></data>
+  <data name="Panel.DialogOk" xml:space="preserve"><value>&amp;OK</value></data>
+  <data name="Panel.DisableAuthenticationTitle" xml:space="preserve"><value>Wyłącz uwierzytelnianie MCP HTTP</value></data>
+  <data name="Panel.DisableDisconnect" xml:space="preserve"><value>Wyłączenie MCP HTTP rozłączy aktywnych klientów. Wysłana już operacja mogła się zakończyć.</value></data>
+  <data name="Panel.DisableHttpTitle" xml:space="preserve"><value>Wyłącz MCP HTTP</value></data>
+  <data name="Panel.Disabled" xml:space="preserve"><value>Wyłączony</value></data>
+  <data name="Panel.DisconnectConfirm" xml:space="preserve"><value>Rozłączyć połączenie MCP HTTP '{0}'? Wysłana już operacja mogła się zakończyć.</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Name" xml:space="preserve"><value>Rozłącz wybrane połączenie HTTP</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Text" xml:space="preserve"><value>&amp;Rozłącz</value></data>
+  <data name="Panel.DisconnectTitle" xml:space="preserve"><value>Rozłącz klienta MCP HTTP</value></data>
+  <data name="Panel.Documentation.Name" xml:space="preserve"><value>Dokumentacja</value></data>
+  <data name="Panel.Documentation.Text" xml:space="preserve"><value>Dokumentacja</value></data>
+  <data name="Panel.DocumentationLink.Name" xml:space="preserve"><value>Link do dokumentacji</value></data>
+  <data name="Panel.DocumentationLink.Text" xml:space="preserve"><value>Dokumentacja</value></data>
+  <data name="Panel.EnableHttpTitle" xml:space="preserve"><value>Włącz MCP HTTP</value></data>
+  <data name="Panel.EnableMCPHTTPService.Name" xml:space="preserve"><value>Włącz usługę MCP HTTP</value></data>
+  <data name="Panel.EnableMCPHTTPService.Text" xml:space="preserve"><value>&amp;Włącz MCP HTTP</value></data>
+  <data name="Panel.EnabledStopped" xml:space="preserve"><value>Włączony, zatrzymany</value></data>
+  <data name="Panel.FiddlerClassicCLIManagement.Name" xml:space="preserve"><value>Zarządzanie Fiddler Classic CLI</value></data>
+  <data name="Panel.FiddlerVersion" xml:space="preserve"><value>Fiddler Classic: {0}</value></data>
+  <data name="Panel.HttpTitle" xml:space="preserve"><value>MCP HTTP</value></data>
+  <data name="Panel.IdleMin.Name" xml:space="preserve"><value>Bezczynność (min)</value></data>
+  <data name="Panel.IdleMin.Text" xml:space="preserve"><value>Bezcz. (&amp;min)</value></data>
+  <data name="Panel.InterfaceAddress" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Panel.InterfaceUnavailable" xml:space="preserve"><value>niedostępny</value></data>
+  <data name="Panel.LANEndpointHints.Name" xml:space="preserve"><value>Podpowiedzi adresów LAN</value></data>
+  <data name="Panel.LanActive" xml:space="preserve"><value>Adresy URL IPv4 aktywnych kart (do 8).</value></data>
+  <data name="Panel.LanAvailabilityName" xml:space="preserve"><value>Dostępność adresów LAN</value></data>
+  <data name="Panel.LanCopyHint" xml:space="preserve"><value>Kopiuj ten adres URL LAN MCP HTTP do schowka.</value></data>
+  <data name="Panel.LanCopyName" xml:space="preserve"><value>Kopiuj adres LAN {0}</value></data>
+  <data name="Panel.LanCopyText" xml:space="preserve"><value>Kopiuj &amp;{0}</value></data>
+  <data name="Panel.LanCopyTextNoMnemonic" xml:space="preserve"><value>Kopiuj {0}</value></data>
+  <data name="Panel.LanEmpty" xml:space="preserve"><value>Nie zgłoszono adresów URL IPv4 LAN.</value></data>
+  <data name="Panel.LanEndpointName" xml:space="preserve"><value>Adres LAN {0}</value></data>
+  <data name="Panel.LanSelected" xml:space="preserve"><value>Wybrane adresy URL IPv4 (do {0}).</value></data>
+  <data name="Panel.LanguageCaption.Name" xml:space="preserve"><value>Język</value></data>
+  <data name="Panel.LanguageCaption.Text" xml:space="preserve"><value>&amp;Język</value></data>
+  <data name="Panel.LanguageChoice.system" xml:space="preserve"><value>System</value></data>
+  <data name="Panel.LanguageChoice.en" xml:space="preserve"><value>English</value></data>
+  <data name="Panel.LanguageChoice.zh-Hans" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Panel.LanguageChoice.zh-Hant" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="Panel.LanguageChoice.ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="Panel.LanguageChoice.ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="Panel.LanguageChoice.de" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Panel.LanguageChoice.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Panel.LanguageChoice.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Panel.LanguageChoice.pt-BR" xml:space="preserve"><value>Português (Brasil)</value></data>
+  <data name="Panel.LanguageChoice.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Panel.LanguageChoice.it" xml:space="preserve"><value>Italiano</value></data>
+  <data name="Panel.LanguageChoice.pl" xml:space="preserve"><value>Polski</value></data>
+  <data name="Panel.LanguageChoice.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Panel.LanguageChoice.cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="Panel.LanguageGroup.Name" xml:space="preserve"><value>Ustawienia języka</value></data>
+  <data name="Panel.LanguageGroup.Text" xml:space="preserve"><value>Język</value></data>
+  <data name="Panel.LanguageHint" xml:space="preserve"><value>Wybierz język panelu. System używa języka wyświetlania systemu Windows.</value></data>
+  <data name="Panel.LinkFailed" xml:space="preserve"><value>Nie udało się otworzyć linku: {0}</value></data>
+  <data name="Panel.ListenerBindMode.Name" xml:space="preserve"><value>Tryb nasłuchu</value></data>
+  <data name="Panel.ListenerPort.Name" xml:space="preserve"><value>Port nasłuchu</value></data>
+  <data name="Panel.ListeningOn" xml:space="preserve"><value>Nasłuch na {0}</value></data>
+  <data name="Panel.LogBridgeFailed" xml:space="preserve"><value>[FiddlerClassicCLI] Nie udało się uruchomić mostu: {0}</value></data>
+  <data name="Panel.LogBridgeStarting" xml:space="preserve"><value>[FiddlerClassicCLI] Uruchamianie mostu na {0}.</value></data>
+  <data name="Panel.LogUiFailed" xml:space="preserve"><value>[FiddlerClassicCLI] Nie udało się załadować interfejsu zarządzania: {0}</value></data>
+  <data name="Panel.Loopback.Name" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.Loopback.Text" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.LoopbackEndpoint.Name" xml:space="preserve"><value>Adres loopback</value></data>
+  <data name="Panel.MCP.Name" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCP.Text" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCPAddresses.Name" xml:space="preserve"><value>Adresy MCP</value></data>
+  <data name="Panel.MCPAddresses.Text" xml:space="preserve"><value>Adresy MCP</value></data>
+  <data name="Panel.MCPAuthenticationMode.Name" xml:space="preserve"><value>Tryb uwierzytelniania MCP</value></data>
+  <data name="Panel.MCPServiceControls.Name" xml:space="preserve"><value>Sterowanie usługą MCP</value></data>
+  <data name="Panel.MCPSettings.Name" xml:space="preserve"><value>Ustawienia MCP</value></data>
+  <data name="Panel.MCPSettings.Text" xml:space="preserve"><value>Ustawienia MCP</value></data>
+  <data name="Panel.MCPStartupMode.Name" xml:space="preserve"><value>Tryb uruchamiania MCP</value></data>
+  <data name="Panel.ManagementSections.Name" xml:space="preserve"><value>Sekcje zarządzania</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Name" xml:space="preserve"><value>Ograniczenia dostępu potoków nazwanych</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Text" xml:space="preserve"><value>Tylko bieżący użytkownik Windows</value></data>
+  <data name="Panel.NamedPipeProtocolVersions.Name" xml:space="preserve"><value>Wersje protokołu potoków nazwanych</value></data>
+  <data name="Panel.NamedPipeProtocols" xml:space="preserve"><value>Most v{0}, demon v{1}</value></data>
+  <data name="Panel.NamedPipes.Name" xml:space="preserve"><value>Potoki nazwane</value></data>
+  <data name="Panel.NamedPipes.Text" xml:space="preserve"><value>Potoki nazwane</value></data>
+  <data name="Panel.NotChecked" xml:space="preserve"><value>Nie sprawdzono</value></data>
+  <data name="Panel.NotConfigured" xml:space="preserve"><value>nieskonfigurowany</value></data>
+  <data name="Panel.OneTimeTokenInstructions.Name" xml:space="preserve"><value>Instrukcje jednorazowego tokena</value></data>
+  <data name="Panel.PID.Name" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PID.Text" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PanelLanguage.Name" xml:space="preserve"><value>Język panelu</value></data>
+  <data name="Panel.Port.Name" xml:space="preserve"><value>Port</value></data>
+  <data name="Panel.Port.Text" xml:space="preserve"><value>&amp;Port</value></data>
+  <data name="Panel.ProductTitle" xml:space="preserve"><value>Fiddler Classic CLI</value></data>
+  <data name="Panel.ProjectLink.Name" xml:space="preserve"><value>Link projektu</value></data>
+  <data name="Panel.ProjectLink.Text" xml:space="preserve"><value>Projekt</value></data>
+  <data name="Panel.ProtocolVersion" xml:space="preserve"><value>Protokół: {0} (most v{1})</value></data>
+  <data name="Panel.Protocols.Name" xml:space="preserve"><value>Protokoły</value></data>
+  <data name="Panel.Protocols.Text" xml:space="preserve"><value>Protokoły</value></data>
+  <data name="Panel.RefreshNamedPipes.Name" xml:space="preserve"><value>Odśwież potoki nazwane</value></data>
+  <data name="Panel.RefreshNamedPipes.Text" xml:space="preserve"><value>Odśwież &amp;potoki</value></data>
+  <data name="Panel.RefreshServiceStatus.Name" xml:space="preserve"><value>Odśwież stan usługi</value></data>
+  <data name="Panel.RefreshServiceStatus.Text" xml:space="preserve"><value>&amp;Odśwież</value></data>
+  <data name="Panel.RemoteAccessConfirm" xml:space="preserve"><value>Zdalny MCP HTTP przesyła poświadczenia bearer bez szyfrowania. Każdy w sieci może je przechwycić i użyć do odczytu oraz modyfikacji ruchu. Kontynuować?</value></data>
+  <data name="Panel.RestartHttpConfirm" xml:space="preserve"><value>Zastosowanie tych ustawień uruchomi ponownie MCP HTTP i rozłączy aktywnych klientów. Wysłana już operacja mogła się zakończyć. Kontynuować?</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Name" xml:space="preserve"><value>Odnów domyślny token CLI</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Text" xml:space="preserve"><value>Odnów &amp;token CLI</value></data>
+  <data name="Panel.RotateDefaultConfirm" xml:space="preserve"><value>Odnowić domyślny token CLI i rozłączyć jego aktywne połączenia? Wysłana już operacja mogła się zakończyć.</value></data>
+  <data name="Panel.RotateDefaultTitle" xml:space="preserve"><value>Odnów domyślny token CLI</value></data>
+  <data name="Panel.RunningDaemonVersion" xml:space="preserve"><value>Działający demon: {0}</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Name" xml:space="preserve"><value>Zapisz zasadę zamykania demona</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Text" xml:space="preserve"><value>Zapisz z&amp;asadę</value></data>
+  <data name="Panel.SaveLanguageFailed" xml:space="preserve"><value>Nie udało się zapisać preferencji języka: {0}</value></data>
+  <data name="Panel.SaveMCPSettings.Name" xml:space="preserve"><value>Zapisz ustawienia MCP</value></data>
+  <data name="Panel.SaveMCPSettings.Text" xml:space="preserve"><value>Zapi&amp;sz opcje</value></data>
+  <data name="Panel.SecretCopyHint" xml:space="preserve"><value>Kopiuj ten jednorazowy token bearer do schowka.</value></data>
+  <data name="Panel.SecretInstructions" xml:space="preserve"><value>Klient {0} został autoryzowany. Skopiuj ten token teraz. Nie można go wyświetlić ponownie.</value></data>
+  <data name="Panel.SecretTitle" xml:space="preserve"><value>Autoryzowany klient MCP HTTP</value></data>
+  <data name="Panel.SelectIpv4" xml:space="preserve"><value>Wybierz co najmniej jeden adres IPv4 przed zastosowaniem ustawień nasłuchu.</value></data>
+  <data name="Panel.SelectedIPv4Interfaces.Name" xml:space="preserve"><value>Wybrane interfejsy IPv4</value></data>
+  <data name="Panel.ServiceError.Name" xml:space="preserve"><value>Błąd usługi</value></data>
+  <data name="Panel.Settings.Name" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="Panel.Settings.Text" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="Panel.Shutdown.Name" xml:space="preserve"><value>Zamykanie</value></data>
+  <data name="Panel.Shutdown.Text" xml:space="preserve"><value>Zamy&amp;kanie</value></data>
+  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>bezczynność</value></data>
+  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>nigdy</value></data>
+  <data name="Panel.StartDaemon.Name" xml:space="preserve"><value>Uruchom demona</value></data>
+  <data name="Panel.StartDaemon.Text" xml:space="preserve"><value>Uruchom d&amp;emona</value></data>
+  <data name="Panel.Startup.Name" xml:space="preserve"><value>Uruchamianie</value></data>
+  <data name="Panel.Startup.Text" xml:space="preserve"><value>&amp;Uruchamianie</value></data>
+  <data name="Panel.StartupAccessTitle" xml:space="preserve"><value>Dostęp startowy MCP HTTP</value></data>
+  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>wyłączone</value></data>
+  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>włączone</value></data>
+  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>ostatni stan</value></data>
+  <data name="Panel.StartupInstructions.Name" xml:space="preserve"><value>Instrukcje uruchamiania</value></data>
+  <data name="Panel.StartupInstructions.Text" xml:space="preserve"><value>Wybierz, czy MCP HTTP uruchamia się włączone, wyłączone czy w ostatnim zapisanym stanie. Dotyczy ładowania Fiddler i startu demona.</value></data>
+  <data name="Panel.StatusUnavailable" xml:space="preserve"><value>Stan niedostępny</value></data>
+  <data name="Panel.StopDaemon.Name" xml:space="preserve"><value>Zatrzymaj demona</value></data>
+  <data name="Panel.StopDaemon.Text" xml:space="preserve"><value>Za&amp;trzymaj demona</value></data>
+  <data name="Panel.StopDaemonTitle" xml:space="preserve"><value>Zatrzymaj demona</value></data>
+  <data name="Panel.TokenLabel" xml:space="preserve"><value>&amp;Token</value></data>
+  <data name="Panel.TokenLabel.Name" xml:space="preserve"><value>Etykieta tokena</value></data>
+  <data name="Panel.UnauthenticatedAccessConfirm" xml:space="preserve"><value>Uwierzytelnianie MCP HTTP jest wyłączone. Każdy klient z dostępem do nasłuchu ma pełny dostęp do przechwyconego ruchu i operacji modyfikujących ruch. Żądania nie są szyfrowane. Kontynuować?</value></data>
+  <data name="Panel.Unavailable" xml:space="preserve"><value>Niedostępny</value></data>
+  <data name="Panel.UnavailableVersion" xml:space="preserve"><value>niedostępna</value></data>
+  <data name="Panel.Unknown" xml:space="preserve"><value>Nieznany</value></data>
+  <data name="Panel.UnknownVersion" xml:space="preserve"><value>nieznana</value></data>
+  <data name="Panel.Versions.Name" xml:space="preserve"><value>Wersje</value></data>
+  <data name="Panel.Versions.Text" xml:space="preserve"><value>Wersje</value></data>
+  <data name="Panel.applyHint" xml:space="preserve"><value>Zastosuj adresy i port nasłuchu. Włączona usługa uruchomi się ponownie z tymi ustawieniami.</value></data>
+  <data name="Panel.applyPreferencesHint" xml:space="preserve"><value>Zapisz ustawienia uruchamiania i uwierzytelniania. Wyłączenie uwierzytelniania i zdalny start wymagają potwierdzenia.</value></data>
+  <data name="Panel.authenticationModeHint" xml:space="preserve"><value>Wymagaj tokena bearer dla wszystkich połączeń, tylko spoza loopback (domyślnie) lub bez uwierzytelniania. Wyjątek loopback wymaga adresów loopback po obu stronach. Wyłącz usługę przed zmianą.</value></data>
+  <data name="Panel.authorizeHint" xml:space="preserve"><value>Autoryzuj nazwanego klienta i wyświetl jego nowy token jeden raz.</value></data>
+  <data name="Panel.copyBridgePipeHint" xml:space="preserve"><value>Kopiuj pełny adres potoku nazwanego mostu do schowka.</value></data>
+  <data name="Panel.copyDaemonPipeHint" xml:space="preserve"><value>Kopiuj pełny adres potoku nazwanego demona do schowka.</value></data>
+  <data name="Panel.copyEndpointHint" xml:space="preserve"><value>Kopiuj adres URL loopback MCP HTTP do schowka.</value></data>
+  <data name="Panel.deauthorizeHint" xml:space="preserve"><value>Cofnij autoryzację wybranego klienta i rozłącz jego aktywne połączenia. Domyślny token zostanie odnowiony.</value></data>
+  <data name="Panel.disconnectHint" xml:space="preserve"><value>Rozłącz wybrane połączenie transportowe. Wysłana już operacja mogła się zakończyć.</value></data>
+  <data name="Panel.enabledHint" xml:space="preserve"><value>Włącz lub wyłącz MCP HTTP. Zdalny dostęp, tryb bez uwierzytelniania i rozłączenie aktywnych klientów wymagają potwierdzenia.</value></data>
+  <data name="Panel.idleMinutesHint" xml:space="preserve"><value>Minuty bezczynności przed automatycznym zamknięciem (od 1 do 10080). Aktywne operacje wstrzymują zamknięcie.</value></data>
+  <data name="Panel.interfacesHint" xml:space="preserve"><value>Wybierz maksymalnie {0} lokalnych adresów IPv4. Zapisane adresy pozostają na liście, gdy karta jest niedostępna.</value></data>
+  <data name="Panel.refreshHint" xml:space="preserve"><value>Odśwież stan usługi, autoryzowanych klientów, połączenia i diagnostykę.</value></data>
+  <data name="Panel.refreshPipesHint" xml:space="preserve"><value>Sprawdź stan potoków nazwanych bez uruchamiania demona i zmiany nasłuchu.</value></data>
+  <data name="Panel.rotateDefaultHint" xml:space="preserve"><value>Zastąp domyślny token CLI i rozłącz połączenia z niego korzystające.</value></data>
+  <data name="Panel.saveShutdownHint" xml:space="preserve"><value>Zapisz ustawienia automatycznego zamykania. Licznik bezczynności uruchamia się od nowa po zastosowaniu zasady.</value></data>
+  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>nigdy wyłącza automatyczne zamykanie. bezczynność używa limitu poniżej. Ręczne zatrzymanie jest zawsze dostępne.</value></data>
+  <data name="Panel.startDaemonHint" xml:space="preserve"><value>Uruchom lub połącz ponownie z demonem. Zapisana zasada startu MCP obowiązuje przy nowym uruchomieniu.</value></data>
+  <data name="Panel.startupHint" xml:space="preserve"><value>Wybierz, czy MCP HTTP startuje włączone, wyłączone czy w ostatnim zapisanym stanie przy załadowaniu Fiddler lub starcie demona.</value></data>
+  <data name="Panel.stopDaemonHint" xml:space="preserve"><value>Zatrzymaj demona i MCP HTTP po potwierdzeniu. Fiddler pozostaje otwarty.</value></data>
+  <data name="Panel.DiscardListenerSettings.Name" xml:space="preserve"><value>Odrzuć zmiany nasłuchu</value></data>
+  <data name="Panel.DiscardListenerSettings.Text" xml:space="preserve"><value>O&amp;drzuć</value></data>
+  <data name="Panel.discardListenerHint" xml:space="preserve"><value>Przywróć niezapisane zmiany trybu nasłuchu, interfejsów i portu.</value></data>
+  <data name="Panel.DiscardMCPSettings.Name" xml:space="preserve"><value>Odrzuć zmiany ustawień MCP</value></data>
+  <data name="Panel.DiscardMCPSettings.Text" xml:space="preserve"><value>O&amp;drzuć opcje</value></data>
+  <data name="Panel.discardPreferencesHint" xml:space="preserve"><value>Przywróć niezapisane zmiany uruchamiania i uwierzytelniania.</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Name" xml:space="preserve"><value>Odrzuć zmiany zamykania demona</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Text" xml:space="preserve"><value>Od&amp;rzuć zasadę</value></data>
+  <data name="Panel.discardShutdownHint" xml:space="preserve"><value>Przywróć niezapisane zmiany trybu zamykania i limitu bezczynności demona.</value></data>
+  <data name="Panel.PendingEditsNotice.Name" xml:space="preserve"><value>Informacja o niezapisanych zmianach</value></data>
+  <data name="Panel.PendingEditsBlockEnable" xml:space="preserve"><value>Zastosuj lub odrzuć niezapisane zmiany nasłuchu lub uwierzytelniania przed włączeniem MCP HTTP.</value></data>
+  <data name="Panel.SelectedIPv4Count.Name" xml:space="preserve"><value>Liczba wybranych IPv4</value></data>
+  <data name="Panel.SelectedIpv4Count" xml:space="preserve"><value>Wybrano: {0} / {1}</value></data>
+  <data name="Panel.SelectedIpv4LimitReached" xml:space="preserve"><value>Wybrano: {0} / {1} (osiągnięto limit)</value></data>
+  <data name="Panel.StaleStatusNotice.Name" xml:space="preserve"><value>Informacja o nieaktualnym stanie</value></data>
+  <data name="Panel.StaleStatusHint" xml:space="preserve"><value>Wyświetlany jest ostatni znany stan; bieżący stan usługi MCP HTTP jest niedostępny.</value></data>
+</root>

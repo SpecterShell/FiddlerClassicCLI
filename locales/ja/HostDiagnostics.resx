@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>一致するバージョンの CLI とブリッジをインストールし、対象プロセスを明示的に再起動してください。</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>診断エクスポートを再試行し、対象プロセスが応答しているか確認してください。</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>MCP HTTP のバインド モードとポートを確認してから、リスナーの有効化を明示的に再試行してください。</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>デーモンの状態を確認し、必要に応じてデーモンを明示的に再起動してください。</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Fiddler Classic のインストールとブリッジを確認し、必要に応じて Fiddler を明示的に起動または再起動してください。</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>状態応答が無効でした。インストールされている CLI とブリッジのバージョンが一致しているか確認してください。</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>状態プローブで競合が発生しました。対象プロセスの実行中操作が完了してから再試行してください。</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>必要な診断コンポーネントが見つかりませんでした。CLI とブリッジのインストールを確認してください。</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>読み取り専用の状態プローブで予期せず確認が要求されました。CLI とブリッジのバージョンが一致しているか確認してください。</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>診断情報の収集に失敗しました。インストール状態を確認してエクスポートを再試行してください。</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>診断出力には絶対パスの通常ファイルを指定してください。標準出力、デバイス、代替データ ストリームは拒否されます。</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Fiddler Classic CLI 管理者によって切断されました。</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>HTTP クライアントの資格情報は承認が取り消されました。</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>マネージド MCP HTTP サービスは停止処理中です。</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>不明</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP が http://127.0.0.1:{0}/mcp でリッスン中です</value></data>
+</root>

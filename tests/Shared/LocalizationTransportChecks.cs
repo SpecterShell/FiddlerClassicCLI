@@ -60,7 +60,7 @@ public sealed class LocalizationTransportChecks
         var received = await Assert.ThrowsAnyAsync<Exception>(() => exchange);
         Assert.Equal(error.Message, received.Message);
         Assert.Equal(includeMetadata ? "标头名称“Bad Name”无效。" : error.Message,
-            new LocaleCatalog("zh-CN").FormatError(received));
-        Assert.Equal(error.Message, new LocaleCatalog("en-US").FormatError(received));
+            new LocaleCatalog("zh-Hans").FormatError(received));
+        Assert.Equal(error.Message, new LocaleCatalog("en").FormatError(received));
     }
 }

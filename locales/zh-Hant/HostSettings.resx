@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>綁定模式必須為 'loopback'、'all' 或 'selected'。</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>啟動模式必須為 'enabled'、'disabled' 或 'last-state'。</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>驗證模式必須為 'required'、'non-loopback' 或 'none'。</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>最多只能選擇 {0} 個 IPv4 監聽位址。</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>指定明確位址時必須使用 'selected' 綁定模式。</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>使用 'selected' 綁定模式時，請至少選擇一個 IPv4 位址。</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>所選位址必須是不重複的點分十進位 IPv4 單播位址。</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>遠端 MCP HTTP 存取需要明確確認。Bearer 憑證會以明文傳輸，若在網路上遭攔截可能被重複使用。</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>未驗證的 MCP HTTP 存取需要明確確認。任何可連線至監聽埠的用戶端無需權杖即可讀取擷取的流量並執行所有 MCP 操作。</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>預設 CLI 權杖</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>回環介面</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>網路介面卡</value></data>
+</root>

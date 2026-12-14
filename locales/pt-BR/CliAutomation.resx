@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliAutomation.BreakpointCommands.PauseInspectMutateResumeOrAbortFiddler" xml:space="preserve"><value>Pausar, inspecionar, modificar, retomar ou abortar sessões do Fiddler.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ShowActiveArmsAndCurrentlyPausedSessions" xml:space="preserve"><value>Mostrar gatilhos ativos e sessões pausadas no momento.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ArmsPendingLatestSequence" xml:space="preserve"><value>Gatilhos: {0}, pendentes: {1}, última sequência: {2}</value></data>
+  <data name="CliAutomation.BreakpointCommands.ListActiveBreakpointArms" xml:space="preserve"><value>Listar gatilhos de breakpoint ativos.</value></data>
+  <data name="CliAutomation.BreakpointCommands.Arms" xml:space="preserve"><value>Gatilhos: {0}</value></data>
+  <data name="CliAutomation.BreakpointCommands.ArmARequestOrResponseBreakpointFor" xml:space="preserve"><value>Armar um breakpoint de requisição ou resposta para tráfego futuro correspondente.</value></data>
+  <data name="CliAutomation.BreakpointCommands.BreakpointStageRequestOrResponse" xml:space="preserve"><value>Estágio do breakpoint: request ou response.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExactResponseStatusCode" xml:space="preserve"><value>Código de status exato da resposta.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExactStageHeaderName" xml:space="preserve"><value>Nome exato do cabeçalho no estágio.</value></data>
+  <data name="CliAutomation.BreakpointCommands.StageHeaderValueSubstring" xml:space="preserve"><value>Substring do valor do cabeçalho no estágio.</value></data>
+  <data name="CliAutomation.BreakpointCommands.KeepTheArmAfterItFirstMatches" xml:space="preserve"><value>Manter o gatilho após a primeira correspondência.</value></data>
+  <data name="CliAutomation.BreakpointCommands.AutomaticHoldTimeoutInSeconds1300" xml:space="preserve"><value>Tempo limite automático de retenção em segundos (1-300).</value></data>
+  <data name="CliAutomation.BreakpointCommands.ArmedForBreakpoints" xml:space="preserve"><value>{0} armado para breakpoints de {1}.</value></data>
+  <data name="CliAutomation.BreakpointCommands.RemoveAnArmWithoutResumingSessionsAlready" xml:space="preserve"><value>Remover um gatilho sem retomar sessões já pausadas.</value></data>
+  <data name="CliAutomation.BreakpointCommands.Disarmed" xml:space="preserve"><value>{0} desarmado.</value></data>
+  <data name="CliAutomation.BreakpointCommands.NoArmWasRemoved" xml:space="preserve"><value>Nenhum gatilho foi removido.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ListCurrentlyPausedBreakpoints" xml:space="preserve"><value>Listar breakpoints pausados no momento.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExactFiddlerSessionID" xml:space="preserve"><value>ID exato da sessão do Fiddler.</value></data>
+  <data name="CliAutomation.BreakpointCommands.WaitForACurrentlyPausedBreakpointAfter" xml:space="preserve"><value>Aguardar um breakpoint pausado após um cursor de sequência.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExclusiveBreakpointSequenceCursor" xml:space="preserve"><value>Cursor exclusivo de sequência de breakpoint.</value></data>
+  <data name="CliAutomation.BreakpointCommands.WaitTimeoutInSeconds160" xml:space="preserve"><value>Tempo limite de espera em segundos (1-60).</value></data>
+  <data name="CliAutomation.BreakpointCommands.NoBreakpointMatchedBeforeTimeoutLatestSequence" xml:space="preserve"><value>Nenhum breakpoint correspondeu antes do tempo limite. Última sequência: {0}</value></data>
+  <data name="CliAutomation.BreakpointCommands.ShowPausedRequestMetadataAndExactHeaders" xml:space="preserve"><value>Mostrar metadados e cabeçalhos exatos da requisição pausada sem corpos.</value></data>
+  <data name="CliAutomation.BreakpointCommands.MutateACurrentlyPausedRequestOrResponse" xml:space="preserve"><value>Modificar uma requisição ou resposta pausada no momento.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementRequestMethod" xml:space="preserve"><value>Método HTTP de substituição.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementAbsoluteRequestURL" xml:space="preserve"><value>URL absoluta de substituição da requisição.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementResponseStatusCode" xml:space="preserve"><value>Código de status de substituição da resposta.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementResponseStatusDescription" xml:space="preserve"><value>Descrição de status de substituição da resposta.</value></data>
+  <data name="CliAutomation.BreakpointCommands.SetAStageHeaderInNameValue" xml:space="preserve"><value>Definir um cabeçalho no formato 'Name: value'. Repita conforme necessário.</value></data>
+  <data name="CliAutomation.BreakpointCommands.RemoveAStageHeaderByNameRepeat" xml:space="preserve"><value>Remover um cabeçalho pelo nome. Repita conforme necessário.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementUTF8BodyIncludingAnEmpty" xml:space="preserve"><value>Corpo UTF-8 de substituição, inclusive string vazia.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementBinaryBodyFileMaximum4MiB" xml:space="preserve"><value>Arquivo de corpo binário de substituição, máximo 4 MiB.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ResumeOneCurrentlyPausedSession" xml:space="preserve"><value>Retomar uma sessão pausada no momento.</value></data>
+  <data name="CliAutomation.BreakpointCommands.SessionResumed" xml:space="preserve"><value>Sessão {0} retomada.</value></data>
+  <data name="CliAutomation.BreakpointCommands.AbortOneCurrentlyPausedSession" xml:space="preserve"><value>Abortar uma sessão pausada no momento.</value></data>
+  <data name="CliAutomation.BreakpointCommands.ConfirmAbortWithoutPrompting" xml:space="preserve"><value>Confirmar cancelamento sem perguntar.</value></data>
+  <data name="CliAutomation.BreakpointCommands.AbortThisPausedNetworkSession" xml:space="preserve"><value>Abortar esta sessão de rede pausada?</value></data>
+  <data name="CliAutomation.BreakpointCommands.SessionAborted" xml:space="preserve"><value>Sessão {0} abortada.</value></data>
+  <data name="CliAutomation.BreakpointCommands.TheBreakpointBodyFileWasNotFound" xml:space="preserve"><value>O arquivo de corpo do breakpoint não foi encontrado.</value></data>
+  <data name="CliAutomation.BreakpointCommands.TheBreakpointBodyCannotExceedBytes" xml:space="preserve"><value>O corpo do breakpoint não pode exceder {0} bytes.</value></data>
+  <data name="CliAutomation.BreakpointCommands.PendingLatestSequence" xml:space="preserve"><value>Pendentes: {0}, última sequência: {1}</value></data>
+  <data name="CliAutomation.BreakpointCommands.StateManagedExpires" xml:space="preserve"><value>Estado: {0}, gerenciado: {1}, expira em: {2}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ConfigureFiddlerAutoResponderAndManageOrderedRules" xml:space="preserve"><value>Configurar o AutoResponder do Fiddler e gerenciar regras ordenadas.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ShowAutoResponderSwitchesAndRuleState" xml:space="preserve"><value>Mostrar opções do AutoResponder e estado das regras.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UpdateAutoResponderBehaviorSwitches" xml:space="preserve"><value>Atualizar opções de comportamento do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.EnableAutoResponderRuleEvaluation" xml:space="preserve"><value>Ativar avaliação de regras do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.DisableAutoResponderRuleEvaluation" xml:space="preserve"><value>Desativar avaliação de regras do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SendUnmatchedRequestsToTheNetwork" xml:space="preserve"><value>Enviar requisições sem correspondência para a rede.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.BlockUnmatchedRequests" xml:space="preserve"><value>Bloquear requisições sem correspondência.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AllowUnmatchedCONNECTTunnels" xml:space="preserve"><value>Permitir túneis CONNECT sem correspondência.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RejectUnmatchedCONNECTTunnels" xml:space="preserve"><value>Rejeitar túneis CONNECT sem correspondência.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ApplyPerRuleLatencyValues" xml:space="preserve"><value>Aplicar valores de latência por regra.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.IgnorePerRuleLatencyValues" xml:space="preserve"><value>Ignorar valores de latência por regra.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SelectAtLeastOneAutoResponderSetting" xml:space="preserve"><value>Selecione pelo menos uma configuração do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ListAddUpdateOrderRemoveImportAnd" xml:space="preserve"><value>Listar, adicionar, atualizar, reordenar, remover, importar e exportar regras.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ListAutoResponderRulesInEvaluationOrder" xml:space="preserve"><value>Listar regras do AutoResponder na ordem de avaliação.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AppendOneAutoResponderMatchActionRule" xml:space="preserve"><value>Adicionar uma regra de correspondência/ação ao AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.FiddlerAutoResponderMatchExpression" xml:space="preserve"><value>Expressão de correspondência do AutoResponder do Fiddler.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.FiddlerAutoResponderActionString" xml:space="preserve"><value>String de ação do AutoResponder do Fiddler.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.CreateTheRuleDisabled" xml:space="preserve"><value>Criar a regra desativada.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.OptionalSingleLineComment" xml:space="preserve"><value>Comentário opcional de linha única.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.DisableTheRuleAfterItsFirstMatch" xml:space="preserve"><value>Desativar a regra após sua primeira correspondência.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RuleLatencyInMilliseconds" xml:space="preserve"><value>Latência da regra em milissegundos.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UpdateSelectedFieldsOnOneAutoResponderRule" xml:space="preserve"><value>Atualizar campos selecionados em uma regra do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RuleIDReturnedByRulesList" xml:space="preserve"><value>ID da regra retornado por rules list.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementMatchExpression" xml:space="preserve"><value>Nova expressão de correspondência.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementActionString" xml:space="preserve"><value>Nova string de ação.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.EnableTheRule" xml:space="preserve"><value>Ativar a regra.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.DisableTheRule" xml:space="preserve"><value>Desativar a regra.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementSingleLineComment" xml:space="preserve"><value>Novo comentário de linha única.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ClearTheCurrentComment" xml:space="preserve"><value>Limpar o comentário atual.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.KeepTheRuleEnabledAfterAMatch" xml:space="preserve"><value>Manter a regra ativada após uma correspondência.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementLatencyInMilliseconds" xml:space="preserve"><value>Nova latência em milissegundos.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.CommentAndClearCommentCannotBeCombined" xml:space="preserve"><value>--comment e --clear-comment não podem ser combinados.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SelectAtLeastOneRuleFieldTo" xml:space="preserve"><value>Selecione pelo menos um campo da regra para atualizar.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.MoveARuleToAZeroBased" xml:space="preserve"><value>Mover uma regra para um índice de avaliação baseado em zero.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RemoveOneAutoResponderRule" xml:space="preserve"><value>Remover uma regra do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ConfirmRemovalWithoutPrompting" xml:space="preserve"><value>Confirmar remoção sem perguntar.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RemoveAutoResponderRule" xml:space="preserve"><value>Remover a regra do AutoResponder '{0}'?</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RemoveEveryAutoResponderRule" xml:space="preserve"><value>Remover todas as regras do AutoResponder.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ConfirmClearingWithoutPrompting" xml:space="preserve"><value>Confirmar limpeza sem perguntar.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ClearAllAutoResponderRules" xml:space="preserve"><value>Limpar todas as regras do AutoResponder?</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SaveAllAutoResponderRulesToAnAbsolute" xml:space="preserve"><value>Salvar todas as regras do AutoResponder em um caminho FARX absoluto.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AllowReplacementOfAnExistingFARXFile" xml:space="preserve"><value>Permitir substituição de um arquivo FARX existente.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplaceAutoResponderFile" xml:space="preserve"><value>Substituir o arquivo do AutoResponder '{0}'?</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SavedRuleSTo" xml:space="preserve"><value>{0} regra(s) salva(s) em {1}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ImportAFARXFileOrReplaceThe" xml:space="preserve"><value>Importar um arquivo FARX ou substituir a lista atual de regras.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplaceTheCompleteCurrentRuleList" xml:space="preserve"><value>Substituir completamente a lista atual de regras.</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplaceAllAutoResponderRulesFromThisFARX" xml:space="preserve"><value>Substituir todas as regras do AutoResponder a partir deste arquivo FARX?</value></data>
+  <data name="CliAutomation.AutoResponderCommands.LoadedTotalRuleSFrom" xml:space="preserve"><value>{0} regra(s) no total carregada(s) de {1}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.Enabled" xml:space="preserve"><value>Ativado:                 {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.PermitFallthrough" xml:space="preserve"><value>Permitir passagem:       {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AcceptCONNECTs" xml:space="preserve"><value>Aceitar CONNECTs:        {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UseLatency" xml:space="preserve"><value>Usar latência:           {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.Rules" xml:space="preserve"><value>Regras:                  {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UnsavedChanges" xml:space="preserve"><value>Alterações não salvas:   {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.Rules2" xml:space="preserve"><value>Regras: {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AffectedRules" xml:space="preserve"><value>Regras afetadas: {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AndCannotBeCombined" xml:space="preserve"><value>{0} e {1} não podem ser combinados.</value></data>
+  <data name="CliAutomation.OneShot" xml:space="preserve"><value>uso único</value></data>
+  <data name="CliAutomation.Persistent" xml:space="preserve"><value>persistente</value></data>
+  <data name="CliAutomation.Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="CliAutomation.On" xml:space="preserve"><value>sim</value></data>
+  <data name="CliAutomation.Off" xml:space="preserve"><value>não</value></data>
+  <data name="CliAutomation.BreakpointArm" xml:space="preserve"><value>{0} {1} {2} retenção={3}ms {4}</value></data>
+  <data name="CliAutomation.PendingBreakpoint" xml:space="preserve"><value>{0,6} {1} sessão={2} {3} {4} {5}</value></data>
+  <data name="CliAutomation.Filter.method" xml:space="preserve"><value>método={0}</value></data>
+  <data name="CliAutomation.Filter.host" xml:space="preserve"><value>host={0}</value></data>
+  <data name="CliAutomation.Filter.url" xml:space="preserve"><value>url={0}</value></data>
+  <data name="CliAutomation.Filter.status" xml:space="preserve"><value>status={0}</value></data>
+  <data name="CliAutomation.Filter.contentType" xml:space="preserve"><value>content-type={0}</value></data>
+  <data name="CliAutomation.Filter.process" xml:space="preserve"><value>processo={0}</value></data>
+  <data name="CliAutomation.Filter.header" xml:space="preserve"><value>cabeçalho={0}</value></data>
+</root>

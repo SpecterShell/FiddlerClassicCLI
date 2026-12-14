@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0}에는 영문자, 숫자, 마침표, 밑줄 및 하이픈만 포함할 수 있습니다.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>프레임 길이 {0}이(가) 허용 범위를 벗어났습니다.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>프레임 페이로드가 올바른 UTF-8이 아닙니다.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>프레임 길이 {0}이(가) 허용 범위를 벗어났습니다.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>송신 프레임 페이로드를 올바른 UTF-8로 인코딩할 수 없습니다.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>프레임이 완료되기 전에 스트림이 종료되었습니다.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME에는 영문자, 숫자, 마침표, 밑줄 및 하이픈만 포함할 수 있습니다.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>아카이브 경로는 절대 경로여야 합니다.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>아카이브 경로가 올바르지 않습니다.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>아카이브 경로는 .saz 확장자를 사용해야 합니다.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>아카이브를 찾을 수 없습니다: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>아카이브 디렉터리를 찾을 수 없습니다: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>AutoResponder 경로는 절대 경로여야 합니다.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>AutoResponder 경로가 올바르지 않습니다.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>AutoResponder 경로는 .farx 확장자를 사용해야 합니다.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>AutoResponder 파일을 찾을 수 없습니다: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>AutoResponder 디렉터리를 찾을 수 없습니다: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>헤더 이름 '{0}'이(가) 올바르지 않습니다.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>헤더 '{0}'에 줄 바꿈 문자가 포함되어 있습니다.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>헤더 '{0}'에 허용되지 않는 제어 문자가 포함되어 있습니다.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>본문이 올바른 base64 형식이 아닙니다.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>본문은 최대 {0}바이트로 제한됩니다.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>요청이 필요합니다.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>HTTP 메서드가 올바르지 않습니다.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>URL은 절대 HTTP 또는 HTTPS URL이어야 합니다.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding은 브리지에서 예약된 헤더입니다.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>요청 본문이 올바른 base64 형식이 아닙니다.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>요청 본문은 최대 {0}바이트로 제한됩니다.</value></data>
+</root>

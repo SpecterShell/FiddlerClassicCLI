@@ -14,7 +14,7 @@ public sealed class StdioTransportTests
     public async Task WritesOnlyJsonRpcMessagesToStdout()
     {
         var executable = HostExecutable.Resolve();
-        var startInfo = new ProcessStartInfo(executable, "--locale=en-US mcp stdio")
+        var startInfo = new ProcessStartInfo(executable, "--locale=en mcp stdio")
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
@@ -87,7 +87,7 @@ public sealed class StdioTransportTests
         const string secretArg = "SYNTHETIC_STDIO_ARG_SECRET_99";
         const string secretResult = "SYNTHETIC_STDIO_RESULT_SECRET_88";
         var executable = HostExecutable.Resolve();
-        var startInfo = new ProcessStartInfo(executable, "--locale=en-US mcp stdio")
+        var startInfo = new ProcessStartInfo(executable, "--locale=en mcp stdio")
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,

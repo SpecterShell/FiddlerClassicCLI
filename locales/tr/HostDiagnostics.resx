@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>Uyumlu CLI ve köprü sürümlerini kurun, ardından etkilenen işlemi açıkça yeniden başlatın.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>Tanılama dışa aktarımını yeniden deneyin ve etkilenen işlemin yanıt verdiğini kontrol edin.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>MCP HTTP bağlama modunu ve bağlantı noktasını kontrol edin, ardından dinleyiciyi açıkça yeniden etkinleştirmeyi deneyin.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>Daemon durumunu kontrol edin ve gerekirse daemon'u açıkça yeniden başlatın.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Fiddler Classic kurulumunu ve köprüyü kontrol edin, ardından gerekirse Fiddler'ı açıkça başlatın veya yeniden başlatın.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>Durum yanıtı geçersizdi. Kurulu CLI ve köprü sürümlerinin eşleştiğini doğrulayın.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>Durum yoklaması bir çakışmayla karşılaştı. Etkilenen işlem mevcut görevini tamamladıktan sonra yeniden deneyin.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>Gerekli bir tanılama bileşeni bulunamadı. CLI ve köprü kurulumunu doğrulayın.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>Salt okunur bir durum yoklaması beklenmedik biçimde onay gerektirdi. CLI ve köprü sürümlerinin eşleştiğini doğrulayın.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>Tanılama toplama başarısız oldu. Kurulumu doğrulayın ve dışa aktarmayı yeniden deneyin.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>Tanılama çıktısı mutlak bir normal dosya yolu olmalıdır. Stdout, aygıtlar ve alternatif veri akışları reddedilir.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Fiddler Classic CLI yöneticisi tarafından bağlantısı kesildi.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>HTTP istemcisi kimlik bilgisinin yetkisi kaldırıldı.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>Yönetilen MCP HTTP hizmeti durduruluyor.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>bilinmiyor</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP, http://127.0.0.1:{0}/mcp adresinde dinliyor</value></data>
+</root>

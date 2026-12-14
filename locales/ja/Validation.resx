@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} には英字、数字、ピリオド、アンダースコア、ハイフンのみ使用できます。</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>フレーム長 {0} が許容範囲外です。</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>フレーム ペイロードは有効な UTF-8 ではありません。</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>フレーム長 {0} が許容範囲外です。</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>送信フレーム ペイロードを有効な UTF-8 としてエンコードできません。</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>フレームが完了する前にストリームが終了しました。</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME には英字、数字、ピリオド、アンダースコア、ハイフンのみ使用できます。</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>アーカイブ パスは絶対パスで指定してください。</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>アーカイブ パスが無効です。</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>アーカイブ パスの拡張子は .saz である必要があります。</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>アーカイブが見つかりません: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>アーカイブ ディレクトリが見つかりません: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>AutoResponder パスは絶対パスで指定してください。</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>AutoResponder パスが無効です。</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>AutoResponder パスの拡張子は .farx である必要があります。</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>AutoResponder ファイルが見つかりません: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>AutoResponder ディレクトリが見つかりません: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>ヘッダー名 '{0}' が無効です。</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>ヘッダー '{0}' に改行が含まれています。</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>ヘッダー '{0}' に許可されない制御文字が含まれています。</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>ボディは有効な Base64 ではありません。</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>ボディは最大 {0} バイトです。</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>リクエストが必要です。</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>HTTP メソッドが無効です。</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>URL は絶対 HTTP または HTTPS URL で指定してください。</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding はブリッジによって予約されています。</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>リクエスト ボディは有効な Base64 ではありません。</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>リクエスト ボディは最大 {0} バイトです。</value></data>
+</root>

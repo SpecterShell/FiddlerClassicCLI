@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliApp.FiddlerAppCommands.DetectOpenCloseOrRestartFiddlerClassic" xml:space="preserve"><value>Обнаружить, открыть, закрыть или перезапустить сам Fiddler Classic.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ListInstalledFiddlerExecutablesAndCurrentUser" xml:space="preserve"><value>Показать установленные исполняемые файлы Fiddler и процессы текущего пользователя без запуска.</value></data>
+  <data name="CliApp.FiddlerAppCommands.OpenFiddlerWithNoattachOrReportThe" xml:space="preserve"><value>Открыть Fiddler с -noattach или сообщить о запущенном процессе. Готовность моста проверяйте отдельно через status.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallyThenReopenWithNoattach" xml:space="preserve"><value>Штатно закрыть Fiddler, затем открыть снова с -noattach. Сначала сохраните захваты.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallySaveCapturesFirstNever" xml:space="preserve"><value>Штатно закрыть Fiddler. Сначала сохраните захваты. Процесс никогда не завершается принудительно.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ConfirmPossibleLossOfUnsavedCapturesFiddler" xml:space="preserve"><value>Подтвердить возможную потерю несохраненных захватов. Диалоги Fiddler требуют участия пользователя.</value></data>
+  <data name="CliApp.FiddlerAppCommands.SelectOneFiddlerPIDOwnedByThis" xml:space="preserve"><value>Выбрать один PID Fiddler, принадлежащий текущему пользователю в этой сессии Windows.</value></data>
+  <data name="CliApp.FiddlerAppCommands.PIDMustBeAPositiveInteger" xml:space="preserve"><value>PID должен быть положительным целым числом.</value></data>
+  <data name="CliApp.FiddlerAppCommands.WaitForNormalExitInSeconds1" xml:space="preserve"><value>Ожидание штатного выхода в секундах (1-60, по умолчанию 10).</value></data>
+  <data name="CliApp.FiddlerAppCommands.PathAndPidCannotBeCombined" xml:space="preserve"><value>Нельзя объединять --path и --pid.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerUnsavedCapturesMayBeLost" xml:space="preserve"><value>Закрыть Fiddler? Несохраненные захваты могут быть потеряны, а текущий захват остановится. Сначала сохраните нужные данные.</value></data>
+  <data name="CliApp.FiddlerAppCommands.AbsolutePathToAnInstalledFiddlerExe" xml:space="preserve"><value>Абсолютный путь к установленному Fiddler.exe. Переопределяет автопоиск установки.</value></data>
+  <data name="CliApp.FiddlerAppCommands.NoFiddlerInstallationFoundInKnownLocations" xml:space="preserve"><value>Установка Fiddler не найдена в известных путях. Используйте --path для нестандартной установки.</value></data>
+  <data name="CliApp.FiddlerAppCommands.Installed" xml:space="preserve"><value>Установлен: {0} ({1}, {2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerIsNotRunningForThisUser" xml:space="preserve"><value>Fiddler не запущен для текущего пользователя в этой сессии Windows.</value></data>
+  <data name="CliApp.FiddlerAppCommands.RunningPID" xml:space="preserve"><value>Запущен: PID {0} {1} ({2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerPID" xml:space="preserve"><value>Fiddler {0}: PID {1} {2}</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerClosedNormally" xml:space="preserve"><value>Fiddler штатно закрыт.</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerWasAlreadyClosed" xml:space="preserve"><value>Fiddler уже был закрыт.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CheckStatusOrDoctorAfterFiddlerLoads" xml:space="preserve"><value>После загрузки Fiddler проверьте готовность моста с помощью status или doctor.</value></data>
+  <data name="CliApp.UnknownVersion" xml:space="preserve"><value>неизвестная версия</value></data>
+  <data name="CliApp.Supported" xml:space="preserve"><value>поддерживается</value></data>
+  <data name="CliApp.Unsupported" xml:space="preserve"><value>не поддерживается</value></data>
+  <data name="CliApp.LaunchRequested" xml:space="preserve"><value>запрошен запуск с -noattach</value></data>
+  <data name="CliApp.AlreadyRunning" xml:space="preserve"><value>уже запущен</value></data>
+</root>

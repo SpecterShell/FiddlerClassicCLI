@@ -1,6 +1,6 @@
 # Fiddler Classic CLI
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](docs/zh-Hans/README.md) | [繁體中文](docs/zh-Hant/README.md) | [日本語](docs/ja/README.md) | [한국어](docs/ko/README.md) | [Deutsch](docs/de/README.md) | [Français](docs/fr/README.md) | [Español](docs/es/README.md) | [Português (Brasil)](docs/pt-BR/README.md) | [Русский](docs/ru/README.md) | [Italiano](docs/it/README.md) | [Polski](docs/pl/README.md) | [Türkçe](docs/tr/README.md) | [Čeština](docs/cs/README.md)
 
 Command line interface and MCP server for Fiddler Classic 5.x and 6.x on Windows. Inspect captured traffic, replay requests, edit AutoResponder rules, and control breakpoints from scripts or AI agents.
 
@@ -31,7 +31,7 @@ fiddler-classic-cli doctor
 fiddler-classic-cli status
 ```
 
-See [installation](docs/en-US/installation.md) for offline installs, custom paths, and verification with `gh attestation verify`.
+See [installation](docs/en/installation.md) for offline installs, custom paths, and verification with `gh attestation verify`.
 
 ## Quick start
 
@@ -112,11 +112,11 @@ fiddler-classic-cli breakpoints update bp-1 -H "X-Debug: 1" --body '{"override":
 fiddler-classic-cli breakpoints resume bp-1
 ```
 
-More examples are in the [CLI reference](docs/en-US/cli.md).
+More examples are in the [CLI reference](docs/en/cli.md).
 
 ## Commands
 
-Run `fiddler-classic-cli` or any subcommand without arguments to print help. Add `--json` for machine output, or `--locale en-US|zh-CN` to override language for one call.
+Run `fiddler-classic-cli` or any subcommand without arguments to print help. Add `--json` for machine output, or `--locale <locale>` (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`) to override language for one call.
 
 ```text
 doctor | status
@@ -141,7 +141,7 @@ Key behavior:
 - `app open` starts Fiddler with `-noattach`; `app close` and `app restart` request a normal window close after confirmation.
 - Destructive commands require confirmation (`--yes` when non-interactive).
 
-See the [CLI reference](docs/en-US/cli.md) for flags, filters, and exit codes.
+See the [CLI reference](docs/en/cli.md) for flags, filters, and exit codes.
 
 ## MCP
 
@@ -208,9 +208,9 @@ See [SECURITY.md](SECURITY.md) for security policy and [PRIVACY.md](PRIVACY.md) 
 
 ## Docs
 
-- [Installation](docs/en-US/installation.md)
-- [CLI reference](docs/en-US/cli.md)
-- [Feature types](docs/en-US/feature-types.md)
+- [Installation](docs/en/installation.md)
+- [CLI reference](docs/en/cli.md)
+- [Feature types](docs/en/feature-types.md)
 
 ## Build
 

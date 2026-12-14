@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Fiddler 橋接操作失敗。</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>CLI 背景程式操作失敗。</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>不支援通訊協定版本 {0}。預期版本為 {1}。</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>不支援 CLI 背景程式通訊協定版本 {0}。預期版本為 {1}。</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>必須提供 CLI 背景程式請求 ID。</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>CLI 背景程式正在關閉。請重新啟動後再繼續。</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>未知的 CLI 背景程式方法 '{0}'。</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>等待 Fiddler Classic 回應逾時。請確認 Fiddler 正在執行且已安裝橋接擴充。</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>無法連線至 Fiddler Classic。請啟動 Fiddler 並使用 'fiddler-classic-cli doctor' 檢查橋接狀態。</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>執行中的 CLI 背景程式 ({0}) 不支援目前的 MCP HTTP 設定。請安裝相符版本的 CLI 與橋接擴充，然後執行 'fiddler-classic-cli daemon stop' 並重新啟動 Fiddler。</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>啟動 Fiddler Classic CLI 背景程式逾時。啟動的處理程序已結束，結束代碼為 {0}。請執行 'fiddler-classic-cli daemon status' 查看診斷資訊。</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>啟動 Fiddler Classic CLI 背景程式逾時。請執行 'fiddler-classic-cli daemon status' 查看診斷資訊。</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>必須重新啟動執行中的 CLI 背景程式才能管理 MCP HTTP。</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>工作階段 {0} 已加入重送佇列。</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>{0} {1} 已加入傳送佇列。</value></data>
+</root>

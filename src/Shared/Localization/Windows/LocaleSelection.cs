@@ -9,8 +9,7 @@ internal static class LocaleSelection
     internal static string NormalizePreference(string preference)
     {
         if (string.Equals(preference, "system", StringComparison.OrdinalIgnoreCase)) return "system";
-        if (string.Equals(preference, "en-US", StringComparison.OrdinalIgnoreCase)) return "en-US";
-        if (string.Equals(preference, "zh-CN", StringComparison.OrdinalIgnoreCase)) return "zh-CN";
+        if (LocaleCatalog.TryNormalizeSupportedLocale(preference) is string supported) return supported;
         throw ResourceErrors.Attach(new ArgumentException(ResourceText.English("Locale.InvalidPreference")), "Locale.InvalidPreference");
     }
 
@@ -24,8 +23,27 @@ internal static class LocaleSelection
         if (preference != "system") return preference;
         var culture = systemCulture ?? SystemCulture();
         for (var current = culture; current.Name.Length != 0; current = current.Parent)
-            if (current.Name is "zh-CN" or "zh-SG" or "zh-Hans") return "zh-CN";
-        return "en-US";
+        {
+            var matched = current.Name switch
+            {
+                "zh-CN" or "zh-SG" or "zh-Hans" => "zh-Hans",
+                "zh-TW" or "zh-HK" or "zh-MO" or "zh-Hant" => "zh-Hant",
+                "ja" => "ja",
+                "ko" => "ko",
+                "de" => "de",
+                "fr" => "fr",
+                "es" => "es",
+                "pt" => "pt-BR",
+                "ru" => "ru",
+                "it" => "it",
+                "pl" => "pl",
+                "tr" => "tr",
+                "cs" => "cs",
+                _ => null
+            };
+            if (matched is not null) return matched;
+        }
+        return LocaleCatalog.DefaultLocale;
     }
 
     internal static CultureInfo SystemCulture()

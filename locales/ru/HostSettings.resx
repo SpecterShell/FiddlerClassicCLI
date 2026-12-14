@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>Режим привязки должен быть 'loopback', 'all' или 'selected'.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>Режим запуска должен быть 'enabled', 'disabled' или 'last-state'.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>Режим аутентификации должен быть 'required', 'non-loopback' или 'none'.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Выберите не более {0} адресов IPv4 для прослушивания.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Для явных адресов требуется режим привязки 'selected'.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Выберите хотя бы один адрес IPv4 для режима привязки 'selected'.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Выбранные адреса должны быть уникальными одноадресными IPv4 в десятично-точечном формате.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>Для удаленного доступа MCP HTTP требуется явное подтверждение. Bearer-учетные данные передаются без шифрования и могут быть использованы повторно при перехвате в сети.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>Для доступа к MCP HTTP без аутентификации требуется явное подтверждение. Любой клиент с доступом к прослушивателю сможет читать трафик и выполнять любые действия MCP без токена.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Токен CLI по умолчанию</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Сетевой адаптер</value></data>
+</root>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliHttp.McpCommands.RunTheFiddlerClassicMCPServer" xml:space="preserve"><value>Spustí server Fiddler Classic MCP.</value></data>
+  <data name="CliHttp.McpCommands.RunMCPOverStandardInputOutput" xml:space="preserve"><value>Spustí MCP přes standardní vstup a výstup.</value></data>
+  <data name="CliHttp.McpCommands.RunStatelessStreamableHTTPMCPOnLoopback" xml:space="preserve"><value>Spustí bezstavové Streamable HTTP MCP na loopbacku.</value></data>
+  <data name="CliHttp.McpCommands.LoopbackTCPPortDefaultsToTheConfigured" xml:space="preserve"><value>TCP port loopbacku. Výchozí je nakonfigurovaný port (8877).</value></data>
+  <data name="CliHttp.McpCommands.MCPHTTPCouldNotBindTo127" xml:space="preserve"><value>MCP HTTP se nemohlo navázat na 127.0.0.1:{0}. Port již může používat jiný posluchač, včetně spravované služby MCP HTTP. {1}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP" xml:space="preserve"><value>Spravuje trvalý posluchač MCP HTTP vlastněný démonem.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener" xml:space="preserve"><value>Zobrazí uložený a aktuální stav posluchače MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP" xml:space="preserve"><value>Povolí a spustí trvalý posluchač MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess" xml:space="preserve"><value>Potvrdí vzdálený nešifrovaný HTTP nebo neověřený přístup bez výzvy.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener" xml:space="preserve"><value>Zakáže trvalý posluchač MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting" xml:space="preserve"><value>Potvrdí odpojení aktivních klientů bez výzvy.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable" xml:space="preserve"><value>Odpojit aktivní klienty MCP HTTP a zakázat službu?</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore" xml:space="preserve"><value>Konfiguruje MCP HTTP. Před změnou adres vazby, portu nebo ověřování službu zakažte.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4" xml:space="preserve"><value>Režim vazby: loopback, all nebo selected adresy IPv4.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp" xml:space="preserve"><value>Místní adresa IPv4 pro naslouchání (až {0}). Lze opakovat. Použijte --bind selected nebo uložený režim selected.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues" xml:space="preserve"><value>Zadejte nejvýše {0} hodnot --address.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast" xml:space="preserve"><value>Každá hodnota --address musí být směrovatelná adresa IPv4 v tečkovém desítkovém zápisu.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535" xml:space="preserve"><value>TCP port v rozsahu 1 až 65535.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState" xml:space="preserve"><value>Zásada spuštění: enabled, disabled nebo last-state. Použije se při startu démona nebo otevření Fiddleru.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients" xml:space="preserve"><value>Ověřování: required (přístupový token pro všechny klienty), non-loopback (přístupový token pro klienty mimo loopback) nebo none (vyžaduje potvrzení).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.OptionRequiresAValue" xml:space="preserve"><value>Přepínač '{0}' vyžaduje hodnotu.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup" xml:space="preserve"><value>Potvrdí neověřený přístup nebo automatické vzdálené spuštění bez výzvy.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication" xml:space="preserve"><value>Zadejte --bind, --address, --port, --startup nebo --authentication.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode" xml:space="preserve"><value>--address vyžaduje režim vazby selected.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress" xml:space="preserve"><value>--bind selected vyžaduje alespoň jednu hodnotu --address.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients" xml:space="preserve"><value>Autorizuje a odvolává klienty MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial" xml:space="preserve"><value>Vypíše autorizované klienty bez samotných tokenů.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts" xml:space="preserve"><value>Autorizuje pojmenovaného klienta a jednou vypíše jeho přístupový token.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters" xml:space="preserve"><value>Jedinečný název klienta, 1 až 64 znaků.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authorized" xml:space="preserve"><value>Autorizován klient {0} ({1}).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe" xml:space="preserve"><value>Zkopírujte tento token hned. Znovu jej nelze zobrazit.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe" xml:space="preserve"><value>Odvolá pojmenovaného klienta nebo obnoví výchozí token.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList" xml:space="preserve"><value>ID klienta vrácené příkazem 'mcp clients list'.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready" xml:space="preserve"><value>Odvolat tohoto klienta? Aktivní požadavky již mohly být dokončeny.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected" xml:space="preserve"><value>Výchozí token CLI byl obnoven a jeho aktivní připojení byla odpojena.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS" xml:space="preserve"><value>Klient {0} byl odvolán a odpojeno připojení: {1}.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports" xml:space="preserve"><value>Zobrazí nebo odpojí aktivní přenosy MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections" xml:space="preserve"><value>Vypíše aktivní připojení MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection" xml:space="preserve"><value>Přeruší jedno aktivní připojení MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList" xml:space="preserve"><value>ID připojení vrácené příkazem 'mcp connections list'.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive" xml:space="preserve"><value>Odpojit toto připojení MCP HTTP? Aktivní operace již mohla být dokončena.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Disconnected" xml:space="preserve"><value>Odpojeno {0}.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPEnabled" xml:space="preserve"><value>MCP HTTP povoleno:    {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPRunning" xml:space="preserve"><value>MCP HTTP běží:        {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicy" xml:space="preserve"><value>Zásada spuštění:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients" xml:space="preserve"><value>required (přístupový token pro všechny klienty)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback" xml:space="preserve"><value>non-loopback (přístupový token vyžadován mimo loopback)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess" xml:space="preserve"><value>none (neověřený přístup)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authentication" xml:space="preserve"><value>Ověřování:            {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Bind" xml:space="preserve"><value>Vazba:                {0}:{1} ({2})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListenerEndpoint" xml:space="preserve"><value>Koncový bod:          {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LoopbackEndpoint" xml:space="preserve"><value>Loopback bod:         {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANEndpointHint" xml:space="preserve"><value>Návrh LAN bodu:       {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck" xml:space="preserve"><value>Návrhy LAN jsou adresy místních adaptérů. Ověřte vzdálenou dostupnost z klienta.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AvailableInterface" xml:space="preserve"><value>Dostupné rozhraní:    {0} ({1})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections" xml:space="preserve"><value>Aktivní připojení:    {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LastError" xml:space="preserve"><value>Poslední chyba:       {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizedClients" xml:space="preserve"><value>Autorizovaní klienti: {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections2" xml:space="preserve"><value>Aktivní připojení: {0}</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousPrompt" xml:space="preserve"><value>Když je ověřování zakázáno, může Fiddler bez tokenu ovládat každý, kdo dosáhne na MCP HTTP. Pokračovat?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousConfirmation" xml:space="preserve"><value>Když je ověřování zakázáno, může Fiddler bez tokenu ovládat každý, kdo dosáhne na MCP HTTP. V neinteraktivním režimu potvrďte pomocí --yes.</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupPrompt" xml:space="preserve"><value>Když je ověřování zakázáno, může Fiddler bez tokenu ovládat každý, kdo dosáhne na MCP HTTP. MCP HTTP se povolí automaticky při spuštění. Pokračovat?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupConfirmation" xml:space="preserve"><value>Když je ověřování zakázáno, může Fiddler bez tokenu ovládat každý, kdo dosáhne na MCP HTTP. MCP HTTP se povolí automaticky při spuštění. V neinteraktivním režimu potvrďte pomocí --yes.</value></data>
+  <data name="CliHttp.ListenerRisk.RemotePrompt" xml:space="preserve"><value>Vzdálené MCP HTTP posílá přístupové tokeny bez šifrování. Kdokoli token zachytí, může jej znovu použít. Pokračovat?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteConfirmation" xml:space="preserve"><value>Vzdálené MCP HTTP posílá přístupové tokeny bez šifrování. Kdokoli token zachytí, může jej znovu použít. V neinteraktivním režimu potvrďte pomocí --yes.</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupPrompt" xml:space="preserve"><value>Vzdálené MCP HTTP posílá přístupové tokeny bez šifrování. Kdokoli token zachytí, může jej znovu použít. MCP HTTP se povolí automaticky při spuštění. Pokračovat?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupConfirmation" xml:space="preserve"><value>Vzdálené MCP HTTP posílá přístupové tokeny bez šifrování. Kdokoli token zachytí, může jej znovu použít. MCP HTTP se povolí automaticky při spuštění. V neinteraktivním režimu potvrďte pomocí --yes.</value></data>
+</root>

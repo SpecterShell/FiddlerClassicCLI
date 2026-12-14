@@ -109,7 +109,7 @@ public sealed class ReadOnlyFeatureCliTests : IDisposable
 
     private RootCommand CreateRoot(TestBridgeClient bridge)
     {
-        ResourceText.Locale = "en-US";
+        ResourceText.Locale = "en";
         var environment = new FiddlerEnvironment();
         var actions = new CliActions(bridge, new BridgeInstaller(environment), new ConfigStore(_directory),
             environment, new StatusService(bridge, environment));

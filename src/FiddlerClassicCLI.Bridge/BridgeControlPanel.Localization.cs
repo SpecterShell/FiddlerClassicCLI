@@ -34,7 +34,8 @@ internal sealed partial class BridgeControlPanel
 
     private GroupBox CreateLanguageGroup()
     {
-        _language.Items.AddRange(new object[] { "system", "en-US", "zh-CN" });
+        _language.Items.Add("system");
+        _language.Items.AddRange(LocaleCatalog.SupportedLocales.Cast<object>().ToArray());
         _language.SelectedItem = _languagePreference;
         ConfigureModeChoices(_language, "LanguageChoice");
         ConfigureModeChoices(_bindMode, "BindChoice");

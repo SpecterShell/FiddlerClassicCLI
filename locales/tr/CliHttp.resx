@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliHttp.McpCommands.RunTheFiddlerClassicMCPServer" xml:space="preserve"><value>Fiddler Classic MCP sunucusunu çalıştırır.</value></data>
+  <data name="CliHttp.McpCommands.RunMCPOverStandardInputOutput" xml:space="preserve"><value>MCP'yi standart giriş/çıkış üzerinden çalıştırır.</value></data>
+  <data name="CliHttp.McpCommands.RunStatelessStreamableHTTPMCPOnLoopback" xml:space="preserve"><value>Loopback üzerinde durumsuz Streamable HTTP MCP çalıştırır.</value></data>
+  <data name="CliHttp.McpCommands.LoopbackTCPPortDefaultsToTheConfigured" xml:space="preserve"><value>Loopback TCP bağlantı noktası. Varsayılan olarak yapılandırılmış bağlantı noktası (8877) kullanılır.</value></data>
+  <data name="CliHttp.McpCommands.MCPHTTPCouldNotBindTo127" xml:space="preserve"><value>MCP HTTP, 127.0.0.1:{0} adresine bağlanamadı. Yönetilen MCP HTTP hizmeti dahil başka bir dinleyici bu bağlantı noktasını kullanıyor olabilir. {1}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP" xml:space="preserve"><value>Daemon tarafından yönetilen kalıcı MCP HTTP dinleyicisini yönetir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener" xml:space="preserve"><value>Kaydedilmiş ve canlı MCP HTTP dinleyici durumunu gösterir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP" xml:space="preserve"><value>Kalıcı MCP HTTP dinleyicisini etkinleştirir ve başlatır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess" xml:space="preserve"><value>Uzak düz metin HTTP veya kimlik doğrulamasız erişimi sormadan onaylar.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener" xml:space="preserve"><value>Kalıcı MCP HTTP dinleyicisini devre dışı bırakır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting" xml:space="preserve"><value>Etkin istemcilerin bağlantısını kesmeyi sormadan onaylar.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable" xml:space="preserve"><value>Etkin MCP HTTP istemcilerinin bağlantısı kesilip hizmet devre dışı bırakılsın mı?</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore" xml:space="preserve"><value>MCP HTTP'yi yapılandırır. Bağlama adreslerini, bağlantı noktasını veya kimlik doğrulamayı değiştirmeden önce hizmeti devre dışı bırakın.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4" xml:space="preserve"><value>Bağlama modu: loopback, all veya selected IPv4 adresleri.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp" xml:space="preserve"><value>Dinlenecek yerel IPv4 adresi (en fazla {0}). Gerektikçe tekrarlayın. --bind selected veya kayıtlı selected moduyla kullanın.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues" xml:space="preserve"><value>En fazla {0} adet --address değeri belirtin.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast" xml:space="preserve"><value>Her --address değeri noktalı ondalık biçimde bir tekil yayın IPv4 adresi olmalıdır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535" xml:space="preserve"><value>1 ile 65535 arasında TCP bağlantı noktası.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState" xml:space="preserve"><value>Başlangıç ilkesi: enabled, disabled veya last-state. Daemon başladığında veya Fiddler açıldığında uygulanır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients" xml:space="preserve"><value>Kimlik doğrulama: required (tüm istemciler için taşıyıcı belirteç), non-loopback (loopback dışı istemciler için taşıyıcı belirteç) veya none (onay gerektirir).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.OptionRequiresAValue" xml:space="preserve"><value>'{0}' seçeneği bir değer gerektirir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup" xml:space="preserve"><value>Kimlik doğrulamasız erişimi veya otomatik uzak başlangıcı sormadan onaylar.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication" xml:space="preserve"><value>--bind, --address, --port, --startup veya --authentication belirtin.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode" xml:space="preserve"><value>--address için selected bağlama modu gereklidir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress" xml:space="preserve"><value>--bind selected için en az bir --address gereklidir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients" xml:space="preserve"><value>MCP HTTP istemcilerini yetkilendirir ve yetkilerini kaldırır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial" xml:space="preserve"><value>Yetkili istemcileri belirteç bilgisi olmadan listeler.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts" xml:space="preserve"><value>Adlandırılmış bir istemciyi yetkilendirir ve taşıyıcı belirtecini bir kez yazdırır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters" xml:space="preserve"><value>Benzersiz istemci adı, 1 ile 64 karakter.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authorized" xml:space="preserve"><value>{0} ({1}) yetkilendirildi.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe" xml:space="preserve"><value>Bu belirteci şimdi kopyalayın. Tekrar gösterilemez.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe" xml:space="preserve"><value>Adlandırılmış bir istemcinin yetkisini iptal eder veya varsayılan belirteci yeniler.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList" xml:space="preserve"><value>'mcp clients list' tarafından döndürülen istemci kimliği.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready" xml:space="preserve"><value>Bu istemcinin yetkisi kaldırılsın mı? Etkin istekler zaten tamamlanmış olabilir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected" xml:space="preserve"><value>Varsayılan CLI belirteci yenilendi ve etkin bağlantıları kesildi.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS" xml:space="preserve"><value>{0} yetkisi kaldırıldı ve {1} bağlantı kesildi.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports" xml:space="preserve"><value>Etkin MCP HTTP aktarımlarını inceler veya bağlantılarını keser.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections" xml:space="preserve"><value>Etkin MCP HTTP bağlantılarını listeler.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection" xml:space="preserve"><value>Etkin bir MCP HTTP bağlantısını sonlandırır.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList" xml:space="preserve"><value>'mcp connections list' tarafından döndürülen bağlantı kimliği.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive" xml:space="preserve"><value>Bu MCP HTTP bağlantısı kesilsin mi? Etkin bir işlem zaten tamamlanmış olabilir.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Disconnected" xml:space="preserve"><value>{0} bağlantısı kesildi.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPEnabled" xml:space="preserve"><value>MCP HTTP etkin:        {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPRunning" xml:space="preserve"><value>MCP HTTP çalışıyor:    {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicy" xml:space="preserve"><value>Başlangıç ilkesi:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients" xml:space="preserve"><value>required (tüm istemciler için taşıyıcı belirteç)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback" xml:space="preserve"><value>non-loopback (loopback dışında taşıyıcı belirteç gerekli)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess" xml:space="preserve"><value>none (kimlik doğrulamasız erişim)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authentication" xml:space="preserve"><value>Kimlik doğrulama:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Bind" xml:space="preserve"><value>Bağlama:               {0}:{1} ({2})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListenerEndpoint" xml:space="preserve"><value>Dinleyici uç noktası:  {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LoopbackEndpoint" xml:space="preserve"><value>Loopback uç noktası:   {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANEndpointHint" xml:space="preserve"><value>LAN uç noktası ipucu:  {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck" xml:space="preserve"><value>LAN ipuçları yerel bağdaştırıcı adresleridir. İstemciden uzak erişilebilirliği kontrol edin.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AvailableInterface" xml:space="preserve"><value>Kullanılabilir arayüz: {0} ({1})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections" xml:space="preserve"><value>Etkin bağlantılar:     {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LastError" xml:space="preserve"><value>Son hata:              {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizedClients" xml:space="preserve"><value>Yetkili istemciler: {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections2" xml:space="preserve"><value>Etkin bağlantılar: {0}</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousPrompt" xml:space="preserve"><value>Kimlik doğrulama devre dışı bırakıldığında MCP HTTP'ye ulaşabilen herkes belirteç olmadan Fiddler'ı kontrol edebilir. Devam edilsin mi?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousConfirmation" xml:space="preserve"><value>Kimlik doğrulama devre dışı bırakıldığında MCP HTTP'ye ulaşabilen herkes belirteç olmadan Fiddler'ı kontrol edebilir. Etkileşimsiz kullanımda onaylamak için --yes kullanın.</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupPrompt" xml:space="preserve"><value>Kimlik doğrulama devre dışı bırakıldığında MCP HTTP'ye ulaşabilen herkes belirteç olmadan Fiddler'ı kontrol edebilir. MCP HTTP başlangıçta otomatik olarak etkinleştirilecek. Devam edilsin mi?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupConfirmation" xml:space="preserve"><value>Kimlik doğrulama devre dışı bırakıldığında MCP HTTP'ye ulaşabilen herkes belirteç olmadan Fiddler'ı kontrol edebilir. MCP HTTP başlangıçta otomatik olarak etkinleştirilecek. Etkileşimsiz kullanımda onaylamak için --yes kullanın.</value></data>
+  <data name="CliHttp.ListenerRisk.RemotePrompt" xml:space="preserve"><value>Uzak MCP HTTP, taşıyıcı kimlik bilgilerini şifrelemeden gönderir. Kimlik bilgisini gören herkes yeniden kullanabilir. Devam edilsin mi?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteConfirmation" xml:space="preserve"><value>Uzak MCP HTTP, taşıyıcı kimlik bilgilerini şifrelemeden gönderir. Kimlik bilgisini gören herkes yeniden kullanabilir. Etkileşimsiz kullanımda onaylamak için --yes kullanın.</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupPrompt" xml:space="preserve"><value>Uzak MCP HTTP, taşıyıcı kimlik bilgilerini şifrelemeden gönderir. Kimlik bilgisini gören herkes yeniden kullanabilir. MCP HTTP başlangıçta otomatik olarak etkinleştirilecek. Devam edilsin mi?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupConfirmation" xml:space="preserve"><value>Uzak MCP HTTP, taşıyıcı kimlik bilgilerini şifrelemeden gönderir. Kimlik bilgisini gören herkes yeniden kullanabilir. MCP HTTP başlangıçta otomatik olarak etkinleştirilecek. Etkileşimsiz kullanımda onaylamak için --yes kullanın.</value></data>
+</root>

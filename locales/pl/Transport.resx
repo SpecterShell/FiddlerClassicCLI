@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Operacja mostu Fiddler nie powiodła się.</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>Operacja demona CLI nie powiodła się.</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>Wersja protokołu {0} nie jest obsługiwana. Oczekiwano: {1}.</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>Wersja protokołu demona CLI {0} nie jest obsługiwana. Oczekiwano: {1}.</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>Identyfikator żądania demona CLI jest wymagany.</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>Demon CLI jest zamykany. Uruchom go ponownie, aby kontynuować.</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>Nieznana metoda demona CLI '{0}'.</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Przekroczono limit czasu oczekiwania na Fiddler Classic. Sprawdź, czy Fiddler działa i czy most jest zainstalowany.</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic jest niedostępny. Uruchom Fiddler i sprawdź most poleceniem 'fiddler-classic-cli doctor'.</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>Działający demon CLI ({0}) nie obsługuje bieżących ustawień MCP HTTP. Zainstaluj zgodne CLI i most, a następnie uruchom 'fiddler-classic-cli daemon stop' i uruchom ponownie Fiddler.</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Przekroczono limit czasu uruchamiania demona Fiddler Classic CLI. Uruchomiony proces zakończył się kodem {0}. Uruchom 'fiddler-classic-cli daemon status' w celu diagnostyki.</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Przekroczono limit czasu uruchamiania demona Fiddler Classic CLI. Uruchom 'fiddler-classic-cli daemon status' w celu diagnostyki.</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>Działający demon CLI musi zostać uruchomiony ponownie, aby zarządzać MCP HTTP.</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>Sesja {0} została dodana do kolejki powtórzenia.</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>Żądanie {0} {1} zostało dodane do kolejki.</value></data>
+</root>

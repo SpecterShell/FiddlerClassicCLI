@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} může obsahovat pouze písmena, číslice, tečky, podtržítka a pomlčky.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Délka rámce {0} je mimo povolený rozsah.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Datová část rámce není platné UTF-8.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Délka rámce {0} je mimo povolený rozsah.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Odchozí datovou část rámce nelze zakódovat jako platné UTF-8.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>Datový proud skončil před dokončením rámce.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME může obsahovat pouze písmena, číslice, tečky, podtržítka a pomlčky.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>Cesta k archivu musí být absolutní.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>Cesta k archivu je neplatná.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>Cesta k archivu musí mít příponu .saz.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>Archiv nebyl nalezen: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>Adresář archivu nebyl nalezen: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>Cesta AutoResponder musí být absolutní.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>Cesta AutoResponder je neplatná.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>Cesta AutoResponder musí mít příponu .farx.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>Soubor AutoResponder nebyl nalezen: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>Adresář AutoResponder nebyl nalezen: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>Název hlavičky '{0}' je neplatný.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>Hlavička '{0}' obsahuje zalomení řádku.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>Hlavička '{0}' obsahuje nepovolený řídicí znak.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>Tělo není platný řetězec base64.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>Těla jsou omezena na {0} bajtů.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>Je vyžadován požadavek.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>Metoda HTTP je neplatná.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>Adresa URL musí být absolutní HTTP nebo HTTPS.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding je vyhrazeno pro most.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>Tělo požadavku není platný řetězec base64.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>Těla požadavků jsou omezena na {0} bajtů.</value></data>
+</root>

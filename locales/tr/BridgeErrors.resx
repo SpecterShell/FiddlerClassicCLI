@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BridgeErrors.AutoResponderController.Configure.AtLeastOneAutoResponderSettingIs" xml:space="preserve"><value>En az bir AutoResponder ayarı gereklidir.</value></data>
+  <data name="BridgeErrors.AutoResponderController.AddRule.AutoResponderIsLimitedToRulesThrough" xml:space="preserve"><value>AutoResponder bu köprü üzerinden en fazla {0} kuralla sınırlıdır.</value></data>
+  <data name="BridgeErrors.AutoResponderController.AddRule.FiddlerDidNotCreateTheAutoResponder" xml:space="preserve"><value>Fiddler, AutoResponder kuralını oluşturmadı.</value></data>
+  <data name="BridgeErrors.AutoResponderController.UpdateRule.AtLeastOneAutoResponderRuleField" xml:space="preserve"><value>En az bir AutoResponder kural alanı gereklidir.</value></data>
+  <data name="BridgeErrors.AutoResponderController.MoveRule.RuleIndexMustBeBetweenAnd" xml:space="preserve"><value>Kural dizini 0 ile {0} arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.AutoResponderController.RemoveRule.FiddlerDidNotRemoveTheAutoResponder" xml:space="preserve"><value>Fiddler, AutoResponder kuralını kaldırmadı.</value></data>
+  <data name="BridgeErrors.AutoResponderController.SaveRules.AutoResponderFileAlreadyExists" xml:space="preserve"><value>AutoResponder dosyası zaten var: {0}</value></data>
+  <data name="BridgeErrors.AutoResponderController.SaveRules.FiddlerDidNotSaveTheAutoResponder" xml:space="preserve"><value>Fiddler, AutoResponder kurallarını kaydetmedi.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotSnapshotTheCurrent" xml:space="preserve"><value>Fiddler mevcut AutoResponder kurallarının anlık görüntüsünü alamadı.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotLoadTheFARX" xml:space="preserve"><value>Fiddler, FARX dosyasını yükleyemedi.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.TheLoadedRuleListExceedsRules" xml:space="preserve"><value>Yüklenen kural listesi {0} kural sınırını aşıyor.</value></data>
+  <data name="BridgeErrors.AutoResponderController.GetResponder.FiddlerSAutoResponderIsNotAvailable" xml:space="preserve"><value>Fiddler AutoResponder kullanılamıyor.</value></data>
+  <data name="BridgeErrors.AutoResponderController.FindRule.AutoResponderRuleWasNotFound" xml:space="preserve"><value>'{0}' AutoResponder kuralı bulunamadı.</value></data>
+  <data name="BridgeErrors.AutoResponderController.MoveRuleUsingFiddler.FiddlerCouldNotMoveTheAutoResponder" xml:space="preserve"><value>Fiddler, AutoResponder kuralını {0} dizinine taşıyamadı.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateRuleId.TheAutoResponderRuleIDIsInvalid" xml:space="preserve"><value>AutoResponder kural kimliği geçersiz.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateRuleText.AutoResponderMustBeNonEmptySingle" xml:space="preserve"><value>AutoResponder {0} alanı boş olmayan, tek satırlık ve en fazla {1} karakter uzunluğunda olmalıdır.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateComment.AutoResponderCommentsMustBeSingleLine" xml:space="preserve"><value>AutoResponder yorumları tek satırlık ve en fazla {0} karakter uzunluğunda olmalıdır.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateLatency.RuleLatencyMustBeBetweenAnd" xml:space="preserve"><value>Kural gecikmesi 0 ile {0} milisaniye arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.Arm.AtMostBreakpointArmsMayBe" xml:space="preserve"><value>En fazla {0} kesme noktası kuralı etkin olabilir.</value></data>
+  <data name="BridgeErrors.BreakpointController.Disarm.BreakpointArmWasNotFound" xml:space="preserve"><value>'{0}' kesme noktası kuralı bulunamadı.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.TheBreakpointSequenceCursorCannotBe" xml:space="preserve"><value>Kesme noktası sıra imleci negatif olamaz.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.WaitTimeoutMustBeBetweenAnd" xml:space="preserve"><value>Bekleme zaman aşımı 1 ile {0} milisaniye arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.TheBreakpointControllerIsShuttingDown" xml:space="preserve"><value>Kesme noktası denetleyicisi kapanıyor.</value></data>
+  <data name="BridgeErrors.BreakpointController.Abort.AbortingAPausedSessionRequiresConfirmation" xml:space="preserve"><value>Duraklatılmış bir oturumu iptal etmek onay gerektirir.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateStageMutation.StatusCodeAndDescriptionCanBe" xml:space="preserve"><value>Durum kodu ve açıklaması yalnızca yanıt kesme noktasında değiştirilebilir.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateStageMutation.MethodAndURLCanBeChanged" xml:space="preserve"><value>Yöntem ve URL yalnızca istek kesme noktasında değiştirilebilir.</value></data>
+  <data name="BridgeErrors.BreakpointController.FindPending.PendingBreakpointWasNotFound" xml:space="preserve"><value>Bekleyen '{0}' kesme noktası bulunamadı.</value></data>
+  <data name="BridgeErrors.BreakpointController.EnsureStillPaused.TheSessionIsNoLongerPaused" xml:space="preserve"><value>Oturum artık bu kesme noktasında duraklatılmış değil.</value></data>
+  <data name="BridgeErrors.BreakpointController.ApplyUpdate.RequestHeadersUnavailable" xml:space="preserve"><value>Duraklatılan istek üstbilgileri kullanılamıyor.</value></data>
+  <data name="BridgeErrors.BreakpointController.ApplyUpdate.ResponseHeadersUnavailable" xml:space="preserve"><value>Duraklatılan yanıt üstbilgileri kullanılamıyor.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.BreakpointHoldMustBeBetweenAnd" xml:space="preserve"><value>Kesme noktası bekletme süresi 1 ile {0} milisaniye arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.StatusAndContentTypeFiltersAre" xml:space="preserve"><value>Durum ve içerik türü filtreleri yalnızca yanıt kesme noktaları için kullanılabilir.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointMethodFilterIsInvalid" xml:space="preserve"><value>Kesme noktası yöntem filtresi geçersiz.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointStatusCodeMustBe" xml:space="preserve"><value>Kesme noktası durum kodu 100 ile 999 arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.AHeaderValueFilterRequiresA" xml:space="preserve"><value>Üstbilgi değeri filtresi için bir üstbilgi adı gereklidir.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointHeaderNameIsInvalid" xml:space="preserve"><value>Kesme noktası üstbilgi adı geçersiz.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.BreakpointFiltersMustBeBoundedSingle" xml:space="preserve"><value>Kesme noktası filtreleri sınırlı tek satırlık metin olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementHTTPMethodIsInvalid" xml:space="preserve"><value>Yeni HTTP yöntemi geçersiz.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementURLMustBeAbsolute" xml:space="preserve"><value>Yeni URL mutlak bir HTTP veya HTTPS adresi olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementStatusCodeMustBe" xml:space="preserve"><value>Yeni durum kodu 100 ile 999 arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheStatusDescriptionMustBeBounded" xml:space="preserve"><value>Durum açıklaması sınırlı tek satırlık metin olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.HeaderNameIsInvalid" xml:space="preserve"><value>'{0}' üstbilgi adı geçersiz.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.AtLeastOneBreakpointMutationIs" xml:space="preserve"><value>En az bir kesme noktası değişikliği gereklidir.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidatePendingFilters.SessionIDMustBePositive" xml:space="preserve"><value>Oturum kimliği pozitif olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.NormalizeStage.BreakpointStageMustBeRequestOr" xml:space="preserve"><value>Kesme noktası aşaması 'request' veya 'response' olmalıdır.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateId.TheIDIsInvalid" xml:space="preserve"><value>{0} kimliği geçersiz.</value></data>
+  <data name="BridgeErrors.BreakpointController.ThrowIfDisposed.TheBreakpointControllerIsShuttingDown" xml:space="preserve"><value>Kesme noktası denetleyicisi kapanıyor.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.TheAfterSessionIDCannotBe" xml:space="preserve"><value>Sonraki oturum kimliği negatif olamaz.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.WaitTimeoutMustBeBetweenAnd" xml:space="preserve"><value>Bekleme zaman aşımı 1 ile {0} milisaniye arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.TheFiddlerBridgeIsShuttingDown" xml:space="preserve"><value>Fiddler köprüsü kapanıyor.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.Dispatch.UnknownBridgeOperation" xml:space="preserve"><value>Bilinmeyen köprü işlemi: '{0}'.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SetCapture.FiddlerSProxyIsNotAvailable" xml:space="preserve"><value>Fiddler proxy'si kullanılamıyor.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty" xml:space="preserve"><value>İşlem yükü boş.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid" xml:space="preserve"><value>İşlem yükü geçersiz.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetCannotBeNegative" xml:space="preserve"><value>Gövde konumu negatif olamaz.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyLengthMustBeBetweenAnd" xml:space="preserve"><value>Gövde uzunluğu 1 ile {0} bayt arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyDirectionMustBeRequestOr" xml:space="preserve"><value>Gövde yönü 'request' veya 'response' olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetExceedsBodyLength" xml:space="preserve"><value>{0} gövde konumu, {1} gövde uzunluğunu aşıyor.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Sınır 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Oturum kimliği sınırları geçersiz.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.DurationBoundsAreInvalid" xml:space="preserve"><value>Süre sınırları geçersiz.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Gövde boyutu sınırları geçersiz.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchBytesMustBeBetween" xml:space="preserve"><value>Gövde arama bayt sayısı 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchDirectionMustBeRequest" xml:space="preserve"><value>Gövde arama yönü 'request' veya 'response' olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive" xml:space="preserve"><value>Oturum kimliği pozitif olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound" xml:space="preserve"><value>{0} numaralı oturum bulunamadı.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ClearSessions.ClearingSessionsRequiresExplicitConfirmation" xml:space="preserve"><value>Oturumları temizlemek açık onay gerektirir.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.RemovingSessionsRequiresExplicitConfirmation" xml:space="preserve"><value>Oturumları kaldırmak açık onay gerektirir.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.ProvideBetweenAndPositiveSessionIDs" xml:space="preserve"><value>1 ile {0} arasında pozitif oturum kimliği belirtin.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.SessionsNotFound" xml:space="preserve"><value>Oturumlar bulunamadı: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.ArchiveAlreadyExists" xml:space="preserve"><value>Arşiv zaten var: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.OverwritingAnExistingArchiveRequiresExplicit" xml:space="preserve"><value>Mevcut bir arşivin üzerine yazmak açık onay gerektirir.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.SessionsNotFound" xml:space="preserve"><value>Oturumlar bulunamadı: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.ThereAreNoSessionsToSave" xml:space="preserve"><value>Kaydedilecek oturum yok.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.FiddlerCouldNotSaveTheSAZ" xml:space="preserve"><value>Fiddler, SAZ arşivini kaydedemedi.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.LoadSessions.FiddlerCouldNotLoadTheSAZ" xml:space="preserve"><value>Fiddler, SAZ arşivini yükleyemedi.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ListWebSocketMessages.WebSocketOffsetMustBeNonNegative" xml:space="preserve"><value>WebSocket başlangıç konumu negatif olmamalı ve sınır 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.WebSocketPayloadOffsetMustBeNon" xml:space="preserve"><value>WebSocket yük başlangıç konumu negatif olmamalı ve uzunluk 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.WebSocketMessageWasNotFoundIn" xml:space="preserve"><value>{1} numaralı oturumda {0} numaralı WebSocket iletisi bulunamadı.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.PayloadOffsetExceedsMessageLength" xml:space="preserve"><value>{0} yük konumu, {1} ileti uzunluğunu aşıyor.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocket.SessionHasNoWebSocketMessages" xml:space="preserve"><value>{0} numaralı oturumda WebSocket iletisi yok.</value></data>
+  <data name="BridgeErrors.BridgeServer.Initialize.APipeNameIsRequired" xml:space="preserve"><value>Bir kanal adı gereklidir.</value></data>
+  <data name="BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasEmpty" xml:space="preserve"><value>İstek zarfı boş.</value></data>
+  <data name="BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasInvalid" xml:space="preserve"><value>İstek zarfı geçersiz.</value></data>
+  <data name="BridgeErrors.BridgeServer.CreatePipe.TheCurrentWindowsIdentityHasNo" xml:space="preserve"><value>Geçerli Windows kimliğinin güvenlik tanımlayıcısı yok.</value></data>
+  <data name="BridgeErrors.FiddlerThread.Invoke.FiddlerSUserInterfaceIsNot" xml:space="preserve"><value>Fiddler kullanıcı arayüzü kullanılamıyor.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedAsync.TimedOutStartingTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI daemon başlatılırken zaman aşımı oluştu. 'fiddler-classic-cli daemon status' komutunu kontrol edin.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedCoreAsync.TheFiddlerClassicCLIDaemonCould" xml:space="preserve"><value>Fiddler Classic CLI daemon başlatılamadı.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedCoreAsync.TimedOutStartingTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI daemon başlatılırken zaman aşımı oluştu.</value></data>
+  <data name="BridgeErrors.HostControlClient.GetServiceStatusAsync.TheCLIDaemonDidNotReturn" xml:space="preserve"><value>CLI daemon, MCP HTTP hizmet durumunu döndürmedi.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonClosedTheControl" xml:space="preserve"><value>CLI daemon, yanıt vermeden denetim kanalını kapattı.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>CLI daemon geçersiz bir yanıt döndürdü.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.CLIDaemonProtocolIsUnsupportedExpected" xml:space="preserve"><value>CLI daemon protokolü {0} desteklenmiyor. Beklenen: {1}.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>CLI daemon yanıtı istekle eşleşmedi.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>CLI daemon boş bir yanıt yükü döndürdü.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TimedOutWaitingForTheCLI" xml:space="preserve"><value>CLI daemon beklenirken zaman aşımı oluştu. Yeniden denemeden önce durumu kontrol edin. İşlem tamamlanmış olabilir.</value></data>
+  <data name="BridgeErrors.HostControlClient.RequireLaunchRecord.TheFiddlerClassicCLIHostWas" xml:space="preserve"><value>Fiddler Classic CLI ana uygulaması bulunamadı. 'fiddler-classic-cli bridge install' komutunu çalıştırıp Fiddler'ı yeniden başlatın.</value></data>
+  <data name="BridgeErrors.HostControlClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>Çalışan daemon kapatma ayarlarını desteklemiyor. CLI'ı güncelleyin, ardından daemon'u durdurup yeniden başlatın.</value></data>
+  <data name="BridgeErrors.StatusGrid.UpdateRows.StatusRowsRequireUniqueIDsAnd" xml:space="preserve"><value>Durum satırları benzersiz kimlikler ve her sütun için tek bir değer gerektirir.</value></data>
+  <data name="BridgeErrors.RemoveRuleConfirmation" xml:space="preserve"><value>Bir AutoResponder kuralını kaldırmak onay gerektirir.</value></data>
+  <data name="BridgeErrors.ClearRulesConfirmation" xml:space="preserve"><value>AutoResponder kurallarını temizlemek onay gerektirir.</value></data>
+  <data name="BridgeErrors.ReplaceRulesFileConfirmation" xml:space="preserve"><value>Bir AutoResponder dosyasını değiştirmek onay gerektirir.</value></data>
+  <data name="BridgeErrors.ReplaceAllRulesConfirmation" xml:space="preserve"><value>Tüm AutoResponder kurallarını değiştirmek onay gerektirir.</value></data>
+  <data name="BridgeErrors.FiddlerInternalMemberUnavailable" xml:space="preserve"><value>'{0}' Fiddler Classic dahili üyesi bu Fiddler sürümünde kullanılamıyor.</value></data>
+  <data name="BridgeErrors.HostControlClient.PipeOwnerMismatch" xml:space="preserve"><value>CLI daemon adlandırılmış kanalı geçerli Windows kullanıcısına ait değil.</value></data>
+  <data name="BridgeErrors.StagedFilePublisher.ReplacementFailedRetained" xml:space="preserve"><value>'{0}' değiştirilemedi. Kurtarılabilir bir kopya '{1}' konumunda korundu.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.RollbackFailedRetained" xml:space="preserve"><value>FARX dosyası yüklenemedi ve önceki AutoResponder kuralları da geri yüklenemedi. Özel geri alma anlık görüntüsü '{0}' konumunda korundu.</value></data>
+</root>

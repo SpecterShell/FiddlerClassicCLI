@@ -90,7 +90,7 @@ internal static class ResourceErrors
             // Wire arguments must satisfy the template even when the peer supplies an empty array.
             // Ordinary catalog reads intentionally allow unformatted templates and literal braces.
             var catalog = new LocaleCatalog(locale);
-            return string.Format(CultureInfo.GetCultureInfo(catalog.Locale), catalog.Get(key),
+            return string.Format(LocaleCatalog.GetFormattingCulture(catalog.Locale), catalog.Get(key),
                 (args ?? Array.Empty<string>()).Cast<object?>().ToArray());
         }
         catch (FormatException) { return fallback; }

@@ -8,4 +8,4 @@ contact_links:
     about: Trust boundaries, managed HTTP authentication, and sensitive traffic handling.
   - name: Documentation / 文档索引
     url: https://github.com/SpecterShell/FiddlerClassicCLI/blob/main/docs/README.md
-    about: Installation, CLI reference, MCP guide, feature types, and design notes (en-US / zh-CN).
+    about: Installation, CLI reference, feature types, and policies across all 14 supported locales.

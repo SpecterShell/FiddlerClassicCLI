@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} może zawierać wyłącznie litery, cyfry, kropki, podkreślenia i myślniki.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Długość ramki {0} wykracza poza dozwolony zakres.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Ładunek ramki nie jest prawidłowym ciągiem UTF-8.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Długość ramki {0} wykracza poza dozwolony zakres.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Wychodzący ładunek ramki nie może zostać zakodowany jako prawidłowy UTF-8.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>Strumień zakończył się przed skompletowaniem ramki.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME może zawierać wyłącznie litery, cyfry, kropki, podkreślenia i myślniki.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>Ścieżka archiwum musi być bezwzględna.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>Ścieżka archiwum jest nieprawidłowa.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>Ścieżka archiwum musi mieć rozszerzenie .saz.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>Nie znaleziono archiwum: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>Nie znaleziono katalogu archiwum: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>Ścieżka AutoResponder musi być bezwzględna.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>Ścieżka AutoResponder jest nieprawidłowa.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>Ścieżka AutoResponder musi mieć rozszerzenie .farx.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>Nie znaleziono pliku AutoResponder: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>Nie znaleziono katalogu AutoResponder: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>Nazwa nagłówka '{0}' jest nieprawidłowa.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>Nagłówek '{0}' zawiera znak podziału wiersza.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>Nagłówek '{0}' zawiera niedozwolony znak sterujący.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>Treść nie jest prawidłowym ciągiem base64.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>Treści są ograniczone do {0} bajtów.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>Żądanie jest wymagane.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>Metoda HTTP jest nieprawidłowa.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>Adres URL musi być bezwzględnym adresem HTTP lub HTTPS.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Nagłówek Fiddler-Encoding jest zarezerwowany przez most.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>Treść żądania nie jest prawidłowym ciągiem base64.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>Treści żądań są ograniczone do {0} bajtów.</value></data>
+</root>

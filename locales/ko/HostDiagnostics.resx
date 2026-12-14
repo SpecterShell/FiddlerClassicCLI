@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>호환되는 CLI와 브리지 버전을 설치한 뒤 영향을 받는 프로세스를 명시적으로 다시 시작하세요.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>진단 내보내기를 다시 시도하고 영향을 받는 프로세스가 응답하는지 확인하세요.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>MCP HTTP 바인딩 모드와 포트를 확인한 뒤 리스너 활성화를 명시적으로 다시 시도하세요.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>데몬 상태를 확인하고 필요하면 데몬을 명시적으로 다시 시작하세요.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Fiddler Classic 설치 및 브리지를 확인한 뒤 필요하면 Fiddler를 명시적으로 시작하거나 다시 시작하세요.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>상태 응답이 올바르지 않습니다. 설치된 CLI와 브리지 버전이 일치하는지 확인하세요.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>상태 점검 중 충돌이 발생했습니다. 영향을 받는 프로세스가 현재 작업을 완료한 뒤 다시 시도하세요.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>필수 진단 구성 요소를 찾을 수 없습니다. CLI 및 브리지 설치 상태를 확인하세요.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>읽기 전용 상태 점검에서 예기치 않게 확인을 요청했습니다. CLI와 브리지 버전이 일치하는지 확인하세요.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>진단 정보 수집에 실패했습니다. 설치 상태를 확인하고 내보내기를 다시 시도하세요.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>진단 출력은 절대 경로의 일반 파일이어야 합니다. stdout, 장치 및 대체 데이터 스트림은 거부됩니다.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Fiddler Classic CLI 관리자에 의해 연결이 끊어졌습니다.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>HTTP 클라이언트 자격 증명의 권한이 해제되었습니다.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>관리형 MCP HTTP 서비스가 중지 중입니다.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>알 수 없음</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP가 http://127.0.0.1:{0}/mcp 에서 수신 대기 중입니다</value></data>
+</root>

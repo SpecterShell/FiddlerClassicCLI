@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Cli.DaemonShutdownCommands.SetAutomaticDaemonShutdownDoesNotStart" xml:space="preserve"><value>데몬 자동 종료 정책을 설정합니다. 중지된 데몬을 시작하지는 않습니다.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownPolicyNeverManualOnlyDefaultOr" xml:space="preserve"><value>종료 정책: never(수동 전용, 기본값) 또는 idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownRequiresNeverOrIdle" xml:space="preserve"><value>--shutdown에는 never 또는 idle을 지정해야 합니다.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutInMinutes1Default30" xml:space="preserve"><value>유휴 제한 시간(분, 1-{0}, 기본값 30). idle 정책과 함께 사용합니다.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleMinutesMustBeBetween1And" xml:space="preserve"><value>--idle-minutes는 1에서 {0} 사이여야 합니다.</value></data>
+  <data name="Cli.DaemonShutdownCommands.SpecifyShutdownOrIdleMinutes" xml:space="preserve"><value>--shutdown 또는 --idle-minutes를 지정하세요.</value></data>
+  <data name="Cli.DaemonShutdownCommands.AutomaticShutdown" xml:space="preserve"><value>자동 종료: {0}</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutMinutes" xml:space="preserve"><value>유휴 시간: {0}분</value></data>
+  <data name="Cli.CommandFactory.UnofficialCLIAndMCPServerForFiddler" xml:space="preserve"><value>Windows용 Fiddler Classic 5.x 및 6.x의 비공식 CLI 및 MCP 서버입니다.</value></data>
+  <data name="Cli.CommandFactory.WriteMachineReadableJSON" xml:space="preserve"><value>기계가 읽을 수 있는 JSON을 출력합니다.</value></data>
+  <data name="Cli.CommandFactory.CheckFiddlerBridgeProcessPipeAndConfiguration" xml:space="preserve"><value>Fiddler, 브리지, 프로세스, 파이프 및 구성 상태를 점검합니다.</value></data>
+  <data name="Cli.CommandFactory.WriteMetadataOnlyDiagnosticsToANew" xml:space="preserve"><value>데몬을 시작하지 않고 메타데이터 전용 진단 정보를 새 절대 경로 파일에 기록합니다.</value></data>
+  <data name="Cli.CommandFactory.DiagnosticReport" xml:space="preserve"><value>진단 보고서: {0}</value></data>
+  <data name="Cli.CommandFactory.CouldNotCreateTheDiagnosticFileChoose" xml:space="preserve"><value>진단 파일을 만들 수 없습니다. 쓰기 가능한 기존 디렉터리의 새 파일 경로를 선택하세요.</value></data>
+  <data name="Cli.CommandFactory.ShowFiddlerInstallationBridgeProxyAndSession" xml:space="preserve"><value>Fiddler 설치, 브리지, 프록시 및 세션 상태를 표시합니다.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsAttachedAsTheWindowsSystem" xml:space="preserve"><value>Fiddler가 Windows 시스템 프록시로 연결되었습니다.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsDetachedFromTheWindowsSystem" xml:space="preserve"><value>Fiddler가 Windows 시스템 프록시에서 분리되었습니다. 명시적으로 라우팅된 트래픽은 여전히 수신 대기 중인 프록시 포트에 도달할 수 있습니다.</value></data>
+  <data name="Cli.CommandFactory.InstallOrRemoveTheFiddlerExtensionBridge" xml:space="preserve"><value>Fiddler 확장 브리지를 설치하거나 제거합니다.</value></data>
+  <data name="Cli.CommandFactory.CopyBridgeAssembliesIntoTheCurrentUser" xml:space="preserve"><value>현재 사용자의 Fiddler Scripts 디렉터리에 브리지 어셈블리를 복사합니다.</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalledRestartFiddlerClassicToLoad" xml:space="preserve"><value>브리지가 설치되었습니다. 로드하려면 Fiddler Classic을 다시 시작하세요.</value></data>
+  <data name="Cli.CommandFactory.RemoveBridgeAssembliesFromTheCurrentUser" xml:space="preserve"><value>현재 사용자의 Fiddler Scripts 디렉터리에서 브리지 어셈블리를 제거합니다.</value></data>
+  <data name="Cli.CommandFactory.UninstallTheFiddlerClassicBridge" xml:space="preserve"><value>Fiddler Classic 브리지를 제거할까요?</value></data>
+  <data name="Cli.CommandFactory.RemovedBridgeFiles" xml:space="preserve"><value>브리지 파일 {0}개를 제거했습니다.</value></data>
+  <data name="Cli.CommandFactory.ManageThePersistentCLIBackgroundProcess" xml:space="preserve"><value>상주 CLI 백그라운드 프로세스를 관리합니다.</value></data>
+  <data name="Cli.CommandFactory.StartTheCLIDaemonIfItIs" xml:space="preserve"><value>CLI 데몬이 실행 중이 아니면 시작합니다.</value></data>
+  <data name="Cli.CommandFactory.ShowCLIDaemonProcessAndPipeStatus" xml:space="preserve"><value>CLI 데몬 프로세스 및 파이프 상태를 표시합니다.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonIsNotRunning" xml:space="preserve"><value>CLI 데몬이 실행 중이 아닙니다.</value></data>
+  <data name="Cli.CommandFactory.StopTheCLIDaemonAndItsMCP" xml:space="preserve"><value>CLI 데몬과 MCP HTTP 리스너를 중지합니다. 진행 중인 작업이 중단될 수 있습니다. 저장된 설정과 Fiddler는 변경되지 않습니다.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonStopped" xml:space="preserve"><value>CLI 데몬이 중지되었습니다.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonWasNotRunning" xml:space="preserve"><value>CLI 데몬이 이미 실행 중이 아니었습니다.</value></data>
+  <data name="Cli.CommandFactory.RunTheCLIDaemonInTheForeground" xml:space="preserve"><value>CLI 데몬을 포그라운드에서 실행합니다.</value></data>
+  <data name="Cli.CommandFactory.ManageLocalHostConfiguration" xml:space="preserve"><value>로컬 호스트 구성을 관리합니다.</value></data>
+  <data name="Cli.CommandFactory.ShowOrRotateTheHTTPMCPBearer" xml:space="preserve"><value>HTTP MCP Bearer 토큰을 표시하거나 순환합니다.</value></data>
+  <data name="Cli.CommandFactory.PrintTheHTTPMCPBearerToken" xml:space="preserve"><value>HTTP MCP Bearer 토큰을 출력합니다.</value></data>
+  <data name="Cli.CommandFactory.GenerateAndStoreANewHTTPMCP" xml:space="preserve"><value>새 HTTP MCP Bearer 토큰을 생성하여 저장합니다.</value></data>
+  <data name="Cli.CommandFactory.FiddlerInstalled" xml:space="preserve"><value>Fiddler 설치:    {0} {1}</value></data>
+  <data name="Cli.CommandFactory.FiddlerRunning" xml:space="preserve"><value>Fiddler 실행:    {0} {1}</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalled" xml:space="preserve"><value>브리지 설치:     {0}</value></data>
+  <data name="Cli.CommandFactory.BridgeConnected" xml:space="preserve"><value>브리지 연결:     {0}</value></data>
+  <data name="Cli.CommandFactory.SystemProxy" xml:space="preserve"><value>시스템 프록시:   {0}</value></data>
+  <data name="Cli.CommandFactory.ProxyListening" xml:space="preserve"><value>프록시 수신:     {0} {1}</value></data>
+  <data name="Cli.CommandFactory.HTTPSDecryption" xml:space="preserve"><value>HTTPS 복호화:    {0}</value></data>
+  <data name="Cli.CommandFactory.SessionsComplete" xml:space="preserve"><value>세션:            {0} ({1}개 완료)</value></data>
+  <data name="Cli.CommandFactory.CLIDaemon" xml:space="preserve"><value>CLI 데몬:        {0}</value></data>
+  <data name="Cli.CommandFactory.ProcessPID" xml:space="preserve"><value>프로세스:        PID {0}</value></data>
+  <data name="Cli.CommandFactory.Started" xml:space="preserve"><value>시작 시각:       {0}</value></data>
+  <data name="Cli.CommandFactory.Pipe" xml:space="preserve"><value>파이프:          {0}</value></data>
+  <data name="Cli.CommandFactory.HostVersion" xml:space="preserve"><value>호스트 버전:     {0}</value></data>
+  <data name="Cli.CommandFactory.ActiveOperations" xml:space="preserve"><value>활성 작업: {0}</value></data>
+  <data name="Cli.CommandFactory.IdleSeconds" xml:space="preserve"><value>유휴 시간: {0:0}초</value></data>
+  <data name="Cli.CliActions.WindowsIsRequired" xml:space="preserve"><value>Windows가 필요합니다.</value></data>
+  <data name="Cli.CliActions.FiddlerClassicWasNotFound" xml:space="preserve"><value>Fiddler Classic을 찾을 수 없습니다.</value></data>
+  <data name="Cli.CliActions.VersionUnavailable" xml:space="preserve"><value>버전 정보를 확인할 수 없습니다.</value></data>
+  <data name="Cli.CliActions.FiddlerIsNotRunning" xml:space="preserve"><value>Fiddler가 실행 중이 아닙니다.</value></data>
+  <data name="Cli.CliActions.NamedPipeConnected" xml:space="preserve"><value>명명된 파이프에 연결되었습니다.</value></data>
+  <data name="Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" xml:space="preserve"><value>브리지를 설치한 후 Fiddler를 시작하거나 다시 시작하세요.</value></data>
+  <data name="Cli.Error" xml:space="preserve"><value>오류 [{0}]: {1}</value></data>
+  <data name="Cli.ConfirmationPrompt" xml:space="preserve"><value>{0} [y/N] </value></data>
+  <data name="Cli.WaitTimeout" xml:space="preserve"><value>대기 또는 비활성 제한 시간(초, 1-60).</value></data>
+  <data name="Cli.Range" xml:space="preserve"><value>{0}은(는) {1}에서 {2} 사이여야 합니다.</value></data>
+  <data name="Cli.RangeWithUnit" xml:space="preserve"><value>{0}은(는) {1}에서 {2} {3} 사이여야 합니다.</value></data>
+  <data name="Cli.RangeLabel.Timeout" xml:space="preserve"><value>제한 시간</value></data>
+  <data name="Cli.RangeLabel.Port" xml:space="preserve"><value>포트</value></data>
+  <data name="Cli.RangeLabel.Limit" xml:space="preserve"><value>제한</value></data>
+  <data name="Cli.RangeLabel.Hold" xml:space="preserve"><value>보류 시간</value></data>
+  <data name="Cli.RangeLabel.Latency" xml:space="preserve"><value>지연 시간</value></data>
+  <data name="Cli.Unit.seconds" xml:space="preserve"><value>초</value></data>
+  <data name="Cli.CaptureGroup" xml:space="preserve"><value>Fiddler Classic을 호스트 Windows 시스템 프록시에 연결하거나 분리합니다. 실행 중인 Fiddler 프록시는 연결 여부와 관계없이 해당 포트로 명시적으로 전송된 트래픽을 계속 수신합니다.</value></data>
+  <data name="Cli.CaptureStart" xml:space="preserve"><value>Fiddler Classic을 호스트 Windows 시스템 프록시에 연결합니다. 실행 중인 Fiddler 프록시는 연결 여부와 관계없이 해당 포트로 명시적으로 전송된 트래픽을 계속 수신합니다.</value></data>
+  <data name="Cli.CaptureStop" xml:space="preserve"><value>Fiddler Classic을 호스트 Windows 시스템 프록시에서 분리합니다. 실행 중인 Fiddler 프록시는 연결 여부와 관계없이 해당 포트로 명시적으로 전송된 트래픽을 계속 수신합니다.</value></data>
+  <data name="Cli.LocaleOption" xml:space="preserve"><value>표시 언어: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr 또는 cs. 이번 호출에서만 저장된 기본 설정을 재정의합니다.</value></data>
+  <data name="Cli.LocaleGroup" xml:space="preserve"><value>데몬을 시작하지 않고 애플리케이션 언어를 관리합니다.</value></data>
+  <data name="Cli.LocaleShow" xml:space="preserve"><value>저장된 기본 설정과 실제 표시 언어를 표시합니다.</value></data>
+  <data name="Cli.LocaleSet" xml:space="preserve"><value>이후 호출에 사용할 애플리케이션 언어 기본 설정을 저장합니다.</value></data>
+  <data name="Cli.LocalePreference" xml:space="preserve"><value>언어 기본 설정: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr 또는 cs(대소문자 구분 안 함).</value></data>
+  <data name="Cli.LocaleResult" xml:space="preserve"><value>언어 기본 설정: {0}
+실제 적용 언어: {1}</value></data>
+  <data name="Cli.WindowsOnly" xml:space="preserve"><value>fiddler-classic-cli는 Windows만 지원합니다.</value></data>
+  <data name="Cli.Running" xml:space="preserve"><value>실행 중</value></data>
+  <data name="Cli.Stopped" xml:space="preserve"><value>중지됨</value></data>
+  <data name="Cli.Port" xml:space="preserve"><value>포트 {0}</value></data>
+  <data name="Cli.Pass" xml:space="preserve"><value>통과</value></data>
+  <data name="Cli.Fail" xml:space="preserve"><value>실패</value></data>
+  <data name="Cli.Column.ID" xml:space="preserve"><value>ID</value></data>
+  <data name="Cli.Column.METHOD" xml:space="preserve"><value>메서드</value></data>
+  <data name="Cli.Column.STATUS" xml:space="preserve"><value>상태</value></data>
+  <data name="Cli.Column.PROCESS" xml:space="preserve"><value>프로세스</value></data>
+  <data name="Cli.Column.DIRECTION" xml:space="preserve"><value>방향</value></data>
+  <data name="Cli.Column.OPCODE" xml:space="preserve"><value>연산 코드</value></data>
+  <data name="Cli.Column.BYTES" xml:space="preserve"><value>바이트</value></data>
+  <data name="Cli.Column.FINAL" xml:space="preserve"><value>최종</value></data>
+  <data name="Cli.Column.TIMESTAMP" xml:space="preserve"><value>타임스탬프</value></data>
+  <data name="Cli.Column.ACTIVE" xml:space="preserve"><value>활성</value></data>
+  <data name="Cli.Column.LASTSEEN" xml:space="preserve"><value>마지막 확인</value></data>
+  <data name="Cli.Column.NAME" xml:space="preserve"><value>이름</value></data>
+  <data name="Cli.Column.STATE" xml:space="preserve"><value>상태</value></data>
+  <data name="Cli.Column.REQUESTS" xml:space="preserve"><value>요청</value></data>
+  <data name="Cli.Column.REMOTE" xml:space="preserve"><value>원격</value></data>
+  <data name="Cli.Column.URL" xml:space="preserve"><value>URL</value></data>
+  <data name="Cli.Column.CLIENTS" xml:space="preserve"><value>클라이언트</value></data>
+  <data name="Cli.DoctorLine" xml:space="preserve"><value>{0,-4} {1,-20} {2}</value></data>
+  <data name="Cli.DoctorCheck.windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Cli.DoctorCheck.fiddler-installed" xml:space="preserve"><value>Fiddler 설치</value></data>
+  <data name="Cli.DoctorCheck.fiddler-supported-version" xml:space="preserve"><value>Fiddler 지원 버전</value></data>
+  <data name="Cli.DoctorCheck.bridge-installed" xml:space="preserve"><value>브리지 설치</value></data>
+  <data name="Cli.DoctorCheck.fiddler-running" xml:space="preserve"><value>Fiddler 실행</value></data>
+  <data name="Cli.DoctorCheck.bridge-connected" xml:space="preserve"><value>브리지 연결</value></data>
+  <data name="Cli.DoctorCheck.token-file" xml:space="preserve"><value>토큰 파일</value></data>
+  <data name="Cli.ConfirmationRequired" xml:space="preserve"><value>확인이 필요합니다. 비대화형 환경에서는 --yes를 사용하세요.</value></data>
+  <data name="Cli.ConfirmWithoutPrompting" xml:space="preserve"><value>프롬프트 없이 확인합니다.</value></data>
+  <data name="Cli.ConfirmReplacementWithoutPrompting" xml:space="preserve"><value>프롬프트 없이 교체를 확인합니다.</value></data>
+  <data name="Cli.HelpOptionDescription" xml:space="preserve"><value>도움말 및 사용법 정보를 표시합니다.</value></data>
+  <data name="Cli.VersionOptionDescription" xml:space="preserve"><value>버전 정보를 표시합니다.</value></data>
+</root>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliHttp.McpCommands.RunTheFiddlerClassicMCPServer" xml:space="preserve"><value>Запустить сервер MCP Fiddler Classic.</value></data>
+  <data name="CliHttp.McpCommands.RunMCPOverStandardInputOutput" xml:space="preserve"><value>Запустить MCP через стандартный ввод/вывод (stdio).</value></data>
+  <data name="CliHttp.McpCommands.RunStatelessStreamableHTTPMCPOnLoopback" xml:space="preserve"><value>Запустить Streamable HTTP MCP без состояния на loopback.</value></data>
+  <data name="CliHttp.McpCommands.LoopbackTCPPortDefaultsToTheConfigured" xml:space="preserve"><value>TCP-порт loopback. По умолчанию используется настроенный порт (8877).</value></data>
+  <data name="CliHttp.McpCommands.MCPHTTPCouldNotBindTo127" xml:space="preserve"><value>MCP HTTP не смог привязаться к 127.0.0.1:{0}. Порт может уже использоваться другим процессом, включая управляемую службу MCP HTTP. {1}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP" xml:space="preserve"><value>Управление постоянным прослушивателем MCP HTTP в демоне.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener" xml:space="preserve"><value>Показать сохраненное и текущее состояние прослушивателя MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP" xml:space="preserve"><value>Включить и запустить постоянный прослушиватель MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess" xml:space="preserve"><value>Подтвердить удаленный незашифрованный HTTP или доступ без аутентификации без запроса.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener" xml:space="preserve"><value>Отключить постоянный прослушиватель MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting" xml:space="preserve"><value>Подтвердить отключение активных клиентов без запроса.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable" xml:space="preserve"><value>Отключить активных клиентов MCP HTTP и отключить службу?</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore" xml:space="preserve"><value>Настроить MCP HTTP. Отключите службу перед изменением адресов привязки, порта или аутентификации.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4" xml:space="preserve"><value>Режим привязки: loopback, all или selected (выбранные IPv4-адреса).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp" xml:space="preserve"><value>Локальный IPv4-адрес для прослушивания (до {0}). Повторяйте при необходимости. Используйте с --bind selected или сохраненным режимом selected.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues" xml:space="preserve"><value>Укажите не более {0} значений --address.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast" xml:space="preserve"><value>Каждый --address должен быть одноадресным IPv4 в десятично-точечном формате.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535" xml:space="preserve"><value>TCP-порт от 1 до 65535.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState" xml:space="preserve"><value>Политика запуска: enabled, disabled или last-state. Применяется при запуске демона или открытии Fiddler.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients" xml:space="preserve"><value>Аутентификация: required (Bearer-токен для всех), non-loopback (Bearer-токен вне loopback) или none (требуется подтверждение).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.OptionRequiresAValue" xml:space="preserve"><value>Для параметра '{0}' требуется значение.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup" xml:space="preserve"><value>Подтвердить доступ без аутентификации или автозапуск удаленного доступа без запроса.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication" xml:space="preserve"><value>Укажите --bind, --address, --port, --startup или --authentication.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode" xml:space="preserve"><value>Для --address требуется режим привязки selected.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress" xml:space="preserve"><value>Для --bind selected требуется хотя бы один --address.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients" xml:space="preserve"><value>Авторизация и отзыв доступа клиентов MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial" xml:space="preserve"><value>Показать авторизованных клиентов без вывода токенов.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts" xml:space="preserve"><value>Авторизовать именованного клиента и однократно вывести его Bearer-токен.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters" xml:space="preserve"><value>Уникальное имя клиента, от 1 до 64 символов.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authorized" xml:space="preserve"><value>Авторизован клиент {0} ({1}).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe" xml:space="preserve"><value>Скопируйте этот токен сейчас. Повторно показать его невозможно.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe" xml:space="preserve"><value>Отозвать именованного клиента или перевыпустить токен по умолчанию.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList" xml:space="preserve"><value>Идентификатор клиента из 'mcp clients list'.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready" xml:space="preserve"><value>Отозвать доступ этого клиента? Активные запросы могли уже завершиться.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected" xml:space="preserve"><value>Токен CLI по умолчанию перевыпущен, его активные подключения разорваны.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS" xml:space="preserve"><value>Доступ {0} отозван, отключено соединений: {1}.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports" xml:space="preserve"><value>Просмотр или отключение активных подключений MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections" xml:space="preserve"><value>Показать активные подключения MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection" xml:space="preserve"><value>Прервать одно активное подключение MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList" xml:space="preserve"><value>Идентификатор подключения из 'mcp connections list'.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive" xml:space="preserve"><value>Разорвать это подключение MCP HTTP? Активная операция могла уже завершиться.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Disconnected" xml:space="preserve"><value>Подключение {0} разорвано.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPEnabled" xml:space="preserve"><value>MCP HTTP включен:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPRunning" xml:space="preserve"><value>MCP HTTP запущен:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicy" xml:space="preserve"><value>Политика запуска:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients" xml:space="preserve"><value>required (Bearer-токен для всех клиентов)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback" xml:space="preserve"><value>non-loopback (Bearer-токен обязателен вне loopback)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess" xml:space="preserve"><value>none (доступ без аутентификации)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authentication" xml:space="preserve"><value>Аутентификация:        {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Bind" xml:space="preserve"><value>Привязка:              {0}:{1} ({2})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListenerEndpoint" xml:space="preserve"><value>Адрес прослушивателя:  {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LoopbackEndpoint" xml:space="preserve"><value>Адрес loopback:        {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANEndpointHint" xml:space="preserve"><value>Адрес LAN:             {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck" xml:space="preserve"><value>Адреса LAN взяты с локальных адаптеров. Проверьте сетевую доступность со стороны клиента.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AvailableInterface" xml:space="preserve"><value>Доступный интерфейс:   {0} ({1})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections" xml:space="preserve"><value>Активные подключения:  {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LastError" xml:space="preserve"><value>Последняя ошибка:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizedClients" xml:space="preserve"><value>Авторизовано клиентов: {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections2" xml:space="preserve"><value>Активных подключений: {0}</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousPrompt" xml:space="preserve"><value>При отключенной аутентификации любой клиент с доступом к MCP HTTP сможет управлять Fiddler без токена. Продолжить?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousConfirmation" xml:space="preserve"><value>При отключенной аутентификации любой клиент с доступом к MCP HTTP сможет управлять Fiddler без токена. Используйте --yes в неинтерактивном режиме.</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupPrompt" xml:space="preserve"><value>При отключенной аутентификации любой клиент с доступом к MCP HTTP сможет управлять Fiddler без токена. MCP HTTP будет включаться автоматически при запуске. Продолжить?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupConfirmation" xml:space="preserve"><value>При отключенной аутентификации любой клиент с доступом к MCP HTTP сможет управлять Fiddler без токена. MCP HTTP будет включаться автоматически при запуске. Используйте --yes в неинтерактивном режиме.</value></data>
+  <data name="CliHttp.ListenerRisk.RemotePrompt" xml:space="preserve"><value>Удаленный MCP HTTP передает Bearer-учетные данные без шифрования. Перехвативший их сможет использовать их повторно. Продолжить?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteConfirmation" xml:space="preserve"><value>Удаленный MCP HTTP передает Bearer-учетные данные без шифрования. Перехвативший их сможет использовать их повторно. Используйте --yes в неинтерактивном режиме.</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupPrompt" xml:space="preserve"><value>Удаленный MCP HTTP передает Bearer-учетные данные без шифрования. Перехвативший их сможет использовать их повторно. MCP HTTP будет включаться автоматически при запуске. Продолжить?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupConfirmation" xml:space="preserve"><value>Удаленный MCP HTTP передает Bearer-учетные данные без шифрования. Перехвативший их сможет использовать их повторно. MCP HTTP будет включаться автоматически при запуске. Используйте --yes в неинтерактивном режиме.</value></data>
+</root>

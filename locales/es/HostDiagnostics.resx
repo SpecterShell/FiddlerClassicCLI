@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>Instale versiones coincidentes de la CLI y el puente, luego reinicie explícitamente el proceso afectado.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>Reintente la exportación de diagnóstico y compruebe que el proceso afectado responde.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>Compruebe el modo de enlace y el puerto de MCP HTTP, y vuelva a habilitar el servicio explícitamente.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>Compruebe el estado del daemon y reinícielo explícitamente si es necesario.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Compruebe la instalación de Fiddler Classic y el puente, y luego inicie o reinicie Fiddler explícitamente si es necesario.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>La respuesta de estado no es válida. Verifique que las versiones instaladas de la CLI y el puente coincidan.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>La comprobación de estado encontró un conflicto. Reintente cuando el proceso afectado termine su operación actual.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>No se encontró un componente de diagnóstico requerido. Verifique la instalación de la CLI y el puente.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>Una comprobación de estado de solo lectura solicitó confirmación de forma inesperada. Verifique que las versiones de la CLI y el puente coincidan.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>Error al recopilar diagnósticos. Verifique la instalación y reintente la exportación.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>La salida de diagnóstico debe ser una ruta de archivo regular absoluta. Se rechazan stdout, dispositivos y flujos alternativos.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Desconectado por el administrador de Fiddler Classic CLI.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>Se revocó la credencial del cliente HTTP.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>El servicio administrado MCP HTTP se está deteniendo.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>desconocido</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP escuchando en http://127.0.0.1:{0}/mcp</value></data>
+</root>

@@ -1,6 +1,6 @@
 # Contributing to Fiddler Classic CLI
 
-**English (en-US)** | [简体中文 (zh-CN)](CONTRIBUTING.zh-CN.md)
+**English** | [简体中文](docs/zh-Hans/CONTRIBUTING.md) | [繁體中文](docs/zh-Hant/CONTRIBUTING.md) | [日本語](docs/ja/CONTRIBUTING.md) | [한국어](docs/ko/CONTRIBUTING.md) | [Deutsch](docs/de/CONTRIBUTING.md) | [Français](docs/fr/CONTRIBUTING.md) | [Español](docs/es/CONTRIBUTING.md) | [Português (Brasil)](docs/pt-BR/CONTRIBUTING.md) | [Русский](docs/ru/CONTRIBUTING.md) | [Italiano](docs/it/CONTRIBUTING.md) | [Polski](docs/pl/CONTRIBUTING.md) | [Türkçe](docs/tr/CONTRIBUTING.md) | [Čeština](docs/cs/CONTRIBUTING.md)
 
 Thank you for your interest in contributing. Before opening a pull request, please review the repository engineering rules in [AGENTS.md](AGENTS.md) and the documentation index in [docs/README.md](docs/README.md).
 
@@ -24,6 +24,6 @@ Live Fiddler integration tests are opt-in and preserve/restore Fiddler state; se
 
 ## Documentation, localization, and security
 
-- Keep English (`README.md`, `docs/en-US/`, `locales/en-US/`) and Simplified Chinese (`README.zh-CN.md`, `docs/zh-CN/`, `locales/zh-CN/`) aligned when public behavior or user-facing strings change.
+- Keep English root docs (`README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`), localized docs (`docs/<locale>/`), and localization catalogs (`locales/<locale>/`) aligned across all 14 supported locales (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`) when public behavior or user-facing strings change.
 - Never commit secrets, local tokens, captured traffic, `.saz`/`.farx`/`.har` exports, or `artifacts/` outputs.
 - Report security issues privately as described in [SECURITY.md](SECURITY.md).

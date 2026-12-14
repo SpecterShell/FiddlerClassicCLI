@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BridgeErrors.AutoResponderController.Configure.AtLeastOneAutoResponderSettingIs" xml:space="preserve"><value>Je vyžadováno alespoň jedno nastavení AutoResponder.</value></data>
+  <data name="BridgeErrors.AutoResponderController.AddRule.AutoResponderIsLimitedToRulesThrough" xml:space="preserve"><value>AutoResponder je přes tento most omezen na nejvýše {0} pravidel.</value></data>
+  <data name="BridgeErrors.AutoResponderController.AddRule.FiddlerDidNotCreateTheAutoResponder" xml:space="preserve"><value>Fiddler nevytvořil pravidlo AutoResponder.</value></data>
+  <data name="BridgeErrors.AutoResponderController.UpdateRule.AtLeastOneAutoResponderRuleField" xml:space="preserve"><value>Je vyžadováno alespoň jedno pole pravidla AutoResponder.</value></data>
+  <data name="BridgeErrors.AutoResponderController.MoveRule.RuleIndexMustBeBetweenAnd" xml:space="preserve"><value>Index pravidla musí být mezi 0 a {0}.</value></data>
+  <data name="BridgeErrors.AutoResponderController.RemoveRule.FiddlerDidNotRemoveTheAutoResponder" xml:space="preserve"><value>Fiddler neodstranil pravidlo AutoResponder.</value></data>
+  <data name="BridgeErrors.AutoResponderController.SaveRules.AutoResponderFileAlreadyExists" xml:space="preserve"><value>Soubor AutoResponder již existuje: {0}</value></data>
+  <data name="BridgeErrors.AutoResponderController.SaveRules.FiddlerDidNotSaveTheAutoResponder" xml:space="preserve"><value>Fiddler neuložil pravidla AutoResponder.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotSnapshotTheCurrent" xml:space="preserve"><value>Fiddler nemohl pořídit snímek aktuálních pravidel AutoResponder.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotLoadTheFARX" xml:space="preserve"><value>Fiddler nemohl načíst soubor FARX.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.TheLoadedRuleListExceedsRules" xml:space="preserve"><value>Načtený seznam pravidel překračuje limit {0} pravidel.</value></data>
+  <data name="BridgeErrors.AutoResponderController.GetResponder.FiddlerSAutoResponderIsNotAvailable" xml:space="preserve"><value>AutoResponder aplikace Fiddler není dostupný.</value></data>
+  <data name="BridgeErrors.AutoResponderController.FindRule.AutoResponderRuleWasNotFound" xml:space="preserve"><value>Pravidlo AutoResponder '{0}' nebylo nalezeno.</value></data>
+  <data name="BridgeErrors.AutoResponderController.MoveRuleUsingFiddler.FiddlerCouldNotMoveTheAutoResponder" xml:space="preserve"><value>Fiddler nemohl přesunout pravidlo AutoResponder na index {0}.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateRuleId.TheAutoResponderRuleIDIsInvalid" xml:space="preserve"><value>ID pravidla AutoResponder je neplatné.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateRuleText.AutoResponderMustBeNonEmptySingle" xml:space="preserve"><value>Pole {0} pro AutoResponder musí být neprázdný jednořádkový text o délce nejvýše {1} znaků.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateComment.AutoResponderCommentsMustBeSingleLine" xml:space="preserve"><value>Komentáře AutoResponder musí být jednořádkový text o délce nejvýše {0} znaků.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateLatency.RuleLatencyMustBeBetweenAnd" xml:space="preserve"><value>Zpoždění pravidla musí být mezi 0 a {0} milisekundami.</value></data>
+  <data name="BridgeErrors.BreakpointController.Arm.AtMostBreakpointArmsMayBe" xml:space="preserve"><value>Aktivní může být nejvýše {0} pravidel zarážek.</value></data>
+  <data name="BridgeErrors.BreakpointController.Disarm.BreakpointArmWasNotFound" xml:space="preserve"><value>Pravidlo zarážky '{0}' nebylo nalezeno.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.TheBreakpointSequenceCursorCannotBe" xml:space="preserve"><value>Pořadový kurzor zarážek nesmí být záporný.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.WaitTimeoutMustBeBetweenAnd" xml:space="preserve"><value>Časový limit čekání musí být mezi 1 a {0} milisekundami.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.TheBreakpointControllerIsShuttingDown" xml:space="preserve"><value>Řadič zarážek se ukončuje.</value></data>
+  <data name="BridgeErrors.BreakpointController.Abort.AbortingAPausedSessionRequiresConfirmation" xml:space="preserve"><value>Přerušení pozastavené relace vyžaduje potvrzení.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateStageMutation.StatusCodeAndDescriptionCanBe" xml:space="preserve"><value>Stavový kód a popis lze změnit pouze na zarážce odpovědi.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateStageMutation.MethodAndURLCanBeChanged" xml:space="preserve"><value>Metodu a URL lze změnit pouze na zarážce požadavku.</value></data>
+  <data name="BridgeErrors.BreakpointController.FindPending.PendingBreakpointWasNotFound" xml:space="preserve"><value>Čekající zarážka '{0}' nebyla nalezena.</value></data>
+  <data name="BridgeErrors.BreakpointController.EnsureStillPaused.TheSessionIsNoLongerPaused" xml:space="preserve"><value>Relace již není na této zarážce pozastavena.</value></data>
+  <data name="BridgeErrors.BreakpointController.ApplyUpdate.RequestHeadersUnavailable" xml:space="preserve"><value>Hlavičky pozastaveného požadavku nejsou dostupné.</value></data>
+  <data name="BridgeErrors.BreakpointController.ApplyUpdate.ResponseHeadersUnavailable" xml:space="preserve"><value>Hlavičky pozastavené odpovědi nejsou dostupné.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.BreakpointHoldMustBeBetweenAnd" xml:space="preserve"><value>Doba podržení zarážky musí být mezi 1 a {0} milisekundami.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.StatusAndContentTypeFiltersAre" xml:space="preserve"><value>Filtry stavu a typu obsahu jsou dostupné pouze pro zarážky odpovědí.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointMethodFilterIsInvalid" xml:space="preserve"><value>Filtr metody zarážky je neplatný.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointStatusCodeMustBe" xml:space="preserve"><value>Stavový kód zarážky musí být mezi 100 a 999.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.AHeaderValueFilterRequiresA" xml:space="preserve"><value>Filtr hodnoty hlavičky vyžaduje název hlavičky.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointHeaderNameIsInvalid" xml:space="preserve"><value>Název hlavičky zarážky je neplatný.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.BreakpointFiltersMustBeBoundedSingle" xml:space="preserve"><value>Filtry zarážek musí být omezený jednořádkový text.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementHTTPMethodIsInvalid" xml:space="preserve"><value>Nová metoda HTTP je neplatná.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementURLMustBeAbsolute" xml:space="preserve"><value>Nová adresa URL musí být absolutní HTTP nebo HTTPS.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementStatusCodeMustBe" xml:space="preserve"><value>Nový stavový kód musí být mezi 100 a 999.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheStatusDescriptionMustBeBounded" xml:space="preserve"><value>Popis stavu musí být omezený jednořádkový text.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.HeaderNameIsInvalid" xml:space="preserve"><value>Název hlavičky '{0}' je neplatný.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.AtLeastOneBreakpointMutationIs" xml:space="preserve"><value>Je vyžadována alespoň jedna úprava zarážky.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidatePendingFilters.SessionIDMustBePositive" xml:space="preserve"><value>ID relace musí být kladné.</value></data>
+  <data name="BridgeErrors.BreakpointController.NormalizeStage.BreakpointStageMustBeRequestOr" xml:space="preserve"><value>Fáze zarážky musí být 'request' nebo 'response'.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateId.TheIDIsInvalid" xml:space="preserve"><value>ID {0} je neplatné.</value></data>
+  <data name="BridgeErrors.BreakpointController.ThrowIfDisposed.TheBreakpointControllerIsShuttingDown" xml:space="preserve"><value>Řadič zarážek se ukončuje.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.TheAfterSessionIDCannotBe" xml:space="preserve"><value>Počáteční ID relace nesmí být záporné.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.WaitTimeoutMustBeBetweenAnd" xml:space="preserve"><value>Časový limit čekání musí být mezi 1 a {0} milisekundami.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.TheFiddlerBridgeIsShuttingDown" xml:space="preserve"><value>Most Fiddler se ukončuje.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.Dispatch.UnknownBridgeOperation" xml:space="preserve"><value>Neznámá operace mostu '{0}'.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SetCapture.FiddlerSProxyIsNotAvailable" xml:space="preserve"><value>Proxy aplikace Fiddler není dostupná.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty" xml:space="preserve"><value>Datová část operace byla prázdná.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid" xml:space="preserve"><value>Datová část operace je neplatná.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetCannotBeNegative" xml:space="preserve"><value>Posun těla nesmí být záporný.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyLengthMustBeBetweenAnd" xml:space="preserve"><value>Délka těla musí být mezi 1 a {0} bajty.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyDirectionMustBeRequestOr" xml:space="preserve"><value>Směr těla musí být 'request' nebo 'response'.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetExceedsBodyLength" xml:space="preserve"><value>Posun těla {0} překračuje délku těla {1}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Limit musí být mezi 1 a {0}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Rozsah ID relací je neplatný.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.DurationBoundsAreInvalid" xml:space="preserve"><value>Rozsah trvání je neplatný.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Rozsah velikosti těla je neplatný.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchBytesMustBeBetween" xml:space="preserve"><value>Počet prohledávaných bajtů těla musí být mezi 1 a {0}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchDirectionMustBeRequest" xml:space="preserve"><value>Směr prohledávání těla musí být 'request' nebo 'response'.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive" xml:space="preserve"><value>ID relace musí být kladné.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound" xml:space="preserve"><value>Relace {0} nebyla nalezena.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ClearSessions.ClearingSessionsRequiresExplicitConfirmation" xml:space="preserve"><value>Vymazání relací vyžaduje výslovné potvrzení.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.RemovingSessionsRequiresExplicitConfirmation" xml:space="preserve"><value>Odebrání relací vyžaduje výslovné potvrzení.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.ProvideBetweenAndPositiveSessionIDs" xml:space="preserve"><value>Zadejte 1 až {0} kladných ID relací.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.SessionsNotFound" xml:space="preserve"><value>Relace nebyly nalezeny: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.ArchiveAlreadyExists" xml:space="preserve"><value>Archiv již existuje: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.OverwritingAnExistingArchiveRequiresExplicit" xml:space="preserve"><value>Přepsání existujícího archivu vyžaduje výslovné potvrzení.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.SessionsNotFound" xml:space="preserve"><value>Relace nebyly nalezeny: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.ThereAreNoSessionsToSave" xml:space="preserve"><value>Nejsou žádné relace k uložení.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.FiddlerCouldNotSaveTheSAZ" xml:space="preserve"><value>Fiddler nemohl uložit archiv SAZ.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.LoadSessions.FiddlerCouldNotLoadTheSAZ" xml:space="preserve"><value>Fiddler nemohl načíst archiv SAZ.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ListWebSocketMessages.WebSocketOffsetMustBeNonNegative" xml:space="preserve"><value>Posun WebSocket nesmí být záporný a limit musí být mezi 1 a {0}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.WebSocketPayloadOffsetMustBeNon" xml:space="preserve"><value>Posun datové části WebSocket nesmí být záporný a délka musí být mezi 1 a {0}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.WebSocketMessageWasNotFoundIn" xml:space="preserve"><value>Zpráva WebSocket {0} nebyla v relaci {1} nalezena.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.PayloadOffsetExceedsMessageLength" xml:space="preserve"><value>Posun datové části {0} překračuje délku zprávy {1}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocket.SessionHasNoWebSocketMessages" xml:space="preserve"><value>Relace {0} nemá žádné zprávy WebSocket.</value></data>
+  <data name="BridgeErrors.BridgeServer.Initialize.APipeNameIsRequired" xml:space="preserve"><value>Je vyžadován název roury.</value></data>
+  <data name="BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasEmpty" xml:space="preserve"><value>Obálka požadavku byla prázdná.</value></data>
+  <data name="BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasInvalid" xml:space="preserve"><value>Obálka požadavku je neplatná.</value></data>
+  <data name="BridgeErrors.BridgeServer.CreatePipe.TheCurrentWindowsIdentityHasNo" xml:space="preserve"><value>Aktuální identita Windows nemá bezpečnostní identifikátor.</value></data>
+  <data name="BridgeErrors.FiddlerThread.Invoke.FiddlerSUserInterfaceIsNot" xml:space="preserve"><value>Uživatelské rozhraní aplikace Fiddler není dostupné.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedAsync.TimedOutStartingTheFiddlerClassic" xml:space="preserve"><value>Vypršel časový limit při spouštění démona Fiddler Classic CLI. Zkontrolujte 'fiddler-classic-cli daemon status'.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedCoreAsync.TheFiddlerClassicCLIDaemonCould" xml:space="preserve"><value>Démona Fiddler Classic CLI se nepodařilo spustit.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedCoreAsync.TimedOutStartingTheFiddlerClassic" xml:space="preserve"><value>Vypršel časový limit při spouštění démona Fiddler Classic CLI.</value></data>
+  <data name="BridgeErrors.HostControlClient.GetServiceStatusAsync.TheCLIDaemonDidNotReturn" xml:space="preserve"><value>Démon CLI nevrátil stav služby MCP HTTP.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonClosedTheControl" xml:space="preserve"><value>Démon CLI ukončil řídicí rouru bez odpovědi.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>Démon CLI vrátil neplatnou odpověď.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.CLIDaemonProtocolIsUnsupportedExpected" xml:space="preserve"><value>Protokol démona CLI {0} není podporován. Očekává se {1}.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>Odpověď démona CLI neodpovídala požadavku.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>Démon CLI vrátil prázdnou datovou část odpovědi.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TimedOutWaitingForTheCLI" xml:space="preserve"><value>Vypršel časový limit čekání na démona CLI. Před opakováním zkontrolujte stav. Operace již mohla proběhnout.</value></data>
+  <data name="BridgeErrors.HostControlClient.RequireLaunchRecord.TheFiddlerClassicCLIHostWas" xml:space="preserve"><value>Hostitel Fiddler Classic CLI nebyl nalezen. Spusťte 'fiddler-classic-cli bridge install' a restartujte Fiddler.</value></data>
+  <data name="BridgeErrors.HostControlClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>Běžící démon nepodporuje nastavení vypnutí. Aktualizujte CLI, pak démona zastavte a znovu spusťte.</value></data>
+  <data name="BridgeErrors.StatusGrid.UpdateRows.StatusRowsRequireUniqueIDsAnd" xml:space="preserve"><value>Stavové řádky vyžadují jedinečná ID a jednu hodnotu na sloupec.</value></data>
+  <data name="BridgeErrors.RemoveRuleConfirmation" xml:space="preserve"><value>Odebrání pravidla AutoResponder vyžaduje potvrzení.</value></data>
+  <data name="BridgeErrors.ClearRulesConfirmation" xml:space="preserve"><value>Vymazání pravidel AutoResponder vyžaduje potvrzení.</value></data>
+  <data name="BridgeErrors.ReplaceRulesFileConfirmation" xml:space="preserve"><value>Nahrazení souboru AutoResponder vyžaduje potvrzení.</value></data>
+  <data name="BridgeErrors.ReplaceAllRulesConfirmation" xml:space="preserve"><value>Nahrazení všech pravidel AutoResponder vyžaduje potvrzení.</value></data>
+  <data name="BridgeErrors.FiddlerInternalMemberUnavailable" xml:space="preserve"><value>Interní člen '{0}' aplikace Fiddler Classic není v této verzi Fiddleru dostupný.</value></data>
+  <data name="BridgeErrors.HostControlClient.PipeOwnerMismatch" xml:space="preserve"><value>Pojmenovaná roura démona CLI nepatří aktuálnímu uživateli Windows.</value></data>
+  <data name="BridgeErrors.StagedFilePublisher.ReplacementFailedRetained" xml:space="preserve"><value>Nahrazení '{0}' selhalo. Obnovitelná kopie byla zachována v '{1}'.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.RollbackFailedRetained" xml:space="preserve"><value>Načtení souboru FARX selhalo a obnovení předchozích pravidel AutoResponder také selhalo. Soukromý snímek pro vrácení byl zachován v '{0}'.</value></data>
+</root>

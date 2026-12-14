@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Cli.DaemonShutdownCommands.SetAutomaticDaemonShutdownDoesNotStart" xml:space="preserve"><value>デーモンの自動終了を設定します。停止中のデーモンは起動しません。</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownPolicyNeverManualOnlyDefaultOr" xml:space="preserve"><value>終了ポリシー: never (手動のみ、既定) または idle。</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownRequiresNeverOrIdle" xml:space="preserve"><value>--shutdown には never または idle を指定してください。</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutInMinutes1Default30" xml:space="preserve"><value>アイドル タイムアウト (分、1-{0}、既定 30)。idle ポリシーで使用します。</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleMinutesMustBeBetween1And" xml:space="preserve"><value>--idle-minutes は 1 から {0} の範囲で指定してください。</value></data>
+  <data name="Cli.DaemonShutdownCommands.SpecifyShutdownOrIdleMinutes" xml:space="preserve"><value>--shutdown または --idle-minutes を指定してください。</value></data>
+  <data name="Cli.DaemonShutdownCommands.AutomaticShutdown" xml:space="preserve"><value>自動終了:           {0}</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutMinutes" xml:space="preserve"><value>アイドル時間:       {0} 分</value></data>
+  <data name="Cli.CommandFactory.UnofficialCLIAndMCPServerForFiddler" xml:space="preserve"><value>Windows の Fiddler Classic 5.x および 6.x 向け非公式 CLI・MCP サーバーです。</value></data>
+  <data name="Cli.CommandFactory.WriteMachineReadableJSON" xml:space="preserve"><value>機械読み取り可能な JSON を出力します。</value></data>
+  <data name="Cli.CommandFactory.CheckFiddlerBridgeProcessPipeAndConfiguration" xml:space="preserve"><value>Fiddler、ブリッジ、プロセス、パイプ、設定の健全性を確認します。</value></data>
+  <data name="Cli.CommandFactory.WriteMetadataOnlyDiagnosticsToANew" xml:space="preserve"><value>デーモンを起動せずに、メタデータのみの診断情報を新しい絶対パス ファイルに書き出します。</value></data>
+  <data name="Cli.CommandFactory.DiagnosticReport" xml:space="preserve"><value>診断レポート: {0}</value></data>
+  <data name="Cli.CommandFactory.CouldNotCreateTheDiagnosticFileChoose" xml:space="preserve"><value>診断ファイルを作成できませんでした。既存の書き込み可能なディレクトリ内の新しいファイルを指定してください。</value></data>
+  <data name="Cli.CommandFactory.ShowFiddlerInstallationBridgeProxyAndSession" xml:space="preserve"><value>Fiddler のインストール、ブリッジ、プロキシ、セッションの状態を表示します。</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsAttachedAsTheWindowsSystem" xml:space="preserve"><value>Fiddler は Windows システム プロキシとして接続されています。</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsDetachedFromTheWindowsSystem" xml:space="preserve"><value>Fiddler は Windows システム プロキシから切り離されています。明示的にルーティングされたトラフィックは引き続きリッスン中のプロキシ ポートに届きます。</value></data>
+  <data name="Cli.CommandFactory.InstallOrRemoveTheFiddlerExtensionBridge" xml:space="preserve"><value>Fiddler 拡張ブリッジをインストールまたは削除します。</value></data>
+  <data name="Cli.CommandFactory.CopyBridgeAssembliesIntoTheCurrentUser" xml:space="preserve"><value>ブリッジ アセンブリを現在のユーザーの Fiddler Scripts ディレクトリにコピーします。</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalledRestartFiddlerClassicToLoad" xml:space="preserve"><value>ブリッジをインストールしました。読み込むには Fiddler Classic を再起動してください。</value></data>
+  <data name="Cli.CommandFactory.RemoveBridgeAssembliesFromTheCurrentUser" xml:space="preserve"><value>現在のユーザーの Fiddler Scripts ディレクトリからブリッジ アセンブリを削除します。</value></data>
+  <data name="Cli.CommandFactory.UninstallTheFiddlerClassicBridge" xml:space="preserve"><value>Fiddler Classic ブリッジをアンインストールしますか？</value></data>
+  <data name="Cli.CommandFactory.RemovedBridgeFiles" xml:space="preserve"><value>{0} 個のブリッジ ファイルを削除しました。</value></data>
+  <data name="Cli.CommandFactory.ManageThePersistentCLIBackgroundProcess" xml:space="preserve"><value>常駐する CLI バックグラウンド プロセスを管理します。</value></data>
+  <data name="Cli.CommandFactory.StartTheCLIDaemonIfItIs" xml:space="preserve"><value>CLI デーモンが実行されていない場合に起動します。</value></data>
+  <data name="Cli.CommandFactory.ShowCLIDaemonProcessAndPipeStatus" xml:space="preserve"><value>CLI デーモンのプロセスとパイプの状態を表示します。</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonIsNotRunning" xml:space="preserve"><value>CLI デーモンは実行されていません。</value></data>
+  <data name="Cli.CommandFactory.StopTheCLIDaemonAndItsMCP" xml:space="preserve"><value>CLI デーモンとその MCP HTTP リスナーを停止します。実行中の操作が中断される場合があります。保存済みの設定と Fiddler はそのまま維持されます。</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonStopped" xml:space="preserve"><value>CLI デーモンを停止しました。</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonWasNotRunning" xml:space="preserve"><value>CLI デーモンは実行されていませんでした。</value></data>
+  <data name="Cli.CommandFactory.RunTheCLIDaemonInTheForeground" xml:space="preserve"><value>CLI デーモンをフォアグラウンドで実行します。</value></data>
+  <data name="Cli.CommandFactory.ManageLocalHostConfiguration" xml:space="preserve"><value>ローカル ホスト設定を管理します。</value></data>
+  <data name="Cli.CommandFactory.ShowOrRotateTheHTTPMCPBearer" xml:space="preserve"><value>HTTP MCP Bearer トークンを表示または更新します。</value></data>
+  <data name="Cli.CommandFactory.PrintTheHTTPMCPBearerToken" xml:space="preserve"><value>HTTP MCP Bearer トークンを表示します。</value></data>
+  <data name="Cli.CommandFactory.GenerateAndStoreANewHTTPMCP" xml:space="preserve"><value>新しい HTTP MCP Bearer トークンを生成して保存します。</value></data>
+  <data name="Cli.CommandFactory.FiddlerInstalled" xml:space="preserve"><value>Fiddler インストール: {0} {1}</value></data>
+  <data name="Cli.CommandFactory.FiddlerRunning" xml:space="preserve"><value>Fiddler 実行中:     {0} {1}</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalled" xml:space="preserve"><value>ブリッジ導入済:     {0}</value></data>
+  <data name="Cli.CommandFactory.BridgeConnected" xml:space="preserve"><value>ブリッジ接続済:     {0}</value></data>
+  <data name="Cli.CommandFactory.SystemProxy" xml:space="preserve"><value>システム プロキシ:  {0}</value></data>
+  <data name="Cli.CommandFactory.ProxyListening" xml:space="preserve"><value>プロキシ待受:       {0} {1}</value></data>
+  <data name="Cli.CommandFactory.HTTPSDecryption" xml:space="preserve"><value>HTTPS 復号:         {0}</value></data>
+  <data name="Cli.CommandFactory.SessionsComplete" xml:space="preserve"><value>セッション:         {0} ({1} 件完了)</value></data>
+  <data name="Cli.CommandFactory.CLIDaemon" xml:space="preserve"><value>CLI デーモン:       {0}</value></data>
+  <data name="Cli.CommandFactory.ProcessPID" xml:space="preserve"><value>プロセス:           PID {0}</value></data>
+  <data name="Cli.CommandFactory.Started" xml:space="preserve"><value>開始時刻:           {0}</value></data>
+  <data name="Cli.CommandFactory.Pipe" xml:space="preserve"><value>パイプ:             {0}</value></data>
+  <data name="Cli.CommandFactory.HostVersion" xml:space="preserve"><value>ホスト バージョン:  {0}</value></data>
+  <data name="Cli.CommandFactory.ActiveOperations" xml:space="preserve"><value>実行中の操作:       {0}</value></data>
+  <data name="Cli.CommandFactory.IdleSeconds" xml:space="preserve"><value>アイドル:           {0:0} 秒</value></data>
+  <data name="Cli.CliActions.WindowsIsRequired" xml:space="preserve"><value>Windows が必要です。</value></data>
+  <data name="Cli.CliActions.FiddlerClassicWasNotFound" xml:space="preserve"><value>Fiddler Classic が見つかりません。</value></data>
+  <data name="Cli.CliActions.VersionUnavailable" xml:space="preserve"><value>バージョンを取得できません。</value></data>
+  <data name="Cli.CliActions.FiddlerIsNotRunning" xml:space="preserve"><value>Fiddler は実行されていません。</value></data>
+  <data name="Cli.CliActions.NamedPipeConnected" xml:space="preserve"><value>名前付きパイプに接続しました。</value></data>
+  <data name="Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" xml:space="preserve"><value>ブリッジをインストールした後、Fiddler を起動または再起動してください。</value></data>
+  <data name="Cli.Error" xml:space="preserve"><value>エラー [{0}]: {1}</value></data>
+  <data name="Cli.ConfirmationPrompt" xml:space="preserve"><value>{0} [y/N] </value></data>
+  <data name="Cli.WaitTimeout" xml:space="preserve"><value>待機または無通信タイムアウト (秒、1-60)。</value></data>
+  <data name="Cli.Range" xml:space="preserve"><value>{0} は {1} から {2} の範囲で指定してください。</value></data>
+  <data name="Cli.RangeWithUnit" xml:space="preserve"><value>{0} は {1} から {2} {3}の範囲で指定してください。</value></data>
+  <data name="Cli.RangeLabel.Timeout" xml:space="preserve"><value>タイムアウト</value></data>
+  <data name="Cli.RangeLabel.Port" xml:space="preserve"><value>ポート</value></data>
+  <data name="Cli.RangeLabel.Limit" xml:space="preserve"><value>件数上限</value></data>
+  <data name="Cli.RangeLabel.Hold" xml:space="preserve"><value>保持時間</value></data>
+  <data name="Cli.RangeLabel.Latency" xml:space="preserve"><value>遅延</value></data>
+  <data name="Cli.Unit.seconds" xml:space="preserve"><value>秒</value></data>
+  <data name="Cli.CaptureGroup" xml:space="preserve"><value>Fiddler Classic のホスト Windows システム プロキシへの接続または切り離しのみを行います。実行中の Fiddler プロキシは接続状態にかかわらず、ポートへ明示的に送信されたトラフィックを引き続き受信します。</value></data>
+  <data name="Cli.CaptureStart" xml:space="preserve"><value>Fiddler Classic をホスト Windows システム プロキシに接続します。実行中の Fiddler プロキシは接続状態にかかわらず、ポートへ明示的に送信されたトラフィックを引き続き受信します。</value></data>
+  <data name="Cli.CaptureStop" xml:space="preserve"><value>Fiddler Classic をホスト Windows システム プロキシから切り離します。実行中の Fiddler プロキシは接続状態にかかわらず、ポートへ明示的に送信されたトラフィックを引き続き受信します。</value></data>
+  <data name="Cli.LocaleOption" xml:space="preserve"><value>表示言語: system、en、zh-Hans、zh-Hant、ja、ko、de、fr、es、pt-BR、ru、it、pl、tr、cs。この呼び出しでのみ保存済み設定を上書きします。</value></data>
+  <data name="Cli.LocaleGroup" xml:space="preserve"><value>デーモンを起動せずにアプリケーション言語を管理します。</value></data>
+  <data name="Cli.LocaleShow" xml:space="preserve"><value>保存済みの言語設定と有効な表示言語を表示します。</value></data>
+  <data name="Cli.LocaleSet" xml:space="preserve"><value>今後の呼び出しで使用するアプリケーション言語設定を保存します。</value></data>
+  <data name="Cli.LocalePreference" xml:space="preserve"><value>言語設定: system、en、zh-Hans、zh-Hant、ja、ko、de、fr、es、pt-BR、ru、it、pl、tr、cs (大文字・小文字を区別しません)。</value></data>
+  <data name="Cli.LocaleResult" xml:space="preserve"><value>言語設定: {0}
+有効言語: {1}</value></data>
+  <data name="Cli.WindowsOnly" xml:space="preserve"><value>fiddler-classic-cli は Windows のみをサポートします。</value></data>
+  <data name="Cli.Running" xml:space="preserve"><value>実行中</value></data>
+  <data name="Cli.Stopped" xml:space="preserve"><value>停止</value></data>
+  <data name="Cli.Port" xml:space="preserve"><value>ポート {0}</value></data>
+  <data name="Cli.Pass" xml:space="preserve"><value>正常</value></data>
+  <data name="Cli.Fail" xml:space="preserve"><value>失敗</value></data>
+  <data name="Cli.Column.ID" xml:space="preserve"><value>ID</value></data>
+  <data name="Cli.Column.METHOD" xml:space="preserve"><value>メソッド</value></data>
+  <data name="Cli.Column.STATUS" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Cli.Column.PROCESS" xml:space="preserve"><value>プロセス</value></data>
+  <data name="Cli.Column.DIRECTION" xml:space="preserve"><value>方向</value></data>
+  <data name="Cli.Column.OPCODE" xml:space="preserve"><value>オペコード</value></data>
+  <data name="Cli.Column.BYTES" xml:space="preserve"><value>バイト</value></data>
+  <data name="Cli.Column.FINAL" xml:space="preserve"><value>最終</value></data>
+  <data name="Cli.Column.TIMESTAMP" xml:space="preserve"><value>時刻</value></data>
+  <data name="Cli.Column.ACTIVE" xml:space="preserve"><value>アクティブ</value></data>
+  <data name="Cli.Column.LASTSEEN" xml:space="preserve"><value>最終アクセス</value></data>
+  <data name="Cli.Column.NAME" xml:space="preserve"><value>名前</value></data>
+  <data name="Cli.Column.STATE" xml:space="preserve"><value>状態</value></data>
+  <data name="Cli.Column.REQUESTS" xml:space="preserve"><value>リクエスト</value></data>
+  <data name="Cli.Column.REMOTE" xml:space="preserve"><value>リモート</value></data>
+  <data name="Cli.Column.URL" xml:space="preserve"><value>URL</value></data>
+  <data name="Cli.Column.CLIENTS" xml:space="preserve"><value>クライアント</value></data>
+  <data name="Cli.DoctorLine" xml:space="preserve"><value>{0,-4} {1,-20} {2}</value></data>
+  <data name="Cli.DoctorCheck.windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Cli.DoctorCheck.fiddler-installed" xml:space="preserve"><value>Fiddler 導入</value></data>
+  <data name="Cli.DoctorCheck.fiddler-supported-version" xml:space="preserve"><value>Fiddler 対応バージョン</value></data>
+  <data name="Cli.DoctorCheck.bridge-installed" xml:space="preserve"><value>ブリッジ導入</value></data>
+  <data name="Cli.DoctorCheck.fiddler-running" xml:space="preserve"><value>Fiddler 実行状態</value></data>
+  <data name="Cli.DoctorCheck.bridge-connected" xml:space="preserve"><value>ブリッジ接続</value></data>
+  <data name="Cli.DoctorCheck.token-file" xml:space="preserve"><value>トークン ファイル</value></data>
+  <data name="Cli.ConfirmationRequired" xml:space="preserve"><value>確認が必要です。非対話モードでは --yes を使用してください。</value></data>
+  <data name="Cli.ConfirmWithoutPrompting" xml:space="preserve"><value>確認プロンプトを表示せずに実行します。</value></data>
+  <data name="Cli.ConfirmReplacementWithoutPrompting" xml:space="preserve"><value>確認プロンプトを表示せずに置き換えを実行します。</value></data>
+  <data name="Cli.HelpOptionDescription" xml:space="preserve"><value>ヘルプと使用方法を表示します。</value></data>
+  <data name="Cli.VersionOptionDescription" xml:space="preserve"><value>バージョン情報を表示します。</value></data>
+</root>

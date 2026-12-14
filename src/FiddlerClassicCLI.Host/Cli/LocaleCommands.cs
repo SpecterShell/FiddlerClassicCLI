@@ -1,4 +1,4 @@
-// Reads and saves the independent presentation preference without contacting or starting the daemon.
+// Reads and saves the presentation language preference in config.json without contacting or starting the daemon.
 using System.CommandLine;
 using FiddlerClassicCLI.Localization;
 
@@ -6,8 +6,8 @@ namespace FiddlerClassicCLI.Host.Cli;
 
 internal static class LocaleCommands
 {
-    /// <summary>Creates locale show/set using an injectable current-user preference store.</summary>
-    /// <param name="store">The preference file, isolated from daemon configuration and credentials.</param>
+    /// <summary>Creates locale show/set using an injectable current-user config.json preference store.</summary>
+    /// <param name="store">The config.json preference store synchronized across processes without contacting the daemon.</param>
     /// <param name="json">The inherited structured-output switch.</param>
     /// <param name="invocationLocale">The recursive per-invocation language override.</param>
     internal static Command Create(LocalePreferenceStore store, Option<bool> json, Option<string?> invocationLocale)

@@ -1,6 +1,6 @@
 # Security policy
 
-**English** | [简体中文](SECURITY.zh-CN.md)
+**English** | [简体中文](docs/zh-Hans/SECURITY.md) | [繁體中文](docs/zh-Hant/SECURITY.md) | [日本語](docs/ja/SECURITY.md) | [한국어](docs/ko/SECURITY.md) | [Deutsch](docs/de/SECURITY.md) | [Français](docs/fr/SECURITY.md) | [Español](docs/es/SECURITY.md) | [Português (Brasil)](docs/pt-BR/SECURITY.md) | [Русский](docs/ru/SECURITY.md) | [Italiano](docs/it/SECURITY.md) | [Polski](docs/pl/SECURITY.md) | [Türkçe](docs/tr/SECURITY.md) | [Čeština](docs/cs/SECURITY.md)
 
 ## Reporting
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliApp.FiddlerAppCommands.DetectOpenCloseOrRestartFiddlerClassic" xml:space="preserve"><value>Fiddler Classic erkennen, öffnen, schließen oder neu starten.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ListInstalledFiddlerExecutablesAndCurrentUser" xml:space="preserve"><value>Installierte Fiddler-Programmdateien und Prozesse des aktuellen Benutzers auflisten, ohne etwas zu starten.</value></data>
+  <data name="CliApp.FiddlerAppCommands.OpenFiddlerWithNoattachOrReportThe" xml:space="preserve"><value>Fiddler mit -noattach öffnen oder laufenden Prozess melden. Bridge-Bereitschaft separat über status prüfen.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallyThenReopenWithNoattach" xml:space="preserve"><value>Fiddler regulär schließen und dann mit -noattach neu öffnen. Aufzeichnungen vorher speichern.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallySaveCapturesFirstNever" xml:space="preserve"><value>Fiddler regulär schließen. Aufzeichnungen vorher speichern. Beendet den Prozess niemals gewaltsam.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ConfirmPossibleLossOfUnsavedCapturesFiddler" xml:space="preserve"><value>Möglichen Verlust ungespeicherter Aufzeichnungen bestätigen. Fiddler-Dialoge erfordern Benutzerinteraktion.</value></data>
+  <data name="CliApp.FiddlerAppCommands.SelectOneFiddlerPIDOwnedByThis" xml:space="preserve"><value>Eine Fiddler-PID dieses Benutzers in dieser Windows-Sitzung auswählen.</value></data>
+  <data name="CliApp.FiddlerAppCommands.PIDMustBeAPositiveInteger" xml:space="preserve"><value>PID muss eine positive Ganzzahl sein.</value></data>
+  <data name="CliApp.FiddlerAppCommands.WaitForNormalExitInSeconds1" xml:space="preserve"><value>Wartezeit auf reguläres Beenden in Sekunden (1-60, Standard 10).</value></data>
+  <data name="CliApp.FiddlerAppCommands.PathAndPidCannotBeCombined" xml:space="preserve"><value>--path und --pid können nicht kombiniert werden.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerUnsavedCapturesMayBeLost" xml:space="preserve"><value>Fiddler schließen? Ungespeicherte Aufzeichnungen können verloren gehen und die laufende Aufzeichnung wird beendet. Speichern Sie benötigte Daten vorher.</value></data>
+  <data name="CliApp.FiddlerAppCommands.AbsolutePathToAnInstalledFiddlerExe" xml:space="preserve"><value>Absoluter Pfad zu einer installierten Fiddler.exe. Überschreibt die automatische Erkennung.</value></data>
+  <data name="CliApp.FiddlerAppCommands.NoFiddlerInstallationFoundInKnownLocations" xml:space="preserve"><value>Keine Fiddler-Installation an bekannten Orten gefunden. Verwenden Sie --path für eine benutzerdefinierte Installation.</value></data>
+  <data name="CliApp.FiddlerAppCommands.Installed" xml:space="preserve"><value>Installiert: {0} ({1}, {2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerIsNotRunningForThisUser" xml:space="preserve"><value>Fiddler läuft für diesen Benutzer in dieser Windows-Sitzung nicht.</value></data>
+  <data name="CliApp.FiddlerAppCommands.RunningPID" xml:space="preserve"><value>Läuft: PID {0} {1} ({2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerPID" xml:space="preserve"><value>Fiddler {0}: PID {1} {2}</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerClosedNormally" xml:space="preserve"><value>Fiddler wurde regulär geschlossen.</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerWasAlreadyClosed" xml:space="preserve"><value>Fiddler war bereits geschlossen.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CheckStatusOrDoctorAfterFiddlerLoads" xml:space="preserve"><value>Prüfen Sie nach dem Start von Fiddler status oder doctor, um die Bridge-Bereitschaft zu bestätigen.</value></data>
+  <data name="CliApp.UnknownVersion" xml:space="preserve"><value>unbekannte Version</value></data>
+  <data name="CliApp.Supported" xml:space="preserve"><value>unterstützt</value></data>
+  <data name="CliApp.Unsupported" xml:space="preserve"><value>nicht unterstützt</value></data>
+  <data name="CliApp.LaunchRequested" xml:space="preserve"><value>Start mit -noattach angefordert</value></data>
+  <data name="CliApp.AlreadyRunning" xml:space="preserve"><value>läuft bereits</value></data>
+</root>

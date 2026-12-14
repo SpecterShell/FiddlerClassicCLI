@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliHttp.McpCommands.RunTheFiddlerClassicMCPServer" xml:space="preserve"><value>Fiddler Classic MCP サーバーを実行します。</value></data>
+  <data name="CliHttp.McpCommands.RunMCPOverStandardInputOutput" xml:space="preserve"><value>標準入出力経由で MCP を実行します。</value></data>
+  <data name="CliHttp.McpCommands.RunStatelessStreamableHTTPMCPOnLoopback" xml:space="preserve"><value>ループバック上でステートレス Streamable HTTP MCP を実行します。</value></data>
+  <data name="CliHttp.McpCommands.LoopbackTCPPortDefaultsToTheConfigured" xml:space="preserve"><value>ループバック TCP ポート。既定は設定済みポート (8877) です。</value></data>
+  <data name="CliHttp.McpCommands.MCPHTTPCouldNotBindTo127" xml:space="preserve"><value>MCP HTTP は 127.0.0.1:{0} にバインドできませんでした。マネージド MCP HTTP サービスを含む別のリスナーが既にポートを使用している可能性があります。{1}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP" xml:space="preserve"><value>デーモンが管理する常駐 MCP HTTP リスナーを管理します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener" xml:space="preserve"><value>保存済みおよび実行中の MCP HTTP リスナーの状態を表示します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP" xml:space="preserve"><value>常駐 MCP HTTP リスナーを有効にして起動します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess" xml:space="preserve"><value>確認プロンプトを表示せずにリモート平文 HTTP または未認証アクセスを承諾します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener" xml:space="preserve"><value>常駐 MCP HTTP リスナーを無効にします。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting" xml:space="preserve"><value>確認プロンプトを表示せずにアクティブ クライアントの切断を確定します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable" xml:space="preserve"><value>アクティブな MCP HTTP クライアントを切断してサービスを無効にしますか？</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore" xml:space="preserve"><value>MCP HTTP を設定します。バインド アドレス、ポート、または認証を変更する前にサービスを無効にしてください。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4" xml:space="preserve"><value>バインド モード: loopback、all、または selected (選択した IPv4 アドレス)。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp" xml:space="preserve"><value>リッスンするローカル IPv4 アドレス (最大 {0} 個)。複数回指定できます。--bind selected または保存済みの selected モードで使用します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues" xml:space="preserve"><value>--address の指定は最大 {0} 個までです。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast" xml:space="preserve"><value>各 --address はドット区切り 10 進表記の IPv4 ユニキャスト アドレスで指定してください。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535" xml:space="preserve"><value>1 から 65535 の TCP ポート。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState" xml:space="preserve"><value>起動ポリシー: enabled、disabled、または last-state。デーモン起動時または Fiddler 起動時に適用されます。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients" xml:space="preserve"><value>認証: required (全クライアントで Bearer トークン必須)、non-loopback (ループバック以外で Bearer トークン必須)、または none (確認が必要)。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.OptionRequiresAValue" xml:space="preserve"><value>オプション '{0}' には値が必要です。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup" xml:space="preserve"><value>確認プロンプトを表示せずに未認証アクセスまたはリモート自動起動を承諾します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication" xml:space="preserve"><value>--bind、--address、--port、--startup、または --authentication を指定してください。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode" xml:space="preserve"><value>--address には selected バインド モードが必要です。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress" xml:space="preserve"><value>--bind selected には --address を少なくとも 1 つ指定してください。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients" xml:space="preserve"><value>MCP HTTP クライアントの承認と承認取消を行います。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial" xml:space="preserve"><value>トークン内容を表示せずに承認済みクライアントを一覧表示します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts" xml:space="preserve"><value>名前付きクライアントを承認し、その Bearer トークンを一度だけ表示します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters" xml:space="preserve"><value>一意のクライアント名 (1 から 64 文字)。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authorized" xml:space="preserve"><value>{0} ({1}) を承認しました。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe" xml:space="preserve"><value>今すぐこのトークンをコピーしてください。再表示はできません。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe" xml:space="preserve"><value>名前付きクライアントを取り消すか、既定トークンを更新します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList" xml:space="preserve"><value>'mcp clients list' で返されるクライアント ID。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready" xml:space="preserve"><value>このクライアントの承認を取り消しますか？実行中のリクエストは既に完了している場合があります。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected" xml:space="preserve"><value>デフォルト CLI トークンを更新し、アクティブな接続を切断しました。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS" xml:space="preserve"><value>{0} の承認を取り消し、{1} 件の接続を切断しました。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports" xml:space="preserve"><value>アクティブな MCP HTTP トランスポートを確認または切断します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections" xml:space="preserve"><value>アクティブな MCP HTTP 接続を一覧表示します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection" xml:space="preserve"><value>アクティブな MCP HTTP 接続を 1 件切断します。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList" xml:space="preserve"><value>'mcp connections list' で返される接続 ID。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive" xml:space="preserve"><value>この MCP HTTP 接続を切断しますか？実行中の操作は既に完了している場合があります。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Disconnected" xml:space="preserve"><value>{0} を切断しました。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPEnabled" xml:space="preserve"><value>MCP HTTP 有効:        {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPRunning" xml:space="preserve"><value>MCP HTTP 実行中:      {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicy" xml:space="preserve"><value>起動ポリシー:         {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients" xml:space="preserve"><value>required (全クライアントで Bearer トークン必須)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback" xml:space="preserve"><value>non-loopback (ループバック以外で Bearer トークン必須)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess" xml:space="preserve"><value>none (未認証アクセス)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authentication" xml:space="preserve"><value>認証:                 {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Bind" xml:space="preserve"><value>バインド:             {0}:{1} ({2})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListenerEndpoint" xml:space="preserve"><value>リスナー エンドポイント: {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LoopbackEndpoint" xml:space="preserve"><value>ループバック URL:     {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANEndpointHint" xml:space="preserve"><value>LAN URL ヒント:       {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck" xml:space="preserve"><value>LAN ヒントはローカル アダプターのアドレスです。クライアントからのリモート到達性を確認してください。</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AvailableInterface" xml:space="preserve"><value>利用可能インターフェイス: {0} ({1})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections" xml:space="preserve"><value>アクティブ接続:       {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LastError" xml:space="preserve"><value>直前のエラー:         {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizedClients" xml:space="preserve"><value>承認済みクライアント: {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections2" xml:space="preserve"><value>アクティブ接続: {0}</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousPrompt" xml:space="preserve"><value>認証が無効な場合、MCP HTTP に到達できるすべてのクライアントがトークンなしで Fiddler を制御できます。続行しますか？</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousConfirmation" xml:space="preserve"><value>認証が無効な場合、MCP HTTP に到達できるすべてのクライアントがトークンなしで Fiddler を制御できます。非対話モードで確認するには --yes を使用してください。</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupPrompt" xml:space="preserve"><value>認証が無効な場合、MCP HTTP に到達できるすべてのクライアントがトークンなしで Fiddler を制御できます。起動時に MCP HTTP は自動で有効になります。続行しますか？</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupConfirmation" xml:space="preserve"><value>認証が無効な場合、MCP HTTP に到達できるすべてのクライアントがトークンなしで Fiddler を制御できます。起動時に MCP HTTP は自動で有効になります。非対話モードで確認するには --yes を使用してください。</value></data>
+  <data name="CliHttp.ListenerRisk.RemotePrompt" xml:space="preserve"><value>リモート MCP HTTP は Bearer 資格情報を暗号化せずに送信します。資格情報を傍受した第三者が再利用できる可能性があります。続行しますか？</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteConfirmation" xml:space="preserve"><value>リモート MCP HTTP は Bearer 資格情報を暗号化せずに送信します。資格情報を傍受した第三者が再利用できる可能性があります。非対話モードで確認するには --yes を使用してください。</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupPrompt" xml:space="preserve"><value>リモート MCP HTTP は Bearer 資格情報を暗号化せずに送信します。資格情報を傍受した第三者が再利用できる可能性があります。起動時に MCP HTTP は自動で有効になります。続行しますか？</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupConfirmation" xml:space="preserve"><value>リモート MCP HTTP は Bearer 資格情報を暗号化せずに送信します。資格情報を傍受した第三者が再利用できる可能性があります。起動時に MCP HTTP は自動で有効になります。非対話モードで確認するには --yes を使用してください。</value></data>
+</root>

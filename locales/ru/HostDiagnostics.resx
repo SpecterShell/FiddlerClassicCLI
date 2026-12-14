@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>Установите совместимые версии CLI и моста, затем явно перезапустите затронутый процесс.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>Повторите экспорт диагностики и убедитесь, что затронутый процесс отвечает.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>Проверьте режим привязки и порт MCP HTTP, затем явно повторите включение прослушивателя.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>Проверьте состояние демона и при необходимости явно перезапустите его.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Проверьте установку Fiddler Classic и мост, затем при необходимости явно запустите или перезапустите Fiddler.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>Получен недопустимый ответ о состоянии. Убедитесь, что версии CLI и моста совпадают.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>При проверке состояния возник конфликт. Повторите попытку после завершения текущей операции процесса.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>Не найден обязательный компонент диагностики. Проверьте установку CLI и моста.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>Проверка состояния только для чтения неожиданно потребовала подтверждения. Убедитесь, что версии CLI и моста совпадают.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>Сбор диагностических данных завершился с ошибкой. Проверьте установку и повторите экспорт.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>Путь диагностики должен указывать на обычный файл по абсолютному пути. Stdout, устройства и альтернативные потоки отклоняются.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Отключено администратором Fiddler Classic CLI.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>Учетные данные HTTP-клиента отозваны.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>Управляемая служба MCP HTTP останавливается.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>неизвестно</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP прослушивает http://127.0.0.1:{0}/mcp</value></data>
+</root>

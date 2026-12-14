@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Cli.DaemonShutdownCommands.SetAutomaticDaemonShutdownDoesNotStart" xml:space="preserve"><value>Otomatik daemon kapatmayı ayarlar. Durdurulmuş bir daemon'u başlatmaz.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownPolicyNeverManualOnlyDefaultOr" xml:space="preserve"><value>Kapatma ilkesi: never (yalnızca elle, varsayılan) veya idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownRequiresNeverOrIdle" xml:space="preserve"><value>--shutdown için never veya idle gereklidir.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutInMinutes1Default30" xml:space="preserve"><value>Dakika cinsinden boşta kalma zaman aşımı (1-{0}, varsayılan 30). idle ilkesiyle kullanılır.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleMinutesMustBeBetween1And" xml:space="preserve"><value>--idle-minutes değeri 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="Cli.DaemonShutdownCommands.SpecifyShutdownOrIdleMinutes" xml:space="preserve"><value>--shutdown veya --idle-minutes belirtin.</value></data>
+  <data name="Cli.DaemonShutdownCommands.AutomaticShutdown" xml:space="preserve"><value>Otomatik kapatma:  {0}</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutMinutes" xml:space="preserve"><value>Boşta zaman aşımı: {0} dakika</value></data>
+  <data name="Cli.CommandFactory.UnofficialCLIAndMCPServerForFiddler" xml:space="preserve"><value>Windows'ta Fiddler Classic 5.x ve 6.x için resmi olmayan CLI ve MCP sunucusu.</value></data>
+  <data name="Cli.CommandFactory.WriteMachineReadableJSON" xml:space="preserve"><value>Makine tarafından okunabilir JSON yazar.</value></data>
+  <data name="Cli.CommandFactory.CheckFiddlerBridgeProcessPipeAndConfiguration" xml:space="preserve"><value>Fiddler, köprü, işlem, kanal ve yapılandırma durumunu denetler.</value></data>
+  <data name="Cli.CommandFactory.WriteMetadataOnlyDiagnosticsToANew" xml:space="preserve"><value>Daemon'u başlatmadan yalnızca üstveri içeren tanılamaları yeni bir mutlak dosyaya yazar.</value></data>
+  <data name="Cli.CommandFactory.DiagnosticReport" xml:space="preserve"><value>Tanılama raporu: {0}</value></data>
+  <data name="Cli.CommandFactory.CouldNotCreateTheDiagnosticFileChoose" xml:space="preserve"><value>Tanılama dosyası oluşturulamadı. Var olan yazılabilir bir dizinde yeni bir dosya seçin.</value></data>
+  <data name="Cli.CommandFactory.ShowFiddlerInstallationBridgeProxyAndSession" xml:space="preserve"><value>Fiddler kurulumu, köprü, proxy ve oturum durumunu gösterir.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsAttachedAsTheWindowsSystem" xml:space="preserve"><value>Fiddler, Windows sistem proxy'si olarak bağlı.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsDetachedFromTheWindowsSystem" xml:space="preserve"><value>Fiddler, Windows sistem proxy'sinden ayrıldı. Açıkça yönlendirilen trafik yine de dinlenen proxy bağlantı noktasına ulaşabilir.</value></data>
+  <data name="Cli.CommandFactory.InstallOrRemoveTheFiddlerExtensionBridge" xml:space="preserve"><value>Fiddler uzantı köprüsünü kurar veya kaldırır.</value></data>
+  <data name="Cli.CommandFactory.CopyBridgeAssembliesIntoTheCurrentUser" xml:space="preserve"><value>Köprü derlemelerini geçerli kullanıcının Fiddler Scripts dizinine kopyalar.</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalledRestartFiddlerClassicToLoad" xml:space="preserve"><value>Köprü kuruldu. Yüklemek için Fiddler Classic'i yeniden başlatın.</value></data>
+  <data name="Cli.CommandFactory.RemoveBridgeAssembliesFromTheCurrentUser" xml:space="preserve"><value>Köprü derlemelerini geçerli kullanıcının Fiddler Scripts dizininden kaldırır.</value></data>
+  <data name="Cli.CommandFactory.UninstallTheFiddlerClassicBridge" xml:space="preserve"><value>Fiddler Classic köprüsü kaldırılsın mı?</value></data>
+  <data name="Cli.CommandFactory.RemovedBridgeFiles" xml:space="preserve"><value>{0} köprü dosyası kaldırıldı.</value></data>
+  <data name="Cli.CommandFactory.ManageThePersistentCLIBackgroundProcess" xml:space="preserve"><value>Kalıcı CLI arka plan işlemini yönetir.</value></data>
+  <data name="Cli.CommandFactory.StartTheCLIDaemonIfItIs" xml:space="preserve"><value>Henüz çalışmıyorsa CLI daemon'u başlatır.</value></data>
+  <data name="Cli.CommandFactory.ShowCLIDaemonProcessAndPipeStatus" xml:space="preserve"><value>CLI daemon işlem ve kanal durumunu gösterir.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonIsNotRunning" xml:space="preserve"><value>CLI daemon çalışmıyor.</value></data>
+  <data name="Cli.CommandFactory.StopTheCLIDaemonAndItsMCP" xml:space="preserve"><value>CLI daemon'u ve MCP HTTP dinleyicisini durdurur. Etkin işlemler kesintiye uğrayabilir. Kaydedilmiş ayarlar ve Fiddler değişmeden kalır.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonStopped" xml:space="preserve"><value>CLI daemon durduruldu.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonWasNotRunning" xml:space="preserve"><value>CLI daemon zaten çalışmıyordu.</value></data>
+  <data name="Cli.CommandFactory.RunTheCLIDaemonInTheForeground" xml:space="preserve"><value>CLI daemon'u ön planda çalıştırır.</value></data>
+  <data name="Cli.CommandFactory.ManageLocalHostConfiguration" xml:space="preserve"><value>Yerel ana bilgisayar yapılandırmasını yönetir.</value></data>
+  <data name="Cli.CommandFactory.ShowOrRotateTheHTTPMCPBearer" xml:space="preserve"><value>HTTP MCP taşıyıcı belirtecini gösterir veya yeniler.</value></data>
+  <data name="Cli.CommandFactory.PrintTheHTTPMCPBearerToken" xml:space="preserve"><value>HTTP MCP taşıyıcı belirtecini yazdırır.</value></data>
+  <data name="Cli.CommandFactory.GenerateAndStoreANewHTTPMCP" xml:space="preserve"><value>Yeni bir HTTP MCP taşıyıcı belirteci oluşturur ve saklar.</value></data>
+  <data name="Cli.CommandFactory.FiddlerInstalled" xml:space="preserve"><value>Fiddler kurulu:    {0} {1}</value></data>
+  <data name="Cli.CommandFactory.FiddlerRunning" xml:space="preserve"><value>Fiddler çalışıyor: {0} {1}</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalled" xml:space="preserve"><value>Köprü kurulu:      {0}</value></data>
+  <data name="Cli.CommandFactory.BridgeConnected" xml:space="preserve"><value>Köprü bağlı:       {0}</value></data>
+  <data name="Cli.CommandFactory.SystemProxy" xml:space="preserve"><value>Sistem proxy'si:   {0}</value></data>
+  <data name="Cli.CommandFactory.ProxyListening" xml:space="preserve"><value>Proxy dinliyor:    {0} {1}</value></data>
+  <data name="Cli.CommandFactory.HTTPSDecryption" xml:space="preserve"><value>HTTPS çözme:       {0}</value></data>
+  <data name="Cli.CommandFactory.SessionsComplete" xml:space="preserve"><value>Oturumlar:         {0} ({1} tamamlandı)</value></data>
+  <data name="Cli.CommandFactory.CLIDaemon" xml:space="preserve"><value>CLI daemon:        {0}</value></data>
+  <data name="Cli.CommandFactory.ProcessPID" xml:space="preserve"><value>İşlem:             PID {0}</value></data>
+  <data name="Cli.CommandFactory.Started" xml:space="preserve"><value>Başlatıldı:        {0}</value></data>
+  <data name="Cli.CommandFactory.Pipe" xml:space="preserve"><value>Kanal:             {0}</value></data>
+  <data name="Cli.CommandFactory.HostVersion" xml:space="preserve"><value>Host sürümü:       {0}</value></data>
+  <data name="Cli.CommandFactory.ActiveOperations" xml:space="preserve"><value>Etkin işlemler:    {0}</value></data>
+  <data name="Cli.CommandFactory.IdleSeconds" xml:space="preserve"><value>Boşta:             {0:0} saniye</value></data>
+  <data name="Cli.CliActions.WindowsIsRequired" xml:space="preserve"><value>Windows gereklidir.</value></data>
+  <data name="Cli.CliActions.FiddlerClassicWasNotFound" xml:space="preserve"><value>Fiddler Classic bulunamadı.</value></data>
+  <data name="Cli.CliActions.VersionUnavailable" xml:space="preserve"><value>Sürüm bilgisi kullanılamıyor.</value></data>
+  <data name="Cli.CliActions.FiddlerIsNotRunning" xml:space="preserve"><value>Fiddler çalışmıyor.</value></data>
+  <data name="Cli.CliActions.NamedPipeConnected" xml:space="preserve"><value>Adlandırılmış kanal bağlandı.</value></data>
+  <data name="Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" xml:space="preserve"><value>Köprüyü kurduktan sonra Fiddler'ı başlatın veya yeniden başlatın.</value></data>
+  <data name="Cli.Error" xml:space="preserve"><value>Hata [{0}]: {1}</value></data>
+  <data name="Cli.ConfirmationPrompt" xml:space="preserve"><value>{0} [y/N] </value></data>
+  <data name="Cli.WaitTimeout" xml:space="preserve"><value>Saniye cinsinden bekleme veya etkinlik dışı kalma zaman aşımı (1-60).</value></data>
+  <data name="Cli.Range" xml:space="preserve"><value>{0}, {1} ile {2} arasında olmalıdır.</value></data>
+  <data name="Cli.RangeWithUnit" xml:space="preserve"><value>{0}, {1} ile {2} {3} arasında olmalıdır.</value></data>
+  <data name="Cli.RangeLabel.Timeout" xml:space="preserve"><value>Zaman aşımı</value></data>
+  <data name="Cli.RangeLabel.Port" xml:space="preserve"><value>Port</value></data>
+  <data name="Cli.RangeLabel.Limit" xml:space="preserve"><value>Sınır</value></data>
+  <data name="Cli.RangeLabel.Hold" xml:space="preserve"><value>Bekletme</value></data>
+  <data name="Cli.RangeLabel.Latency" xml:space="preserve"><value>Gecikme</value></data>
+  <data name="Cli.Unit.seconds" xml:space="preserve"><value>saniye</value></data>
+  <data name="Cli.CaptureGroup" xml:space="preserve"><value>Fiddler Classic'i yalnızca ana bilgisayarın Windows sistem proxy'sine bağlar veya ayırır. Çalışan bir Fiddler proxy'si, bağlantı durumundan bağımsız olarak bağlantı noktasına açıkça gönderilen trafiği almaya devam eder.</value></data>
+  <data name="Cli.CaptureStart" xml:space="preserve"><value>Fiddler Classic'i yalnızca ana bilgisayarın Windows sistem proxy'sine bağlar. Çalışan bir Fiddler proxy'si, bağlantı durumundan bağımsız olarak bağlantı noktasına açıkça gönderilen trafiği almaya devam eder.</value></data>
+  <data name="Cli.CaptureStop" xml:space="preserve"><value>Fiddler Classic'i yalnızca ana bilgisayarın Windows sistem proxy'sinden ayırır. Çalışan bir Fiddler proxy'si, bağlantı durumundan bağımsız olarak bağlantı noktasına açıkça gönderilen trafiği almaya devam eder.</value></data>
+  <data name="Cli.LocaleOption" xml:space="preserve"><value>Görüntüleme dili: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr veya cs. Bu çağrı için kaydedilmiş tercihi geçersiz kılar.</value></data>
+  <data name="Cli.LocaleGroup" xml:space="preserve"><value>Daemon'u başlatmadan uygulama dilini yönetir.</value></data>
+  <data name="Cli.LocaleShow" xml:space="preserve"><value>Kaydedilmiş tercihi ve etkin görüntüleme dilini gösterir.</value></data>
+  <data name="Cli.LocaleSet" xml:space="preserve"><value>Gelecekteki çağrılar için uygulama dili tercihini kaydeder.</value></data>
+  <data name="Cli.LocalePreference" xml:space="preserve"><value>Dil tercihi: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr veya cs (büyük/küçük harfe duyarsız).</value></data>
+  <data name="Cli.LocaleResult" xml:space="preserve"><value>Dil tercihi:  {0}
+Etkin dil:    {1}</value></data>
+  <data name="Cli.WindowsOnly" xml:space="preserve"><value>fiddler-classic-cli yalnızca Windows'u destekler.</value></data>
+  <data name="Cli.Running" xml:space="preserve"><value>çalışıyor</value></data>
+  <data name="Cli.Stopped" xml:space="preserve"><value>durduruldu</value></data>
+  <data name="Cli.Port" xml:space="preserve"><value>port {0}</value></data>
+  <data name="Cli.Pass" xml:space="preserve"><value>GEÇTİ</value></data>
+  <data name="Cli.Fail" xml:space="preserve"><value>HATA</value></data>
+  <data name="Cli.Column.ID" xml:space="preserve"><value>ID</value></data>
+  <data name="Cli.Column.METHOD" xml:space="preserve"><value>YÖNTEM</value></data>
+  <data name="Cli.Column.STATUS" xml:space="preserve"><value>DURUM</value></data>
+  <data name="Cli.Column.PROCESS" xml:space="preserve"><value>İŞLEM</value></data>
+  <data name="Cli.Column.DIRECTION" xml:space="preserve"><value>YÖN</value></data>
+  <data name="Cli.Column.OPCODE" xml:space="preserve"><value>OPCODE</value></data>
+  <data name="Cli.Column.BYTES" xml:space="preserve"><value>BAYT</value></data>
+  <data name="Cli.Column.FINAL" xml:space="preserve"><value>SON</value></data>
+  <data name="Cli.Column.TIMESTAMP" xml:space="preserve"><value>ZAMAN DAMGASI</value></data>
+  <data name="Cli.Column.ACTIVE" xml:space="preserve"><value>ETKİN</value></data>
+  <data name="Cli.Column.LASTSEEN" xml:space="preserve"><value>SON GÖRÜLME</value></data>
+  <data name="Cli.Column.NAME" xml:space="preserve"><value>AD</value></data>
+  <data name="Cli.Column.STATE" xml:space="preserve"><value>DURUM</value></data>
+  <data name="Cli.Column.REQUESTS" xml:space="preserve"><value>İSTEKLER</value></data>
+  <data name="Cli.Column.REMOTE" xml:space="preserve"><value>UZAK</value></data>
+  <data name="Cli.Column.URL" xml:space="preserve"><value>URL</value></data>
+  <data name="Cli.Column.CLIENTS" xml:space="preserve"><value>İSTEMCİLER</value></data>
+  <data name="Cli.DoctorLine" xml:space="preserve"><value>{0,-4} {1,-20} {2}</value></data>
+  <data name="Cli.DoctorCheck.windows" xml:space="preserve"><value>windows</value></data>
+  <data name="Cli.DoctorCheck.fiddler-installed" xml:space="preserve"><value>fiddler-kurulu</value></data>
+  <data name="Cli.DoctorCheck.fiddler-supported-version" xml:space="preserve"><value>fiddler-surum</value></data>
+  <data name="Cli.DoctorCheck.bridge-installed" xml:space="preserve"><value>kopru-kurulu</value></data>
+  <data name="Cli.DoctorCheck.fiddler-running" xml:space="preserve"><value>fiddler-calisiyor</value></data>
+  <data name="Cli.DoctorCheck.bridge-connected" xml:space="preserve"><value>kopru-bagli</value></data>
+  <data name="Cli.DoctorCheck.token-file" xml:space="preserve"><value>belirtec-dosyasi</value></data>
+  <data name="Cli.ConfirmationRequired" xml:space="preserve"><value>Onay gereklidir. Etkileşimsiz kullanımda --yes kullanın.</value></data>
+  <data name="Cli.ConfirmWithoutPrompting" xml:space="preserve"><value>Sormadan onaylar.</value></data>
+  <data name="Cli.ConfirmReplacementWithoutPrompting" xml:space="preserve"><value>Sormadan değiştirmeyi onaylar.</value></data>
+  <data name="Cli.HelpOptionDescription" xml:space="preserve"><value>Yardım ve kullanım bilgilerini gösterir.</value></data>
+  <data name="Cli.VersionOptionDescription" xml:space="preserve"><value>Sürüm bilgilerini gösterir.</value></data>
+</root>

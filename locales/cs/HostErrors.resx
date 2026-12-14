@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Most Fiddler vrátil neplatnou odpověď.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Verze protokolu mostu {0} není podporována. Očekává se {1}.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>Odpověď mostu Fiddler neodpovídala požadavku.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Most Fiddler vrátil prázdnou datovou část.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>Vypršel časový limit čekání na Fiddler Classic. Ověřte, že Fiddler běží a most je nainstalován.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>Most Fiddler vrátil neplatný JSON.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Most Fiddler vrátil neplatný rámec.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic není dostupný. Spusťte Fiddler a ověřte most příkazem 'fiddler-classic-cli doctor'.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>Protistrana pojmenované roury uzavřela spojení bez odpovědi.</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>Cesta k aktuálnímu spustitelnému souboru není dostupná.</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>Démona Fiddler Classic CLI se nepodařilo spustit.</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>Vlastnictví démona není dostupné. Mohl se spustit během kontroly stavu. Operaci zopakujte.</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>Vypršel časový limit při zastavování démona Fiddler Classic CLI.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Démon Fiddler Classic CLI neběží.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>Běžící démon CLI nepodporuje aktuální nastavení MCP HTTP. Nainstalujte odpovídající CLI a most, pak démona zastavte a znovu spusťte.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>Démon CLI vrátil neplatnou odpověď.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>Verze protokolu démona CLI {0} není podporována. Očekává se {1}.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>Odpověď démona CLI neodpovídala požadavku.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>Démon CLI vrátil prázdnou datovou část.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>Vypršel časový limit čekání na démona Fiddler Classic CLI.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Démon Fiddler Classic CLI není dostupný. Spusťte 'fiddler-classic-cli daemon stop' a zkuste to znovu.</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>Běžící démon nepodporuje nastavení vypnutí. Aktualizujte CLI, pak démona zastavte a znovu spusťte.</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>Požadavek na démona CLI je neplatný.</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>Datová část pro '{0}' je neplatná.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>Předaný požadavek mostu je neplatný.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Verze protokolu mostu {0} není podporována. Očekává se {1}.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>Předanému požadavku mostu chybí ID požadavku nebo operace.</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>Vlastnictví démona není dostupné. Může běžet jiný démon nebo offline konfigurace. Spuštění zopakujte.</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Odvolání klienta HTTP vyžaduje výslovné potvrzení.</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>Žádná spravovaná připojení MCP HTTP nejsou aktivní.</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>Běžící démon CLI nepodporuje aktuální nastavení MCP HTTP. Démona zastavte a znovu spusťte.</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Před změnou vazeb, portu nebo ověřování zakažte spravovanou službu MCP HTTP.</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>Spravovanou službu MCP HTTP se nepodařilo spustit: {0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>Zakázání spravované služby MCP HTTP odpojí aktivní klienty a vyžaduje potvrzení.</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Odvolání klienta HTTP vyžaduje výslovné potvrzení.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>Odpojení připojení HTTP vyžaduje výslovné potvrzení.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>Připojení HTTP '{0}' nebylo nalezeno.</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>Vybrané adresy IPv4 nejsou dostupné: {0}. Zakažte MCP HTTP a vyberte aktivní místní adresy.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>Nepodporovaný režim ověřování HTTP.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>Je vyžadována alespoň jedna místní adresa IP.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>Hodnoty hlaviček nesmí obsahovat znaky CR ani LF.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>Hlavička na pozici {0} musí mít tvar 'Název: hodnota'.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>Název hlavičky na pozici {0} je neplatný.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>Tělo požadavku není platný řetězec base64.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>Tělo požadavku nesmí překročit {0} bajtů.</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>Neznámý artefakt mostu.</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>Artefakty mostu nebyly nalezeny. Použijte publikovanou distribuci nebo nejprve sestavte FiddlerClassicCLI.Bridge.</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>Cesta k aktuálnímu spustitelnému souboru Fiddler Classic CLI není dostupná.</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>Vypršel časový limit čekání na jinou aktualizaci konfigurace CLI nebo démona. Operaci zopakujte.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>Název klienta musí mít délku 1 až {0} znaků.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>Autorizovat lze nejvýše {0} pojmenovaných klientů HTTP.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>Klient HTTP s názvem '{0}' již existuje.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>Je vyžadováno ID klienta.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>Autorizovaný klient HTTP '{0}' nebyl nalezen.</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>Port musí být mezi 1 a 65535.</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>Konfigurace Fiddler Classic CLI je prázdná.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>Chybí výchozí přístupový token HTTP.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>Seznam klientů HTTP překračuje limit {0} položek.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>Konfigurace autorizovaných klientů HTTP je neplatná.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>Zadejte režim vypnutí nebo časový limit nečinnosti.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>Režim vypnutí démona musí být never nebo idle.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>Časový limit nečinnosti démona musí být mezi 1 a {0} minutami.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>Zadejte alespoň jedno nastavení služby HTTP.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Před změnou vazeb, portu nebo ověřování zakažte spravovanou službu MCP HTTP.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>Cílový diagnostický soubor již existuje. Zvolte novou cestu.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>Diagnostický soubor se nepodařilo vytvořit. Zvolte nový soubor v existujícím zapisovatelném adresáři.</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Příkazy aplikace Fiddler vyžadují Windows.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>Použijte časový limit 1-60 sekund a kladné PID. --pid a --path nelze kombinovat.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>Zavření nebo restartování Fiddleru vyžaduje potvrzení. Nejprve uložte zachycená data a poté použijte --yes.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler nemůže přijmout požadavek na řádné zavření. Vyřešte otevřené dialogy ve Fiddleru a zkuste to znovu. Proces nebyl násilně ukončen.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler se neukončil. Uložte nebo zavřete otevřené dialogy a před opakováním spusťte app detect. Náhradní instance nebyla spuštěna.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler nemohl dokončit operaci životního cyklu. Před opakováním zkontrolujte app detect a dialogy Fiddleru.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>Fiddler Classic nebyl nalezen. Nainstalujte jej samostatně nebo zadejte --path s absolutní cestou k Fiddler.exe.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>Podporovány jsou pouze spustitelné soubory Fiddler Classic 5.x a 6.x.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>PID není přístupný proces Fiddleru vlastněný tímto uživatelem v této relaci Windows.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>Běží více než jeden proces Fiddleru. Použijte app detect a pak jeden zavřete nebo restartujte pomocí --pid.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>U běžícího spustitelného souboru se nepodařilo ověřit, že jde o Fiddler Classic 5.x nebo 6.x.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>Běží jiná instalace Fiddleru. Před otevřením vybrané instalace ji výslovně zavřete.</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows nemohl spustit Fiddler. Zkontrolujte cestu ke spustitelnému souboru a oprávnění. Při restartu již mohl být Fiddler zavřen.</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>Cesta musí být absolutní cesta k souboru s názvem Fiddler.exe.</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>Formát musí být 'curl' nebo 'raw-http'.</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>Výstup HAR musí být absolutní cesta končící příponou .har.</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Most Fiddler vrátil prázdný blok těla před koncem souboru.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>Binární těla požadavků nelze vyjádřit jedním příkazem cURL. Použijte --format raw-http.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>Metodu, URL nebo hlavičky tohoto požadavku nelze bezpečně vyjádřit jedním příkazem cURL. Použijte --format raw-http.</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>Most Fiddler vrátil neplatná metadata seznamu relací.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Limit musí být mezi 1 a {0}.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Rozsah ID relací je neplatný.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>Hranice trvání musí být konečné, nezáporné a uspořádané.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Rozsah velikosti těla je neplatný.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>Souhrny relací podporují pouze filtry metadat. Prohledávání hlaviček a těl není podporováno.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>Cestu ke spustitelnému souboru Fiddleru se nepodařilo ověřit.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>Nelze ověřit přístup k procesu Fiddleru. Použijte stejného uživatele Windows a stejnou úroveň oprávnění jako Fiddler.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>Probíhá jiný příkaz aplikace Fiddler nebo je jeho vlastnická roura nedostupná. Zkuste to znovu po dokončení.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows nevrátil popisovač procesu Fiddleru.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>SID aktuálního uživatele Windows není dostupné.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>SID vlastníka procesu není dostupné.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>Protistrana pojmenované roury nepatří aktuálnímu uživateli Windows.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>Most Fiddler vrátil nekonzistentní metadata bloku těla.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>Most Fiddler vrátil nekonzistentní metadata bloku WebSocket.</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>Soubor '{0}' již existuje.</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>Cesta '{0}' nemá nadřazený adresář.</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>Nahrazení '{0}' selhalo. Obnovitelná kopie byla zachována v '{1}'.</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>Instalace mostu selhala a vrácení změn nemohlo obnovit všechny soubory; záložní soubory zůstaly zachovány na disku.</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>Nahrazení '{0}' selhalo a automatické obnovení se nezdařilo. Záložní kopie byla zachována v '{1}'.</value></data>
+</root>

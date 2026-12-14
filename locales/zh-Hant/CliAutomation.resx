@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliAutomation.BreakpointCommands.PauseInspectMutateResumeOrAbortFiddler" xml:space="preserve"><value>暫停、檢視、修改、繼續或中止 Fiddler 工作階段。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ShowActiveArmsAndCurrentlyPausedSessions" xml:space="preserve"><value>顯示作用中的觸發規則與目前暫停的工作階段。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ArmsPendingLatestSequence" xml:space="preserve"><value>觸發規則：{0}，暫停中：{1}，最新序號：{2}</value></data>
+  <data name="CliAutomation.BreakpointCommands.ListActiveBreakpointArms" xml:space="preserve"><value>列出作用中的中斷點觸發規則。</value></data>
+  <data name="CliAutomation.BreakpointCommands.Arms" xml:space="preserve"><value>觸發規則：{0}</value></data>
+  <data name="CliAutomation.BreakpointCommands.ArmARequestOrResponseBreakpointFor" xml:space="preserve"><value>為後續符合條件的流量啟用請求或回應中斷點。</value></data>
+  <data name="CliAutomation.BreakpointCommands.BreakpointStageRequestOrResponse" xml:space="preserve"><value>中斷點階段：request 或 response。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExactResponseStatusCode" xml:space="preserve"><value>精確匹配的回應狀態碼。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExactStageHeaderName" xml:space="preserve"><value>精確匹配的該階段標頭名稱。</value></data>
+  <data name="CliAutomation.BreakpointCommands.StageHeaderValueSubstring" xml:space="preserve"><value>該階段標頭值的子字串。</value></data>
+  <data name="CliAutomation.BreakpointCommands.KeepTheArmAfterItFirstMatches" xml:space="preserve"><value>首次匹配後仍保留此觸發規則。</value></data>
+  <data name="CliAutomation.BreakpointCommands.AutomaticHoldTimeoutInSeconds1300" xml:space="preserve"><value>自動暫停逾時秒數 (1-300)。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ArmedForBreakpoints" xml:space="preserve"><value>已啟用 {1} 中斷點 {0}。</value></data>
+  <data name="CliAutomation.BreakpointCommands.RemoveAnArmWithoutResumingSessionsAlready" xml:space="preserve"><value>移除觸發規則，但不繼續已暫停的工作階段。</value></data>
+  <data name="CliAutomation.BreakpointCommands.Disarmed" xml:space="preserve"><value>已停用 {0}。</value></data>
+  <data name="CliAutomation.BreakpointCommands.NoArmWasRemoved" xml:space="preserve"><value>未移除任何觸發規則。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ListCurrentlyPausedBreakpoints" xml:space="preserve"><value>列出目前暫停中的中斷點。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExactFiddlerSessionID" xml:space="preserve"><value>精確匹配的 Fiddler 工作階段 ID。</value></data>
+  <data name="CliAutomation.BreakpointCommands.WaitForACurrentlyPausedBreakpointAfter" xml:space="preserve"><value>等待指定序號游標之後暫停中的中斷點。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ExclusiveBreakpointSequenceCursor" xml:space="preserve"><value>不含邊界的中斷點序號游標。</value></data>
+  <data name="CliAutomation.BreakpointCommands.WaitTimeoutInSeconds160" xml:space="preserve"><value>等待逾時秒數 (1-60)。</value></data>
+  <data name="CliAutomation.BreakpointCommands.NoBreakpointMatchedBeforeTimeoutLatestSequence" xml:space="preserve"><value>逾時前未匹配到任何中斷點。最新序號：{0}</value></data>
+  <data name="CliAutomation.BreakpointCommands.ShowPausedRequestMetadataAndExactHeaders" xml:space="preserve"><value>顯示暫停請求的中繼資料與原始標頭，不含本文。</value></data>
+  <data name="CliAutomation.BreakpointCommands.MutateACurrentlyPausedRequestOrResponse" xml:space="preserve"><value>修改目前暫停中的請求或回應。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementRequestMethod" xml:space="preserve"><value>替換的請求方法。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementAbsoluteRequestURL" xml:space="preserve"><value>替換的絕對請求 URL。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementResponseStatusCode" xml:space="preserve"><value>替換的回應狀態碼。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementResponseStatusDescription" xml:space="preserve"><value>替換的回應狀態說明。</value></data>
+  <data name="CliAutomation.BreakpointCommands.SetAStageHeaderInNameValue" xml:space="preserve"><value>以 'Name: value' 格式設定該階段標頭，可重複指定。</value></data>
+  <data name="CliAutomation.BreakpointCommands.RemoveAStageHeaderByNameRepeat" xml:space="preserve"><value>依名稱移除該階段標頭，可重複指定。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementUTF8BodyIncludingAnEmpty" xml:space="preserve"><value>替換的 UTF-8 本文（可為空字串）。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ReplacementBinaryBodyFileMaximum4MiB" xml:space="preserve"><value>替換的二進位本文檔案，上限 4 MiB。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ResumeOneCurrentlyPausedSession" xml:space="preserve"><value>繼續一個目前暫停中的工作階段。</value></data>
+  <data name="CliAutomation.BreakpointCommands.SessionResumed" xml:space="preserve"><value>已繼續工作階段 {0}。</value></data>
+  <data name="CliAutomation.BreakpointCommands.AbortOneCurrentlyPausedSession" xml:space="preserve"><value>中止一個目前暫停中的工作階段。</value></data>
+  <data name="CliAutomation.BreakpointCommands.ConfirmAbortWithoutPrompting" xml:space="preserve"><value>直接確認中止，不顯示提示。</value></data>
+  <data name="CliAutomation.BreakpointCommands.AbortThisPausedNetworkSession" xml:space="preserve"><value>要中止這個已暫停的網路工作階段嗎？</value></data>
+  <data name="CliAutomation.BreakpointCommands.SessionAborted" xml:space="preserve"><value>已中止工作階段 {0}。</value></data>
+  <data name="CliAutomation.BreakpointCommands.TheBreakpointBodyFileWasNotFound" xml:space="preserve"><value>找不到中斷點本文檔案。</value></data>
+  <data name="CliAutomation.BreakpointCommands.TheBreakpointBodyCannotExceedBytes" xml:space="preserve"><value>中斷點本文大小不得超過 {0} 位元組。</value></data>
+  <data name="CliAutomation.BreakpointCommands.PendingLatestSequence" xml:space="preserve"><value>暫停中：{0}，最新序號：{1}</value></data>
+  <data name="CliAutomation.BreakpointCommands.StateManagedExpires" xml:space="preserve"><value>狀態：{0}，受管理：{1}，到期時間：{2}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ConfigureFiddlerAutoResponderAndManageOrderedRules" xml:space="preserve"><value>設定 Fiddler AutoResponder 並管理有序規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ShowAutoResponderSwitchesAndRuleState" xml:space="preserve"><value>顯示 AutoResponder 開關與規則狀態。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UpdateAutoResponderBehaviorSwitches" xml:space="preserve"><value>更新 AutoResponder 行為開關。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.EnableAutoResponderRuleEvaluation" xml:space="preserve"><value>啟用 AutoResponder 規則比對。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.DisableAutoResponderRuleEvaluation" xml:space="preserve"><value>停用 AutoResponder 規則比對。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SendUnmatchedRequestsToTheNetwork" xml:space="preserve"><value>將未匹配的請求轉送至網路。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.BlockUnmatchedRequests" xml:space="preserve"><value>封鎖未匹配的請求。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AllowUnmatchedCONNECTTunnels" xml:space="preserve"><value>允許未匹配的 CONNECT 通道。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RejectUnmatchedCONNECTTunnels" xml:space="preserve"><value>拒絕未匹配的 CONNECT 通道。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ApplyPerRuleLatencyValues" xml:space="preserve"><value>套用各規則的延遲設定。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.IgnorePerRuleLatencyValues" xml:space="preserve"><value>忽略各規則的延遲設定。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SelectAtLeastOneAutoResponderSetting" xml:space="preserve"><value>請至少選擇一項 AutoResponder 設定。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ListAddUpdateOrderRemoveImportAnd" xml:space="preserve"><value>列出、新增、更新、排序、移除、匯入與匯出規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ListAutoResponderRulesInEvaluationOrder" xml:space="preserve"><value>依比對順序列出 AutoResponder 規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AppendOneAutoResponderMatchActionRule" xml:space="preserve"><value>新增一條 AutoResponder 比對/動作規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.FiddlerAutoResponderMatchExpression" xml:space="preserve"><value>Fiddler AutoResponder 比對運算式。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.FiddlerAutoResponderActionString" xml:space="preserve"><value>Fiddler AutoResponder 動作字串。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.CreateTheRuleDisabled" xml:space="preserve"><value>建立規則時預設為停用。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.OptionalSingleLineComment" xml:space="preserve"><value>選填的單行備註。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.DisableTheRuleAfterItsFirstMatch" xml:space="preserve"><value>首次匹配後自動停用此規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RuleLatencyInMilliseconds" xml:space="preserve"><value>規則延遲時間（毫秒）。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UpdateSelectedFieldsOnOneAutoResponderRule" xml:space="preserve"><value>更新指定 AutoResponder 規則的選定欄位。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RuleIDReturnedByRulesList" xml:space="preserve"><value>由 rules list 回傳的規則 ID。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementMatchExpression" xml:space="preserve"><value>替換的比對運算式。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementActionString" xml:space="preserve"><value>替換的動作字串。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.EnableTheRule" xml:space="preserve"><value>啟用此規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.DisableTheRule" xml:space="preserve"><value>停用此規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementSingleLineComment" xml:space="preserve"><value>替換的單行備註。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ClearTheCurrentComment" xml:space="preserve"><value>清除目前的備註。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.KeepTheRuleEnabledAfterAMatch" xml:space="preserve"><value>匹配後保持此規則啟用。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplacementLatencyInMilliseconds" xml:space="preserve"><value>替換的延遲時間（毫秒）。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.CommentAndClearCommentCannotBeCombined" xml:space="preserve"><value>--comment 與 --clear-comment 無法同時使用。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SelectAtLeastOneRuleFieldTo" xml:space="preserve"><value>請至少選擇一個要更新的規則欄位。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.MoveARuleToAZeroBased" xml:space="preserve"><value>將規則移至從 0 開始的比對索引位置。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RemoveOneAutoResponderRule" xml:space="preserve"><value>移除一條 AutoResponder 規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ConfirmRemovalWithoutPrompting" xml:space="preserve"><value>直接確認移除，不顯示提示。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RemoveAutoResponderRule" xml:space="preserve"><value>要移除 AutoResponder 規則 '{0}' 嗎？</value></data>
+  <data name="CliAutomation.AutoResponderCommands.RemoveEveryAutoResponderRule" xml:space="preserve"><value>移除所有 AutoResponder 規則。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ConfirmClearingWithoutPrompting" xml:space="preserve"><value>直接確認清除，不顯示提示。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ClearAllAutoResponderRules" xml:space="preserve"><value>要清除所有 AutoResponder 規則嗎？</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SaveAllAutoResponderRulesToAnAbsolute" xml:space="preserve"><value>將所有 AutoResponder 規則儲存至絕對 FARX 路徑。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AllowReplacementOfAnExistingFARXFile" xml:space="preserve"><value>允許取代現有的 FARX 檔案。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplaceAutoResponderFile" xml:space="preserve"><value>要取代 AutoResponder 檔案 '{0}' 嗎？</value></data>
+  <data name="CliAutomation.AutoResponderCommands.SavedRuleSTo" xml:space="preserve"><value>已將 {0} 條規則儲存至 {1}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ImportAFARXFileOrReplaceThe" xml:space="preserve"><value>匯入 FARX 檔案或取代目前的規則清單。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplaceTheCompleteCurrentRuleList" xml:space="preserve"><value>完整取代目前的規則清單。</value></data>
+  <data name="CliAutomation.AutoResponderCommands.ReplaceAllAutoResponderRulesFromThisFARX" xml:space="preserve"><value>要使用此 FARX 檔案取代所有 AutoResponder 規則嗎？</value></data>
+  <data name="CliAutomation.AutoResponderCommands.LoadedTotalRuleSFrom" xml:space="preserve"><value>已從 {1} 載入共 {0} 條規則</value></data>
+  <data name="CliAutomation.AutoResponderCommands.Enabled" xml:space="preserve"><value>已啟用：             {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.PermitFallthrough" xml:space="preserve"><value>允許未匹配穿透：     {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AcceptCONNECTs" xml:space="preserve"><value>接受 CONNECT：       {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UseLatency" xml:space="preserve"><value>套用延遲：           {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.Rules" xml:space="preserve"><value>規則數：             {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.UnsavedChanges" xml:space="preserve"><value>未儲存變更：         {0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.Rules2" xml:space="preserve"><value>規則數：{0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AffectedRules" xml:space="preserve"><value>受影響的規則數：{0}</value></data>
+  <data name="CliAutomation.AutoResponderCommands.AndCannotBeCombined" xml:space="preserve"><value>{0} 與 {1} 無法同時使用。</value></data>
+  <data name="CliAutomation.OneShot" xml:space="preserve"><value>一次性</value></data>
+  <data name="CliAutomation.Persistent" xml:space="preserve"><value>持續</value></data>
+  <data name="CliAutomation.Manual" xml:space="preserve"><value>手動</value></data>
+  <data name="CliAutomation.On" xml:space="preserve"><value>開啟</value></data>
+  <data name="CliAutomation.Off" xml:space="preserve"><value>關閉</value></data>
+  <data name="CliAutomation.BreakpointArm" xml:space="preserve"><value>{0} {1} {2} hold={3}ms {4}</value></data>
+  <data name="CliAutomation.PendingBreakpoint" xml:space="preserve"><value>{0,6} {1} session={2} {3} {4} {5}</value></data>
+  <data name="CliAutomation.Filter.method" xml:space="preserve"><value>method={0}</value></data>
+  <data name="CliAutomation.Filter.host" xml:space="preserve"><value>host={0}</value></data>
+  <data name="CliAutomation.Filter.url" xml:space="preserve"><value>url={0}</value></data>
+  <data name="CliAutomation.Filter.status" xml:space="preserve"><value>status={0}</value></data>
+  <data name="CliAutomation.Filter.contentType" xml:space="preserve"><value>content-type={0}</value></data>
+  <data name="CliAutomation.Filter.process" xml:space="preserve"><value>process={0}</value></data>
+  <data name="CliAutomation.Filter.header" xml:space="preserve"><value>header={0}</value></data>
+</root>

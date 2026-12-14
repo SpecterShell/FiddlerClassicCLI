@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Panel.Access.Name" xml:space="preserve"><value>Erişim</value></data>
+  <data name="Panel.Access.Text" xml:space="preserve"><value>Erişim</value></data>
+  <data name="Panel.ActiveConnections.Name" xml:space="preserve"><value>Etkin bağlantılar</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Name" xml:space="preserve"><value>Etkin bağlantılar</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Text" xml:space="preserve"><value>Etkin bağlantılar</value></data>
+  <data name="Panel.ApplyHttpTitle" xml:space="preserve"><value>MCP HTTP ayarlarını uygula</value></data>
+  <data name="Panel.ApplyLanguage.Name" xml:space="preserve"><value>Dili uygula</value></data>
+  <data name="Panel.ApplyLanguage.Text" xml:space="preserve"><value>Dili &amp;uygula</value></data>
+  <data name="Panel.ApplyLanguageHint" xml:space="preserve"><value>Dil tercihini kaydeder ve bu paneli hemen günceller.</value></data>
+  <data name="Panel.ApplyListenerSettings.Name" xml:space="preserve"><value>Dinleyici ayarlarını uygula</value></data>
+  <data name="Panel.ApplyListenerSettings.Text" xml:space="preserve"><value>&amp;Uygula</value></data>
+  <data name="Panel.Authentication.Name" xml:space="preserve"><value>Kimlik doğrulama</value></data>
+  <data name="Panel.Authentication.Text" xml:space="preserve"><value>&amp;Kimlik doğrulama</value></data>
+  <data name="Panel.AuthenticationInstructions.Name" xml:space="preserve"><value>Kimlik doğrulama yönergeleri</value></data>
+  <data name="Panel.AuthenticationInstructions.Text" xml:space="preserve"><value>Varsayılan olarak yalnızca loopback dışı bağlantılar doğrulanır. Her iki uçta da loopback adresi kullanan bağlantılar taşıyıcı belirteç gerektirmez; diğer bağlantılar kimlik doğrulamalıdır. Tümü için zorunlu seçeneği loopback bağlantılarını da doğrular. Doğrulama yok seçeneği erişebilen tüm istemcilere tam MCP erişimi verir. Bu ayarı değiştirmeden önce MCP HTTP'yi devre dışı bırakın.</value></data>
+  <data name="Panel.AuthenticationNonLoopback" xml:space="preserve"><value>Loopback dışı</value></data>
+  <data name="Panel.AuthenticationNonLoopbackWarning" xml:space="preserve"><value>Her iki uçta da loopback adresi kullanan bağlantılar kimlik doğrulama olmadan tam MCP erişimine sahiptir. Diğer bağlantılar taşıyıcı belirteç gerektirir.</value></data>
+  <data name="Panel.AuthenticationNone" xml:space="preserve"><value>Doğrulama yok</value></data>
+  <data name="Panel.AuthenticationNoneWarning" xml:space="preserve"><value>Kimlik doğrulama devre dışı. Dinleyiciye ulaşabilen herkes tam MCP erişimine sahiptir.</value></data>
+  <data name="Panel.AuthenticationRequired" xml:space="preserve"><value>Tümü için zorunlu</value></data>
+  <data name="Panel.AuthenticationWarning.Name" xml:space="preserve"><value>Kimlik doğrulama uyarısı</value></data>
+  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>anonim</value></data>
+  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>yetkili</value></data>
+  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>karma</value></data>
+  <data name="Panel.Authorization.pending" xml:space="preserve"><value>beklemede</value></data>
+  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>reddedildi</value></data>
+  <data name="Panel.AuthorizeClient.Name" xml:space="preserve"><value>İstemci yetkilendir</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Name" xml:space="preserve"><value>HTTP istemcisini yetkilendir</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Text" xml:space="preserve"><value>İstemci ye&amp;tkilendir</value></data>
+  <data name="Panel.AuthorizeTitle" xml:space="preserve"><value>MCP HTTP istemcisini yetkilendir</value></data>
+  <data name="Panel.AuthorizedClients.Name" xml:space="preserve"><value>Yetkili istemciler</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Name" xml:space="preserve"><value>Yetkili istemciler</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Text" xml:space="preserve"><value>Yetkili istemciler</value></data>
+  <data name="Panel.BearerToken.Name" xml:space="preserve"><value>Taşıyıcı belirteç</value></data>
+  <data name="Panel.Bind.Name" xml:space="preserve"><value>Bağla</value></data>
+  <data name="Panel.Bind.Text" xml:space="preserve"><value>&amp;Bağla</value></data>
+  <data name="Panel.BindChoice.all" xml:space="preserve"><value>tümü</value></data>
+  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>loopback</value></data>
+  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>seçili</value></data>
+  <data name="Panel.Bridge.Name" xml:space="preserve"><value>Köprü</value></data>
+  <data name="Panel.Bridge.Text" xml:space="preserve"><value>Köprü</value></data>
+  <data name="Panel.BridgeListenerError.Name" xml:space="preserve"><value>Köprü dinleyici hatası</value></data>
+  <data name="Panel.BridgeListenerStatus.Name" xml:space="preserve"><value>Köprü dinleyici durumu</value></data>
+  <data name="Panel.BridgePipePath.Name" xml:space="preserve"><value>Köprü kanal yolu</value></data>
+  <data name="Panel.BridgeState.Listening" xml:space="preserve"><value>Dinliyor</value></data>
+  <data name="Panel.BridgeState.Retrying" xml:space="preserve"><value>Yeniden deneniyor</value></data>
+  <data name="Panel.BridgeState.Starting" xml:space="preserve"><value>Başlatılıyor</value></data>
+  <data name="Panel.BridgeState.Stopped" xml:space="preserve"><value>Durduruldu</value></data>
+  <data name="Panel.BridgeState.Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="Panel.BridgeVersion" xml:space="preserve"><value>Köprü: {0}</value></data>
+  <data name="Panel.CancelAuthorization.Name" xml:space="preserve"><value>Yetkilendirmeyi iptal et</value></data>
+  <data name="Panel.ClientActive" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Panel.ClientCreatedUTC" xml:space="preserve"><value>Oluşturma (UTC)</value></data>
+  <data name="Panel.ClientID" xml:space="preserve"><value>ID</value></data>
+  <data name="Panel.ClientLastseenUTC" xml:space="preserve"><value>Son görülme (UTC)</value></data>
+  <data name="Panel.ClientName" xml:space="preserve"><value>Ad</value></data>
+  <data name="Panel.ClientName.Name" xml:space="preserve"><value>İstemci adı</value></data>
+  <data name="Panel.ClientNamePrompt" xml:space="preserve"><value>İstemci adı (1-64 karakter)</value></data>
+  <data name="Panel.ClientNamePrompt.Name" xml:space="preserve"><value>İstemci adı istemi</value></data>
+  <data name="Panel.ClipboardBusy" xml:space="preserve"><value>Pano meşgul. Yeniden deneyin.</value></data>
+  <data name="Panel.CloseTokenDialog.Name" xml:space="preserve"><value>Belirteç penceresini kapat</value></data>
+  <data name="Panel.ComponentVersions.Name" xml:space="preserve"><value>Bileşen sürümleri</value></data>
+  <data name="Panel.ConfiguredHostVersion" xml:space="preserve"><value>Yapılandırılan host: {0}</value></data>
+  <data name="Panel.ConfirmStopDaemon" xml:space="preserve"><value>Daemon durdurulup MCP HTTP kapatılsın mı? Etkin işlemler kesintiye uğrayabilir ve önceden gönderilen bir işlem tamamlanmış olabilir. Fiddler açık kalır ve kayıtlı ayarlar korunur.</value></data>
+  <data name="Panel.ConnectionActive" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Panel.ConnectionAuthorization" xml:space="preserve"><value>Yetkilendirme</value></data>
+  <data name="Panel.ConnectionClients" xml:space="preserve"><value>İstemciler</value></data>
+  <data name="Panel.ConnectionConnectedUTC" xml:space="preserve"><value>Bağlantı (UTC)</value></data>
+  <data name="Panel.ConnectionConnectionID" xml:space="preserve"><value>Bağlantı ID</value></data>
+  <data name="Panel.ConnectionLastactivityUTC" xml:space="preserve"><value>Son etkinlik (UTC)</value></data>
+  <data name="Panel.ConnectionRemoteendpoint" xml:space="preserve"><value>Uzak uç nokta</value></data>
+  <data name="Panel.ConnectionRequests" xml:space="preserve"><value>İstekler</value></data>
+  <data name="Panel.Copied" xml:space="preserve"><value>Kopyalandı!</value></data>
+  <data name="Panel.Copy" xml:space="preserve"><value>&amp;Kopyala</value></data>
+  <data name="Panel.CopyBearerToken.Name" xml:space="preserve"><value>Taşıyıcı belirteci kopyala</value></data>
+  <data name="Panel.CopyBridgePipePath.Name" xml:space="preserve"><value>Köprü kanal yolunu kopyala</value></data>
+  <data name="Panel.CopyBridgePipePath.Text" xml:space="preserve"><value>&amp;Köprü kanalını kopyala</value></data>
+  <data name="Panel.CopyDaemonPipePath.Name" xml:space="preserve"><value>Daemon kanal yolunu kopyala</value></data>
+  <data name="Panel.CopyDaemonPipePath.Text" xml:space="preserve"><value>&amp;Daemon kanalını kopyala</value></data>
+  <data name="Panel.CopyHint" xml:space="preserve"><value>Panoya kopyalar.</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Name" xml:space="preserve"><value>Loopback uç noktasını kopyala</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Text" xml:space="preserve"><value>&amp;Kopyala</value></data>
+  <data name="Panel.Daemon.Name" xml:space="preserve"><value>Daemon</value></data>
+  <data name="Panel.Daemon.Text" xml:space="preserve"><value>Daemon</value></data>
+  <data name="Panel.DaemonIdleTimeoutInMinutes.Name" xml:space="preserve"><value>Dakika cinsinden daemon boşta zaman aşımı</value></data>
+  <data name="Panel.DaemonPipeError.Name" xml:space="preserve"><value>Daemon kanal hatası</value></data>
+  <data name="Panel.DaemonPipePath.Name" xml:space="preserve"><value>Daemon kanal yolu</value></data>
+  <data name="Panel.DaemonPipeStatus.Name" xml:space="preserve"><value>Daemon kanal durumu</value></data>
+  <data name="Panel.DaemonPipeStatus.Text" xml:space="preserve"><value>Denetlenmedi</value></data>
+  <data name="Panel.DaemonProcessID.Name" xml:space="preserve"><value>Daemon işlem kimliği</value></data>
+  <data name="Panel.DaemonProcessID.Text" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="Panel.DaemonResponding" xml:space="preserve"><value>Yanıt veriyor</value></data>
+  <data name="Panel.DaemonRunning" xml:space="preserve"><value>Çalışıyor. Boşta: {0} saniye. Etkin işlemler: {1}.</value></data>
+  <data name="Panel.DaemonSettings.Name" xml:space="preserve"><value>Daemon ayarları</value></data>
+  <data name="Panel.DaemonSettings.Text" xml:space="preserve"><value>Daemon</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Name" xml:space="preserve"><value>Daemon kapatma yönergeleri</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>asla, siz durdurana kadar daemon'u çalışır durumda tutar. boşta, seçilen süre boyunca CLI işi veya kabul edilen MCP isteği olmadığında daemon'u durdurur. Durum yenilemeleri ve boşta bağlantılar zamanlayıcıyı sıfırlamaz. Otomatik kapatmadan önce etkin işlemler tamamlanır. Durdurma işlemi MCP HTTP'yi de kapatır. Fiddler ve kayıtlı ayarlar değişmeden kalır.</value></data>
+  <data name="Panel.DaemonShutdownMode.Name" xml:space="preserve"><value>Daemon kapatma modu</value></data>
+  <data name="Panel.DaemonShutdownReconnect" xml:space="preserve"><value>Daemon kapatma istendi. Yeniden bağlanmak için Ayarlar bölümünden Daemon'u başlat'ı kullanın.</value></data>
+  <data name="Panel.DaemonShutdownRequested" xml:space="preserve"><value>Daemon kapatma istendi</value></data>
+  <data name="Panel.DaemonShutdownStart" xml:space="preserve"><value>Kapatma istendi. Gerektiğinde Daemon'u başlat'ı kullanın.</value></data>
+  <data name="Panel.DaemonState.Name" xml:space="preserve"><value>Daemon durumu</value></data>
+  <data name="Panel.DaemonStoppedReported" xml:space="preserve"><value>Durduruldu (bildirildi)</value></data>
+  <data name="Panel.DaemonTimedOut" xml:space="preserve"><value>Zaman aşımı (durum bilinmiyor)</value></data>
+  <data name="Panel.DaemonUnavailableStart" xml:space="preserve"><value>Daemon kullanılamıyor. Bağlanmak için Daemon'u başlat'ı kullanın.</value></data>
+  <data name="Panel.DaemonUnavailableState" xml:space="preserve"><value>Kullanılamıyor (durum bilinmiyor)</value></data>
+  <data name="Panel.DaemonUpdateShutdown" xml:space="preserve"><value> Otomatik kapatmayı yapılandırmak için CLI'ı güncelleyin ve daemon'u yeniden başlatın.</value></data>
+  <data name="Panel.DeauthorizeConfirm" xml:space="preserve"><value>'{0}' istemcisinin yetkisi kaldırılıp etkin bağlantıları kesilsin mi? Önceden gönderilen bir işlem tamamlanmış olabilir.</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Name" xml:space="preserve"><value>Seçili HTTP istemcisinin yetkisini kaldır</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Text" xml:space="preserve"><value>Yetkiyi k&amp;aldır</value></data>
+  <data name="Panel.DeauthorizeTitle" xml:space="preserve"><value>MCP HTTP istemci yetkisini kaldır</value></data>
+  <data name="Panel.DialogCancel" xml:space="preserve"><value>İ&amp;ptal</value></data>
+  <data name="Panel.DialogClose" xml:space="preserve"><value>Ka&amp;pat</value></data>
+  <data name="Panel.DialogOk" xml:space="preserve"><value>&amp;Tamam</value></data>
+  <data name="Panel.DisableAuthenticationTitle" xml:space="preserve"><value>MCP HTTP kimlik doğrulamasını devre dışı bırak</value></data>
+  <data name="Panel.DisableDisconnect" xml:space="preserve"><value>MCP HTTP'yi devre dışı bırakmak etkin istemcilerin bağlantısını keser. Önceden gönderilen bir işlem tamamlanmış olabilir.</value></data>
+  <data name="Panel.DisableHttpTitle" xml:space="preserve"><value>MCP HTTP'yi devre dışı bırak</value></data>
+  <data name="Panel.Disabled" xml:space="preserve"><value>Devre dışı</value></data>
+  <data name="Panel.DisconnectConfirm" xml:space="preserve"><value>'{0}' MCP HTTP bağlantısı kesilsin mi? Önceden gönderilen bir işlem tamamlanmış olabilir.</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Name" xml:space="preserve"><value>Seçili HTTP bağlantısını kes</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Text" xml:space="preserve"><value>Bağlantıyı ke&amp;s</value></data>
+  <data name="Panel.DisconnectTitle" xml:space="preserve"><value>MCP HTTP istemci bağlantısını kes</value></data>
+  <data name="Panel.Documentation.Name" xml:space="preserve"><value>Belgeler</value></data>
+  <data name="Panel.Documentation.Text" xml:space="preserve"><value>Belgeler</value></data>
+  <data name="Panel.DocumentationLink.Name" xml:space="preserve"><value>Belgeler bağlantısı</value></data>
+  <data name="Panel.DocumentationLink.Text" xml:space="preserve"><value>Belgeler</value></data>
+  <data name="Panel.EnableHttpTitle" xml:space="preserve"><value>MCP HTTP'yi etkinleştir</value></data>
+  <data name="Panel.EnableMCPHTTPService.Name" xml:space="preserve"><value>MCP HTTP hizmetini etkinleştir</value></data>
+  <data name="Panel.EnableMCPHTTPService.Text" xml:space="preserve"><value>MCP HTTP'yi &amp;etkinleştir</value></data>
+  <data name="Panel.EnabledStopped" xml:space="preserve"><value>Etkin, durduruldu</value></data>
+  <data name="Panel.FiddlerClassicCLIManagement.Name" xml:space="preserve"><value>Fiddler Classic CLI yönetimi</value></data>
+  <data name="Panel.FiddlerVersion" xml:space="preserve"><value>Fiddler Classic: {0}</value></data>
+  <data name="Panel.HttpTitle" xml:space="preserve"><value>MCP HTTP</value></data>
+  <data name="Panel.IdleMin.Name" xml:space="preserve"><value>Boşta (dk)</value></data>
+  <data name="Panel.IdleMin.Text" xml:space="preserve"><value>B&amp;oşta (dk)</value></data>
+  <data name="Panel.InterfaceAddress" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Panel.InterfaceUnavailable" xml:space="preserve"><value>kullanılamıyor</value></data>
+  <data name="Panel.LANEndpointHints.Name" xml:space="preserve"><value>LAN uç noktası ipuçları</value></data>
+  <data name="Panel.LanActive" xml:space="preserve"><value>Etkin bağdaştırıcı IPv4 URL'leri (en fazla 8).</value></data>
+  <data name="Panel.LanAvailabilityName" xml:space="preserve"><value>LAN adresi kullanılabilirliği</value></data>
+  <data name="Panel.LanCopyHint" xml:space="preserve"><value>Bu LAN MCP HTTP URL'sini panoya kopyalar.</value></data>
+  <data name="Panel.LanCopyName" xml:space="preserve"><value>LAN uç noktası {0} kopyala</value></data>
+  <data name="Panel.LanCopyText" xml:space="preserve"><value>Kopyala &amp;{0}</value></data>
+  <data name="Panel.LanCopyTextNoMnemonic" xml:space="preserve"><value>Kopyala {0}</value></data>
+  <data name="Panel.LanEmpty" xml:space="preserve"><value>Hiçbir LAN IPv4 URL'si bildirilmedi.</value></data>
+  <data name="Panel.LanEndpointName" xml:space="preserve"><value>LAN uç noktası {0}</value></data>
+  <data name="Panel.LanSelected" xml:space="preserve"><value>Seçili IPv4 URL'leri (en fazla {0}).</value></data>
+  <data name="Panel.LanguageCaption.Name" xml:space="preserve"><value>Dil</value></data>
+  <data name="Panel.LanguageCaption.Text" xml:space="preserve"><value>&amp;Dil</value></data>
+  <data name="Panel.LanguageChoice.system" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Panel.LanguageChoice.en" xml:space="preserve"><value>English</value></data>
+  <data name="Panel.LanguageChoice.zh-Hans" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Panel.LanguageChoice.zh-Hant" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="Panel.LanguageChoice.ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="Panel.LanguageChoice.ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="Panel.LanguageChoice.de" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Panel.LanguageChoice.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Panel.LanguageChoice.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Panel.LanguageChoice.pt-BR" xml:space="preserve"><value>Português (Brasil)</value></data>
+  <data name="Panel.LanguageChoice.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Panel.LanguageChoice.it" xml:space="preserve"><value>Italiano</value></data>
+  <data name="Panel.LanguageChoice.pl" xml:space="preserve"><value>Polski</value></data>
+  <data name="Panel.LanguageChoice.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Panel.LanguageChoice.cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="Panel.LanguageGroup.Name" xml:space="preserve"><value>Dil ayarları</value></data>
+  <data name="Panel.LanguageGroup.Text" xml:space="preserve"><value>Dil</value></data>
+  <data name="Panel.LanguageHint" xml:space="preserve"><value>Panel dilini seçin. Sistem, Windows görüntüleme dilini izler.</value></data>
+  <data name="Panel.LinkFailed" xml:space="preserve"><value>Bağlantı açılamadı: {0}</value></data>
+  <data name="Panel.ListenerBindMode.Name" xml:space="preserve"><value>Dinleyici bağlama modu</value></data>
+  <data name="Panel.ListenerPort.Name" xml:space="preserve"><value>Dinleyici bağlantı noktası</value></data>
+  <data name="Panel.ListeningOn" xml:space="preserve"><value>{0} adresinde dinleniyor</value></data>
+  <data name="Panel.LogBridgeFailed" xml:space="preserve"><value>[FiddlerClassicCLI] Köprü başlatılamadı: {0}</value></data>
+  <data name="Panel.LogBridgeStarting" xml:space="preserve"><value>[FiddlerClassicCLI] Köprü {0} üzerinde başlatılıyor.</value></data>
+  <data name="Panel.LogUiFailed" xml:space="preserve"><value>[FiddlerClassicCLI] Yönetim arayüzü yüklenemedi: {0}</value></data>
+  <data name="Panel.Loopback.Name" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.Loopback.Text" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.LoopbackEndpoint.Name" xml:space="preserve"><value>Loopback uç noktası</value></data>
+  <data name="Panel.MCP.Name" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCP.Text" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCPAddresses.Name" xml:space="preserve"><value>MCP adresleri</value></data>
+  <data name="Panel.MCPAddresses.Text" xml:space="preserve"><value>MCP adresleri</value></data>
+  <data name="Panel.MCPAuthenticationMode.Name" xml:space="preserve"><value>MCP kimlik doğrulama modu</value></data>
+  <data name="Panel.MCPServiceControls.Name" xml:space="preserve"><value>MCP hizmet denetimleri</value></data>
+  <data name="Panel.MCPSettings.Name" xml:space="preserve"><value>MCP ayarları</value></data>
+  <data name="Panel.MCPSettings.Text" xml:space="preserve"><value>MCP ayarları</value></data>
+  <data name="Panel.MCPStartupMode.Name" xml:space="preserve"><value>MCP başlangıç modu</value></data>
+  <data name="Panel.ManagementSections.Name" xml:space="preserve"><value>Yönetim bölümleri</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Name" xml:space="preserve"><value>Adlandırılmış kanal erişim kısıtlamaları</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Text" xml:space="preserve"><value>Yalnızca geçerli Windows kullanıcısı</value></data>
+  <data name="Panel.NamedPipeProtocolVersions.Name" xml:space="preserve"><value>Adlandırılmış kanal protokol sürümleri</value></data>
+  <data name="Panel.NamedPipeProtocols" xml:space="preserve"><value>Köprü v{0}, daemon v{1}</value></data>
+  <data name="Panel.NamedPipes.Name" xml:space="preserve"><value>Adlandırılmış kanallar</value></data>
+  <data name="Panel.NamedPipes.Text" xml:space="preserve"><value>Adlandırılmış kanallar</value></data>
+  <data name="Panel.NotChecked" xml:space="preserve"><value>Denetlenmedi</value></data>
+  <data name="Panel.NotConfigured" xml:space="preserve"><value>yapılandırılmadı</value></data>
+  <data name="Panel.OneTimeTokenInstructions.Name" xml:space="preserve"><value>Tek seferlik belirteç yönergeleri</value></data>
+  <data name="Panel.PID.Name" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PID.Text" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PanelLanguage.Name" xml:space="preserve"><value>Panel dili</value></data>
+  <data name="Panel.Port.Name" xml:space="preserve"><value>Port</value></data>
+  <data name="Panel.Port.Text" xml:space="preserve"><value>&amp;Port</value></data>
+  <data name="Panel.ProductTitle" xml:space="preserve"><value>Fiddler Classic CLI</value></data>
+  <data name="Panel.ProjectLink.Name" xml:space="preserve"><value>Proje bağlantısı</value></data>
+  <data name="Panel.ProjectLink.Text" xml:space="preserve"><value>Proje</value></data>
+  <data name="Panel.ProtocolVersion" xml:space="preserve"><value>Protokol: {0} (köprü protokolü {1})</value></data>
+  <data name="Panel.Protocols.Name" xml:space="preserve"><value>Protokoller</value></data>
+  <data name="Panel.Protocols.Text" xml:space="preserve"><value>Protokoller</value></data>
+  <data name="Panel.RefreshNamedPipes.Name" xml:space="preserve"><value>Adlandırılmış kanalları yenile</value></data>
+  <data name="Panel.RefreshNamedPipes.Text" xml:space="preserve"><value>Kanalları &amp;yenile</value></data>
+  <data name="Panel.RefreshServiceStatus.Name" xml:space="preserve"><value>Hizmet durumunu yenile</value></data>
+  <data name="Panel.RefreshServiceStatus.Text" xml:space="preserve"><value>&amp;Yenile</value></data>
+  <data name="Panel.RemoteAccessConfirm" xml:space="preserve"><value>Uzak MCP HTTP, taşıyıcı kimlik bilgilerini şifrelemeden gönderir. Ağı izleyen herkes yakalanan trafiğe erişmek ve trafiği değiştiren işlemleri çalıştırmak için bunları yeniden kullanabilir. Devam edilsin mi?</value></data>
+  <data name="Panel.RestartHttpConfirm" xml:space="preserve"><value>Bu ayarları uygulamak MCP HTTP'yi yeniden başlatır ve etkin istemcilerin bağlantısını keser. Önceden gönderilen bir işlem tamamlanmış olabilir. Devam edilsin mi?</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Name" xml:space="preserve"><value>Varsayılan CLI belirtecini yenile</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Text" xml:space="preserve"><value>Varsayılanı ye&amp;nile</value></data>
+  <data name="Panel.RotateDefaultConfirm" xml:space="preserve"><value>Varsayılan CLI belirteci yenilenip etkin bağlantıları kesilsin mi? Önceden gönderilen bir işlem tamamlanmış olabilir.</value></data>
+  <data name="Panel.RotateDefaultTitle" xml:space="preserve"><value>Varsayılan CLI belirtecini yenile</value></data>
+  <data name="Panel.RunningDaemonVersion" xml:space="preserve"><value>Çalışan daemon: {0}</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Name" xml:space="preserve"><value>Daemon kapatma ilkesini kaydet</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Text" xml:space="preserve"><value>İlkeyi kayd&amp;et</value></data>
+  <data name="Panel.SaveLanguageFailed" xml:space="preserve"><value>Dil tercihi kaydedilemedi: {0}</value></data>
+  <data name="Panel.SaveMCPSettings.Name" xml:space="preserve"><value>MCP ayarlarını kaydet</value></data>
+  <data name="Panel.SaveMCPSettings.Text" xml:space="preserve"><value>Ayarları ka&amp;ydet</value></data>
+  <data name="Panel.SecretCopyHint" xml:space="preserve"><value>Bu tek seferlik taşıyıcı belirteci panoya kopyalar.</value></data>
+  <data name="Panel.SecretInstructions" xml:space="preserve"><value>{0} yetkilendirildi. Bu belirteci şimdi kopyalayın. Tekrar gösterilemez.</value></data>
+  <data name="Panel.SecretTitle" xml:space="preserve"><value>Yetkili MCP HTTP istemcisi</value></data>
+  <data name="Panel.SelectIpv4" xml:space="preserve"><value>Dinleyici ayarlarını uygulamadan önce en az bir IPv4 adresi seçin.</value></data>
+  <data name="Panel.SelectedIPv4Interfaces.Name" xml:space="preserve"><value>Seçili IPv4 arayüzleri</value></data>
+  <data name="Panel.ServiceError.Name" xml:space="preserve"><value>Hizmet hatası</value></data>
+  <data name="Panel.Settings.Name" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Panel.Settings.Text" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Panel.Shutdown.Name" xml:space="preserve"><value>Kapatma</value></data>
+  <data name="Panel.Shutdown.Text" xml:space="preserve"><value>Ka&amp;patma</value></data>
+  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>boşta</value></data>
+  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>asla</value></data>
+  <data name="Panel.StartDaemon.Name" xml:space="preserve"><value>Daemon'u başlat</value></data>
+  <data name="Panel.StartDaemon.Text" xml:space="preserve"><value>Daemon'u baş&amp;lat</value></data>
+  <data name="Panel.Startup.Name" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="Panel.Startup.Text" xml:space="preserve"><value>&amp;Başlangıç</value></data>
+  <data name="Panel.StartupAccessTitle" xml:space="preserve"><value>MCP HTTP başlangıç erişimi</value></data>
+  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>devre dışı</value></data>
+  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>etkin</value></data>
+  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>son durum</value></data>
+  <data name="Panel.StartupInstructions.Name" xml:space="preserve"><value>Başlangıç yönergeleri</value></data>
+  <data name="Panel.StartupInstructions.Text" xml:space="preserve"><value>MCP HTTP'nin etkin, devre dışı veya son kayıtlı durumunda başlamasını seçin. Bu ayar Fiddler yüklendiğinde ve daemon başladığında uygulanır.</value></data>
+  <data name="Panel.StatusUnavailable" xml:space="preserve"><value>Durum kullanılamıyor</value></data>
+  <data name="Panel.StopDaemon.Name" xml:space="preserve"><value>Daemon'u durdur</value></data>
+  <data name="Panel.StopDaemon.Text" xml:space="preserve"><value>Daemon'u du&amp;rdur</value></data>
+  <data name="Panel.StopDaemonTitle" xml:space="preserve"><value>Daemon'u durdur</value></data>
+  <data name="Panel.TokenLabel" xml:space="preserve"><value>&amp;Belirteç</value></data>
+  <data name="Panel.TokenLabel.Name" xml:space="preserve"><value>Belirteç etiketi</value></data>
+  <data name="Panel.UnauthenticatedAccessConfirm" xml:space="preserve"><value>MCP HTTP kimlik doğrulaması devre dışı. Dinleyiciye ulaşabilen herkes yakalanan trafiğe ve trafiği değiştiren işlemlere tam erişime sahiptir. İstekler şifrelenmeden iletilir. Devam edilsin mi?</value></data>
+  <data name="Panel.Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="Panel.UnavailableVersion" xml:space="preserve"><value>kullanılamıyor</value></data>
+  <data name="Panel.Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="Panel.UnknownVersion" xml:space="preserve"><value>bilinmiyor</value></data>
+  <data name="Panel.Versions.Name" xml:space="preserve"><value>Sürümler</value></data>
+  <data name="Panel.Versions.Text" xml:space="preserve"><value>Sürümler</value></data>
+  <data name="Panel.applyHint" xml:space="preserve"><value>Dinleyici adreslerini ve bağlantı noktasını uygular. Etkin bir hizmet bu ayarlarla yeniden başlar.</value></data>
+  <data name="Panel.applyPreferencesHint" xml:space="preserve"><value>Başlangıç ve kimlik doğrulama ayarlarını kaydeder. Kimlik doğrulamayı kaldırma ve uzak başlangıç onay gerektirir.</value></data>
+  <data name="Panel.authenticationModeHint" xml:space="preserve"><value>Tüm bağlantılar için, yalnızca loopback dışı bağlantılar için (varsayılan) veya hiçbiri için taşıyıcı belirteç isteyin. Loopback muafiyeti her iki uçta da loopback adresi gerektirir. Bu ayarı değiştirmeden önce hizmeti devre dışı bırakın.</value></data>
+  <data name="Panel.authorizeHint" xml:space="preserve"><value>Adlandırılmış bir istemciyi yetkilendirir ve yeni belirtecini bir kez gösterir.</value></data>
+  <data name="Panel.copyBridgePipeHint" xml:space="preserve"><value>Tam köprü adlandırılmış kanal adresini panoya kopyalar.</value></data>
+  <data name="Panel.copyDaemonPipeHint" xml:space="preserve"><value>Tam daemon adlandırılmış kanal adresini panoya kopyalar.</value></data>
+  <data name="Panel.copyEndpointHint" xml:space="preserve"><value>Loopback MCP HTTP URL'sini panoya kopyalar.</value></data>
+  <data name="Panel.deauthorizeHint" xml:space="preserve"><value>Seçili istemcinin yetkisini iptal eder ve etkin bağlantılarını keser. Varsayılan belirteç yenilenir.</value></data>
+  <data name="Panel.disconnectHint" xml:space="preserve"><value>Seçili aktarım bağlantısını keser. Önceden gönderilen bir işlem tamamlanmış olabilir.</value></data>
+  <data name="Panel.enabledHint" xml:space="preserve"><value>MCP HTTP'yi etkinleştirir veya devre dışı bırakır. Uzak erişim, kimlik doğrulamasız mod ve etkin istemcilerin bağlantısını kesmek onay gerektirir.</value></data>
+  <data name="Panel.idleMinutesHint" xml:space="preserve"><value>Otomatik kapatmadan önceki etkinlik dışı kalma süresi (1 ile 10080 dakika). Etkin işlemler otomatik kapatmayı önler.</value></data>
+  <data name="Panel.interfacesHint" xml:space="preserve"><value>En fazla {0} yerel IPv4 adresi seçin. Kayıtlı adresler, bağdaştırıcıları kullanılamadığında da listelenmeye devam eder.</value></data>
+  <data name="Panel.refreshHint" xml:space="preserve"><value>Hizmet durumunu, yetkili istemcileri, bağlantıları ve tanılamaları yeniler.</value></data>
+  <data name="Panel.refreshPipesHint" xml:space="preserve"><value>Daemon'u başlatmadan veya dinleyicileri değiştirmeden adlandırılmış kanal durumunu denetler.</value></data>
+  <data name="Panel.rotateDefaultHint" xml:space="preserve"><value>Varsayılan CLI belirtecini değiştirir ve onu kullanan bağlantıları keser.</value></data>
+  <data name="Panel.saveShutdownHint" xml:space="preserve"><value>Otomatik kapatma ayarlarını kaydeder. İlke uygulandığında boşta kalma zamanlayıcısı yeniden başlar.</value></data>
+  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>asla, otomatik kapatmayı devre dışı bırakır. boşta, aşağıdaki zaman aşımını kullanır. Elle kapatma her zaman kullanılabilir.</value></data>
+  <data name="Panel.startDaemonHint" xml:space="preserve"><value>Daemon'u başlatır veya yeniden bağlanır. Yeni bir başlangıçta kayıtlı MCP başlangıç ilkesi uygulanır.</value></data>
+  <data name="Panel.startupHint" xml:space="preserve"><value>Fiddler yüklendiğinde veya daemon başladığında MCP HTTP'nin etkin, devre dışı veya son kayıtlı durumunda başlamasını seçin.</value></data>
+  <data name="Panel.stopDaemonHint" xml:space="preserve"><value>Onay sonrasında daemon'u ve MCP HTTP'yi durdurur. Fiddler açık kalır.</value></data>
+  <data name="Panel.DiscardListenerSettings.Name" xml:space="preserve"><value>Dinleyici düzenlemelerinden vazgeç</value></data>
+  <data name="Panel.DiscardListenerSettings.Text" xml:space="preserve"><value>&amp;Vazgeç</value></data>
+  <data name="Panel.discardListenerHint" xml:space="preserve"><value>Kaydedilmemiş bağlama modu, arayüz ve bağlantı noktası değişikliklerini geri alır.</value></data>
+  <data name="Panel.DiscardMCPSettings.Name" xml:space="preserve"><value>MCP ayar düzenlemelerinden vazgeç</value></data>
+  <data name="Panel.DiscardMCPSettings.Text" xml:space="preserve"><value>Ayarlardan &amp;vazgeç</value></data>
+  <data name="Panel.discardPreferencesHint" xml:space="preserve"><value>Kaydedilmemiş başlangıç ve kimlik doğrulama değişikliklerini geri alır.</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Name" xml:space="preserve"><value>Daemon kapatma düzenlemelerinden vazgeç</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Text" xml:space="preserve"><value>İlkeden vaz&amp;geç</value></data>
+  <data name="Panel.discardShutdownHint" xml:space="preserve"><value>Kaydedilmemiş daemon kapatma modu ve boşta zaman aşımı değişikliklerini geri alır.</value></data>
+  <data name="Panel.PendingEditsNotice.Name" xml:space="preserve"><value>Bekleyen düzenleme bildirimi</value></data>
+  <data name="Panel.PendingEditsBlockEnable" xml:space="preserve"><value>MCP HTTP'yi etkinleştirmeden önce bekleyen dinleyici veya kimlik doğrulama değişikliklerini uygulayın ya da vazgeçin.</value></data>
+  <data name="Panel.SelectedIPv4Count.Name" xml:space="preserve"><value>Seçili IPv4 sayısı</value></data>
+  <data name="Panel.SelectedIpv4Count" xml:space="preserve"><value>Seçili: {0} / {1}</value></data>
+  <data name="Panel.SelectedIpv4LimitReached" xml:space="preserve"><value>Seçili: {0} / {1} (sınıra ulaşıldı)</value></data>
+  <data name="Panel.StaleStatusNotice.Name" xml:space="preserve"><value>Güncel olmayan durum bildirimi</value></data>
+  <data name="Panel.StaleStatusHint" xml:space="preserve"><value>Son bilinen durum gösteriliyor; MCP HTTP hizmet durumu şu anda kullanılamıyor.</value></data>
+</root>

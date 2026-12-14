@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BridgeErrors.AutoResponderController.Configure.AtLeastOneAutoResponderSettingIs" xml:space="preserve"><value>Mindestens eine AutoResponder-Einstellung ist erforderlich.</value></data>
+  <data name="BridgeErrors.AutoResponderController.AddRule.AutoResponderIsLimitedToRulesThrough" xml:space="preserve"><value>AutoResponder ist über diese Bridge auf {0} Regeln begrenzt.</value></data>
+  <data name="BridgeErrors.AutoResponderController.AddRule.FiddlerDidNotCreateTheAutoResponder" xml:space="preserve"><value>Fiddler hat die AutoResponder-Regel nicht erstellt.</value></data>
+  <data name="BridgeErrors.AutoResponderController.UpdateRule.AtLeastOneAutoResponderRuleField" xml:space="preserve"><value>Mindestens ein Feld der AutoResponder-Regel ist erforderlich.</value></data>
+  <data name="BridgeErrors.AutoResponderController.MoveRule.RuleIndexMustBeBetweenAnd" xml:space="preserve"><value>Der Regelindex muss zwischen 0 und {0} liegen.</value></data>
+  <data name="BridgeErrors.AutoResponderController.RemoveRule.FiddlerDidNotRemoveTheAutoResponder" xml:space="preserve"><value>Fiddler hat die AutoResponder-Regel nicht entfernt.</value></data>
+  <data name="BridgeErrors.AutoResponderController.SaveRules.AutoResponderFileAlreadyExists" xml:space="preserve"><value>AutoResponder-Datei existiert bereits: {0}</value></data>
+  <data name="BridgeErrors.AutoResponderController.SaveRules.FiddlerDidNotSaveTheAutoResponder" xml:space="preserve"><value>Fiddler hat die AutoResponder-Regeln nicht gespeichert.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotSnapshotTheCurrent" xml:space="preserve"><value>Fiddler konnte keinen Snapshot der aktuellen AutoResponder-Regeln erstellen.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.FiddlerCouldNotLoadTheFARX" xml:space="preserve"><value>Fiddler konnte die FARX-Datei nicht laden.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.TheLoadedRuleListExceedsRules" xml:space="preserve"><value>Die geladene Regelliste überschreitet {0} Regeln.</value></data>
+  <data name="BridgeErrors.AutoResponderController.GetResponder.FiddlerSAutoResponderIsNotAvailable" xml:space="preserve"><value>Fiddlers AutoResponder ist nicht verfügbar.</value></data>
+  <data name="BridgeErrors.AutoResponderController.FindRule.AutoResponderRuleWasNotFound" xml:space="preserve"><value>AutoResponder-Regel '{0}' wurde nicht gefunden.</value></data>
+  <data name="BridgeErrors.AutoResponderController.MoveRuleUsingFiddler.FiddlerCouldNotMoveTheAutoResponder" xml:space="preserve"><value>Fiddler konnte die AutoResponder-Regel nicht an Index {0} verschieben.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateRuleId.TheAutoResponderRuleIDIsInvalid" xml:space="preserve"><value>Die AutoResponder-Regel-ID ist ungültig.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateRuleText.AutoResponderMustBeNonEmptySingle" xml:space="preserve"><value>AutoResponder {0} muss nicht-leerer, einzeiliger Text mit höchstens {1} Zeichen sein.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateComment.AutoResponderCommentsMustBeSingleLine" xml:space="preserve"><value>AutoResponder-Kommentare müssen einzeiliger Text mit höchstens {0} Zeichen sein.</value></data>
+  <data name="BridgeErrors.AutoResponderController.ValidateLatency.RuleLatencyMustBeBetweenAnd" xml:space="preserve"><value>Die Regellatenz muss zwischen 0 und {0} Millisekunden liegen.</value></data>
+  <data name="BridgeErrors.BreakpointController.Arm.AtMostBreakpointArmsMayBe" xml:space="preserve"><value>Höchstens {0} Breakpoint-Auslöser dürfen aktiv sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.Disarm.BreakpointArmWasNotFound" xml:space="preserve"><value>Breakpoint-Auslöser '{0}' wurde nicht gefunden.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.TheBreakpointSequenceCursorCannotBe" xml:space="preserve"><value>Der Breakpoint-Sequenzcursor darf nicht negativ sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.WaitTimeoutMustBeBetweenAnd" xml:space="preserve"><value>Das Warte-Timeout muss zwischen 1 und {0} Millisekunden liegen.</value></data>
+  <data name="BridgeErrors.BreakpointController.Wait.TheBreakpointControllerIsShuttingDown" xml:space="preserve"><value>Der Breakpoint-Controller wird heruntergefahren.</value></data>
+  <data name="BridgeErrors.BreakpointController.Abort.AbortingAPausedSessionRequiresConfirmation" xml:space="preserve"><value>Das Abbrechen einer pausierten Sitzung erfordert eine Bestätigung.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateStageMutation.StatusCodeAndDescriptionCanBe" xml:space="preserve"><value>Statuscode und Beschreibung können nur an einem Antwort-Breakpoint geändert werden.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateStageMutation.MethodAndURLCanBeChanged" xml:space="preserve"><value>Methode und URL können nur an einem Anfrage-Breakpoint geändert werden.</value></data>
+  <data name="BridgeErrors.BreakpointController.FindPending.PendingBreakpointWasNotFound" xml:space="preserve"><value>Ausstehender Breakpoint '{0}' wurde nicht gefunden.</value></data>
+  <data name="BridgeErrors.BreakpointController.EnsureStillPaused.TheSessionIsNoLongerPaused" xml:space="preserve"><value>Die Sitzung ist an diesem Breakpoint nicht mehr pausiert.</value></data>
+  <data name="BridgeErrors.BreakpointController.ApplyUpdate.RequestHeadersUnavailable" xml:space="preserve"><value>Die pausierten Anfrage-Header sind nicht verfügbar.</value></data>
+  <data name="BridgeErrors.BreakpointController.ApplyUpdate.ResponseHeadersUnavailable" xml:space="preserve"><value>Die pausierten Antwort-Header sind nicht verfügbar.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.BreakpointHoldMustBeBetweenAnd" xml:space="preserve"><value>Die Breakpoint-Haltezeit muss zwischen 1 und {0} Millisekunden liegen.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.StatusAndContentTypeFiltersAre" xml:space="preserve"><value>Status- und Content-Type-Filter sind nur für Antwort-Breakpoints verfügbar.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointMethodFilterIsInvalid" xml:space="preserve"><value>Der Breakpoint-Methodenfilter ist ungültig.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointStatusCodeMustBe" xml:space="preserve"><value>Der Breakpoint-Statuscode muss zwischen 100 und 999 liegen.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.AHeaderValueFilterRequiresA" xml:space="preserve"><value>Ein Header-Wertfilter erfordert einen Header-Namen.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.TheBreakpointHeaderNameIsInvalid" xml:space="preserve"><value>Der Breakpoint-Header-Name ist ungültig.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateArm.BreakpointFiltersMustBeBoundedSingle" xml:space="preserve"><value>Breakpoint-Filter müssen begrenzter, einzeiliger Text sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementHTTPMethodIsInvalid" xml:space="preserve"><value>Die neue HTTP-Methode ist ungültig.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementURLMustBeAbsolute" xml:space="preserve"><value>Die neue URL muss eine absolute HTTP- oder HTTPS-URL sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheReplacementStatusCodeMustBe" xml:space="preserve"><value>Der neue Statuscode muss zwischen 100 und 999 liegen.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.TheStatusDescriptionMustBeBounded" xml:space="preserve"><value>Die Statusbeschreibung muss begrenzter, einzeiliger Text sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.HeaderNameIsInvalid" xml:space="preserve"><value>Header-Name '{0}' ist ungültig.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateUpdate.AtLeastOneBreakpointMutationIs" xml:space="preserve"><value>Mindestens eine Breakpoint-Änderung ist erforderlich.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidatePendingFilters.SessionIDMustBePositive" xml:space="preserve"><value>Die Sitzungs-ID muss positiv sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.NormalizeStage.BreakpointStageMustBeRequestOr" xml:space="preserve"><value>Die Breakpoint-Phase muss 'request' oder 'response' sein.</value></data>
+  <data name="BridgeErrors.BreakpointController.ValidateId.TheIDIsInvalid" xml:space="preserve"><value>Die {0}-ID ist ungültig.</value></data>
+  <data name="BridgeErrors.BreakpointController.ThrowIfDisposed.TheBreakpointControllerIsShuttingDown" xml:space="preserve"><value>Der Breakpoint-Controller wird heruntergefahren.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.TheAfterSessionIDCannotBe" xml:space="preserve"><value>Die Nachfolge-Sitzungs-ID darf nicht negativ sein.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.WaitTimeoutMustBeBetweenAnd" xml:space="preserve"><value>Das Warte-Timeout muss zwischen 1 und {0} Millisekunden liegen.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.WaitForSession.TheFiddlerBridgeIsShuttingDown" xml:space="preserve"><value>Die Fiddler-Bridge wird heruntergefahren.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.Dispatch.UnknownBridgeOperation" xml:space="preserve"><value>Unbekannte Bridge-Operation '{0}'.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SetCapture.FiddlerSProxyIsNotAvailable" xml:space="preserve"><value>Fiddlers Proxy ist nicht verfügbar.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasEmpty" xml:space="preserve"><value>Die Nutzdaten der Operation waren leer.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ReadPayload.TheOperationPayloadWasInvalid" xml:space="preserve"><value>Die Nutzdaten der Operation sind ungültig.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetCannotBeNegative" xml:space="preserve"><value>Der Body-Offset darf nicht negativ sein.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyLengthMustBeBetweenAnd" xml:space="preserve"><value>Die Body-Länge muss zwischen 1 und {0} Bytes liegen.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyDirectionMustBeRequestOr" xml:space="preserve"><value>Die Body-Richtung muss 'request' oder 'response' sein.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetSessionBody.BodyOffsetExceedsBodyLength" xml:space="preserve"><value>Body-Offset {0} überschreitet Body-Länge {1}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Das Limit muss zwischen 1 und {0} liegen.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Die Grenzen für die Sitzungs-ID sind ungültig.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.DurationBoundsAreInvalid" xml:space="preserve"><value>Die Grenzen für die Dauer sind ungültig.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Die Grenzen für die Body-Größe sind ungültig.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchBytesMustBeBetween" xml:space="preserve"><value>Die Body-Suchbytes müssen zwischen 1 und {0} liegen.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ValidateFilters.BodySearchDirectionMustBeRequest" xml:space="preserve"><value>Die Body-Suchrichtung muss 'request' oder 'response' sein.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.FindSession.SessionIDMustBePositive" xml:space="preserve"><value>Die Sitzungs-ID muss positiv sein.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.FindSession.SessionWasNotFound" xml:space="preserve"><value>Sitzung {0} wurde nicht gefunden.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ClearSessions.ClearingSessionsRequiresExplicitConfirmation" xml:space="preserve"><value>Das Leeren der Sitzungen erfordert eine ausdrückliche Bestätigung.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.RemovingSessionsRequiresExplicitConfirmation" xml:space="preserve"><value>Das Entfernen von Sitzungen erfordert eine ausdrückliche Bestätigung.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.ProvideBetweenAndPositiveSessionIDs" xml:space="preserve"><value>Geben Sie zwischen 1 und {0} positive Sitzungs-IDs an.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.RemoveSessions.SessionsNotFound" xml:space="preserve"><value>Sitzungen nicht gefunden: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.ArchiveAlreadyExists" xml:space="preserve"><value>Archiv existiert bereits: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.OverwritingAnExistingArchiveRequiresExplicit" xml:space="preserve"><value>Das Überschreiben eines vorhandenen Archivs erfordert eine ausdrückliche Bestätigung.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.SessionsNotFound" xml:space="preserve"><value>Sitzungen nicht gefunden: {0}</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.ThereAreNoSessionsToSave" xml:space="preserve"><value>Es sind keine Sitzungen zum Speichern vorhanden.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.SaveSessions.FiddlerCouldNotSaveTheSAZ" xml:space="preserve"><value>Fiddler konnte das SAZ-Archiv nicht speichern.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.LoadSessions.FiddlerCouldNotLoadTheSAZ" xml:space="preserve"><value>Fiddler konnte das SAZ-Archiv nicht laden.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.ListWebSocketMessages.WebSocketOffsetMustBeNonNegative" xml:space="preserve"><value>Der WebSocket-Offset darf nicht negativ sein und das Limit muss zwischen 1 und {0} liegen.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.WebSocketPayloadOffsetMustBeNon" xml:space="preserve"><value>Der WebSocket-Nutzdaten-Offset darf nicht negativ sein und die Länge muss zwischen 1 und {0} liegen.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.WebSocketMessageWasNotFoundIn" xml:space="preserve"><value>WebSocket-Nachricht {0} wurde in Sitzung {1} nicht gefunden.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocketMessage.PayloadOffsetExceedsMessageLength" xml:space="preserve"><value>Nutzdaten-Offset {0} überschreitet Nachrichtenlänge {1}.</value></data>
+  <data name="BridgeErrors.BridgeDispatcher.GetWebSocket.SessionHasNoWebSocketMessages" xml:space="preserve"><value>Sitzung {0} enthält keine WebSocket-Nachrichten.</value></data>
+  <data name="BridgeErrors.BridgeServer.Initialize.APipeNameIsRequired" xml:space="preserve"><value>Ein Pipe-Name ist erforderlich.</value></data>
+  <data name="BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasEmpty" xml:space="preserve"><value>Der Anfrage-Umschlag war leer.</value></data>
+  <data name="BridgeErrors.BridgeServer.HandleConnectionAsync.TheRequestEnvelopeWasInvalid" xml:space="preserve"><value>Der Anfrage-Umschlag ist ungültig.</value></data>
+  <data name="BridgeErrors.BridgeServer.CreatePipe.TheCurrentWindowsIdentityHasNo" xml:space="preserve"><value>Die aktuelle Windows-Identität hat keine Sicherheits-ID (SID).</value></data>
+  <data name="BridgeErrors.FiddlerThread.Invoke.FiddlerSUserInterfaceIsNot" xml:space="preserve"><value>Die Benutzeroberfläche von Fiddler ist nicht verfügbar.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedAsync.TimedOutStartingTheFiddlerClassic" xml:space="preserve"><value>Zeitüberschreitung beim Starten des Fiddler Classic CLI-Daemons. Prüfen Sie 'fiddler-classic-cli daemon status'.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedCoreAsync.TheFiddlerClassicCLIDaemonCould" xml:space="preserve"><value>Der Fiddler Classic CLI-Daemon konnte nicht gestartet werden.</value></data>
+  <data name="BridgeErrors.HostControlClient.EnsureStartedCoreAsync.TimedOutStartingTheFiddlerClassic" xml:space="preserve"><value>Zeitüberschreitung beim Starten des Fiddler Classic CLI-Daemons.</value></data>
+  <data name="BridgeErrors.HostControlClient.GetServiceStatusAsync.TheCLIDaemonDidNotReturn" xml:space="preserve"><value>Der CLI-Daemon hat keinen Status für den MCP HTTP-Dienst zurückgegeben.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonClosedTheControl" xml:space="preserve"><value>Der CLI-Daemon hat die Steuerungs-Pipe ohne Antwort geschlossen.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>Der CLI-Daemon hat eine ungültige Antwort zurückgegeben.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.CLIDaemonProtocolIsUnsupportedExpected" xml:space="preserve"><value>CLI-Daemon-Protokoll {0} wird nicht unterstützt. Erwartet: {1}.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>Die Antwort des CLI-Daemons passte nicht zur Anfrage.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>Der CLI-Daemon hat leere Antwort-Nutzdaten zurückgegeben.</value></data>
+  <data name="BridgeErrors.HostControlClient.SendAsync.TimedOutWaitingForTheCLI" xml:space="preserve"><value>Zeitüberschreitung beim Warten auf den CLI-Daemon. Prüfen Sie vor einem erneuten Versuch den Status; die Operation wurde möglicherweise abgeschlossen.</value></data>
+  <data name="BridgeErrors.HostControlClient.RequireLaunchRecord.TheFiddlerClassicCLIHostWas" xml:space="preserve"><value>Der Fiddler Classic CLI-Host wurde nicht gefunden. Führen Sie 'fiddler-classic-cli bridge install' aus und starten Sie Fiddler neu.</value></data>
+  <data name="BridgeErrors.HostControlClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>Der laufende Daemon unterstützt keine Abschalt-Einstellungen. Aktualisieren Sie die CLI, stoppen Sie den Daemon und starten Sie ihn neu.</value></data>
+  <data name="BridgeErrors.StatusGrid.UpdateRows.StatusRowsRequireUniqueIDsAnd" xml:space="preserve"><value>Statuszeilen erfordern eindeutige IDs und genau einen Wert pro Spalte.</value></data>
+  <data name="BridgeErrors.RemoveRuleConfirmation" xml:space="preserve"><value>Das Entfernen einer AutoResponder-Regel erfordert eine Bestätigung.</value></data>
+  <data name="BridgeErrors.ClearRulesConfirmation" xml:space="preserve"><value>Das Leeren der AutoResponder-Regeln erfordert eine Bestätigung.</value></data>
+  <data name="BridgeErrors.ReplaceRulesFileConfirmation" xml:space="preserve"><value>Das Ersetzen einer AutoResponder-Datei erfordert eine Bestätigung.</value></data>
+  <data name="BridgeErrors.ReplaceAllRulesConfirmation" xml:space="preserve"><value>Das Ersetzen aller AutoResponder-Regeln erfordert eine Bestätigung.</value></data>
+  <data name="BridgeErrors.FiddlerInternalMemberUnavailable" xml:space="preserve"><value>Das interne Fiddler Classic-Element '{0}' ist in dieser Fiddler-Version nicht verfügbar.</value></data>
+  <data name="BridgeErrors.HostControlClient.PipeOwnerMismatch" xml:space="preserve"><value>Die Named Pipe des CLI-Daemons gehört nicht dem aktuellen Windows-Benutzer.</value></data>
+  <data name="BridgeErrors.StagedFilePublisher.ReplacementFailedRetained" xml:space="preserve"><value>Das Ersetzen von '{0}' ist fehlgeschlagen. Eine wiederherstellbare Kopie wurde unter '{1}' behalten.</value></data>
+  <data name="BridgeErrors.AutoResponderController.LoadRules.RollbackFailedRetained" xml:space="preserve"><value>Das Laden der FARX-Datei und die Wiederherstellung der vorherigen AutoResponder-Regeln sind fehlgeschlagen. Ein privater Rollback-Snapshot wurde unter '{0}' behalten.</value></data>
+</root>

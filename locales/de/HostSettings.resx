@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>Der Bindungsmodus muss 'loopback', 'all' oder 'selected' sein.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>Der Startmodus muss 'enabled', 'disabled' oder 'last-state' sein.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>Der Authentifizierungsmodus muss 'required', 'non-loopback' oder 'none' sein.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Wählen Sie höchstens {0} IPv4-Listener-Adressen.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Explizite Adressen erfordern den Bindungsmodus 'selected'.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Wählen Sie mindestens eine IPv4-Adresse für den Bindungsmodus 'selected'.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Ausgewählte Adressen müssen eindeutige IPv4-Unicast-Adressen in punktierter Dezimalschreibweise sein.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>MCP HTTP-Fernzugriff erfordert eine ausdrückliche Bestätigung. Bearer-Anmeldedaten werden unverschlüsselt übertragen und können wiederverwendet werden, wenn sie im Netzwerk mitgelesen werden.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>Unauthentifizierter MCP HTTP-Zugriff erfordert eine ausdrückliche Bestätigung. Jeder Client, der den Listener erreichen kann, kann aufgezeichneten Datenverkehr lesen und jede MCP-Aktion ohne Token ausführen.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Standard-CLI-Token</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Netzwerkadapter</value></data>
+</root>

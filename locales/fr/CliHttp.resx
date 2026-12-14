@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliHttp.McpCommands.RunTheFiddlerClassicMCPServer" xml:space="preserve"><value>Exécuter le serveur MCP Fiddler Classic.</value></data>
+  <data name="CliHttp.McpCommands.RunMCPOverStandardInputOutput" xml:space="preserve"><value>Exécuter MCP sur l'entrée/sortie standard.</value></data>
+  <data name="CliHttp.McpCommands.RunStatelessStreamableHTTPMCPOnLoopback" xml:space="preserve"><value>Exécuter MCP Streamable HTTP sans état sur l'adresse de bouclage.</value></data>
+  <data name="CliHttp.McpCommands.LoopbackTCPPortDefaultsToTheConfigured" xml:space="preserve"><value>Port TCP de bouclage. Par défaut le port configuré (8877).</value></data>
+  <data name="CliHttp.McpCommands.MCPHTTPCouldNotBindTo127" xml:space="preserve"><value>MCP HTTP n'a pas pu se lier à 127.0.0.1:{0}. Un autre écouteur, y compris le service MCP HTTP géré, utilise peut-être déjà ce port. {1}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ManageThePersistentDaemonOwnedMCPHTTP" xml:space="preserve"><value>Gérer l'écouteur MCP HTTP persistant du démon.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ShowSavedAndLiveMCPHTTPListener" xml:space="preserve"><value>Afficher l'état enregistré et en direct de l'écouteur MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EnableAndStartThePersistentMCPHTTP" xml:space="preserve"><value>Activer et démarrer l'écouteur MCP HTTP persistant.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeRemotePlaintextHTTPOrUnauthenticatedAccess" xml:space="preserve"><value>Confirmer sans demander l'accès HTTP distant en clair ou sans authentification.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisableThePersistentMCPHTTPListener" xml:space="preserve"><value>Désactiver l'écouteur MCP HTTP persistant.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfirmActiveClientDisconnectionWithoutPrompting" xml:space="preserve"><value>Confirmer la déconnexion des clients actifs sans demander.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectActiveMCPHTTPClientsAndDisable" xml:space="preserve"><value>Déconnecter les clients MCP HTTP actifs et désactiver le service ?</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConfigureMCPHTTPDisableTheServiceBefore" xml:space="preserve"><value>Configurer MCP HTTP. Désactivez le service avant de modifier les adresses de liaison, le port ou l'authentification.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindModeLoopbackAllOrSelectedIPv4" xml:space="preserve"><value>Mode de liaison : loopback, all ou selected (adresses IPv4 sélectionnées).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LocalIPv4AddressToListenOnUp" xml:space="preserve"><value>Adresse IPv4 locale d'écoute (jusqu'à {0}). Répétez si nécessaire. Utilisez --bind selected ou le mode selected enregistré.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyAtMostAddressValues" xml:space="preserve"><value>Indiquez au maximum {0} valeurs --address.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.EachAddressMustBeAnIPv4Unicast" xml:space="preserve"><value>Chaque --address doit être une adresse IPv4 unicast en notation décimale pointée.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.TCPPortFrom1Through65535" xml:space="preserve"><value>Port TCP de 1 à 65535.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicyEnabledDisabledOrLastState" xml:space="preserve"><value>Stratégie de démarrage : enabled, disabled ou last-state. S'applique au démarrage du démon ou à l'ouverture de Fiddler.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthenticationRequiredBearerTokenForAllClients" xml:space="preserve"><value>Authentification : required (jeton bearer pour tous les clients), non-loopback (jeton bearer hors bouclage) ou none (requiert une confirmation).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.OptionRequiresAValue" xml:space="preserve"><value>L'option '{0}' requiert une valeur.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AcknowledgeUnauthenticatedAccessOrAutomaticRemoteStartup" xml:space="preserve"><value>Confirmer sans demander l'accès sans authentification ou le démarrage distant automatique.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.SpecifyBindAddressPortStartupOrAuthentication" xml:space="preserve"><value>Indiquez --bind, --address, --port, --startup ou --authentication.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AddressRequiresSelectedBindMode" xml:space="preserve"><value>--address requiert le mode de liaison selected.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.BindSelectedRequiresAtLeastOneAddress" xml:space="preserve"><value>--bind selected requiert au moins une option --address.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeAndDeauthorizeMCPHTTPClients" xml:space="preserve"><value>Autoriser et révoquer des clients MCP HTTP.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListAuthorizedClientsWithoutTokenMaterial" xml:space="preserve"><value>Lister les clients autorisés sans afficher les jetons.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizeANamedClientAndPrintIts" xml:space="preserve"><value>Autoriser un client nommé et afficher son jeton bearer une seule fois.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.UniqueClientName1To64Characters" xml:space="preserve"><value>Nom de client unique, de 1 à 64 caractères.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authorized" xml:space="preserve"><value>{0} autorisé ({1}).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.CopyThisTokenNowItCannotBe" xml:space="preserve"><value>Copiez ce jeton maintenant. Il ne pourra plus être affiché.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RevokeANamedClientOrRotateThe" xml:space="preserve"><value>Révoquer un client nommé ou renouveler le jeton par défaut.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ClientIDReturnedByMcpClientsList" xml:space="preserve"><value>ID client renvoyé par 'mcp clients list'.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizeThisClientActiveRequestsMayAlready" xml:space="preserve"><value>Révoquer ce client ? Des requêtes actives peuvent déjà s'être terminées.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RotatedTheDefaultCLITokenAndDisconnected" xml:space="preserve"><value>Jeton CLI par défaut renouvelé et connexions actives déconnectées.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DeauthorizedAndDisconnectedConnectionS" xml:space="preserve"><value>{0} révoqué et {1} connexion(s) déconnectée(s).</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.InspectOrDisconnectActiveMCPHTTPTransports" xml:space="preserve"><value>Inspecter ou déconnecter les transports MCP HTTP actifs.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListActiveMCPHTTPConnections" xml:space="preserve"><value>Lister les connexions MCP HTTP actives.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AbortOneActiveMCPHTTPConnection" xml:space="preserve"><value>Interrompre une connexion MCP HTTP active.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ConnectionIDReturnedByMcpConnectionsList" xml:space="preserve"><value>ID de connexion renvoyé par 'mcp connections list'.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.DisconnectThisMCPHTTPConnectionAnActive" xml:space="preserve"><value>Déconnecter cette connexion MCP HTTP ? Une opération active peut déjà s'être terminée.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Disconnected" xml:space="preserve"><value>{0} déconnecté.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPEnabled" xml:space="preserve"><value>MCP HTTP activé :          {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.MCPHTTPRunning" xml:space="preserve"><value>MCP HTTP actif :           {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.StartupPolicy" xml:space="preserve"><value>Stratégie de démarrage :   {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.RequiredBearerTokenForAllClients" xml:space="preserve"><value>required (jeton bearer pour tous les clients)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NonLoopbackBearerTokenRequiredOutsideLoopback" xml:space="preserve"><value>non-loopback (jeton bearer requis hors bouclage)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.NoneUnauthenticatedAccess" xml:space="preserve"><value>none (accès sans authentification)</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Authentication" xml:space="preserve"><value>Authentification :         {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.Bind" xml:space="preserve"><value>Liaison :                  {0}:{1} ({2})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ListenerEndpoint" xml:space="preserve"><value>Point de terminaison :     {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LoopbackEndpoint" xml:space="preserve"><value>Point de terminaison loc.: {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANEndpointHint" xml:space="preserve"><value>Indice d'adresse LAN :     {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LANHintsAreLocalAdapterAddressesCheck" xml:space="preserve"><value>Les indices LAN correspondent aux adresses de cartes locales. Vérifiez l'accessibilité distante depuis le client.</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AvailableInterface" xml:space="preserve"><value>Interface disponible :     {0} ({1})</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections" xml:space="preserve"><value>Connexions actives :       {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.LastError" xml:space="preserve"><value>Dernière erreur :          {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.AuthorizedClients" xml:space="preserve"><value>Clients autorisés : {0}</value></data>
+  <data name="CliHttp.HttpAdministrationCommands.ActiveConnections2" xml:space="preserve"><value>Connexions actives : {0}</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousPrompt" xml:space="preserve"><value>Toute personne pouvant joindre MCP HTTP peut contrôler Fiddler sans jeton lorsque l'authentification est désactivée. Continuer ?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousConfirmation" xml:space="preserve"><value>Toute personne pouvant joindre MCP HTTP peut contrôler Fiddler sans jeton lorsque l'authentification est désactivée. Utilisez --yes pour confirmer en mode non interactif.</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupPrompt" xml:space="preserve"><value>Toute personne pouvant joindre MCP HTTP peut contrôler Fiddler sans jeton lorsque l'authentification est désactivée. MCP HTTP sera activé automatiquement au démarrage. Continuer ?</value></data>
+  <data name="CliHttp.ListenerRisk.AnonymousStartupConfirmation" xml:space="preserve"><value>Toute personne pouvant joindre MCP HTTP peut contrôler Fiddler sans jeton lorsque l'authentification est désactivée. MCP HTTP sera activé automatiquement au démarrage. Utilisez --yes pour confirmer en mode non interactif.</value></data>
+  <data name="CliHttp.ListenerRisk.RemotePrompt" xml:space="preserve"><value>L'accès MCP HTTP distant envoie les jetons bearer sans chiffrement. Quiconque observe un identifiant peut le réutiliser. Continuer ?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteConfirmation" xml:space="preserve"><value>L'accès MCP HTTP distant envoie les jetons bearer sans chiffrement. Quiconque observe un identifiant peut le réutiliser. Utilisez --yes pour confirmer en mode non interactif.</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupPrompt" xml:space="preserve"><value>L'accès MCP HTTP distant envoie les jetons bearer sans chiffrement. Quiconque observe un identifiant peut le réutiliser. MCP HTTP sera activé automatiquement au démarrage. Continuer ?</value></data>
+  <data name="CliHttp.ListenerRisk.RemoteStartupConfirmation" xml:space="preserve"><value>L'accès MCP HTTP distant envoie les jetons bearer sans chiffrement. Quiconque observe un identifiant peut le réutiliser. MCP HTTP sera activé automatiquement au démarrage. Utilisez --yes pour confirmer en mode non interactif.</value></data>
+</root>

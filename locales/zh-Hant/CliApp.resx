@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliApp.FiddlerAppCommands.DetectOpenCloseOrRestartFiddlerClassic" xml:space="preserve"><value>偵測、開啟、關閉或重新啟動 Fiddler Classic 本身。</value></data>
+  <data name="CliApp.FiddlerAppCommands.ListInstalledFiddlerExecutablesAndCurrentUser" xml:space="preserve"><value>列出已安裝的 Fiddler 執行檔與目前使用者的處理程序，不啟動任何程式。</value></data>
+  <data name="CliApp.FiddlerAppCommands.OpenFiddlerWithNoattachOrReportThe" xml:space="preserve"><value>使用 -noattach 開啟 Fiddler，或回報現有處理程序。請另行檢查 status 以確認橋接是否就緒。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallyThenReopenWithNoattach" xml:space="preserve"><value>正常關閉 Fiddler，再使用 -noattach 重新開啟。請先儲存擷取資料。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallySaveCapturesFirstNever" xml:space="preserve"><value>正常關閉 Fiddler。請先儲存擷取資料。絕不會強制終止處理程序。</value></data>
+  <data name="CliApp.FiddlerAppCommands.ConfirmPossibleLossOfUnsavedCapturesFiddler" xml:space="preserve"><value>確認可能遺失未儲存的擷取資料。Fiddler 對話方塊需要使用者手動處理。</value></data>
+  <data name="CliApp.FiddlerAppCommands.SelectOneFiddlerPIDOwnedByThis" xml:space="preserve"><value>選擇一個屬於目前使用者且位於此 Windows 工作階段中的 Fiddler PID。</value></data>
+  <data name="CliApp.FiddlerAppCommands.PIDMustBeAPositiveInteger" xml:space="preserve"><value>PID 必須為正整數。</value></data>
+  <data name="CliApp.FiddlerAppCommands.WaitForNormalExitInSeconds1" xml:space="preserve"><value>等待正常結束的秒數 (1-60，預設 10)。</value></data>
+  <data name="CliApp.FiddlerAppCommands.PathAndPidCannotBeCombined" xml:space="preserve"><value>--path 與 --pid 無法同時使用。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerUnsavedCapturesMayBeLost" xml:space="preserve"><value>要關閉 Fiddler 嗎？未儲存的擷取資料可能會遺失，且進行中的擷取會停止。請先儲存所需證據。</value></data>
+  <data name="CliApp.FiddlerAppCommands.AbsolutePathToAnInstalledFiddlerExe" xml:space="preserve"><value>已安裝 Fiddler.exe 的絕對路徑。會覆寫自動安裝偵測。</value></data>
+  <data name="CliApp.FiddlerAppCommands.NoFiddlerInstallationFoundInKnownLocations" xml:space="preserve"><value>在已知位置找不到 Fiddler 安裝。若為自訂安裝路徑，請使用 --path。</value></data>
+  <data name="CliApp.FiddlerAppCommands.Installed" xml:space="preserve"><value>已安裝：{0} ({1}, {2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerIsNotRunningForThisUser" xml:space="preserve"><value>目前使用者在此 Windows 工作階段中未執行 Fiddler。</value></data>
+  <data name="CliApp.FiddlerAppCommands.RunningPID" xml:space="preserve"><value>執行中：PID {0} {1} ({2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerPID" xml:space="preserve"><value>Fiddler {0}：PID {1} {2}</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerClosedNormally" xml:space="preserve"><value>Fiddler 已正常關閉。</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerWasAlreadyClosed" xml:space="preserve"><value>Fiddler 先前即已關閉。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CheckStatusOrDoctorAfterFiddlerLoads" xml:space="preserve"><value>請在 Fiddler 載入完成後執行 status 或 doctor 以確認橋接是否就緒。</value></data>
+  <data name="CliApp.UnknownVersion" xml:space="preserve"><value>未知版本</value></data>
+  <data name="CliApp.Supported" xml:space="preserve"><value>支援</value></data>
+  <data name="CliApp.Unsupported" xml:space="preserve"><value>不支援</value></data>
+  <data name="CliApp.LaunchRequested" xml:space="preserve"><value>已透過 -noattach 要求啟動</value></data>
+  <data name="CliApp.AlreadyRunning" xml:space="preserve"><value>已在執行中</value></data>
+</root>

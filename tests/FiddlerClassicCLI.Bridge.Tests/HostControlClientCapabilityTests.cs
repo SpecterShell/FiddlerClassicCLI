@@ -193,7 +193,7 @@ public sealed partial class HostControlClientTests
         {
             using var context = new WindowsFormsSynchronizationContext();
             SynchronizationContext.SetSynchronizationContext(context);
-            var localePath = Path.Combine(Path.GetTempPath(), $"fiddler-panel-locale-{Guid.NewGuid():N}.json");
+            var localeDirectory = Path.Combine(Path.GetTempPath(), $"fiddler-panel-locale-{Guid.NewGuid():N}");
             try
             {
                 var client = new HostControlClient(pipeName, TimeSpan.FromSeconds(3));
@@ -203,7 +203,7 @@ public sealed partial class HostControlClientTests
                     bridgeStatus: () => new BridgePipeStatus("test-bridge", BridgeListenerState.Listening),
                     confirm: (_, _) => false,
                     showError: _ => { },
-                    localePreferences: new FiddlerClassicCLI.Localization.LocalePreferenceStore(localePath));
+                    localePreferences: new FiddlerClassicCLI.Localization.LocalePreferenceStore(localeDirectory));
                 panel.CreateControl();
                 var refresh = panel.RefreshForTestingAsync();
                 var deadline = DateTime.UtcNow.AddSeconds(5);
@@ -223,6 +223,7 @@ public sealed partial class HostControlClientTests
             finally
             {
                 SynchronizationContext.SetSynchronizationContext(null);
+                if (Directory.Exists(localeDirectory)) Directory.Delete(localeDirectory, recursive: true);
             }
         });
         sta.SetApartmentState(ApartmentState.STA);

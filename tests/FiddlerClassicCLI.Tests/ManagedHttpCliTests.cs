@@ -151,7 +151,7 @@ public sealed partial class ManagedHttpCliTests : IDisposable
 
     private (RootCommand Root, ConfigStore Store) CreateRoot(string? pipeName = null)
     {
-        ResourceText.Locale = "en-US";
+        ResourceText.Locale = "en";
         var bridge = new TestBridgeClient();
         var environment = new FiddlerEnvironment();
         var store = new ConfigStore(_directory);

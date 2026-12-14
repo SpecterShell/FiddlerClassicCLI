@@ -29,15 +29,13 @@ public sealed partial class BridgeControlPanelTests
         internal PanelTestLocaleContext()
         {
             _panelTestPreferences = new LocalePreferenceStore(_directory);
-            _panelTestPreferences.Save("en-US");
-            ResourceText.Locale = "en-US";
+            _panelTestPreferences.Save("en");
+            ResourceText.Locale = "en";
         }
 
         public void Dispose()
         {
-            var file = Path.Combine(_directory, "locale.txt");
-            if (File.Exists(file)) File.Delete(file);
-            if (Directory.Exists(_directory)) Directory.Delete(_directory);
+            if (Directory.Exists(_directory)) Directory.Delete(_directory, recursive: true);
             _panelTestPreferences = _previousStore;
             ResourceText.Locale = _previousLocale;
         }
@@ -90,9 +88,9 @@ public sealed partial class BridgeControlPanelTests
         var flags = new[] { "_settingsDirty", "_startupDirty", "_authenticationDirty", "_shutdownDirty" };
         var selectedAddresses = interfaces.SelectedAddresses;
 
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
 
-        Assert.Equal("zh-CN", panel.Locale);
+        Assert.Equal("zh-Hans", panel.Locale);
         Assert.Equal(controls, Descendants(panel));
         Assert.Same(settings, tabs.SelectedTab);
         Assert.Equal(scroll, settings.AutoScrollPosition);
@@ -111,13 +109,13 @@ public sealed partial class BridgeControlPanelTests
         Assert.Equal(45, ById<NumericUpDown>(panel, "DaemonIdleTimeoutInMinutes").Value);
         Assert.All(flags, flag => Assert.True((bool)typeof(BridgeControlPanel).GetField(flag,
             BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(panel)!));
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.Authorization.authorized"), connectionRow.Cells["state"].Value);
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.Authorization.authorized"), connectionRow.Cells["state"].Value);
         Assert.Equal("authorized", client.Connections.Connections[0].AuthorizationState);
         Assert.Equal("A&B client", clientRow.Cells["name"].Value);
         Assert.Equal(0, client.ConfigureCount);
         Assert.Equal(0, client.StopCount);
 
-        PumpUntilCompleted(panel.ApplyLanguageAsync("en-US"));
+        PumpUntilCompleted(panel.ApplyLanguageAsync("en"));
         CompleteRefresh(panel);
         Assert.Equal(9991, ById<NumericUpDown>(panel, "ListenerPort").Value);
         Assert.Equal(selectedAddresses, interfaces.SelectedAddresses);
@@ -139,7 +137,7 @@ public sealed partial class BridgeControlPanelTests
         var uiCulture = CultureInfo.CurrentUICulture;
         var hostLocale = ResourceText.Locale;
 
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
 
         Assert.True(panel.IsBusy);
         Assert.False(refresh.IsCompleted);
@@ -153,7 +151,7 @@ public sealed partial class BridgeControlPanelTests
         PumpUntilIdle(panel);
         Assert.Equal(9992, client.LastConfiguration!.Port);
         Assert.Equal(HttpBindModes.Loopback, client.LastConfiguration.BindMode);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.Disabled"), panel.ServiceStateText);
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.Disabled"), panel.ServiceStateText);
     });
 
     [Fact]
@@ -183,12 +181,12 @@ public sealed partial class BridgeControlPanelTests
         var top = grid.FirstDisplayedScrollingRowIndex;
         var rows = grid.Rows.Cast<DataGridViewRow>().ToArray();
 
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
 
         Assert.Equal(rows, grid.Rows.Cast<DataGridViewRow>());
         Assert.Equal(top, grid.FirstDisplayedScrollingRowIndex);
         Assert.Same(row, grid.SelectedRows[0]);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("HostSettings.DefaultClientName"), row.Cells["name"].Value);
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("HostSettings.DefaultClientName"), row.Cells["name"].Value);
         foreach (var user in client.Clients.Clients.Where(item => item.ClientId != "default"))
             Assert.Equal(user.Name, grid.Rows.Cast<DataGridViewRow>().Single(item => (string)item.Tag == user.ClientId).Cells["name"].Value);
         Assert.Equal(ResourceText.English("HostSettings.DefaultClientName"), client.Clients.Clients.Last().Name);
@@ -203,8 +201,8 @@ public sealed partial class BridgeControlPanelTests
         client.ServiceFailure = ResourceErrors.Attach(new InvalidOperationException(
             ResourceText.English("Panel.LinkFailed", "synthetic")), "Panel.LinkFailed", "synthetic");
         CompleteRefresh(panel);
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.LinkFailed", "synthetic"), panel.ServiceErrorText);
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.LinkFailed", "synthetic"), panel.ServiceErrorText);
         client.ServiceFailure = ResourceErrors.Attach(new InvalidOperationException("unknown English error"), "Panel.Missing");
         CompleteRefresh(panel);
         Assert.Equal("unknown English error", panel.ServiceErrorText);
@@ -213,8 +211,8 @@ public sealed partial class BridgeControlPanelTests
         client.Service.LastErrorInfo = new BridgeError { Message = client.Service.LastError };
         ResourceErrors.Apply(client.Service.LastErrorInfo, "Panel.LinkFailed", "listener");
         CompleteRefresh(panel);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.LinkFailed", "listener"), panel.ServiceErrorText);
-        PumpUntilCompleted(panel.ApplyLanguageAsync("en-US"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.LinkFailed", "listener"), panel.ServiceErrorText);
+        PumpUntilCompleted(panel.ApplyLanguageAsync("en"));
         Assert.Equal(client.Service.LastError, panel.ServiceErrorText);
     });
 
@@ -223,11 +221,11 @@ public sealed partial class BridgeControlPanelTests
     {
         using var first = CreatePanel(new FakeHostControlClient());
         using var second = CreatePanel(new FakeHostControlClient());
-        PumpUntilCompleted(first.ApplyLanguageAsync("zh-CN"));
-        Assert.Equal("zh-CN", _panelTestPreferences!.Read());
-        Assert.Equal("en-US", second.Locale);
+        PumpUntilCompleted(first.ApplyLanguageAsync("zh-Hans"));
+        Assert.Equal("zh-Hans", _panelTestPreferences!.Read());
+        Assert.Equal("en", second.Locale);
         using var third = CreatePanel(new FakeHostControlClient());
-        Assert.Equal("zh-CN", third.Locale);
+        Assert.Equal("zh-Hans", third.Locale);
         PumpUntilCompleted(first.ApplyLanguageAsync("system"));
         Assert.Equal("system", _panelTestPreferences.Read());
         Assert.Equal(LocaleSelection.Resolve(savedPreference: "system"), first.Locale);
@@ -245,15 +243,15 @@ public sealed partial class BridgeControlPanelTests
         panel.CreateControl();
         PumpUntilIdle(panel);
         Assert.Equal(error.Message, panel.ServiceErrorText);
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.LinkFailed", "startup"), panel.ServiceErrorText);
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.LinkFailed", "startup"), panel.ServiceErrorText);
         client.Failure = null;
         client.DaemonFailure = ResourceErrors.Attach(new TimeoutException(
             ResourceText.English("Panel.LinkFailed", "pipe")), "Panel.LinkFailed", "pipe");
         CompleteRefresh(panel);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.LinkFailed", "pipe"),
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.LinkFailed", "pipe"),
             ById<Label>(panel, "DaemonPipeError").Text);
-        PumpUntilCompleted(panel.ApplyLanguageAsync("en-US"));
+        PumpUntilCompleted(panel.ApplyLanguageAsync("en"));
         Assert.Equal(ResourceText.English("Panel.LinkFailed", "pipe"), ById<Label>(panel, "DaemonPipeError").Text);
     });
 
@@ -272,7 +270,7 @@ public sealed partial class BridgeControlPanelTests
         row.CreateControl();
         row.PerformLayout();
         var englishBounds = copy.Bounds;
-        copy.SetLocale(new LocaleCatalog("zh-CN"));
+        copy.SetLocale(new LocaleCatalog("zh-Hans"));
         row.PerformLayout();
         var localizedBounds = copy.Bounds;
         copy.PerformClick();
@@ -280,30 +278,38 @@ public sealed partial class BridgeControlPanelTests
         Assert.Equal(localizedBounds, copy.Bounds);
         var timer = (System.Windows.Forms.Timer)typeof(ClipboardButton).GetField("_feedbackTimer",
             BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(copy)!;
-        copy.SetLocale(new LocaleCatalog("en-US"));
+        copy.SetLocale(new LocaleCatalog("en"));
         row.PerformLayout();
         Assert.Equal(englishBounds, copy.Bounds);
-        copy.SetLocale(new LocaleCatalog("zh-CN"));
+        copy.SetLocale(new LocaleCatalog("zh-Hans"));
         row.PerformLayout();
         Assert.Equal(localizedBounds, copy.Bounds);
         Assert.True(timer.Enabled);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get("Panel.Copied"), copy.Text);
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get("Panel.Copied"), copy.Text);
         Assert.True(row.ClientRectangle.Contains(copy.Bounds));
         Assert.True(copy.Width >= TextRenderer.MeasureText(copy.Text, copy.Font).Width);
         PumpUntilCompleted(Task.Delay(1700));
         Assert.False(timer.Enabled);
-        Assert.Equal(compact ? string.Empty : new LocaleCatalog("zh-CN").Get("Panel.Copy"), copy.Text);
+        Assert.Equal(compact ? string.Empty : new LocaleCatalog("zh-Hans").Get("Panel.Copy"), copy.Text);
         row.PerformLayout();
         Assert.Equal(localizedBounds, copy.Bounds);
         Assert.Single(values);
         Assert.NotNull(copy.Image);
     });
 
+    public static TheoryData<string, float> AllLocalesAndScales()
+    {
+        var data = new TheoryData<string, float>();
+        foreach (var locale in LocaleCatalog.SupportedLocales)
+        {
+            data.Add(locale, 1f);
+            data.Add(locale, 2f);
+        }
+        return data;
+    }
+
     [Theory]
-    [InlineData("zh-CN", 1f)]
-    [InlineData("en-US", 1f)]
-    [InlineData("zh-CN", 2f)]
-    [InlineData("en-US", 2f)]
+    [MemberData(nameof(AllLocalesAndScales))]
     public void LocalizedControlsAndDialogsFitAt100And200PercentWithAccessibleNames(string locale, float scale)
     {
         var stage = "Creating panel";

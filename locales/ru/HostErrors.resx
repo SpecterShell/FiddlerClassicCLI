@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Мост Fiddler вернул недопустимый ответ.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Версия протокола моста {0} не поддерживается. Ожидалась версия {1}.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>Ответ моста Fiddler не соответствует запросу.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Мост Fiddler вернул пустую полезную нагрузку.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>Истек тайм-аут ожидания Fiddler Classic. Убедитесь, что Fiddler запущен и мост установлен.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>Мост Fiddler вернул некорректный JSON.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Мост Fiddler вернул недопустимый кадр.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic недоступен. Запустите Fiddler и проверьте мост командой 'fiddler-classic-cli doctor'.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>Удаленная сторона именованного канала закрыла соединение без ответа.</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>Путь к текущему исполняемому файлу недоступен.</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>Не удалось запустить демон Fiddler Classic CLI.</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>Монопольный доступ к демону недоступен. Возможно, он запустился во время проверки состояния. Повторите операцию.</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>Истек тайм-аут остановки демона Fiddler Classic CLI.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Демон Fiddler Classic CLI не запущен.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>Запущенный демон CLI не поддерживает текущие параметры MCP HTTP. Установите совместимые CLI и мост, затем остановите и перезапустите демон.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>Демон CLI вернул недопустимый ответ.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>Версия протокола демона CLI {0} не поддерживается. Ожидалась версия {1}.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>Ответ демона CLI не соответствует запросу.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>Демон CLI вернул пустую полезную нагрузку.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>Истек тайм-аут ожидания демона Fiddler Classic CLI.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Демон Fiddler Classic CLI недоступен. Выполните 'fiddler-classic-cli daemon stop' и повторите попытку.</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>Запущенный демон не поддерживает параметры завершения работы. Обновите CLI, затем остановите и перезапустите демон.</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>Недопустимый запрос к демону CLI.</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>Недопустимая полезная нагрузка для '{0}'.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>Недопустимый пересылаемый запрос моста.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Версия протокола моста {0} не поддерживается. Ожидалась версия {1}.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>В пересылаемом запросе моста отсутствует идентификатор запроса или операция.</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>Монопольный доступ к демону недоступен. Возможно, активен другой демон или автономная настройка. Повторите запуск.</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Для отзыва доступа HTTP-клиента требуется явное подтверждение.</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>Нет активных подключений управляемого MCP HTTP.</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>Запущенный демон CLI не поддерживает текущие параметры MCP HTTP. Остановите и перезапустите демон.</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Отключите управляемую службу MCP HTTP перед изменением привязок, порта или аутентификации.</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>Не удалось запустить управляемую службу MCP HTTP: {0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>Отключение управляемой службы MCP HTTP разорвет активные подключения клиентов и требует подтверждения.</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Для отзыва доступа HTTP-клиента требуется явное подтверждение.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>Для разрыва HTTP-подключения требуется явное подтверждение.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>HTTP-подключение '{0}' не найдено.</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>Выбранные адреса IPv4 недоступны: {0}. Отключите MCP HTTP и выберите активные локальные адреса.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>Неподдерживаемый режим аутентификации HTTP.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>Требуется хотя бы один локальный IP-адрес.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>Значения заголовков не могут содержать символы CR или LF.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>Заголовок в позиции {0} должен иметь формат 'Name: value'.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>Недопустимое имя заголовка в позиции {0}.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>Тело запроса не является корректным base64.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>Тело запроса не может превышать {0} байт.</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>Неизвестный артефакт моста.</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>Артефакты моста не найдены. Используйте опубликованный дистрибутив или сначала соберите FiddlerClassicCLI.Bridge.</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>Путь к текущему исполняемому файлу Fiddler Classic CLI недоступен.</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>Истек тайм-аут ожидания другого обновления конфигурации CLI или демона. Повторите операцию.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>Имя клиента должно содержать от 1 до {0} символов.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>Можно авторизовать не более {0} именованных HTTP-клиентов.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>HTTP-клиент с именем '{0}' уже существует.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>Требуется идентификатор клиента.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>Авторизованный HTTP-клиент '{0}' не найден.</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>Порт должен быть от 1 до 65535.</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>Конфигурация Fiddler Classic CLI пуста.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>Отсутствует HTTP Bearer-токен по умолчанию.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>Список HTTP-клиентов превышает {0} записей.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>Недопустимая конфигурация авторизованного HTTP-клиента.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>Укажите режим завершения или тайм-аут простоя.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>Режим завершения демона должен быть never или idle.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>Тайм-аут простоя демона должен быть от 1 до {0} минут.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>Укажите хотя бы один параметр службы HTTP.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Отключите управляемую службу MCP HTTP перед изменением привязок, порта или аутентификации.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>Целевой файл диагностики уже существует. Выберите новый путь.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>Не удалось создать файл диагностики. Выберите новый файл в существующем доступном для записи каталоге.</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Команды приложения Fiddler требуют Windows.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>Используйте тайм-аут 1-60 секунд и положительный PID. Нельзя объединять --pid и --path.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>Для закрытия или перезапуска Fiddler требуется подтверждение. Сначала сохраните захваты, затем используйте --yes.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler не может принять запрос на штатное закрытие. Закройте открытые диалоги в Fiddler и повторите попытку. Процесс не был завершен принудительно.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler не завершился. Сохраните или закройте открытые диалоги и проверьте app detect перед повтором. Новый экземпляр не запускался.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler не смог завершить операцию жизненного цикла. Проверьте app detect и диалоги Fiddler перед повтором.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>Fiddler Classic не найден. Установите его отдельно или передайте --path с абсолютным путем к Fiddler.exe.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>Поддерживаются только исполняемые файлы Fiddler Classic 5.x и 6.x.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>Указанный PID не является доступным процессом Fiddler текущего пользователя в этой сессии Windows.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>Запущено более одного процесса Fiddler. Выполните app detect, затем закройте или перезапустите нужный с --pid.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>Не удалось подтвердить, что запущенный файл является Fiddler Classic 5.x или 6.x.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>Запущена другая установка Fiddler. Явно закройте ее перед открытием выбранной установки.</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows не смогла запустить Fiddler. Проверьте путь к исполняемому файлу и права. При перезапуске Fiddler мог уже закрыться.</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>Путь должен быть абсолютным путем к файлу с именем Fiddler.exe.</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>Формат должен быть 'curl' или 'raw-http'.</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>Выходной файл HAR должен быть абсолютным путем с расширением .har.</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Мост Fiddler вернул пустой фрагмент тела до EOF.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>Бинарные тела запросов нельзя представить одной командой cURL. Используйте --format raw-http.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>Метод, URL или заголовки этого запроса нельзя безопасно представить одной командой cURL. Используйте --format raw-http.</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>Мост Fiddler вернул недопустимые метаданные списка сессий.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Лимит должен быть от 1 до {0}.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Недопустимые границы идентификатора сессии.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>Границы длительности должны быть конечными, неотрицательными и упорядоченными.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Недопустимые границы размера тела.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>Сводки сессий поддерживают только фильтры метаданных. Поиск по заголовкам и телу не поддерживается.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>Не удалось проверить путь к исполняемому файлу Fiddler.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>Не удается проверить доступ к процессу Fiddler. Используйте того же пользователя Windows и уровень прав, что и Fiddler.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>Выполняется другая команда приложения Fiddler или ее канал монопольного доступа недоступен. Повторите после ее завершения.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows не вернула дескриптор процесса Fiddler.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>SID текущего пользователя Windows недоступен.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>SID владельца процесса недоступен.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>Удаленная сторона именованного канала не принадлежит текущему пользователю Windows.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>Мост Fiddler вернул противоречивые метаданные фрагмента тела.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>Мост Fiddler вернул противоречивые метаданные фрагмента WebSocket.</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>Файл '{0}' уже существует.</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>У пути '{0}' отсутствует родительский каталог.</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>Не удалось заменить '{0}'. Резервная копия для восстановления сохранена в '{1}'.</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>Установка моста не удалась, и откат не смог восстановить все файлы; резервные копии сохранены на диске.</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>Не удалось заменить '{0}', автоматическое восстановление также не удалось. Резервная копия сохранена в '{1}'.</value></data>
+</root>

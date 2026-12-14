@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>El modo de enlace debe ser 'loopback', 'all' o 'selected'.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>El modo de inicio debe ser 'enabled', 'disabled' o 'last-state'.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>El modo de autenticación debe ser 'required', 'non-loopback' o 'none'.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Elija como máximo {0} direcciones IPv4 de escucha.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Las direcciones explícitas requieren el modo de enlace 'selected'.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Elija al menos una dirección IPv4 para el modo de enlace 'selected'.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Las direcciones seleccionadas deben ser direcciones IPv4 unicast únicas en formato decimal con puntos.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>El acceso remoto a MCP HTTP requiere confirmación explícita. Las credenciales bearer viajan sin cifrado y pueden reutilizarse si se observan en la red.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>El acceso sin autenticación a MCP HTTP requiere confirmación explícita. Cualquier cliente que alcance el servicio podrá leer el tráfico capturado y usar todas las acciones MCP sin token.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Token CLI predeterminado</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Adaptador de red</value></data>
+</root>

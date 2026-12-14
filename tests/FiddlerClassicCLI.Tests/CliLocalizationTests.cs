@@ -22,9 +22,9 @@ public sealed class CliLocalizationTests : IDisposable
     private readonly CultureInfo _originalCulture = CultureInfo.CurrentCulture;
 
     [Theory]
-    [InlineData("zh-CN", "--locale", "EN-us", "en-US")]
-    [InlineData("en-US", "--locale=ZH-cn", "", "zh-CN")]
-    [InlineData("en-US", "--locale:ZH-cn", "", "zh-CN")]
+    [InlineData("zh-Hans", "--locale", "EN", "en")]
+    [InlineData("en", "--locale=ZH-hans", "", "zh-Hans")]
+    [InlineData("en", "--locale:ZH-hans", "", "zh-Hans")]
     public void InvocationLocaleWinsBeforeTreeCreationWithoutChangingDataCulture(
         string saved, string option, string value, string expected)
     {
@@ -43,8 +43,8 @@ public sealed class CliLocalizationTests : IDisposable
     }
 
     [Theory]
-    [InlineData("zh-CN", "captured", "捕获")]
-    [InlineData("en-US", "捕获", "captured")]
+    [InlineData("zh-Hans", "captured", "捕获")]
+    [InlineData("en", "捕获", "captured")]
     public void NestedGroupHelpUsesSelectedLocaleAndRecursiveOption(string locale, string absent, string expected)
     {
         var store = new LocalePreferenceStore(_directory);
@@ -61,23 +61,23 @@ public sealed class CliLocalizationTests : IDisposable
     }
 
     [Theory]
-    [InlineData("sessions", "show", "--locale=zh-CN", "--json")]
-    [InlineData("sessions", "show", "--locale=zh-CN", "--json=true")]
-    [InlineData("sessions", "show", "--locale:zh-CN", "--json:true")]
-    [InlineData("sessions", "show", "--locale=zh-CN", "--json=invalid")]
-    [InlineData("sessions", "show", "--locale=zh-CN", "--json:invalid")]
-    [InlineData("daemon", "configure", "--shutdown", "--json", "--locale=zh-CN")]
-    [InlineData("daemon", "configure", "--idle-minutes", "--json", "--locale=zh-CN")]
+    [InlineData("sessions", "show", "--locale=zh-Hans", "--json")]
+    [InlineData("sessions", "show", "--locale=zh-Hans", "--json=true")]
+    [InlineData("sessions", "show", "--locale:zh-Hans", "--json:true")]
+    [InlineData("sessions", "show", "--locale=zh-Hans", "--json=invalid")]
+    [InlineData("sessions", "show", "--locale=zh-Hans", "--json:invalid")]
+    [InlineData("daemon", "configure", "--shutdown", "--json", "--locale=zh-Hans")]
+    [InlineData("daemon", "configure", "--idle-minutes", "--json", "--locale=zh-Hans")]
     [InlineData("config", "locale", "show", "--locale", "--json")]
-    [InlineData("sessions", "body", "1", "--output", "-", "--locale=zh-CN", "--json")]
-    [InlineData("daemon", "configure", "--idle-minutes", "0", "--locale=zh-CN", "--json")]
-    [InlineData("mcp", "service", "configure", "--bind", "invalid", "--locale=zh-CN", "--json")]
-    [InlineData("config", "locale", "set", "invalid", "--locale=zh-CN", "--json")]
+    [InlineData("sessions", "body", "1", "--output", "-", "--locale=zh-Hans", "--json")]
+    [InlineData("daemon", "configure", "--idle-minutes", "0", "--locale=zh-Hans", "--json")]
+    [InlineData("mcp", "service", "configure", "--bind", "invalid", "--locale=zh-Hans", "--json")]
+    [InlineData("config", "locale", "set", "invalid", "--locale=zh-Hans", "--json")]
     [InlineData("sessions", "--locale=invalid", "--json")]
     public void JsonParserErrorsAreEnglishAndNeverInvokeActions(params string[] arguments)
     {
         var store = new LocalePreferenceStore(_directory);
-        store.Save("zh-CN");
+        store.Save("zh-Hans");
         CliLocale.Initialize(arguments, store);
         var (actions, daemon) = Services();
         var result = Capture(() => CliLocale.Invoke(arguments, actions, daemon, store));
@@ -87,8 +87,10 @@ public sealed class CliLocalizationTests : IDisposable
         var error = document.RootElement.GetProperty("error");
         Assert.Equal(ErrorCodes.InvalidRequest, error.GetProperty("code").GetString());
         Assert.DoesNotContain(error.GetProperty("message").GetString()!, character => character >= '\u4e00' && character <= '\u9fff');
-        Assert.Equal("zh-CN", store.Read());
-        Assert.False(File.Exists(Path.Combine(_directory, "config.json")));
+        Assert.Equal("zh-Hans", store.Read());
+        using var configDocument = JsonDocument.Parse(File.ReadAllText(store.Path));
+        Assert.Equal("zh-Hans", configDocument.RootElement.GetProperty("Locale").GetString());
+        Assert.False(configDocument.RootElement.TryGetProperty("HttpBearerToken", out _));
     }
 
     [Theory]
@@ -98,7 +100,7 @@ public sealed class CliLocalizationTests : IDisposable
     public void HumanParserErrorsKeepHelpOnStderrAndExitTwo(string? jsonOption)
     {
         var store = new LocalePreferenceStore(_directory);
-        string[] arguments = ["daemon", "configure", "--idle-minutes", "0", "--locale=zh-CN"];
+        string[] arguments = ["daemon", "configure", "--idle-minutes", "0", "--locale=zh-Hans"];
         if (jsonOption is not null) arguments = [.. arguments, jsonOption];
         CliLocale.Initialize(arguments, store);
         var (actions, daemon) = Services();
@@ -112,33 +114,54 @@ public sealed class CliLocalizationTests : IDisposable
     }
 
     [Fact]
-    public void LocaleSettingsOnlyWriteTheIndependentPreference()
+    public void LocaleSettingsUpdateConfigJsonWithoutCreatingCredentialsAndPreserveExistingFields()
     {
         var store = new LocalePreferenceStore(_directory);
         var (actions, daemon) = Services();
-        string[] set = ["config", "locale", "set", "ZH-cn", "--locale=en-US", "--json"];
+        string[] set = ["config", "locale", "set", "ZH-hans", "--locale=en", "--json"];
         CliLocale.Initialize(set, store);
         var result = Capture(() => CliLocale.Invoke(set, actions, daemon, store));
         Assert.Equal(0, result.Code);
         using (var document = JsonDocument.Parse(result.Output))
         {
-            Assert.Equal("zh-CN", document.RootElement.GetProperty("preference").GetString());
-            Assert.Equal("en-US", document.RootElement.GetProperty("effectiveLocale").GetString());
+            Assert.Equal("zh-Hans", document.RootElement.GetProperty("preference").GetString());
+            Assert.Equal("en", document.RootElement.GetProperty("effectiveLocale").GetString());
         }
-        Assert.Equal("zh-CN", store.Read());
-        Assert.False(File.Exists(Path.Combine(_directory, "config.json")));
+        Assert.Equal("zh-Hans", store.Read());
+        Assert.Equal(Path.Combine(_directory, "config.json"), store.Path);
+        using (var config = JsonDocument.Parse(File.ReadAllText(store.Path)))
+        {
+            Assert.Equal("zh-Hans", config.RootElement.GetProperty("Locale").GetString());
+            Assert.False(config.RootElement.TryGetProperty("HttpBearerToken", out _));
+        }
+
         string[] show = ["config", "locale", "show"];
         CliLocale.Initialize(show, store);
         var shown = Capture(() => CliLocale.Invoke(show, actions, daemon, store));
         Assert.Equal(0, shown.Code);
-        Assert.Contains("语言偏好：zh-CN", shown.Output, StringComparison.Ordinal);
-        Assert.Contains("实际语言：zh-CN", shown.Output, StringComparison.Ordinal);
+        Assert.Contains("语言偏好：zh-Hans", shown.Output, StringComparison.Ordinal);
+        Assert.Contains("实际语言：zh-Hans", shown.Output, StringComparison.Ordinal);
+
+        // Hydrating ConfigStore preserves the saved Locale, and subsequent locale updates preserve credentials/port.
+        var configStore = new ConfigStore(_directory);
+        var hydrated = configStore.GetOrCreate();
+        Assert.Equal("zh-Hans", hydrated.Locale);
+        configStore.ConfigureHttpService(new ConfigureHttpServiceRequest { Port = 9188 });
+        var token = configStore.GetOrCreate().HttpBearerToken;
+
+        string[] switchToJa = ["config", "locale", "set", "ja", "--json"];
+        CliLocale.Initialize(switchToJa, store);
+        Assert.Equal(0, Capture(() => CliLocale.Invoke(switchToJa, actions, daemon, store)).Code);
+        var afterSwitch = configStore.GetOrCreate();
+        Assert.Equal("ja", afterSwitch.Locale);
+        Assert.Equal(9188, afterSwitch.HttpPort);
+        Assert.Equal(token, afterSwitch.HttpBearerToken);
     }
 
     [Fact]
     public void HumanErrorsLocalizeMetadataWhileJsonKeepsEnglish()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var error = ResourceErrors.Attach(new BridgeClientException(ErrorCodes.ConfirmationRequired,
             ResourceText.English("Cli.ConfirmationRequired")),
             "Cli.ConfirmationRequired");
@@ -154,7 +177,7 @@ public sealed class CliLocalizationTests : IDisposable
     [Fact]
     public void DoctorDisplayMetadataDoesNotChangeCanonicalDiagnosticJson()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var check = new DoctorCheck("windows", true, ResourceText.English("Cli.CliActions.WindowsIsRequired"))
         {
             ResourceKey = "Cli.CliActions.WindowsIsRequired"
@@ -172,8 +195,8 @@ public sealed class CliLocalizationTests : IDisposable
     }
 
     [Theory]
-    [InlineData("zh-CN")]
-    [InlineData("en-US")]
+    [InlineData("zh-Hans")]
+    [InlineData("en")]
     public void EveryCommandAndOptionDescriptionUsesTheSelectedCatalog(string locale)
     {
         ResourceText.Locale = locale;
@@ -194,14 +217,14 @@ public sealed class CliLocalizationTests : IDisposable
         void Check(string description)
         {
             var chinese = description.Any(character => character >= '\u4e00' && character <= '\u9fff');
-            Assert.Equal(locale == "zh-CN", chinese);
+            Assert.Equal(locale == "zh-Hans", chinese);
         }
     }
 
     [Fact]
     public void SessionHumanOutputTranslatesHeadingsAndPreservesTraffic()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var bridge = new TestBridgeClient
         {
             Handler = (_, _) => new SessionDetails
@@ -224,11 +247,11 @@ public sealed class CliLocalizationTests : IDisposable
     [Fact]
     public void McpDescriptionsRemainEnglishThroughStandardReflection()
     {
-        ResourceText.Locale = "zh-CN";
-        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+        ResourceText.Locale = "zh-Hans";
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
         Type[] types = [typeof(FiddlerTools), typeof(AutoResponderTools), typeof(BreakpointTools), typeof(SessionSummaryTools)];
         Assert.Equal(ResourceText.English("Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy"),
-            new LocaleCatalog("zh-CN").Get("Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy"));
+            new LocaleCatalog("zh-Hans").Get("Mcp.FiddlerTools.GetFiddlerClassicInstallationProcessBridgeProxy"));
         foreach (var type in types)
             foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
             {

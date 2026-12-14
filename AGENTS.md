@@ -15,13 +15,13 @@ Repository-wide engineering invariants for the CLI, MCP server, protocol, and Fi
 - `FiddlerClassicCLI.Protocol` (`net48;net10.0`): wire DTOs, constants, error codes, strict UTF-8 length-prefixed framing, pipe names, and shared validation. Never put live Fiddler objects, streams, or unbounded payloads in DTOs.
 - `FiddlerClassicCLI.Bridge` (`net48`, zero extra runtime DLLs in `Fiddler2\Scripts`): thin automation bridge and sole Fiddler API consumer. Marshal all Fiddler UI, session, AutoResponder, and breakpoint access through `FiddlerThread.Invoke`; snapshot transport-safe values before leaving the UI thread; keep pipe I/O off the UI thread and copy only requested byte ranges. Isolate any reflection against Fiddler internals with stable errors.
 - `FiddlerClassicCLI.Host` (`net10.0`, single-file `win-x64` EXE): CLI, daemon, MCP stdio/HTTP, installer, config, auth, and exports. Access Fiddler traffic only via `IBridgeClient` (except Windows-API `app` lifecycle). Share service logic across CLI and MCP; preserve cancellation/timeouts end to end.
-- Delegate native Fiddler behaviors (`Native` / `Native adapter`) to Fiddler APIs—never reimplement Fiddler's rule engine, breakpoint engine, replay algorithm, archive format, or proxy behavior. Classify every public capability in `docs/{en-US,zh-CN}/feature-types.md`.
+- Delegate native Fiddler behaviors (`Native` / `Native adapter`) to Fiddler APIs; never reimplement Fiddler's rule engine, breakpoint engine, replay algorithm, archive format, or proxy behavior. Classify every public capability in `docs/<locale>/feature-types.md`.
 
 ## Contracts, Changes, and Style
 
-- Pre-release: when an interface changes, update all callers, CLI, MCP, tests, and docs (`README*.md`, `docs/{en-US,zh-CN}/`) together and remove superseded aliases/fields/migration text. Increment the bridge or daemon protocol version on breaking wire changes (`protocol_mismatch`).
+- Pre-release: when an interface changes, update all callers, CLI, MCP, tests, and docs (`README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`, `docs/<locale>/`) together and remove superseded aliases/fields/migration text. Increment the bridge or daemon protocol version on breaking wire changes (`protocol_mismatch`).
 - Use stable `ErrorCodes` mapped to documented CLI exit codes and structured MCP errors. Reserve stdout for the declared stream (`mcp stdio` JSON-RPC, `--output -` raw bytes, `--json` JSON); send diagnostics to stderr. Return payloads separately from routine metadata (64 KiB MCP chunks; request-ID bounds for session pagination).
-- Keep code, comments, identifiers, scripts, skills, MCP descriptions, JSON errors, and `AGENTS.md` in English; maintain `en-US` + `zh-CN` doc parity. Add XML docs on non-trivial methods/constructors documenting ownership, threading, and constraints.
+- Keep code, comments, identifiers, scripts, skills, MCP descriptions, JSON errors, and `AGENTS.md` in English; maintain parity across all 14 supported locales (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`) in English root docs (`README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`), `docs/<locale>/`, and `locales/<locale>/`. Add XML docs on non-trivial methods/constructors documenting ownership, threading, and constraints.
 
 ## Build, Verification, and Hygiene
 

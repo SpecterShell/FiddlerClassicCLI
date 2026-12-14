@@ -9,13 +9,61 @@
     <Compile Include="$(MSBuildThisFileDirectory)Core/*.cs" Link="Localization/%(Filename)%(Extension)" />
     <Compile Include="$(MSBuildThisFileDirectory)Windows/*.cs" Link="Localization/%(Filename)%(Extension)"
              Condition="'$(MSBuildProjectName)' != 'FiddlerClassicCLI.Protocol'" />
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/en-US/$(LocaleCatalogs)"
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/en/$(LocaleCatalogs)"
                       Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
-                      ManifestResourceName="FiddlerClassicCLI.Localization.en-US.%(Filename)"
-                      LogicalName="FiddlerClassicCLI.Localization.en-US.%(Filename).resources" />
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/zh-CN/$(LocaleCatalogs)"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.en.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.en.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/zh-Hans/$(LocaleCatalogs)"
                       Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
-                      ManifestResourceName="FiddlerClassicCLI.Localization.zh-CN.%(Filename)"
-                      LogicalName="FiddlerClassicCLI.Localization.zh-CN.%(Filename).resources" />
+                      ManifestResourceName="FiddlerClassicCLI.Localization.zh-Hans.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.zh-Hans.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/zh-Hant/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.zh-Hant.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.zh-Hant.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/ja/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.ja.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.ja.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/ko/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.ko.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.ko.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/de/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.de.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.de.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/fr/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.fr.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.fr.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/es/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.es.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.es.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/pt-BR/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.pt-BR.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.pt-BR.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/ru/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.ru.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.ru.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/it/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.it.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.it.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/pl/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.pl.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.pl.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/tr/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.tr.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.tr.%(Filename).resources" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../locales/cs/$(LocaleCatalogs)"
+                      Exclude="$(ExcludedLocaleCatalogs)" WithCulture="false"
+                      ManifestResourceName="FiddlerClassicCLI.Localization.cs.%(Filename)"
+                      LogicalName="FiddlerClassicCLI.Localization.cs.%(Filename).resources" />
   </ItemGroup>
 </Project>

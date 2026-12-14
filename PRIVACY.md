@@ -1,6 +1,6 @@
 # Privacy notice
 
-**English** | [简体中文](PRIVACY.zh-CN.md)
+**English** | [简体中文](docs/zh-Hans/PRIVACY.md) | [繁體中文](docs/zh-Hant/PRIVACY.md) | [日本語](docs/ja/PRIVACY.md) | [한국어](docs/ko/PRIVACY.md) | [Deutsch](docs/de/PRIVACY.md) | [Français](docs/fr/PRIVACY.md) | [Español](docs/es/PRIVACY.md) | [Português (Brasil)](docs/pt-BR/PRIVACY.md) | [Русский](docs/ru/PRIVACY.md) | [Italiano](docs/it/PRIVACY.md) | [Polski](docs/pl/PRIVACY.md) | [Türkçe](docs/tr/PRIVACY.md) | [Čeština](docs/cs/PRIVACY.md)
 
 ## Telemetry
 
@@ -12,9 +12,8 @@ All files written by Fiddler Classic CLI stay on your machine under the current 
 
 | Path | Contents |
 | --- | --- |
-| `%LOCALAPPDATA%\FiddlerClassicCLI\config.json` | MCP HTTP settings, default bearer token, SHA-256 hashes of named client tokens, and daemon shutdown policy. |
+| `%LOCALAPPDATA%\FiddlerClassicCLI\config.json` | MCP HTTP settings, default bearer token, SHA-256 hashes of named client tokens, daemon shutdown policy, and saved `Locale` preference (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, or `cs`). |
 | `%LOCALAPPDATA%\FiddlerClassicCLI\bridge-host.json` | Installed CLI path and version used by the Fiddler panel. |
-| `%LOCALAPPDATA%\FiddlerClassicCLI\locale.txt` | Saved language preference (`system`, `en-US`, or `zh-CN`). |
 | `%LOCALAPPDATA%\Programs\FiddlerClassicCLI\` | Installed `fiddler-classic-cli.exe`. |
 | `%USERPROFILE%\Documents\Fiddler2\Scripts\` | Deployed `FiddlerClassicCLI.Bridge.dll` and `FiddlerClassicCLI.Protocol.dll`. |
 

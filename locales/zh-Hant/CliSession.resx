@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession" xml:space="preserve"><value>檢視工作階段中擷取的 WebSocket 訊框。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID" xml:space="preserve"><value>Fiddler WebSocket 通道工作階段 ID。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes" xml:space="preserve"><value>列出 WebSocket 訊框中繼資料（不含承載位元組）。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset" xml:space="preserve"><value>從 0 開始的訊息位移量。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MaximumMessages11000" xml:space="preserve"><value>最大訊息數量 (1-1000)。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn" xml:space="preserve"><value>以受限分塊方式寫出完整的 WebSocket 訊框承載資料。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MessageIDReturnedByList" xml:space="preserve"><value>由 list 回傳的訊息 ID。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.InitialPayloadByteOffset" xml:space="preserve"><value>初始承載資料位元組位移量。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout" xml:space="preserve"><value>輸出檔案路徑，或使用 '-' 輸出至 stdout。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes" xml:space="preserve"><value>已寫出 {0} 位元組的 WebSocket 承載資料。</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteBytesTo" xml:space="preserve"><value>已寫入 {0} 位元組至 {1}</value></data>
+  <data name="CliSession.SessionWebSocketCommands.SessionWebSocketMessageS" xml:space="preserve"><value>工作階段 {0}：{1} 則 WebSocket 訊息</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumSessionIDInclusive" xml:space="preserve"><value>最小工作階段 ID（含邊界）。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumSessionIDInclusive" xml:space="preserve"><value>最大工作階段 ID（含邊界）。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPMethod" xml:space="preserve"><value>精確匹配的 HTTP 方法。</value></data>
+  <data name="CliSession.SessionFilterOptions.HostSubstring" xml:space="preserve"><value>主機名稱子字串。</value></data>
+  <data name="CliSession.SessionFilterOptions.FullURLSubstring" xml:space="preserve"><value>完整 URL 子字串。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactStatusCode" xml:space="preserve"><value>精確匹配的狀態碼。</value></data>
+  <data name="CliSession.SessionFilterOptions.ResponseContentTypeSubstring" xml:space="preserve"><value>回應 Content-Type 子字串。</value></data>
+  <data name="CliSession.SessionFilterOptions.ClientProcessSubstring" xml:space="preserve"><value>用戶端處理程序名稱子字串。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName" xml:space="preserve"><value>精確匹配的請求或回應標頭名稱。</value></data>
+  <data name="CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring" xml:space="preserve"><value>請求或回應標頭值的子字串。</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumDurationInMilliseconds" xml:space="preserve"><value>最小耗時（毫秒）。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumDurationInMilliseconds" xml:space="preserve"><value>最大耗時（毫秒）。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>精確匹配的 HTTP 通訊協定，例如 HTTP/1.1。</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumCombinedBodyBytes" xml:space="preserve"><value>請求與回應合併本文的最小位元組數。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumCombinedBodyBytes" xml:space="preserve"><value>請求與回應合併本文的最大位元組數。</value></data>
+  <data name="CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions" xml:space="preserve"><value>僅包含已中止或 HTTP 400+ 的工作階段。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions" xml:space="preserve"><value>排除已中止與 HTTP 400+ 的工作階段。</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactUTF8BytesInABounded" xml:space="preserve"><value>在限定本文前綴中精確比對 UTF-8 位元組。</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse" xml:space="preserve"><value>本文搜尋方向：request 或 response。</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession" xml:space="preserve"><value>每個工作階段最多搜尋的本文前綴位元組數 (1-1048576)。</value></data>
+  <data name="CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe" xml:space="preserve"><value>--errors-only 與 --successful-only 無法同時使用。</value></data>
+  <data name="CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid" xml:space="preserve"><value>工作階段 ID 範圍無效。</value></data>
+  <data name="CliSession.SessionFilterOptions.DurationBoundsAreInvalid" xml:space="preserve"><value>耗時範圍無效。</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid" xml:space="preserve"><value>本文大小範圍無效。</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1" xml:space="preserve"><value>本文搜尋位元組數必須介於 1 與 {0} 之間。</value></data>
+  <data name="CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions" xml:space="preserve"><value>檢視與管理已擷取的 Fiddler 工作階段。</value></data>
+  <data name="CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies" xml:space="preserve"><value>列出已擷取的工作階段（不含標頭與本文）。</value></data>
+  <data name="CliSession.SessionCommands.MaximumResults11000" xml:space="preserve"><value>最大結果筆數 (1-1000)。</value></data>
+  <data name="CliSession.SessionCommands.SortByAscendingSessionID" xml:space="preserve"><value>依工作階段 ID 遞增排序。</value></data>
+  <data name="CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost" xml:space="preserve"><value>依主機、狀態、擷取本文位元組數與耗時彙整目前中繼資料分頁。</value></data>
+  <data name="CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated" xml:space="preserve"><value>已回傳 {0} / {1} 筆符合項目（上限 {2}，已截斷：{3}）。</value></data>
+  <data name="CliSession.SessionCommands.CapturedBodyBytesRequestResponse" xml:space="preserve"><value>已擷取本文位元組數：請求 {0}，回應 {1}。</value></data>
+  <data name="CliSession.SessionCommands.Host" xml:space="preserve"><value>主機 {0}：{1}</value></data>
+  <data name="CliSession.SessionCommands.Status" xml:space="preserve"><value>狀態 {0}：{1}</value></data>
+  <data name="CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95" xml:space="preserve"><value>已完成耗時樣本：{0}，毫秒 最小 {1}、中位數 {2}、P95 {3}、最大 {4}。</value></data>
+  <data name="CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount" xml:space="preserve"><value>監看新完成的工作階段，直到逾時、達指定筆數或取消。</value></data>
+  <data name="CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe" xml:space="preserve"><value>不含邊界的工作階段 ID 游標。預設為目前最新的工作階段。</value></data>
+  <data name="CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches" xml:space="preserve"><value>匹配達此筆數後停止。設為 0 則持續監看直到逾時。</value></data>
+  <data name="CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession" xml:space="preserve"><value>每個符合的工作階段輸出一筆 JSON 物件。</value></data>
+  <data name="CliSession.SessionCommands.CountCannotBeNegative" xml:space="preserve"><value>筆數不得為負數。</value></data>
+  <data name="CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout" xml:space="preserve"><value>顯示工作階段中繼資料與原始標頭，不含本文。</value></data>
+  <data name="CliSession.SessionCommands.FiddlerSessionID" xml:space="preserve"><value>Fiddler 工作階段 ID。</value></data>
+  <data name="CliSession.SessionCommands.WriteACompleteRawRequestOrResponse" xml:space="preserve"><value>以分塊方式寫出完整的原始請求或回應本文。</value></data>
+  <data name="CliSession.SessionCommands.BodyDirectionRequestOrResponse" xml:space="preserve"><value>本文方向：request 或 response。</value></data>
+  <data name="CliSession.SessionCommands.WroteBytes" xml:space="preserve"><value>已寫出 {0} 位元組。</value></data>
+  <data name="CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody" xml:space="preserve"><value>比較兩個已擷取的工作階段，不顯示本文內容。</value></data>
+  <data name="CliSession.SessionCommands.MatchedShowing" xml:space="preserve"><value>符合 {0} 筆，顯示 {1} 筆</value></data>
+  <data name="CliSession.SessionCommands.ComparedSessionsAndDifferenceS" xml:space="preserve"><value>已比較工作階段 {0} 與 {1}：共 {2} 項差異</value></data>
+  <data name="CliSession.SessionCommands.Left" xml:space="preserve"><value>  左側： {0}</value></data>
+  <data name="CliSession.SessionCommands.Right" xml:space="preserve"><value>  右側： {0}</value></data>
+  <data name="CliSession.SessionCommands.Session" xml:space="preserve"><value>工作階段：{0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.Request" xml:space="preserve"><value>請求：{0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Response" xml:space="preserve"><value>回應：{0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Process" xml:space="preserve"><value>處理程序：{0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.BodiesRequestBytesResponseBytes" xml:space="preserve"><value>本文：request={0} 位元組 response={1} 位元組</value></data>
+  <data name="CliSession.SessionCommands.RequestHeaders" xml:space="preserve"><value>請求標頭</value></data>
+  <data name="CliSession.SessionCommands.ResponseHeaders" xml:space="preserve"><value>回應標頭</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyClearAllSessionsFromFiddler" xml:space="preserve"><value>從 Fiddler 永久清除所有工作階段。</value></data>
+  <data name="CliSession.SessionActionCommands.ClearAllCapturedFiddlerSessions" xml:space="preserve"><value>要清除所有已擷取的 Fiddler 工作階段嗎？</value></data>
+  <data name="CliSession.SessionActionCommands.ClearedSessions" xml:space="preserve"><value>已清除 {0} 個工作階段。</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyRemoveOnlyTheSpecifiedSessions" xml:space="preserve"><value>僅從 Fiddler 永久移除指定的工作階段。</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToRemove" xml:space="preserve"><value>要移除的工作階段 ID。</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveCapturedFiddlerSessions" xml:space="preserve"><value>要移除 {0} 個已擷取的 Fiddler 工作階段嗎？</value></data>
+  <data name="CliSession.SessionActionCommands.RemovedSessions" xml:space="preserve"><value>已移除 {0} 個工作階段。</value></data>
+  <data name="CliSession.SessionActionCommands.SaveSessionsToAnAbsoluteSazArchive" xml:space="preserve"><value>將工作階段儲存至絕對 .saz 封存檔路徑。</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteDestinationSazPath" xml:space="preserve"><value>目標 .saz 絕對路徑。</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToSaveOmitToSave" xml:space="preserve"><value>要儲存的工作階段 ID。省略則儲存全部。</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingArchive" xml:space="preserve"><value>允許取代現有的封存檔。</value></data>
+  <data name="CliSession.SessionActionCommands.ConfirmArchiveReplacementWithoutPrompting" xml:space="preserve"><value>直接確認取代封存檔，不顯示提示。</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingArchive" xml:space="preserve"><value>要取代現有封存檔 '{0}' 嗎？</value></data>
+  <data name="CliSession.SessionActionCommands.SavedSessionsTo" xml:space="preserve"><value>已將 {0} 個工作階段儲存至 {1}</value></data>
+  <data name="CliSession.SessionActionCommands.LoadSessionsFromAnAbsoluteSazArchive" xml:space="preserve"><value>從絕對 .saz 封存檔路徑載入工作階段。</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteSourceSazPath" xml:space="preserve"><value>來源 .saz 絕對路徑。</value></data>
+  <data name="CliSession.SessionActionCommands.LoadedSessionsFrom" xml:space="preserve"><value>已從 {1} 載入 {0} 個工作階段</value></data>
+  <data name="CliSession.SessionActionCommands.QueueReplayOfACapturedSessionThrough" xml:space="preserve"><value>透過 Fiddler 排程重送已擷取的工作階段。</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveConditionalRequestHeadersBeforeReplay" xml:space="preserve"><value>重送前移除條件式請求標頭。</value></data>
+  <data name="CliSession.SessionActionCommands.WaitForTheResultingCompletedSession" xml:space="preserve"><value>等待產生的工作階段完成。</value></data>
+  <data name="CliSession.SessionActionCommands.ExportSensitiveCapturedEvidenceAsCURLRaw" xml:space="preserve"><value>將敏感的已擷取證據匯出為 cURL、原始 HTTP 或 HAR。</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDForCurlOrRawHttp" xml:space="preserve"><value>用於 curl 或 raw-http 的工作階段 ID。匯出 HAR 時請省略。</value></data>
+  <data name="CliSession.SessionActionCommands.ExportFormatCurlRawHttpOrHar" xml:space="preserve"><value>匯出格式：curl、raw-http 或 har。</value></data>
+  <data name="CliSession.SessionActionCommands.DestinationPathOrForSingleSessionOutput" xml:space="preserve"><value>目標路徑，或使用 '-' 輸出單一工作階段內容。</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingOutputFile" xml:space="preserve"><value>允許取代現有的輸出檔案。</value></data>
+  <data name="CliSession.SessionActionCommands.MaximumHAREntries11000" xml:space="preserve"><value>HAR 最大項目數 (1-1000)。</value></data>
+  <data name="CliSession.SessionActionCommands.HARExportOmitsSessionIdCurlAnd" xml:space="preserve"><value>HAR 匯出須省略 session-id；curl 與 raw-http 則必須提供 session-id。</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingExport" xml:space="preserve"><value>要取代現有的匯出檔案 '{0}' 嗎？</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionAs" xml:space="preserve"><value>已將 {0} 個工作階段匯出為 {1}。</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionSAsTo" xml:space="preserve"><value>已將 {0} 個工作階段匯出為 {1} 至 {2}</value></data>
+  <data name="CliSession.RequestCommands.ComposeRequestsThroughFiddler" xml:space="preserve"><value>透過 Fiddler 組合並傳送請求。</value></data>
+  <data name="CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>透過 Fiddler 排程傳送 HTTP 或 HTTPS 請求。</value></data>
+  <data name="CliSession.RequestCommands.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>絕對 http 或 https URL。</value></data>
+  <data name="CliSession.RequestCommands.HTTPMethod" xml:space="preserve"><value>HTTP 方法。</value></data>
+  <data name="CliSession.RequestCommands.HeaderInNameValueFormRepeatAs" xml:space="preserve"><value>以 'Name: value' 格式指定標頭，可重複使用。</value></data>
+  <data name="CliSession.RequestCommands.UTF8RequestBody" xml:space="preserve"><value>UTF-8 請求本文。</value></data>
+  <data name="CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB" xml:space="preserve"><value>二進位請求本文檔案，上限 4 MiB。</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody" xml:space="preserve"><value>Fiddler 橋接擴充在 EOF 之前回傳了空的本文區塊。</value></data>
+  <data name="CliSession.CliActions.BodyAndBodyFileCannotBeCombined" xml:space="preserve"><value>--body 與 --body-file 無法同時使用。</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyFileWasNotFound" xml:space="preserve"><value>找不到請求本文檔案。</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>請求本文大小不得超過 {0} 位元組。</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket" xml:space="preserve"><value>Fiddler 橋接擴充在 EOF 之前回傳了空的 WebSocket 區塊。</value></data>
+  <data name="CliSession.CapturedSession" xml:space="preserve"><value>已擷取為工作階段 {0}：{1} {2}</value></data>
+  <data name="CliSession.RequestWaitTimedOut" xml:space="preserve"><value>請求已受理，但等待對應的完成工作階段時逾時。</value></data>
+  <data name="CliSession.Unknown" xml:space="preserve"><value>未知</value></data>
+</root>

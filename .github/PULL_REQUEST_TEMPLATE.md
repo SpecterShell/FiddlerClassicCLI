@@ -13,7 +13,7 @@
 ## Checklist (check items applicable to this change)
 
 - [ ] Protocol DTOs, dispatcher, bridge client, CLI, MCP tools, and tool annotations are updated together (if public operations changed)
-- [ ] `README.md` / `README.zh-CN.md` and `docs/en-US/` / `docs/zh-CN/` (including `feature-types.md`) are updated in parity (if public behavior changed)
-- [ ] Localized `.resx` / `Installer.psd1` catalogs maintain `en-US` and `zh-CN` parity (if user-facing messages changed)
+- [ ] English root docs (`README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`) and `docs/<locale>/` (including `feature-types.md`) are updated in parity across all 14 supported locales (if public behavior changed)
+- [ ] Localized `.resx` / `Installer.psd1` catalogs under `locales/<locale>/` maintain parity across all 14 supported locales (if user-facing messages changed)
 - [ ] No secrets, captured traffic, `.saz`/`.farx`/`.har` files, build artifacts, or Telerik/Fiddler binaries are included
 - [ ] Third-party GitHub Actions remain pinned to full commit SHAs (if workflows changed)

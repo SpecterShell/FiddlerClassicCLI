@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>La modalità di ascolto deve essere 'loopback', 'all' o 'selected'.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>La modalità di avvio deve essere 'enabled', 'disabled' o 'last-state'.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>La modalità di autenticazione deve essere 'required', 'non-loopback' o 'none'.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Scegli al massimo {0} indirizzi IPv4 del listener.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Gli indirizzi espliciti richiedono la modalità di ascolto 'selected'.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Scegli almeno un indirizzo IPv4 per la modalità di ascolto 'selected'.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Gli indirizzi selezionati devono essere indirizzi IPv4 unicast univoci in notazione decimale puntata.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>L'accesso MCP HTTP remoto richiede conferma esplicita. Le credenziali bearer viaggiano senza crittografia e possono essere riutilizzate se intercettate sulla rete.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>L'accesso MCP HTTP non autenticato richiede conferma esplicita. Qualsiasi client che raggiunge il listener può leggere il traffico catturato ed eseguire ogni azione MCP senza token.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Token CLI predefinito</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Scheda di rete</value></data>
+</root>

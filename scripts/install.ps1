@@ -34,8 +34,9 @@ Skips installing the agent skill with pnpx, pnpm, npx, or corepack.
 Writes only the installation receipt to stdout. Errors go to stderr with a nonzero exit code.
 
 .PARAMETER Locale
-Uses system, en-US, or zh-CN for human output without saving a preference. Defaults to the
-saved current-user preference, then the Windows display language. JSON messages stay English.
+Uses system or a supported locale code (en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it,
+pl, tr, cs) for human output without saving a preference. Defaults to the saved current-user
+preference, then the Windows display language. JSON messages stay English.
 #>
 [CmdletBinding()]
 param(
@@ -174,14 +175,26 @@ namespace FiddlerClassicCLI {
     } catch { return [Globalization.CultureInfo]::InstalledUICulture }
 }
 
-# Preference reads are bounded and never create or update the user's locale file.
+function Get-InstallerSupportedLocales {
+    return @('en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'es', 'pt-BR', 'ru', 'it', 'pl', 'tr', 'cs')
+}
+
+# Preference reads are bounded and never create or update the user's configuration file.
 function Read-InstallerPreference {
-    $path = Join-Path $env:LOCALAPPDATA 'FiddlerClassicCLI/locale.txt'
+    $path = Join-Path $env:LOCALAPPDATA 'FiddlerClassicCLI/config.json'
     try {
         Assert-NoReparsePoint $path
         if (-not [IO.File]::Exists($path)) { return 'system' }
-        $text = Read-InstallerData $path 64
-        if ($text.Trim() -in @('system', 'en-US', 'zh-CN')) { return $text.Trim() }
+        $text = Read-InstallerData $path 262144
+        if (-not $text.TrimStart().StartsWith('{')) { return 'system' }
+        $config = $text | ConvertFrom-Json
+        if ($config -is [pscustomobject]) {
+            $property = $config.PSObject.Properties['Locale']
+            if ($null -ne $property -and $property.Value -is [string]) {
+                $trimmed = $property.Value.Trim()
+                if ($trimmed -in (@('system') + (Get-InstallerSupportedLocales))) { return $trimmed }
+            }
+        }
     } catch { }
     return 'system'
 }
@@ -191,16 +204,31 @@ function Resolve-InstallerLocale {
     param([string]$InvocationOverride, [string]$SavedPreference, [Globalization.CultureInfo]$SystemCulture)
     $preference = if ($null -ne $InvocationOverride -and $InvocationOverride -ne '') { $InvocationOverride } else { $SavedPreference }
     if (-not $preference) { $preference = 'system' }
-    switch ($preference.ToLowerInvariant()) {
-        'en-us' { return 'en-US' }
-        'zh-cn' { return 'zh-CN' }
-        'system' {
-            if (-not $SystemCulture) { $SystemCulture = Get-InstallerSystemCulture }
-            if ($SystemCulture.Name -match '^zh-(?:CN|SG)(?:-|$)|^zh-Hans(?:-|$)') { return 'zh-CN' }
-            return 'en-US'
+    if ($preference -ieq 'system') {
+        if (-not $SystemCulture) { $SystemCulture = Get-InstallerSystemCulture }
+        for ($current = $SystemCulture; $current -and $current.Name; $current = $current.Parent) {
+            switch ($current.Name) {
+                { $_ -in @('zh-CN', 'zh-SG', 'zh-Hans') } { return 'zh-Hans' }
+                { $_ -in @('zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant') } { return 'zh-Hant' }
+                'ja' { return 'ja' }
+                'ko' { return 'ko' }
+                'de' { return 'de' }
+                'fr' { return 'fr' }
+                'es' { return 'es' }
+                'pt' { return 'pt-BR' }
+                'ru' { return 'ru' }
+                'it' { return 'it' }
+                'pl' { return 'pl' }
+                'tr' { return 'tr' }
+                'cs' { return 'cs' }
+            }
         }
-        default { Stop-InstallerError 'LocaleInvalid' }
+        return 'en'
     }
+    foreach ($supported in (Get-InstallerSupportedLocales)) {
+        if ($preference -ieq $supported) { return $supported }
+    }
+    Stop-InstallerError 'LocaleInvalid'
 }
 
 # Reads strict UTF-8 with the same byte bound for local catalogs and preferences.
@@ -225,7 +253,7 @@ function Read-InstallerData {
 # Fetches data from one fixed source, without redirects, credentials, or executable content.
 function Receive-InstallerCatalog {
     param([string]$Language, $Client)
-    if ($Language -cnotin @('en-US', 'zh-CN')) { throw 'Installer.CatalogInvalid' }
+    if ($Language -cnotin (Get-InstallerSupportedLocales)) { throw 'Installer.CatalogInvalid' }
     Add-Type -AssemblyName System.Net.Http
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $ownsClient = -not $Client
@@ -344,7 +372,7 @@ function Import-InstallerCatalog {
 # A checkout supplies its own catalogs; standalone invocations use the fixed data endpoint.
 function Get-InstallerCatalog {
     param([string]$Language, [string]$ScriptDirectory = $PSScriptRoot)
-    if ($Language -cnotin @('en-US', 'zh-CN')) { throw 'Installer.CatalogInvalid' }
+    if ($Language -cnotin (Get-InstallerSupportedLocales)) { throw 'Installer.CatalogInvalid' }
     if ($ScriptDirectory) {
         $path = Join-Path (Split-Path -Parent $ScriptDirectory) "locales/$Language/Installer.psd1"
         try {
@@ -360,13 +388,13 @@ function Initialize-InstallerLocale {
     param([string]$InvocationOverride, [string]$ScriptDirectory = $PSScriptRoot, [switch]$JsonOutput)
     $script:InstallerEnglish = $null
     $script:InstallerMessages = $null
-    $script:InstallerEnglish = Get-InstallerCatalog 'en-US' $ScriptDirectory
+    $script:InstallerEnglish = Get-InstallerCatalog 'en' $ScriptDirectory
     $script:InstallerMessages = $script:InstallerEnglish
-    $script:InstallerLocale = 'en-US'
+    $script:InstallerLocale = 'en'
     $script:InstallerJson = $JsonOutput.IsPresent
     $savedPreference = if ($InvocationOverride) { 'system' } else { Read-InstallerPreference }
     $resolved = Resolve-InstallerLocale $InvocationOverride $savedPreference
-    if (-not $JsonOutput -and $resolved -ne 'en-US') {
+    if (-not $JsonOutput -and $resolved -ne 'en') {
         try { $script:InstallerMessages = Get-InstallerCatalog $resolved $ScriptDirectory; $script:InstallerLocale = $resolved }
         catch { }
     }

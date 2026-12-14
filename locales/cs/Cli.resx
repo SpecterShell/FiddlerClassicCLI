@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Cli.DaemonShutdownCommands.SetAutomaticDaemonShutdownDoesNotStart" xml:space="preserve"><value>Nastaví automatické vypnutí démona. Nespouští zastaveného démona.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownPolicyNeverManualOnlyDefaultOr" xml:space="preserve"><value>Zásada vypnutí: never (pouze ručně, výchozí) nebo idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownRequiresNeverOrIdle" xml:space="preserve"><value>--shutdown vyžaduje never nebo idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutInMinutes1Default30" xml:space="preserve"><value>Časový limit nečinnosti v minutách (1-{0}, výchozí 30). Používá se se zásadou idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleMinutesMustBeBetween1And" xml:space="preserve"><value>--idle-minutes musí být mezi 1 a {0}.</value></data>
+  <data name="Cli.DaemonShutdownCommands.SpecifyShutdownOrIdleMinutes" xml:space="preserve"><value>Zadejte --shutdown nebo --idle-minutes.</value></data>
+  <data name="Cli.DaemonShutdownCommands.AutomaticShutdown" xml:space="preserve"><value>Automatické vypnutí: {0}</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutMinutes" xml:space="preserve"><value>Limit nečinnosti:    {0} minut</value></data>
+  <data name="Cli.CommandFactory.UnofficialCLIAndMCPServerForFiddler" xml:space="preserve"><value>Neoficiální CLI a MCP server pro Fiddler Classic 5.x a 6.x ve Windows.</value></data>
+  <data name="Cli.CommandFactory.WriteMachineReadableJSON" xml:space="preserve"><value>Zapíše strojově čitelný JSON.</value></data>
+  <data name="Cli.CommandFactory.CheckFiddlerBridgeProcessPipeAndConfiguration" xml:space="preserve"><value>Zkontroluje stav Fiddleru, mostu, procesu, roury a konfigurace.</value></data>
+  <data name="Cli.CommandFactory.WriteMetadataOnlyDiagnosticsToANew" xml:space="preserve"><value>Zapíše diagnostiku pouze s metadaty do nového absolutního souboru bez spuštění démona.</value></data>
+  <data name="Cli.CommandFactory.DiagnosticReport" xml:space="preserve"><value>Diagnostická zpráva: {0}</value></data>
+  <data name="Cli.CommandFactory.CouldNotCreateTheDiagnosticFileChoose" xml:space="preserve"><value>Diagnostický soubor se nepodařilo vytvořit. Zvolte nový soubor v existujícím zapisovatelném adresáři.</value></data>
+  <data name="Cli.CommandFactory.ShowFiddlerInstallationBridgeProxyAndSession" xml:space="preserve"><value>Zobrazí stav instalace Fiddleru, mostu, proxy a relací.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsAttachedAsTheWindowsSystem" xml:space="preserve"><value>Fiddler je připojen jako systémová proxy Windows.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsDetachedFromTheWindowsSystem" xml:space="preserve"><value>Fiddler je odpojen od systémové proxy Windows. Výslovně směrovaný provoz může stále dosáhnout jeho naslouchajícího portu proxy.</value></data>
+  <data name="Cli.CommandFactory.InstallOrRemoveTheFiddlerExtensionBridge" xml:space="preserve"><value>Nainstaluje nebo odebere most rozšíření Fiddleru.</value></data>
+  <data name="Cli.CommandFactory.CopyBridgeAssembliesIntoTheCurrentUser" xml:space="preserve"><value>Zkopíruje sestavení mostu do adresáře Fiddler Scripts aktuálního uživatele.</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalledRestartFiddlerClassicToLoad" xml:space="preserve"><value>Most byl nainstalován. Restartujte Fiddler Classic, aby se načetl.</value></data>
+  <data name="Cli.CommandFactory.RemoveBridgeAssembliesFromTheCurrentUser" xml:space="preserve"><value>Odebere sestavení mostu z adresáře Fiddler Scripts aktuálního uživatele.</value></data>
+  <data name="Cli.CommandFactory.UninstallTheFiddlerClassicBridge" xml:space="preserve"><value>Odinstalovat most Fiddler Classic?</value></data>
+  <data name="Cli.CommandFactory.RemovedBridgeFiles" xml:space="preserve"><value>Odebráno {0} souborů mostu.</value></data>
+  <data name="Cli.CommandFactory.ManageThePersistentCLIBackgroundProcess" xml:space="preserve"><value>Spravuje trvalý proces CLI na pozadí.</value></data>
+  <data name="Cli.CommandFactory.StartTheCLIDaemonIfItIs" xml:space="preserve"><value>Spustí démona CLI, pokud ještě neběží.</value></data>
+  <data name="Cli.CommandFactory.ShowCLIDaemonProcessAndPipeStatus" xml:space="preserve"><value>Zobrazí stav procesu a roury démona CLI.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonIsNotRunning" xml:space="preserve"><value>Démon CLI neběží.</value></data>
+  <data name="Cli.CommandFactory.StopTheCLIDaemonAndItsMCP" xml:space="preserve"><value>Zastaví démona CLI a jeho posluchač MCP HTTP. Aktivní operace mohou být přerušeny. Uložená nastavení a Fiddler zůstanou beze změny.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonStopped" xml:space="preserve"><value>Démon CLI byl zastaven.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonWasNotRunning" xml:space="preserve"><value>Démon CLI neběžel.</value></data>
+  <data name="Cli.CommandFactory.RunTheCLIDaemonInTheForeground" xml:space="preserve"><value>Spustí démona CLI v popředí.</value></data>
+  <data name="Cli.CommandFactory.ManageLocalHostConfiguration" xml:space="preserve"><value>Spravuje místní konfiguraci hostitele.</value></data>
+  <data name="Cli.CommandFactory.ShowOrRotateTheHTTPMCPBearer" xml:space="preserve"><value>Zobrazí nebo obnoví přístupový token HTTP MCP.</value></data>
+  <data name="Cli.CommandFactory.PrintTheHTTPMCPBearerToken" xml:space="preserve"><value>Vypíše přístupový token HTTP MCP.</value></data>
+  <data name="Cli.CommandFactory.GenerateAndStoreANewHTTPMCP" xml:space="preserve"><value>Vygeneruje a uloží nový přístupový token HTTP MCP.</value></data>
+  <data name="Cli.CommandFactory.FiddlerInstalled" xml:space="preserve"><value>Fiddler nainstalován: {0} {1}</value></data>
+  <data name="Cli.CommandFactory.FiddlerRunning" xml:space="preserve"><value>Fiddler běží:         {0} {1}</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalled" xml:space="preserve"><value>Most nainstalován:    {0}</value></data>
+  <data name="Cli.CommandFactory.BridgeConnected" xml:space="preserve"><value>Most připojen:        {0}</value></data>
+  <data name="Cli.CommandFactory.SystemProxy" xml:space="preserve"><value>Systémová proxy:      {0}</value></data>
+  <data name="Cli.CommandFactory.ProxyListening" xml:space="preserve"><value>Proxy naslouchá:      {0} {1}</value></data>
+  <data name="Cli.CommandFactory.HTTPSDecryption" xml:space="preserve"><value>Dešifrování HTTPS:    {0}</value></data>
+  <data name="Cli.CommandFactory.SessionsComplete" xml:space="preserve"><value>Relace:               {0} ({1} dokončeno)</value></data>
+  <data name="Cli.CommandFactory.CLIDaemon" xml:space="preserve"><value>Démon CLI:            {0}</value></data>
+  <data name="Cli.CommandFactory.ProcessPID" xml:space="preserve"><value>Proces:               PID {0}</value></data>
+  <data name="Cli.CommandFactory.Started" xml:space="preserve"><value>Spuštěno:             {0}</value></data>
+  <data name="Cli.CommandFactory.Pipe" xml:space="preserve"><value>Roura:                {0}</value></data>
+  <data name="Cli.CommandFactory.HostVersion" xml:space="preserve"><value>Verze hostitele:      {0}</value></data>
+  <data name="Cli.CommandFactory.ActiveOperations" xml:space="preserve"><value>Aktivní operace:      {0}</value></data>
+  <data name="Cli.CommandFactory.IdleSeconds" xml:space="preserve"><value>Nečinnost:            {0:0} s</value></data>
+  <data name="Cli.CliActions.WindowsIsRequired" xml:space="preserve"><value>Vyžaduje systém Windows.</value></data>
+  <data name="Cli.CliActions.FiddlerClassicWasNotFound" xml:space="preserve"><value>Fiddler Classic nebyl nalezen.</value></data>
+  <data name="Cli.CliActions.VersionUnavailable" xml:space="preserve"><value>Verze není dostupná.</value></data>
+  <data name="Cli.CliActions.FiddlerIsNotRunning" xml:space="preserve"><value>Fiddler neběží.</value></data>
+  <data name="Cli.CliActions.NamedPipeConnected" xml:space="preserve"><value>Pojmenovaná roura připojena.</value></data>
+  <data name="Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" xml:space="preserve"><value>Po instalaci mostu spusťte nebo restartujte Fiddler.</value></data>
+  <data name="Cli.Error" xml:space="preserve"><value>Chyba [{0}]: {1}</value></data>
+  <data name="Cli.ConfirmationPrompt" xml:space="preserve"><value>{0} [y/N] </value></data>
+  <data name="Cli.WaitTimeout" xml:space="preserve"><value>Časový limit čekání nebo nečinnosti v sekundách (1-60).</value></data>
+  <data name="Cli.Range" xml:space="preserve"><value>{0} musí být mezi {1} a {2}.</value></data>
+  <data name="Cli.RangeWithUnit" xml:space="preserve"><value>{0} musí být mezi {1} a {2} {3}.</value></data>
+  <data name="Cli.RangeLabel.Timeout" xml:space="preserve"><value>Časový limit</value></data>
+  <data name="Cli.RangeLabel.Port" xml:space="preserve"><value>Port</value></data>
+  <data name="Cli.RangeLabel.Limit" xml:space="preserve"><value>Limit</value></data>
+  <data name="Cli.RangeLabel.Hold" xml:space="preserve"><value>Podržení</value></data>
+  <data name="Cli.RangeLabel.Latency" xml:space="preserve"><value>Zpoždění</value></data>
+  <data name="Cli.Unit.seconds" xml:space="preserve"><value>sekund</value></data>
+  <data name="Cli.CaptureGroup" xml:space="preserve"><value>Připojí nebo odpojí Fiddler Classic pouze jako systémovou proxy hostitelského systému Windows. Běžící proxy Fiddleru nadále přijímá provoz výslovně zaslaný na její port bez ohledu na připojení.</value></data>
+  <data name="Cli.CaptureStart" xml:space="preserve"><value>Připojí Fiddler Classic pouze jako systémovou proxy hostitelského systému Windows. Běžící proxy Fiddleru nadále přijímá provoz výslovně zaslaný na její port bez ohledu na připojení.</value></data>
+  <data name="Cli.CaptureStop" xml:space="preserve"><value>Odpojí Fiddler Classic pouze od systémové proxy hostitelského systému Windows. Běžící proxy Fiddleru nadále přijímá provoz výslovně zaslaný na její port bez ohledu na připojení.</value></data>
+  <data name="Cli.LocaleOption" xml:space="preserve"><value>Jazyk zobrazení: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr nebo cs. Přepíše uloženou předvolbu pro toto volání.</value></data>
+  <data name="Cli.LocaleGroup" xml:space="preserve"><value>Spravuje jazyk aplikace bez spuštění démona.</value></data>
+  <data name="Cli.LocaleShow" xml:space="preserve"><value>Zobrazí uloženou předvolbu a účinný jazyk zobrazení.</value></data>
+  <data name="Cli.LocaleSet" xml:space="preserve"><value>Uloží jazykovou předvolbu aplikace pro budoucí volání.</value></data>
+  <data name="Cli.LocalePreference" xml:space="preserve"><value>Předvolba jazyka: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr nebo cs (bez rozlišení velikosti písmen).</value></data>
+  <data name="Cli.LocaleResult" xml:space="preserve"><value>Předvolba jazyka: {0}
+Účinný jazyk:     {1}</value></data>
+  <data name="Cli.WindowsOnly" xml:space="preserve"><value>fiddler-classic-cli podporuje pouze Windows.</value></data>
+  <data name="Cli.Running" xml:space="preserve"><value>běží</value></data>
+  <data name="Cli.Stopped" xml:space="preserve"><value>zastaveno</value></data>
+  <data name="Cli.Port" xml:space="preserve"><value>port {0}</value></data>
+  <data name="Cli.Pass" xml:space="preserve"><value>OK</value></data>
+  <data name="Cli.Fail" xml:space="preserve"><value>CHYBA</value></data>
+  <data name="Cli.Column.ID" xml:space="preserve"><value>ID</value></data>
+  <data name="Cli.Column.METHOD" xml:space="preserve"><value>METODA</value></data>
+  <data name="Cli.Column.STATUS" xml:space="preserve"><value>STAV</value></data>
+  <data name="Cli.Column.PROCESS" xml:space="preserve"><value>PROCES</value></data>
+  <data name="Cli.Column.DIRECTION" xml:space="preserve"><value>SMĚR</value></data>
+  <data name="Cli.Column.OPCODE" xml:space="preserve"><value>OPCODE</value></data>
+  <data name="Cli.Column.BYTES" xml:space="preserve"><value>BAJTY</value></data>
+  <data name="Cli.Column.FINAL" xml:space="preserve"><value>KONEC</value></data>
+  <data name="Cli.Column.TIMESTAMP" xml:space="preserve"><value>ČAS</value></data>
+  <data name="Cli.Column.ACTIVE" xml:space="preserve"><value>AKTIVNÍ</value></data>
+  <data name="Cli.Column.LASTSEEN" xml:space="preserve"><value>NAPOSLEDY</value></data>
+  <data name="Cli.Column.NAME" xml:space="preserve"><value>NÁZEV</value></data>
+  <data name="Cli.Column.STATE" xml:space="preserve"><value>STAV</value></data>
+  <data name="Cli.Column.REQUESTS" xml:space="preserve"><value>POŽADAVKY</value></data>
+  <data name="Cli.Column.REMOTE" xml:space="preserve"><value>VZDÁLENÝ</value></data>
+  <data name="Cli.Column.URL" xml:space="preserve"><value>URL</value></data>
+  <data name="Cli.Column.CLIENTS" xml:space="preserve"><value>KLIENTI</value></data>
+  <data name="Cli.DoctorLine" xml:space="preserve"><value>{0,-4} {1,-20} {2}</value></data>
+  <data name="Cli.DoctorCheck.windows" xml:space="preserve"><value>windows</value></data>
+  <data name="Cli.DoctorCheck.fiddler-installed" xml:space="preserve"><value>fiddler-instalace</value></data>
+  <data name="Cli.DoctorCheck.fiddler-supported-version" xml:space="preserve"><value>fiddler-verze</value></data>
+  <data name="Cli.DoctorCheck.bridge-installed" xml:space="preserve"><value>most-instalace</value></data>
+  <data name="Cli.DoctorCheck.fiddler-running" xml:space="preserve"><value>fiddler-bezi</value></data>
+  <data name="Cli.DoctorCheck.bridge-connected" xml:space="preserve"><value>most-pripojen</value></data>
+  <data name="Cli.DoctorCheck.token-file" xml:space="preserve"><value>soubor-tokenu</value></data>
+  <data name="Cli.ConfirmationRequired" xml:space="preserve"><value>Je vyžadováno potvrzení. V neinteraktivním režimu použijte --yes.</value></data>
+  <data name="Cli.ConfirmWithoutPrompting" xml:space="preserve"><value>Potvrdí bez výzvy.</value></data>
+  <data name="Cli.ConfirmReplacementWithoutPrompting" xml:space="preserve"><value>Potvrdí nahrazení bez výzvy.</value></data>
+  <data name="Cli.HelpOptionDescription" xml:space="preserve"><value>Zobrazí nápovědu a informace o použití.</value></data>
+  <data name="Cli.VersionOptionDescription" xml:space="preserve"><value>Zobrazí informace o verzi.</value></data>
+</root>

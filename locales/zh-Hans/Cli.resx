@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Cli.DaemonShutdownCommands.SetAutomaticDaemonShutdownDoesNotStart" xml:space="preserve"><value>设置守护进程自动关闭策略。不会启动已停止的守护进程。</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownPolicyNeverManualOnlyDefaultOr" xml:space="preserve"><value>关闭策略：never (仅手动，默认) 或 idle。</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownRequiresNeverOrIdle" xml:space="preserve"><value>--shutdown 必须为 never 或 idle。</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutInMinutes1Default30" xml:space="preserve"><value>空闲超时分钟数 (1-{0}，默认 30)。用于 idle 策略。</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleMinutesMustBeBetween1And" xml:space="preserve"><value>--idle-minutes 必须介于 1 和 {0} 之间。</value></data>
+  <data name="Cli.DaemonShutdownCommands.SpecifyShutdownOrIdleMinutes" xml:space="preserve"><value>请指定 --shutdown 或 --idle-minutes。</value></data>
+  <data name="Cli.DaemonShutdownCommands.AutomaticShutdown" xml:space="preserve"><value>自动关闭：{0}</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutMinutes" xml:space="preserve"><value>空闲超时：{0} 分钟</value></data>
+  <data name="Cli.CommandFactory.UnofficialCLIAndMCPServerForFiddler" xml:space="preserve"><value>适用于 Windows 上 Fiddler Classic 5.x 和 6.x 的非官方 CLI 与 MCP 服务器。</value></data>
+  <data name="Cli.CommandFactory.WriteMachineReadableJSON" xml:space="preserve"><value>输出机器可读的 JSON。</value></data>
+  <data name="Cli.CommandFactory.CheckFiddlerBridgeProcessPipeAndConfiguration" xml:space="preserve"><value>检查 Fiddler、桥接、进程、管道及配置状态。</value></data>
+  <data name="Cli.CommandFactory.WriteMetadataOnlyDiagnosticsToANew" xml:space="preserve"><value>将仅含元数据的诊断信息写入新的绝对路径文件，不启动守护进程。</value></data>
+  <data name="Cli.CommandFactory.DiagnosticReport" xml:space="preserve"><value>诊断报告：{0}</value></data>
+  <data name="Cli.CommandFactory.CouldNotCreateTheDiagnosticFileChoose" xml:space="preserve"><value>无法创建诊断文件。请选择现有可写目录中的新文件。</value></data>
+  <data name="Cli.CommandFactory.ShowFiddlerInstallationBridgeProxyAndSession" xml:space="preserve"><value>显示 Fiddler 安装、桥接、代理和会话状态。</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsAttachedAsTheWindowsSystem" xml:space="preserve"><value>Fiddler 已设为 Windows 系统代理。</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsDetachedFromTheWindowsSystem" xml:space="preserve"><value>Fiddler 已从 Windows 系统代理分离。显式路由的流量仍可到达它正在监听的代理端口。</value></data>
+  <data name="Cli.CommandFactory.InstallOrRemoveTheFiddlerExtensionBridge" xml:space="preserve"><value>安装或移除 Fiddler 扩展桥接。</value></data>
+  <data name="Cli.CommandFactory.CopyBridgeAssembliesIntoTheCurrentUser" xml:space="preserve"><value>将桥接程序集复制到当前用户的 Fiddler Scripts 目录。</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalledRestartFiddlerClassicToLoad" xml:space="preserve"><value>桥接已安装。请重启 Fiddler Classic 以加载桥接。</value></data>
+  <data name="Cli.CommandFactory.RemoveBridgeAssembliesFromTheCurrentUser" xml:space="preserve"><value>从当前用户的 Fiddler Scripts 目录移除桥接程序集。</value></data>
+  <data name="Cli.CommandFactory.UninstallTheFiddlerClassicBridge" xml:space="preserve"><value>卸载 Fiddler Classic 桥接？</value></data>
+  <data name="Cli.CommandFactory.RemovedBridgeFiles" xml:space="preserve"><value>已移除 {0} 个桥接文件。</value></data>
+  <data name="Cli.CommandFactory.ManageThePersistentCLIBackgroundProcess" xml:space="preserve"><value>管理持久运行的 CLI 后台进程。</value></data>
+  <data name="Cli.CommandFactory.StartTheCLIDaemonIfItIs" xml:space="preserve"><value>CLI 守护进程未运行时将其启动。</value></data>
+  <data name="Cli.CommandFactory.ShowCLIDaemonProcessAndPipeStatus" xml:space="preserve"><value>显示 CLI 守护进程及管道状态。</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonIsNotRunning" xml:space="preserve"><value>CLI 守护进程未运行。</value></data>
+  <data name="Cli.CommandFactory.StopTheCLIDaemonAndItsMCP" xml:space="preserve"><value>停止 CLI 守护进程及其 MCP HTTP 监听器。活跃操作可能被中断。保存的设置和 Fiddler 不受影响。</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonStopped" xml:space="preserve"><value>CLI 守护进程已停止。</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonWasNotRunning" xml:space="preserve"><value>CLI 守护进程原本未运行。</value></data>
+  <data name="Cli.CommandFactory.RunTheCLIDaemonInTheForeground" xml:space="preserve"><value>在前台运行 CLI 守护进程。</value></data>
+  <data name="Cli.CommandFactory.ManageLocalHostConfiguration" xml:space="preserve"><value>管理本地主机配置。</value></data>
+  <data name="Cli.CommandFactory.ShowOrRotateTheHTTPMCPBearer" xml:space="preserve"><value>显示或轮换 HTTP MCP bearer 令牌。</value></data>
+  <data name="Cli.CommandFactory.PrintTheHTTPMCPBearerToken" xml:space="preserve"><value>输出 HTTP MCP bearer 令牌。</value></data>
+  <data name="Cli.CommandFactory.GenerateAndStoreANewHTTPMCP" xml:space="preserve"><value>生成并保存新的 HTTP MCP bearer 令牌。</value></data>
+  <data name="Cli.CommandFactory.FiddlerInstalled" xml:space="preserve"><value>Fiddler 已安装：{0} {1}</value></data>
+  <data name="Cli.CommandFactory.FiddlerRunning" xml:space="preserve"><value>Fiddler 正在运行：{0} {1}</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalled" xml:space="preserve"><value>桥接已安装：     {0}</value></data>
+  <data name="Cli.CommandFactory.BridgeConnected" xml:space="preserve"><value>桥接已连接：     {0}</value></data>
+  <data name="Cli.CommandFactory.SystemProxy" xml:space="preserve"><value>系统代理：       {0}</value></data>
+  <data name="Cli.CommandFactory.ProxyListening" xml:space="preserve"><value>代理正在监听：   {0} {1}</value></data>
+  <data name="Cli.CommandFactory.HTTPSDecryption" xml:space="preserve"><value>HTTPS 解密：     {0}</value></data>
+  <data name="Cli.CommandFactory.SessionsComplete" xml:space="preserve"><value>会话：           {0} ({1} 个已完成)</value></data>
+  <data name="Cli.CommandFactory.CLIDaemon" xml:space="preserve"><value>CLI 守护进程：   {0}</value></data>
+  <data name="Cli.CommandFactory.ProcessPID" xml:space="preserve"><value>进程：           PID {0}</value></data>
+  <data name="Cli.CommandFactory.Started" xml:space="preserve"><value>启动时间：       {0}</value></data>
+  <data name="Cli.CommandFactory.Pipe" xml:space="preserve"><value>管道：           {0}</value></data>
+  <data name="Cli.CommandFactory.HostVersion" xml:space="preserve"><value>主机版本：       {0}</value></data>
+  <data name="Cli.CommandFactory.ActiveOperations" xml:space="preserve"><value>活跃操作：{0}</value></data>
+  <data name="Cli.CommandFactory.IdleSeconds" xml:space="preserve"><value>空闲：{0:0} 秒</value></data>
+  <data name="Cli.CliActions.WindowsIsRequired" xml:space="preserve"><value>需要 Windows。</value></data>
+  <data name="Cli.CliActions.FiddlerClassicWasNotFound" xml:space="preserve"><value>未找到 Fiddler Classic。</value></data>
+  <data name="Cli.CliActions.VersionUnavailable" xml:space="preserve"><value>无法获取版本。</value></data>
+  <data name="Cli.CliActions.FiddlerIsNotRunning" xml:space="preserve"><value>Fiddler 未运行。</value></data>
+  <data name="Cli.CliActions.NamedPipeConnected" xml:space="preserve"><value>命名管道已连接。</value></data>
+  <data name="Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" xml:space="preserve"><value>安装桥接后请启动或重启 Fiddler。</value></data>
+  <data name="Cli.Error" xml:space="preserve"><value>错误 [{0}]：{1}</value></data>
+  <data name="Cli.ConfirmationPrompt" xml:space="preserve"><value>{0} [y/N] </value></data>
+  <data name="Cli.WaitTimeout" xml:space="preserve"><value>等待或空闲超时秒数 (1-60)。</value></data>
+  <data name="Cli.Range" xml:space="preserve"><value>{0}必须介于 {1} 和 {2} 之间。</value></data>
+  <data name="Cli.RangeWithUnit" xml:space="preserve"><value>{0}必须介于 {1} 和 {2} {3}之间。</value></data>
+  <data name="Cli.RangeLabel.Timeout" xml:space="preserve"><value>超时</value></data>
+  <data name="Cli.RangeLabel.Port" xml:space="preserve"><value>端口</value></data>
+  <data name="Cli.RangeLabel.Limit" xml:space="preserve"><value>数量上限</value></data>
+  <data name="Cli.RangeLabel.Hold" xml:space="preserve"><value>暂停超时</value></data>
+  <data name="Cli.RangeLabel.Latency" xml:space="preserve"><value>延迟</value></data>
+  <data name="Cli.Unit.seconds" xml:space="preserve"><value>秒</value></data>
+  <data name="Cli.CaptureGroup" xml:space="preserve"><value>将 Fiddler Classic 设为或移出主机的 Windows 系统代理。无论是否设为系统代理，运行中的 Fiddler 代理都会继续接收显式发送到其端口的流量。</value></data>
+  <data name="Cli.CaptureStart" xml:space="preserve"><value>将 Fiddler Classic 设为主机的 Windows 系统代理。无论是否设为系统代理，运行中的 Fiddler 代理都会继续接收显式发送到其端口的流量。</value></data>
+  <data name="Cli.CaptureStop" xml:space="preserve"><value>将 Fiddler Classic 从主机的 Windows 系统代理移出。无论是否设为系统代理，运行中的 Fiddler 代理都会继续接收显式发送到其端口的流量。</value></data>
+  <data name="Cli.LocaleOption" xml:space="preserve"><value>显示语言：system、en、zh-Hans、zh-Hant、ja、ko、de、fr、es、pt-BR、ru、it、pl、tr 或 cs。仅在本次调用中覆盖保存的偏好。</value></data>
+  <data name="Cli.LocaleGroup" xml:space="preserve"><value>管理应用程序语言，不启动守护进程。</value></data>
+  <data name="Cli.LocaleShow" xml:space="preserve"><value>显示保存的偏好和实际显示语言。</value></data>
+  <data name="Cli.LocaleSet" xml:space="preserve"><value>保存后续调用使用的应用程序语言偏好。</value></data>
+  <data name="Cli.LocalePreference" xml:space="preserve"><value>语言偏好：system、en、zh-Hans、zh-Hant、ja、ko、de、fr、es、pt-BR、ru、it、pl、tr 或 cs (不区分大小写)。</value></data>
+  <data name="Cli.LocaleResult" xml:space="preserve"><value>语言偏好：{0}
+实际语言：{1}</value></data>
+  <data name="Cli.WindowsOnly" xml:space="preserve"><value>fiddler-classic-cli 仅支持 Windows。</value></data>
+  <data name="Cli.Running" xml:space="preserve"><value>运行中</value></data>
+  <data name="Cli.Stopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Cli.Port" xml:space="preserve"><value>端口 {0}</value></data>
+  <data name="Cli.Pass" xml:space="preserve"><value>通过</value></data>
+  <data name="Cli.Fail" xml:space="preserve"><value>失败</value></data>
+  <data name="Cli.Column.ID" xml:space="preserve"><value>ID</value></data>
+  <data name="Cli.Column.METHOD" xml:space="preserve"><value>方法</value></data>
+  <data name="Cli.Column.STATUS" xml:space="preserve"><value>状态</value></data>
+  <data name="Cli.Column.PROCESS" xml:space="preserve"><value>进程</value></data>
+  <data name="Cli.Column.DIRECTION" xml:space="preserve"><value>方向</value></data>
+  <data name="Cli.Column.OPCODE" xml:space="preserve"><value>操作码</value></data>
+  <data name="Cli.Column.BYTES" xml:space="preserve"><value>字节</value></data>
+  <data name="Cli.Column.FINAL" xml:space="preserve"><value>最终帧</value></data>
+  <data name="Cli.Column.TIMESTAMP" xml:space="preserve"><value>时间戳</value></data>
+  <data name="Cli.Column.ACTIVE" xml:space="preserve"><value>活跃</value></data>
+  <data name="Cli.Column.LASTSEEN" xml:space="preserve"><value>最后访问</value></data>
+  <data name="Cli.Column.NAME" xml:space="preserve"><value>名称</value></data>
+  <data name="Cli.Column.STATE" xml:space="preserve"><value>状态</value></data>
+  <data name="Cli.Column.REQUESTS" xml:space="preserve"><value>请求</value></data>
+  <data name="Cli.Column.REMOTE" xml:space="preserve"><value>远端</value></data>
+  <data name="Cli.Column.URL" xml:space="preserve"><value>URL</value></data>
+  <data name="Cli.Column.CLIENTS" xml:space="preserve"><value>客户端</value></data>
+  <data name="Cli.DoctorLine" xml:space="preserve"><value>{0,-4} {1,-20} {2}</value></data>
+  <data name="Cli.DoctorCheck.windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Cli.DoctorCheck.fiddler-installed" xml:space="preserve"><value>Fiddler 安装</value></data>
+  <data name="Cli.DoctorCheck.fiddler-supported-version" xml:space="preserve"><value>Fiddler 版本支持</value></data>
+  <data name="Cli.DoctorCheck.bridge-installed" xml:space="preserve"><value>桥接安装</value></data>
+  <data name="Cli.DoctorCheck.fiddler-running" xml:space="preserve"><value>Fiddler 进程</value></data>
+  <data name="Cli.DoctorCheck.bridge-connected" xml:space="preserve"><value>桥接连接</value></data>
+  <data name="Cli.DoctorCheck.token-file" xml:space="preserve"><value>令牌文件</value></data>
+  <data name="Cli.ConfirmationRequired" xml:space="preserve"><value>需要确认。非交互式调用请使用 --yes。</value></data>
+  <data name="Cli.ConfirmWithoutPrompting" xml:space="preserve"><value>直接确认，不显示提示。</value></data>
+  <data name="Cli.ConfirmReplacementWithoutPrompting" xml:space="preserve"><value>直接确认覆盖，不显示提示。</value></data>
+  <data name="Cli.HelpOptionDescription" xml:space="preserve"><value>显示帮助和用法信息。</value></data>
+  <data name="Cli.VersionOptionDescription" xml:space="preserve"><value>显示版本信息。</value></data>
+</root>

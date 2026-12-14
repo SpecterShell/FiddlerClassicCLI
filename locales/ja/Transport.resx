@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Fiddler ブリッジの操作に失敗しました。</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>CLI デーモンの操作に失敗しました。</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>プロトコル バージョン {0} はサポートされていません。{1} が必要です。</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>CLI デーモン プロトコル バージョン {0} はサポートされていません。{1} が必要です。</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>CLI デーモンのリクエスト ID が必要です。</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>CLI デーモンは終了処理中です。続行するには再度起動してください。</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>不明な CLI デーモン メソッド '{0}' です。</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Fiddler Classic の応答待機がタイムアウトしました。Fiddler が起動しており、ブリッジがインストールされているか確認してください。</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic を利用できません。Fiddler を起動し、'fiddler-classic-cli doctor' でブリッジを確認してください。</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>実行中の CLI デーモン ({0}) は現在の MCP HTTP 設定をサポートしていません。一致する CLI とブリッジをインストールし、'fiddler-classic-cli daemon stop' を実行して Fiddler を再起動してください。</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Fiddler Classic CLI デーモンの起動がタイムアウトしました。起動プロセスは終了コード {0} で終了しました。診断には 'fiddler-classic-cli daemon status' を実行してください。</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Fiddler Classic CLI デーモンの起動がタイムアウトしました。診断には 'fiddler-classic-cli daemon status' を実行してください。</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>MCP HTTP を管理するには、実行中の CLI デーモンを再起動する必要があります。</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>セッション {0} をリプレイ キューに追加しました。</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>{0} {1} をキューに追加しました。</value></data>
+</root>

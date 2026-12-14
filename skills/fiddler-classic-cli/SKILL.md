@@ -47,7 +47,7 @@ Use `app detect` for read-only discovery. Only run `app open` when asked (launch
 
 ## References
 
-Load only what the current task needs. Run `& $cliPath --locale en-US <command> --help` for exact flags in English.
+Load only what the current task needs. Run `& $cliPath --locale en <command> --help` for exact flags in English.
 
 - [Runtime](references/diagnostics-and-runtime.md): `doctor`, `status`, `config locale`, `app`, `bridge`, `daemon`
 - [Inspection](references/capture-and-inspection.md): `capture`, `sessions list|watch|show|body|diff|websocket`

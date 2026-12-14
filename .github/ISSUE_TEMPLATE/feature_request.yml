@@ -29,7 +29,7 @@ body:
     id: feature_type
     attributes:
       label: Expected feature category / 预期功能分类
-      description: See `docs/en-US/feature-types.md`. Native, Native adapter, Custom, Hybrid, and Host features are all valid categories.
+      description: See `docs/en/feature-types.md`. Native, Native adapter, Custom, Hybrid, and Host features are all valid categories.
       options:
         - Native or Native adapter (delegates to Fiddler Classic API)
         - Custom or Hybrid (adds bounded orchestration or UI behavior)

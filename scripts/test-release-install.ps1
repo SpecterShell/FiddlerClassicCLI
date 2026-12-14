@@ -32,7 +32,7 @@ if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
 foreach ($function in $ast.FindAll({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] }, $false)) {
     Invoke-Expression $function.Extent.Text
 }
-Initialize-InstallerLocale -InvocationOverride 'en-US' -ScriptDirectory $PSScriptRoot -JsonOutput
+Initialize-InstallerLocale -InvocationOverride 'en' -ScriptDirectory $PSScriptRoot -JsonOutput
 $utf8 = New-Object Text.UTF8Encoding($false)
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) ('fiddler-installer-test-' + [guid]::NewGuid().ToString('N'))
 New-PrivateDirectory $testRoot
@@ -446,7 +446,7 @@ try {
     $systemOnlyPath = "$env:WINDIR\System32"
     $noRunnerReceipt = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills none" -SkipBridge -SkipSkills:$false -CustomPath $systemOnlyPath
     Assert (-not $noRunnerReceipt.skillsInstalled) 'Missing runner reported skillsInstalled = true.'
-    $noRunnerHuman = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills none" -SkipBridge -SkipSkills:$false -CustomPath $systemOnlyPath -HumanOutput -Locale 'en-US'
+    $noRunnerHuman = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills none" -SkipBridge -SkipSkills:$false -CustomPath $systemOnlyPath -HumanOutput -Locale 'en'
     Assert ($noRunnerHuman.ExitCode -eq 0 -and -not $noRunnerHuman.Stderr -and $noRunnerHuman.Stdout.Contains('Skipped agent skill installation')) "Unexpected human skip output: $($noRunnerHuman.Stdout) $($noRunnerHuman.Stderr)"
 
     foreach ($spec in @(
@@ -480,7 +480,7 @@ try {
     [IO.File]::WriteAllText((Join-Path $failShimDir 'pnpx.cmd'), "@echo off`r`necho synthetic skills failure 1>&2`r`nexit /b 7`r`n", $utf8)
     Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills fail json" -SkipBridge -SkipSkills:$false -CustomPath "$failShimDir;$systemOnlyPath" -Fail -ErrorContains 'Agent skill installation failed'
     Assert ([IO.File]::Exists("$testRoot/skills fail json/fiddler-classic-cli.exe")) 'Skills failure rolled back the verified CLI.'
-    $failHuman = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills fail human" -SkipBridge -SkipSkills:$false -CustomPath "$failShimDir;$systemOnlyPath" -HumanOutput -Locale 'zh-CN'
+    $failHuman = Invoke-TestInstaller "$testRoot/current payload" -Target "$testRoot/skills fail human" -SkipBridge -SkipSkills:$false -CustomPath "$failShimDir;$systemOnlyPath" -HumanOutput -Locale 'zh-Hans'
     Assert ($failHuman.ExitCode -eq 0 -and $failHuman.Stdout -match '[\u4e00-\u9fff]' -and $failHuman.Stderr.Contains('synthetic skills failure')) "Unexpected human skills failure output: $($failHuman.Stdout) $($failHuman.Stderr)"
     Write-Host 'PASS skills runner priority, local/repo source, graceful skip, fake shims, and failure handling'
 

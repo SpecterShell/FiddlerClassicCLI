@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler köprüsü geçersiz bir yanıt döndürdü.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Köprü protokol sürümü {0} desteklenmiyor. Beklenen: {1}.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>Fiddler köprüsü yanıtı istekle eşleşmedi.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler köprüsü boş bir yük döndürdü.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>Fiddler Classic beklenirken zaman aşımı oluştu. Fiddler'ın çalıştığını ve köprünün kurulu olduğunu doğrulayın.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>Fiddler köprüsü bozuk JSON döndürdü.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler köprüsü geçersiz bir çerçeve döndürdü.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic kullanılamıyor. Fiddler'ı başlatın ve 'fiddler-classic-cli doctor' ile köprüyü doğrulayın.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>Adlandırılmış kanal eşi yanıt vermeden bağlantıyı kapattı.</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>Geçerli yürütülebilir dosya yolu kullanılamıyor.</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI daemon başlatılamadı.</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>Daemon sahipliği kullanılamıyor. Durum denetimi sırasında başlamış olabilir. İşlemi yeniden deneyin.</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI daemon durdurulurken zaman aşımı oluştu.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI daemon çalışmıyor.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>Çalışan CLI daemon geçerli MCP HTTP ayarlarını desteklemiyor. Uyumlu CLI ve köprüyü kurun, ardından daemon'u durdurup yeniden başlatın.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>CLI daemon geçersiz bir yanıt döndürdü.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>CLI daemon protokol sürümü {0} desteklenmiyor. Beklenen: {1}.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>CLI daemon yanıtı istekle eşleşmedi.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>CLI daemon boş bir yük döndürdü.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>Fiddler Classic CLI daemon beklenirken zaman aşımı oluştu.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI daemon kullanılamıyor. 'fiddler-classic-cli daemon stop' çalıştırıp yeniden deneyin.</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>Çalışan daemon kapatma ayarlarını desteklemiyor. CLI'ı güncelleyin, ardından daemon'u durdurup yeniden başlatın.</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>CLI daemon isteği geçersiz.</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>'{0}' için yük geçersiz.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>Aktarılan köprü isteği geçersiz.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>Köprü protokol sürümü {0} desteklenmiyor. Beklenen: {1}.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>Aktarılan köprü isteğinde istek kimliği veya işlem eksik.</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>Daemon sahipliği kullanılamıyor. Başka bir daemon veya çevrimdışı yapılandırma işlemi etkin olabilir. Başlatmayı yeniden deneyin.</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Bir HTTP istemcisinin yetkisini kaldırmak açık onay gerektirir.</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>Etkin yönetilen MCP HTTP bağlantısı yok.</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>Çalışan CLI daemon geçerli MCP HTTP ayarlarını desteklemiyor. Daemon'u durdurup yeniden başlatın.</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Bağlamalarını, bağlantı noktasını veya kimlik doğrulamasını değiştirmeden önce yönetilen MCP HTTP hizmetini devre dışı bırakın.</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>Yönetilen MCP HTTP hizmeti başlatılamadı: {0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>Yönetilen MCP HTTP hizmetini devre dışı bırakmak etkin istemcilerin bağlantısını keser ve onay gerektirir.</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>Bir HTTP istemcisinin yetkisini kaldırmak açık onay gerektirir.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>Bir HTTP bağlantısını kesmek açık onay gerektirir.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>'{0}' HTTP bağlantısı bulunamadı.</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>Seçili IPv4 adresleri kullanılamıyor: {0}. MCP HTTP'yi devre dışı bırakın ve etkin yerel adresler seçin.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>Desteklenmeyen HTTP kimlik doğrulama modu.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>En az bir yerel IP adresi gereklidir.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>Üstbilgi değerleri CR veya LF karakterleri içeremez.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>{0} konumundaki üstbilgi 'Ad: değer' biçimini kullanmalıdır.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>{0} konumundaki üstbilgi adı geçersiz.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>İstek gövdesi geçerli bir base64 değil.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>İstek gövdesi {0} baytı aşamaz.</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>Bilinmeyen köprü bileşeni.</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>Köprü bileşenleri bulunamadı. Yayımlanmış dağıtımı kullanın veya önce FiddlerClassicCLI.Bridge projesini derleyin.</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>Geçerli Fiddler Classic CLI yürütülebilir dosya yolu kullanılamıyor.</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>Başka bir CLI veya daemon yapılandırma güncellemesi beklenirken zaman aşımı oluştu. İşlemi yeniden deneyin.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>İstemci adı 1 ile {0} karakter arasında olmalıdır.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>En fazla {0} adlandırılmış HTTP istemcisi yetkilendirilebilir.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>'{0}' adlı bir HTTP istemcisi zaten var.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>İstemci kimliği gereklidir.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>Yetkili '{0}' HTTP istemcisi bulunamadı.</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>Bağlantı noktası 1 ile 65535 arasında olmalıdır.</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>Fiddler Classic CLI yapılandırması boş.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>Varsayılan HTTP taşıyıcı belirteci eksik.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>HTTP istemci listesi {0} girdi sınırını aşıyor.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>Yetkili HTTP istemci yapılandırması geçersiz.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>Bir kapatma modu veya boşta kalma zaman aşımı belirtin.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>Daemon kapatma modu never veya idle olmalıdır.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>Daemon boşta kalma zaman aşımı 1 ile {0} dakika arasında olmalıdır.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>En az bir HTTP hizmet ayarı belirtin.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>Bağlamalarını, bağlantı noktasını veya kimlik doğrulamasını değiştirmeden önce yönetilen MCP HTTP hizmetini devre dışı bırakın.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>Tanılama hedefi zaten var. Yeni bir dosya yolu seçin.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>Tanılama dosyası oluşturulamadı. Var olan yazılabilir bir dizinde yeni bir dosya seçin.</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Fiddler uygulama komutları Windows gerektirir.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>1-60 saniye arası bir zaman aşımı ve pozitif bir PID kullanın. --pid ve --path birlikte kullanılamaz.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>Fiddler'ı kapatmak veya yeniden başlatmak onay gerektirir. Önce yakalamaları kaydedin, ardından --yes kullanın.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler normal bir kapatma isteğini kabul edemiyor. Fiddler'daki açık iletişim kutularını kapatıp yeniden deneyin. İşlem zorla kapatılmadı.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler henüz kapanmadı. Bekleyen iletişim kutularını kaydedin veya kapatın ve yeniden denemeden önce app detect çalıştırın. Yeni bir örnek başlatılmadı.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler yaşam döngüsü işlemini tamamlayamadı. Yeniden denemeden önce app detect komutunu ve Fiddler iletişim kutularını kontrol edin.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>Fiddler Classic bulunamadı. Ayrı olarak kurun veya --path ile mutlak bir Fiddler.exe yolu belirtin.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>Yalnızca Fiddler Classic 5.x ve 6.x yürütülebilir dosyaları desteklenir.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>PID, bu Windows oturumunda bu kullanıcıya ait erişilebilir bir Fiddler işlemi değil.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>Birden fazla Fiddler işlemi çalışıyor. app detect kullanın, ardından birini --pid ile kapatın veya yeniden başlatın.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>Çalışan yürütülebilir dosyanın Fiddler Classic 5.x veya 6.x olduğu doğrulanamadı.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>Farklı bir Fiddler kurulumu çalışıyor. Seçilen kurulumu açmadan önce onu açıkça kapatın.</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows, Fiddler'ı başlatamadı. Yürütülebilir dosya yolunu ve izinleri kontrol edin. Yeniden başlatıyorsanız Fiddler zaten kapanmış olabilir.</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>Yol, Fiddler.exe adlı mutlak bir dosya yolu olmalıdır.</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>Biçim 'curl' veya 'raw-http' olmalıdır.</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>HAR çıktısı .har ile biten mutlak bir yol olmalıdır.</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler köprüsü EOF öncesinde boş bir gövde parçası döndürdü.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>İkili istek gövdeleri tek bir cURL komutu olarak temsil edilemez. --format raw-http kullanın.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>Bu isteğin yöntemi, URL'si veya üstbilgileri tek bir cURL komutu olarak güvenli biçimde temsil edilemez. --format raw-http kullanın.</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>Fiddler köprüsü geçersiz oturum listesi üstverisi döndürdü.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>Sınır 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Oturum kimliği sınırları geçersiz.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>Süre sınırları sonlu, negatif olmayan ve sıralı olmalıdır.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Gövde boyutu sınırları geçersiz.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>Oturum özetleri yalnızca üstveri filtrelerini destekler. Üstbilgi ve gövde aramaları desteklenmez.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>Fiddler yürütülebilir dosya yolu doğrulanamadı.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>Bir Fiddler işlemine erişim doğrulanamıyor. Fiddler ile aynı Windows kullanıcısını ve izin düzeyini kullanın.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>Başka bir Fiddler uygulama komutu sürüyor veya sahiplik kanalına erişilemiyor. Tamamlandıktan sonra yeniden deneyin.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows bir Fiddler işlem tanıtıcısı döndürmedi.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>Geçerli Windows kullanıcısının SID bilgisi kullanılamıyor.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>İşlem sahibinin SID bilgisi kullanılamıyor.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>Adlandırılmış kanal eşi geçerli Windows kullanıcısına ait değil.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>Fiddler köprüsü tutarsız gövde parçası üstverisi döndürdü.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>Fiddler köprüsü tutarsız WebSocket parçası üstverisi döndürdü.</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>'{0}' dosyası zaten var.</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>'{0}' yolunun üst dizini yok.</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>'{0}' değiştirilemedi. Kurtarılabilir bir kopya '{1}' konumunda korundu.</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>Köprü kurulumu başarısız oldu ve geri alma tüm dosyaları geri yükleyemedi; yedek dosyalar diskte korundu.</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>'{0}' değiştirilemedi ve otomatik geri yükleme başarısız oldu. Bir yedek kopya '{1}' konumunda korundu.</value></data>
+</root>

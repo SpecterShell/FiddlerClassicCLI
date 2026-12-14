@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Panel.Access.Name" xml:space="preserve"><value>Přístup</value></data>
+  <data name="Panel.Access.Text" xml:space="preserve"><value>Přístup</value></data>
+  <data name="Panel.ActiveConnections.Name" xml:space="preserve"><value>Aktivní připojení</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Name" xml:space="preserve"><value>Aktivní připojení</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Text" xml:space="preserve"><value>Aktivní připojení</value></data>
+  <data name="Panel.ApplyHttpTitle" xml:space="preserve"><value>Použít nastavení MCP HTTP</value></data>
+  <data name="Panel.ApplyLanguage.Name" xml:space="preserve"><value>Použít jazyk</value></data>
+  <data name="Panel.ApplyLanguage.Text" xml:space="preserve"><value>Po&amp;užít jazyk</value></data>
+  <data name="Panel.ApplyLanguageHint" xml:space="preserve"><value>Uloží předvolbu jazyka a okamžitě aktualizuje tento panel.</value></data>
+  <data name="Panel.ApplyListenerSettings.Name" xml:space="preserve"><value>Použít nastavení posluchače</value></data>
+  <data name="Panel.ApplyListenerSettings.Text" xml:space="preserve"><value>Po&amp;užít</value></data>
+  <data name="Panel.Authentication.Name" xml:space="preserve"><value>Ověřování</value></data>
+  <data name="Panel.Authentication.Text" xml:space="preserve"><value>&amp;Ověřování</value></data>
+  <data name="Panel.AuthenticationInstructions.Name" xml:space="preserve"><value>Pokyny k ověřování</value></data>
+  <data name="Panel.AuthenticationInstructions.Text" xml:space="preserve"><value>Výchozí je Mimo loopback. Připojení používající na obou koncích adresy loopback nevyžadují přístupový token; ostatní připojení se musí ověřit. Vyžadovat vždy ověřuje i připojení loopback. Bez ověřování dává plný přístup MCP každému dostupnému klientovi. Před změnou tohoto nastavení zakažte MCP HTTP.</value></data>
+  <data name="Panel.AuthenticationNonLoopback" xml:space="preserve"><value>Mimo loopback</value></data>
+  <data name="Panel.AuthenticationNonLoopbackWarning" xml:space="preserve"><value>Připojení používající na obou koncích adresy loopback mají plný přístup MCP bez ověřování. Ostatní připojení vyžadují přístupový token.</value></data>
+  <data name="Panel.AuthenticationNone" xml:space="preserve"><value>Bez ověřování</value></data>
+  <data name="Panel.AuthenticationNoneWarning" xml:space="preserve"><value>Ověřování je zakázáno. Každý, kdo dosáhne na posluchač, má plný přístup MCP.</value></data>
+  <data name="Panel.AuthenticationRequired" xml:space="preserve"><value>Vyžadovat vždy</value></data>
+  <data name="Panel.AuthenticationWarning.Name" xml:space="preserve"><value>Upozornění k ověřování</value></data>
+  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>anonymní</value></data>
+  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>autorizováno</value></data>
+  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>smíšené</value></data>
+  <data name="Panel.Authorization.pending" xml:space="preserve"><value>čeká</value></data>
+  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>odmítnuto</value></data>
+  <data name="Panel.AuthorizeClient.Name" xml:space="preserve"><value>Autorizovat klienta</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Name" xml:space="preserve"><value>Autorizovat klienta HTTP</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Text" xml:space="preserve"><value>&amp;Autorizovat klienta</value></data>
+  <data name="Panel.AuthorizeTitle" xml:space="preserve"><value>Autorizovat klienta MCP HTTP</value></data>
+  <data name="Panel.AuthorizedClients.Name" xml:space="preserve"><value>Autorizovaní klienti</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Name" xml:space="preserve"><value>Autorizovaní klienti</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Text" xml:space="preserve"><value>Autorizovaní klienti</value></data>
+  <data name="Panel.BearerToken.Name" xml:space="preserve"><value>Přístupový token</value></data>
+  <data name="Panel.Bind.Name" xml:space="preserve"><value>Vazba</value></data>
+  <data name="Panel.Bind.Text" xml:space="preserve"><value>Va&amp;zba</value></data>
+  <data name="Panel.BindChoice.all" xml:space="preserve"><value>vše</value></data>
+  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>loopback</value></data>
+  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>vybrané</value></data>
+  <data name="Panel.Bridge.Name" xml:space="preserve"><value>Most</value></data>
+  <data name="Panel.Bridge.Text" xml:space="preserve"><value>Most</value></data>
+  <data name="Panel.BridgeListenerError.Name" xml:space="preserve"><value>Chyba posluchače mostu</value></data>
+  <data name="Panel.BridgeListenerStatus.Name" xml:space="preserve"><value>Stav posluchače mostu</value></data>
+  <data name="Panel.BridgePipePath.Name" xml:space="preserve"><value>Cesta roury mostu</value></data>
+  <data name="Panel.BridgeState.Listening" xml:space="preserve"><value>Naslouchá</value></data>
+  <data name="Panel.BridgeState.Retrying" xml:space="preserve"><value>Opakuje pokus</value></data>
+  <data name="Panel.BridgeState.Starting" xml:space="preserve"><value>Spouští se</value></data>
+  <data name="Panel.BridgeState.Stopped" xml:space="preserve"><value>Zastaveno</value></data>
+  <data name="Panel.BridgeState.Unavailable" xml:space="preserve"><value>Nedostupné</value></data>
+  <data name="Panel.BridgeVersion" xml:space="preserve"><value>Most: {0}</value></data>
+  <data name="Panel.CancelAuthorization.Name" xml:space="preserve"><value>Zrušit autorizaci</value></data>
+  <data name="Panel.ClientActive" xml:space="preserve"><value>Aktivní</value></data>
+  <data name="Panel.ClientCreatedUTC" xml:space="preserve"><value>Vytvořeno (UTC)</value></data>
+  <data name="Panel.ClientID" xml:space="preserve"><value>ID</value></data>
+  <data name="Panel.ClientLastseenUTC" xml:space="preserve"><value>Naposledy (UTC)</value></data>
+  <data name="Panel.ClientName" xml:space="preserve"><value>Název</value></data>
+  <data name="Panel.ClientName.Name" xml:space="preserve"><value>Název klienta</value></data>
+  <data name="Panel.ClientNamePrompt" xml:space="preserve"><value>Název klienta (1 až 64 znaků)</value></data>
+  <data name="Panel.ClientNamePrompt.Name" xml:space="preserve"><value>Výzva k názvu klienta</value></data>
+  <data name="Panel.ClipboardBusy" xml:space="preserve"><value>Schránka je zaneprázdněna. Zkuste to znovu.</value></data>
+  <data name="Panel.CloseTokenDialog.Name" xml:space="preserve"><value>Zavřít okno tokenu</value></data>
+  <data name="Panel.ComponentVersions.Name" xml:space="preserve"><value>Verze součástí</value></data>
+  <data name="Panel.ConfiguredHostVersion" xml:space="preserve"><value>Nakonfigurovaný hostitel: {0}</value></data>
+  <data name="Panel.ConfirmStopDaemon" xml:space="preserve"><value>Zastavit démona a ukončit MCP HTTP? Aktivní operace mohou být přerušeny a již odeslaná operace mohla proběhnout. Fiddler zůstane otevřený a uložená nastavení se zachovají.</value></data>
+  <data name="Panel.ConnectionActive" xml:space="preserve"><value>Aktivní</value></data>
+  <data name="Panel.ConnectionAuthorization" xml:space="preserve"><value>Autorizace</value></data>
+  <data name="Panel.ConnectionClients" xml:space="preserve"><value>Klienti</value></data>
+  <data name="Panel.ConnectionConnectedUTC" xml:space="preserve"><value>Připojeno (UTC)</value></data>
+  <data name="Panel.ConnectionConnectionID" xml:space="preserve"><value>ID připojení</value></data>
+  <data name="Panel.ConnectionLastactivityUTC" xml:space="preserve"><value>Poslední aktivita (UTC)</value></data>
+  <data name="Panel.ConnectionRemoteendpoint" xml:space="preserve"><value>Vzdálený koncový bod</value></data>
+  <data name="Panel.ConnectionRequests" xml:space="preserve"><value>Požadavky</value></data>
+  <data name="Panel.Copied" xml:space="preserve"><value>Zkopírováno!</value></data>
+  <data name="Panel.Copy" xml:space="preserve"><value>&amp;Kopírovat</value></data>
+  <data name="Panel.CopyBearerToken.Name" xml:space="preserve"><value>Kopírovat přístupový token</value></data>
+  <data name="Panel.CopyBridgePipePath.Name" xml:space="preserve"><value>Kopírovat cestu roury mostu</value></data>
+  <data name="Panel.CopyBridgePipePath.Text" xml:space="preserve"><value>Kopírovat rouru &amp;mostu</value></data>
+  <data name="Panel.CopyDaemonPipePath.Name" xml:space="preserve"><value>Kopírovat cestu roury démona</value></data>
+  <data name="Panel.CopyDaemonPipePath.Text" xml:space="preserve"><value>Kopírovat rouru &amp;démona</value></data>
+  <data name="Panel.CopyHint" xml:space="preserve"><value>Zkopíruje do schránky.</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Name" xml:space="preserve"><value>Kopírovat koncový bod loopback</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Text" xml:space="preserve"><value>&amp;Kopírovat</value></data>
+  <data name="Panel.Daemon.Name" xml:space="preserve"><value>Démon</value></data>
+  <data name="Panel.Daemon.Text" xml:space="preserve"><value>Démon</value></data>
+  <data name="Panel.DaemonIdleTimeoutInMinutes.Name" xml:space="preserve"><value>Časový limit nečinnosti démona v minutách</value></data>
+  <data name="Panel.DaemonPipeError.Name" xml:space="preserve"><value>Chyba roury démona</value></data>
+  <data name="Panel.DaemonPipePath.Name" xml:space="preserve"><value>Cesta roury démona</value></data>
+  <data name="Panel.DaemonPipeStatus.Name" xml:space="preserve"><value>Stav roury démona</value></data>
+  <data name="Panel.DaemonPipeStatus.Text" xml:space="preserve"><value>Nezkontrolováno</value></data>
+  <data name="Panel.DaemonProcessID.Name" xml:space="preserve"><value>ID procesu démona</value></data>
+  <data name="Panel.DaemonProcessID.Text" xml:space="preserve"><value>Neznámé</value></data>
+  <data name="Panel.DaemonResponding" xml:space="preserve"><value>Odpovídá</value></data>
+  <data name="Panel.DaemonRunning" xml:space="preserve"><value>Běží. Nečinnost: {0} s. Aktivní operace: {1}.</value></data>
+  <data name="Panel.DaemonSettings.Name" xml:space="preserve"><value>Nastavení démona</value></data>
+  <data name="Panel.DaemonSettings.Text" xml:space="preserve"><value>Démon</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Name" xml:space="preserve"><value>Pokyny k vypnutí démona</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>nikdy ponechá démona spuštěného, dokud jej nezastavíte. při nečinnosti jej zastaví po zvolené době bez práce CLI nebo přijatých požadavků MCP. Obnovení stavu ani nečinná připojení časovač neresetují. Aktivní operace se před automatickým vypnutím dokončí. Zastavení ukončí také MCP HTTP. Fiddler a uložená nastavení zůstanou beze změny.</value></data>
+  <data name="Panel.DaemonShutdownMode.Name" xml:space="preserve"><value>Režim vypnutí démona</value></data>
+  <data name="Panel.DaemonShutdownReconnect" xml:space="preserve"><value>Bylo vyžádáno vypnutí démona. Pro opětovné připojení použijte Spustit démona v Nastavení.</value></data>
+  <data name="Panel.DaemonShutdownRequested" xml:space="preserve"><value>Vyžádáno vypnutí démona</value></data>
+  <data name="Panel.DaemonShutdownStart" xml:space="preserve"><value>Vyžádáno vypnutí. V případě potřeby použijte Spustit démona.</value></data>
+  <data name="Panel.DaemonState.Name" xml:space="preserve"><value>Stav démona</value></data>
+  <data name="Panel.DaemonStoppedReported" xml:space="preserve"><value>Zastaveno (nahlášeno)</value></data>
+  <data name="Panel.DaemonTimedOut" xml:space="preserve"><value>Vypršel limit (stav neznámý)</value></data>
+  <data name="Panel.DaemonUnavailableStart" xml:space="preserve"><value>Démon není dostupný. Pro připojení použijte Spustit démona.</value></data>
+  <data name="Panel.DaemonUnavailableState" xml:space="preserve"><value>Nedostupný (stav neznámý)</value></data>
+  <data name="Panel.DaemonUpdateShutdown" xml:space="preserve"><value> Aktualizujte CLI a restartujte démona pro nastavení automatického vypnutí.</value></data>
+  <data name="Panel.DeauthorizeConfirm" xml:space="preserve"><value>Odvolat klienta '{0}' a odpojit jeho aktivní připojení? Již odeslaná operace mohla proběhnout.</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Name" xml:space="preserve"><value>Odvolat vybraného klienta HTTP</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Text" xml:space="preserve"><value>Odvo&amp;lat</value></data>
+  <data name="Panel.DeauthorizeTitle" xml:space="preserve"><value>Odvolat klienta MCP HTTP</value></data>
+  <data name="Panel.DialogCancel" xml:space="preserve"><value>&amp;Zrušit</value></data>
+  <data name="Panel.DialogClose" xml:space="preserve"><value>Za&amp;vřít</value></data>
+  <data name="Panel.DialogOk" xml:space="preserve"><value>&amp;OK</value></data>
+  <data name="Panel.DisableAuthenticationTitle" xml:space="preserve"><value>Zakázat ověřování MCP HTTP</value></data>
+  <data name="Panel.DisableDisconnect" xml:space="preserve"><value>Zakázání MCP HTTP odpojí aktivní klienty. Již odeslaná operace mohla proběhnout.</value></data>
+  <data name="Panel.DisableHttpTitle" xml:space="preserve"><value>Zakázat MCP HTTP</value></data>
+  <data name="Panel.Disabled" xml:space="preserve"><value>Zakázáno</value></data>
+  <data name="Panel.DisconnectConfirm" xml:space="preserve"><value>Odpojit připojení MCP HTTP '{0}'? Již odeslaná operace mohla proběhnout.</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Name" xml:space="preserve"><value>Odpojit vybrané připojení HTTP</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Text" xml:space="preserve"><value>Odpo&amp;jit</value></data>
+  <data name="Panel.DisconnectTitle" xml:space="preserve"><value>Odpojit klienta MCP HTTP</value></data>
+  <data name="Panel.Documentation.Name" xml:space="preserve"><value>Dokumentace</value></data>
+  <data name="Panel.Documentation.Text" xml:space="preserve"><value>Dokumentace</value></data>
+  <data name="Panel.DocumentationLink.Name" xml:space="preserve"><value>Odkaz na dokumentaci</value></data>
+  <data name="Panel.DocumentationLink.Text" xml:space="preserve"><value>Dokumentace</value></data>
+  <data name="Panel.EnableHttpTitle" xml:space="preserve"><value>Povolit MCP HTTP</value></data>
+  <data name="Panel.EnableMCPHTTPService.Name" xml:space="preserve"><value>Povolit službu MCP HTTP</value></data>
+  <data name="Panel.EnableMCPHTTPService.Text" xml:space="preserve"><value>Po&amp;volit MCP HTTP</value></data>
+  <data name="Panel.EnabledStopped" xml:space="preserve"><value>Povoleno, zastaveno</value></data>
+  <data name="Panel.FiddlerClassicCLIManagement.Name" xml:space="preserve"><value>Správa Fiddler Classic CLI</value></data>
+  <data name="Panel.FiddlerVersion" xml:space="preserve"><value>Fiddler Classic: {0}</value></data>
+  <data name="Panel.HttpTitle" xml:space="preserve"><value>MCP HTTP</value></data>
+  <data name="Panel.IdleMin.Name" xml:space="preserve"><value>Nečinnost (min)</value></data>
+  <data name="Panel.IdleMin.Text" xml:space="preserve"><value>Nečinnost (&amp;min)</value></data>
+  <data name="Panel.InterfaceAddress" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Panel.InterfaceUnavailable" xml:space="preserve"><value>nedostupné</value></data>
+  <data name="Panel.LANEndpointHints.Name" xml:space="preserve"><value>Návrhy koncových bodů LAN</value></data>
+  <data name="Panel.LanActive" xml:space="preserve"><value>Adresy URL IPv4 aktivních adaptérů (až 8).</value></data>
+  <data name="Panel.LanAvailabilityName" xml:space="preserve"><value>Dostupnost adres LAN</value></data>
+  <data name="Panel.LanCopyHint" xml:space="preserve"><value>Zkopíruje tuto adresu URL LAN MCP HTTP do schránky.</value></data>
+  <data name="Panel.LanCopyName" xml:space="preserve"><value>Kopírovat koncový bod LAN {0}</value></data>
+  <data name="Panel.LanCopyText" xml:space="preserve"><value>Kopírovat &amp;{0}</value></data>
+  <data name="Panel.LanCopyTextNoMnemonic" xml:space="preserve"><value>Kopírovat {0}</value></data>
+  <data name="Panel.LanEmpty" xml:space="preserve"><value>Nebyly hlášeny žádné adresy URL IPv4 v LAN.</value></data>
+  <data name="Panel.LanEndpointName" xml:space="preserve"><value>Koncový bod LAN {0}</value></data>
+  <data name="Panel.LanSelected" xml:space="preserve"><value>Vybrané adresy URL IPv4 (až {0}).</value></data>
+  <data name="Panel.LanguageCaption.Name" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Panel.LanguageCaption.Text" xml:space="preserve"><value>&amp;Jazyk</value></data>
+  <data name="Panel.LanguageChoice.system" xml:space="preserve"><value>Systém</value></data>
+  <data name="Panel.LanguageChoice.en" xml:space="preserve"><value>English</value></data>
+  <data name="Panel.LanguageChoice.zh-Hans" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Panel.LanguageChoice.zh-Hant" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="Panel.LanguageChoice.ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="Panel.LanguageChoice.ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="Panel.LanguageChoice.de" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Panel.LanguageChoice.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Panel.LanguageChoice.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Panel.LanguageChoice.pt-BR" xml:space="preserve"><value>Português (Brasil)</value></data>
+  <data name="Panel.LanguageChoice.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Panel.LanguageChoice.it" xml:space="preserve"><value>Italiano</value></data>
+  <data name="Panel.LanguageChoice.pl" xml:space="preserve"><value>Polski</value></data>
+  <data name="Panel.LanguageChoice.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Panel.LanguageChoice.cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="Panel.LanguageGroup.Name" xml:space="preserve"><value>Nastavení jazyka</value></data>
+  <data name="Panel.LanguageGroup.Text" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Panel.LanguageHint" xml:space="preserve"><value>Zvolte jazyk panelu. Systém se řídí jazykem zobrazení Windows.</value></data>
+  <data name="Panel.LinkFailed" xml:space="preserve"><value>Odkaz se nepodařilo otevřít: {0}</value></data>
+  <data name="Panel.ListenerBindMode.Name" xml:space="preserve"><value>Režim vazby posluchače</value></data>
+  <data name="Panel.ListenerPort.Name" xml:space="preserve"><value>Port posluchače</value></data>
+  <data name="Panel.ListeningOn" xml:space="preserve"><value>Naslouchá na {0}</value></data>
+  <data name="Panel.LogBridgeFailed" xml:space="preserve"><value>[FiddlerClassicCLI] Most se nepodařilo spustit: {0}</value></data>
+  <data name="Panel.LogBridgeStarting" xml:space="preserve"><value>[FiddlerClassicCLI] Most se spouští na {0}.</value></data>
+  <data name="Panel.LogUiFailed" xml:space="preserve"><value>[FiddlerClassicCLI] Rozhraní správy se nepodařilo načíst: {0}</value></data>
+  <data name="Panel.Loopback.Name" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.Loopback.Text" xml:space="preserve"><value>Loopback</value></data>
+  <data name="Panel.LoopbackEndpoint.Name" xml:space="preserve"><value>Koncový bod loopback</value></data>
+  <data name="Panel.MCP.Name" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCP.Text" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCPAddresses.Name" xml:space="preserve"><value>Adresy MCP</value></data>
+  <data name="Panel.MCPAddresses.Text" xml:space="preserve"><value>Adresy MCP</value></data>
+  <data name="Panel.MCPAuthenticationMode.Name" xml:space="preserve"><value>Režim ověřování MCP</value></data>
+  <data name="Panel.MCPServiceControls.Name" xml:space="preserve"><value>Ovládání služby MCP</value></data>
+  <data name="Panel.MCPSettings.Name" xml:space="preserve"><value>Nastavení MCP</value></data>
+  <data name="Panel.MCPSettings.Text" xml:space="preserve"><value>Nastavení MCP</value></data>
+  <data name="Panel.MCPStartupMode.Name" xml:space="preserve"><value>Režim spuštění MCP</value></data>
+  <data name="Panel.ManagementSections.Name" xml:space="preserve"><value>Sekce správy</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Name" xml:space="preserve"><value>Omezení přístupu k pojmenovaným rourám</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Text" xml:space="preserve"><value>Pouze aktuální uživatel Windows</value></data>
+  <data name="Panel.NamedPipeProtocolVersions.Name" xml:space="preserve"><value>Verze protokolů pojmenovaných rour</value></data>
+  <data name="Panel.NamedPipeProtocols" xml:space="preserve"><value>Most v{0}, démon v{1}</value></data>
+  <data name="Panel.NamedPipes.Name" xml:space="preserve"><value>Pojmenované roury</value></data>
+  <data name="Panel.NamedPipes.Text" xml:space="preserve"><value>Pojmenované roury</value></data>
+  <data name="Panel.NotChecked" xml:space="preserve"><value>Nezkontrolováno</value></data>
+  <data name="Panel.NotConfigured" xml:space="preserve"><value>nenakonfigurováno</value></data>
+  <data name="Panel.OneTimeTokenInstructions.Name" xml:space="preserve"><value>Pokyny k jednorázovému tokenu</value></data>
+  <data name="Panel.PID.Name" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PID.Text" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PanelLanguage.Name" xml:space="preserve"><value>Jazyk panelu</value></data>
+  <data name="Panel.Port.Name" xml:space="preserve"><value>Port</value></data>
+  <data name="Panel.Port.Text" xml:space="preserve"><value>&amp;Port</value></data>
+  <data name="Panel.ProductTitle" xml:space="preserve"><value>Fiddler Classic CLI</value></data>
+  <data name="Panel.ProjectLink.Name" xml:space="preserve"><value>Odkaz na projekt</value></data>
+  <data name="Panel.ProjectLink.Text" xml:space="preserve"><value>Projekt</value></data>
+  <data name="Panel.ProtocolVersion" xml:space="preserve"><value>Protokol: {0} (protokol mostu {1})</value></data>
+  <data name="Panel.Protocols.Name" xml:space="preserve"><value>Protokoly</value></data>
+  <data name="Panel.Protocols.Text" xml:space="preserve"><value>Protokoly</value></data>
+  <data name="Panel.RefreshNamedPipes.Name" xml:space="preserve"><value>Obnovit pojmenované roury</value></data>
+  <data name="Panel.RefreshNamedPipes.Text" xml:space="preserve"><value>&amp;Obnovit roury</value></data>
+  <data name="Panel.RefreshServiceStatus.Name" xml:space="preserve"><value>Obnovit stav služby</value></data>
+  <data name="Panel.RefreshServiceStatus.Text" xml:space="preserve"><value>&amp;Obnovit</value></data>
+  <data name="Panel.RemoteAccessConfirm" xml:space="preserve"><value>Vzdálené MCP HTTP posílá přístupové tokeny bez šifrování. Kdokoli sleduje síť, je může znovu použít pro přístup k zachycenému provozu a k operacím měnícím provoz. Pokračovat?</value></data>
+  <data name="Panel.RestartHttpConfirm" xml:space="preserve"><value>Použití těchto nastavení restartuje MCP HTTP a odpojí aktivní klienty. Již odeslaná operace mohla proběhnout. Pokračovat?</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Name" xml:space="preserve"><value>Obnovit výchozí token CLI</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Text" xml:space="preserve"><value>Obnovit výchozí &amp;token</value></data>
+  <data name="Panel.RotateDefaultConfirm" xml:space="preserve"><value>Obnovit výchozí token CLI a odpojit jeho aktivní připojení? Již odeslaná operace mohla proběhnout.</value></data>
+  <data name="Panel.RotateDefaultTitle" xml:space="preserve"><value>Obnovit výchozí token CLI</value></data>
+  <data name="Panel.RunningDaemonVersion" xml:space="preserve"><value>Běžící démon: {0}</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Name" xml:space="preserve"><value>Uložit zásadu vypnutí démona</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Text" xml:space="preserve"><value>Uložit &amp;zásadu</value></data>
+  <data name="Panel.SaveLanguageFailed" xml:space="preserve"><value>Předvolbu jazyka se nepodařilo uložit: {0}</value></data>
+  <data name="Panel.SaveMCPSettings.Name" xml:space="preserve"><value>Uložit nastavení MCP</value></data>
+  <data name="Panel.SaveMCPSettings.Text" xml:space="preserve"><value>Uložit &amp;nastavení</value></data>
+  <data name="Panel.SecretCopyHint" xml:space="preserve"><value>Zkopíruje tento jednorázový přístupový token do schránky.</value></data>
+  <data name="Panel.SecretInstructions" xml:space="preserve"><value>Klient {0} je autorizován. Zkopírujte tento token hned. Znovu jej nelze zobrazit.</value></data>
+  <data name="Panel.SecretTitle" xml:space="preserve"><value>Autorizovaný klient MCP HTTP</value></data>
+  <data name="Panel.SelectIpv4" xml:space="preserve"><value>Před použitím nastavení posluchače vyberte alespoň jednu adresu IPv4.</value></data>
+  <data name="Panel.SelectedIPv4Interfaces.Name" xml:space="preserve"><value>Vybraná rozhraní IPv4</value></data>
+  <data name="Panel.ServiceError.Name" xml:space="preserve"><value>Chyba služby</value></data>
+  <data name="Panel.Settings.Name" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Panel.Settings.Text" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Panel.Shutdown.Name" xml:space="preserve"><value>Vypnutí</value></data>
+  <data name="Panel.Shutdown.Text" xml:space="preserve"><value>&amp;Vypnutí</value></data>
+  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>při nečinnosti</value></data>
+  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>nikdy</value></data>
+  <data name="Panel.StartDaemon.Name" xml:space="preserve"><value>Spustit démona</value></data>
+  <data name="Panel.StartDaemon.Text" xml:space="preserve"><value>Spustit démon&amp;a</value></data>
+  <data name="Panel.Startup.Name" xml:space="preserve"><value>Spuštění</value></data>
+  <data name="Panel.Startup.Text" xml:space="preserve"><value>&amp;Spuštění</value></data>
+  <data name="Panel.StartupAccessTitle" xml:space="preserve"><value>Přístup MCP HTTP při spuštění</value></data>
+  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>zakázáno</value></data>
+  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>povoleno</value></data>
+  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>poslední stav</value></data>
+  <data name="Panel.StartupInstructions.Name" xml:space="preserve"><value>Pokyny ke spuštění</value></data>
+  <data name="Panel.StartupInstructions.Text" xml:space="preserve"><value>Zvolte, zda se MCP HTTP spustí povolené, zakázané nebo v posledním uloženém stavu. Platí při načtení Fiddleru a při startu démona.</value></data>
+  <data name="Panel.StatusUnavailable" xml:space="preserve"><value>Stav není dostupný</value></data>
+  <data name="Panel.StopDaemon.Name" xml:space="preserve"><value>Zastavit démona</value></data>
+  <data name="Panel.StopDaemon.Text" xml:space="preserve"><value>Zastav&amp;it démona</value></data>
+  <data name="Panel.StopDaemonTitle" xml:space="preserve"><value>Zastavit démona</value></data>
+  <data name="Panel.TokenLabel" xml:space="preserve"><value>&amp;Token</value></data>
+  <data name="Panel.TokenLabel.Name" xml:space="preserve"><value>Popisek tokenu</value></data>
+  <data name="Panel.UnauthenticatedAccessConfirm" xml:space="preserve"><value>Ověřování MCP HTTP je zakázáno. Každý, kdo dosáhne na posluchač, má plný přístup k zachycenému provozu i k operacím měnícím provoz. Požadavky se přenášejí bez šifrování. Pokračovat?</value></data>
+  <data name="Panel.Unavailable" xml:space="preserve"><value>Nedostupné</value></data>
+  <data name="Panel.UnavailableVersion" xml:space="preserve"><value>nedostupná</value></data>
+  <data name="Panel.Unknown" xml:space="preserve"><value>Neznámé</value></data>
+  <data name="Panel.UnknownVersion" xml:space="preserve"><value>neznámá</value></data>
+  <data name="Panel.Versions.Name" xml:space="preserve"><value>Verze</value></data>
+  <data name="Panel.Versions.Text" xml:space="preserve"><value>Verze</value></data>
+  <data name="Panel.applyHint" xml:space="preserve"><value>Použije adresy a port posluchače. Povolená služba se s tímto nastavením restartuje.</value></data>
+  <data name="Panel.applyPreferencesHint" xml:space="preserve"><value>Uloží nastavení spuštění a ověřování. Odebrání ověřování a vzdálené spuštění vyžadují potvrzení.</value></data>
+  <data name="Panel.authenticationModeHint" xml:space="preserve"><value>Vyžadujte přístupový token pro všechna připojení, pouze pro připojení mimo loopback (výchozí) nebo žádný. Výjimka pro loopback vyžaduje adresy loopback na obou koncích. Před změnou tohoto nastavení službu zakažte.</value></data>
+  <data name="Panel.authorizeHint" xml:space="preserve"><value>Autorizuje pojmenovaného klienta a jednou zobrazí jeho nový token.</value></data>
+  <data name="Panel.copyBridgePipeHint" xml:space="preserve"><value>Zkopíruje úplnou adresu pojmenované roury mostu do schránky.</value></data>
+  <data name="Panel.copyDaemonPipeHint" xml:space="preserve"><value>Zkopíruje úplnou adresu pojmenované roury démona do schránky.</value></data>
+  <data name="Panel.copyEndpointHint" xml:space="preserve"><value>Zkopíruje adresu URL loopback MCP HTTP do schránky.</value></data>
+  <data name="Panel.deauthorizeHint" xml:space="preserve"><value>Odvolá vybraného klienta a odpojí jeho aktivní připojení. Výchozí token se obnoví.</value></data>
+  <data name="Panel.disconnectHint" xml:space="preserve"><value>Odpojí vybrané přenosové připojení. Již odeslaná operace mohla proběhnout.</value></data>
+  <data name="Panel.enabledHint" xml:space="preserve"><value>Povolí nebo zakáže MCP HTTP. Vzdálený přístup, režim bez ověřování a odpojení aktivních klientů vyžadují potvrzení.</value></data>
+  <data name="Panel.idleMinutesHint" xml:space="preserve"><value>Minuty nečinnosti před automatickým vypnutím (1 až 10080). Aktivní operace brání automatickému vypnutí.</value></data>
+  <data name="Panel.interfacesHint" xml:space="preserve"><value>Vyberte až {0} místních adres IPv4. Uložené adresy zůstávají zobrazeny, i když jejich adaptér není dostupný.</value></data>
+  <data name="Panel.refreshHint" xml:space="preserve"><value>Obnoví stav služby, autorizované klienty, připojení a diagnostiku.</value></data>
+  <data name="Panel.refreshPipesHint" xml:space="preserve"><value>Zkontroluje stav pojmenovaných rour bez spuštění démona nebo změny posluchačů.</value></data>
+  <data name="Panel.rotateDefaultHint" xml:space="preserve"><value>Nahradí výchozí token CLI a odpojí připojení, která jej používají.</value></data>
+  <data name="Panel.saveShutdownHint" xml:space="preserve"><value>Uloží nastavení automatického vypnutí. Časovač nečinnosti se po použití zásady spustí znovu.</value></data>
+  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>nikdy zakáže automatické vypnutí. při nečinnosti použije limit níže. Ruční vypnutí je dostupné vždy.</value></data>
+  <data name="Panel.startDaemonHint" xml:space="preserve"><value>Spustí démona nebo se k němu znovu připojí. Při novém spuštění se použije uložená zásada spuštění MCP.</value></data>
+  <data name="Panel.startupHint" xml:space="preserve"><value>Zvolte, zda se MCP HTTP spustí povolené, zakázané nebo v posledním uloženém stavu při načtení Fiddleru nebo startu démona.</value></data>
+  <data name="Panel.stopDaemonHint" xml:space="preserve"><value>Po potvrzení zastaví démona a MCP HTTP. Fiddler zůstane otevřený.</value></data>
+  <data name="Panel.DiscardListenerSettings.Name" xml:space="preserve"><value>Zahodit úpravy posluchače</value></data>
+  <data name="Panel.DiscardListenerSettings.Text" xml:space="preserve"><value>Zaho&amp;dit</value></data>
+  <data name="Panel.discardListenerHint" xml:space="preserve"><value>Vrátí neuložené změny režimu vazby, rozhraní a portu.</value></data>
+  <data name="Panel.DiscardMCPSettings.Name" xml:space="preserve"><value>Zahodit úpravy nastavení MCP</value></data>
+  <data name="Panel.DiscardMCPSettings.Text" xml:space="preserve"><value>Zaho&amp;dit nastavení</value></data>
+  <data name="Panel.discardPreferencesHint" xml:space="preserve"><value>Vrátí neuložené změny spuštění a ověřování.</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Name" xml:space="preserve"><value>Zahodit úpravy vypnutí démona</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Text" xml:space="preserve"><value>Zahodi&amp;t zásadu</value></data>
+  <data name="Panel.discardShutdownHint" xml:space="preserve"><value>Vrátí neuložené změny režimu vypnutí démona a limitu nečinnosti.</value></data>
+  <data name="Panel.PendingEditsNotice.Name" xml:space="preserve"><value>Upozornění na neuložené úpravy</value></data>
+  <data name="Panel.PendingEditsBlockEnable" xml:space="preserve"><value>Před povolením MCP HTTP použijte nebo zahoďte čekající změny posluchače nebo ověřování.</value></data>
+  <data name="Panel.SelectedIPv4Count.Name" xml:space="preserve"><value>Počet vybraných IPv4</value></data>
+  <data name="Panel.SelectedIpv4Count" xml:space="preserve"><value>Vybráno: {0} / {1}</value></data>
+  <data name="Panel.SelectedIpv4LimitReached" xml:space="preserve"><value>Vybráno: {0} / {1} (dosaženo maxima)</value></data>
+  <data name="Panel.StaleStatusNotice.Name" xml:space="preserve"><value>Upozornění na zastaralý stav</value></data>
+  <data name="Panel.StaleStatusHint" xml:space="preserve"><value>Zobrazuje se poslední známý stav; stav služby MCP HTTP není momentálně dostupný.</value></data>
+</root>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} può contenere solo lettere, cifre, punti, trattini bassi e trattini.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>La lunghezza del frame {0} è fuori dall'intervallo consentito.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Il payload del frame non è UTF-8 valido.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>La lunghezza del frame {0} è fuori dall'intervallo consentito.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Il payload del frame in uscita non può essere codificato come UTF-8 valido.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>Il flusso è terminato prima del completamento del frame.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME può contenere solo lettere, cifre, punti, trattini bassi e trattini.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>Il percorso dell'archivio deve essere assoluto.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>Il percorso dell'archivio non è valido.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>Il percorso dell'archivio deve usare l'estensione .saz.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>Archivio non trovato: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>Directory dell'archivio non trovata: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>Il percorso di AutoResponder deve essere assoluto.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>Il percorso di AutoResponder non è valido.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>Il percorso di AutoResponder deve usare l'estensione .farx.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>File di AutoResponder non trovato: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>Directory di AutoResponder non trovata: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>Il nome dell'header '{0}' non è valido.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>L'header '{0}' contiene un'interruzione di riga.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>L'header '{0}' contiene un carattere di controllo non consentito.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>Il corpo non è un valore base64 valido.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>I corpi sono limitati a {0} byte.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>La richiesta è obbligatoria.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>Il metodo HTTP non è valido.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>L'URL deve essere un URL HTTP o HTTPS assoluto.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding è riservato al bridge.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>Il corpo della richiesta non è un valore base64 valido.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>I corpi delle richieste sono limitati a {0} byte.</value></data>
+</root>

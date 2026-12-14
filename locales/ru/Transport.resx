@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Ошибка операции моста Fiddler.</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>Ошибка операции демона CLI.</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>Версия протокола {0} не поддерживается. Ожидалась версия {1}.</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>Версия протокола демона CLI {0} не поддерживается. Ожидалась версия {1}.</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>Требуется идентификатор запроса демона CLI.</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>Демон CLI завершает работу. Запустите его снова, чтобы продолжить.</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>Неизвестный метод демона CLI '{0}'.</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Истек тайм-аут ожидания Fiddler Classic. Убедитесь, что Fiddler запущен и мост установлен.</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic недоступен. Запустите Fiddler и проверьте мост командой 'fiddler-classic-cli doctor'.</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>Запущенный демон CLI ({0}) не поддерживает текущие параметры MCP HTTP. Установите совместимые CLI и мост, выполните 'fiddler-classic-cli daemon stop' и перезапустите Fiddler.</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Истек тайм-аут запуска демона Fiddler Classic CLI. Запущенный процесс завершился с кодом {0}. Выполните 'fiddler-classic-cli daemon status' для диагностики.</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Истек тайм-аут запуска демона Fiddler Classic CLI. Выполните 'fiddler-classic-cli daemon status' для диагностики.</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>Для управления MCP HTTP необходимо перезапустить запущенный демон CLI.</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>Сессия {0} поставлена в очередь на повтор.</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>Запрос {0} {1} поставлен в очередь.</value></data>
+</root>

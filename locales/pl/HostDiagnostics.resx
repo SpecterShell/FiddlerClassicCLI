@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>Zainstaluj zgodne wersje CLI i mostu, a następnie jawnie uruchom ponownie odpowiedni proces.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>Ponów eksport diagnostyki i sprawdź, czy odpowiedni proces odpowiada.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>Sprawdź tryb nasłuchu i port MCP HTTP, a następnie jawnie ponów włączenie nasłuchu.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>Sprawdź stan demona i w razie potrzeby jawnie uruchom go ponownie.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Sprawdź instalację Fiddler Classic oraz most, a następnie w razie potrzeby jawnie uruchom lub uruchom ponownie Fiddler.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>Odpowiedź stanu była nieprawidłowa. Sprawdź, czy zainstalowane wersje CLI i mostu są zgodne.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>Sprawdzanie stanu napotkało konflikt. Spróbuj ponownie po zakończeniu bieżącej operacji procesu.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>Nie znaleziono wymaganego składnika diagnostycznego. Sprawdź instalację CLI i mostu.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>Sprawdzanie stanu tylko do odczytu nieoczekiwanie zażądało potwierdzenia. Sprawdź, czy wersje CLI i mostu są zgodne.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>Zbieranie diagnostyki nie powiodło się. Sprawdź instalację i ponów eksport.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>Wyjście diagnostyczne musi być bezwzględną ścieżką zwykłego pliku. Stdout, urządzenia i alternatywne strumienie są odrzucane.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Rozłączono przez administratora Fiddler Classic CLI.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>Cofnięto autoryzację poświadczenia klienta HTTP.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>Zarządzana usługa MCP HTTP jest zatrzymywana.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>nieznany</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP nasłuchuje pod adresem http://127.0.0.1:{0}/mcp</value></data>
+</root>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>바인딩 모드는 'loopback', 'all' 또는 'selected'여야 합니다.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>시작 모드는 'enabled', 'disabled' 또는 'last-state'여야 합니다.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>인증 모드는 'required', 'non-loopback' 또는 'none'이어야 합니다.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>IPv4 리스너 주소는 최대 {0}개까지 선택할 수 있습니다.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>명시적 주소를 지정하려면 'selected' 바인딩 모드가 필요합니다.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>'selected' 바인딩 모드에는 IPv4 주소를 하나 이상 선택해야 합니다.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>선택한 주소는 중복되지 않은 점 십진수 표기의 IPv4 유니캐스트 주소여야 합니다.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>원격 MCP HTTP 액세스에는 명시적 확인이 필요합니다. Bearer 자격 증명은 암호화 없이 전송되며 네트워크에서 관찰될 경우 재사용될 수 있습니다.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>비인증 MCP HTTP 액세스에는 명시적 확인이 필요합니다. 리스너에 연결할 수 있는 모든 클라이언트가 토큰 없이 캡처된 트래픽을 읽고 모든 MCP 작업을 실행할 수 있습니다.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>기본 CLI 토큰</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>루프백</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>네트워크 어댑터</value></data>
+</root>

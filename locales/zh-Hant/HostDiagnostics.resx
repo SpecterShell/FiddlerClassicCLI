@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>請安裝相符版本的 CLI 與橋接擴充，然後明確重新啟動受影響的處理程序。</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>請重試診斷匯出，並確認受影響的處理程序正常回應。</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>請檢查 MCP HTTP 綁定模式與連接埠，然後明確重試啟用監聽器。</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>請檢查背景程式狀態，必要時明確重新啟動背景程式。</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>請檢查 Fiddler Classic 安裝與橋接擴充，必要時明確啟動或重新啟動 Fiddler。</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>狀態回應無效。請確認已安裝的 CLI 與橋接擴充版本相符。</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>狀態偵測發生衝突。請等待受影響的處理程序完成目前操作後再重試。</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>找不到所需的診斷元件。請確認 CLI 與橋接擴充已正確安裝。</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>唯讀狀態偵測意外要求確認。請確認 CLI 與橋接擴充版本相符。</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>診斷資訊收集失敗。請確認安裝狀態並重試匯出。</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>診斷輸出必須為絕對一般檔案路徑。系統不接受 stdout、裝置路徑與替代資料流。</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>已由 Fiddler Classic CLI 管理員中斷連線。</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>該 HTTP 用戶端憑證已撤銷授權。</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>受管理的 MCP HTTP 服務正在停止。</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>未知</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP 正在監聽 http://127.0.0.1:{0}/mcp</value></data>
+</root>

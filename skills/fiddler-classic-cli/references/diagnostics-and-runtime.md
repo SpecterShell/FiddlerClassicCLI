@@ -22,11 +22,11 @@ Show Fiddler, bridge, proxy, and session counts without starting Fiddler.
 
 ## `config locale`
 
-Read or save language preference (`system`, `en-US`, `zh-CN`) without starting the daemon.
+Read or save language preference (`system`, `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `pl`, `tr`, `cs`) without starting the daemon.
 
 ```powershell
 & $cliPath config locale show [--json]
-& $cliPath config locale set <system|en-US|zh-CN> [--json]
+& $cliPath config locale set <system|en|zh-Hans|zh-Hant|ja|ko|de|fr|es|pt-BR|ru|it|pl|tr|cs> [--json]
 ```
 
 ## `app`

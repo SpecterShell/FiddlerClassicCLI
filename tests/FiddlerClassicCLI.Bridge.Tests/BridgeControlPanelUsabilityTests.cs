@@ -429,8 +429,8 @@ public sealed partial class BridgeControlPanelTests
         Assert.True(Button(panel, "Disconnect").Enabled);
 
         // Switching language must re-render the last valid clients snapshot without failing.
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
-        Assert.Equal("zh-CN", panel.Locale);
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
+        Assert.Equal("zh-Hans", panel.Locale);
         Assert.True(panel.ServiceSettingsEnabled);
         Assert.Equal(1, panel.ClientRowCount);
         Assert.False(ById<System.Windows.Forms.Button>(panel, "DeauthorizeSelectedHTTPClient").Enabled);
@@ -579,7 +579,7 @@ public sealed partial class BridgeControlPanelTests
         CompleteRefresh(panel);
 
         SelectTab(panel, "Settings");
-        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-CN"));
+        PumpUntilCompleted(panel.ApplyLanguageAsync("zh-Hans"));
 
         var tabs = ById<TabControl>(panel, "ManagementSections");
         tabs.SelectedTab = ById<TabPage>(panel, "MCP");
@@ -591,10 +591,19 @@ public sealed partial class BridgeControlPanelTests
         Assert.Equal($"已选：2 / {HttpListenerLimits.MaximumSelectedAddresses}", counter.Text);
     });
 
+    public static TheoryData<string> AllLocales()
+    {
+        var data = new TheoryData<string>();
+        foreach (var locale in LocaleCatalog.SupportedLocales)
+        {
+            data.Add(locale);
+        }
+        return data;
+    }
+
     [Theory]
-    [InlineData("en-US")]
-    [InlineData("zh-CN")]
-    public void EveryTabHasUniqueMnemonicsInBothLocalesIncludingSixteenLanEndpoints(string locale) => RunOnSta(() =>
+    [MemberData(nameof(AllLocales))]
+    public void EveryTabHasUniqueMnemonicsInAllLocalesIncludingSixteenLanEndpoints(string locale) => RunOnSta(() =>
     {
         var interfaces = Enumerable.Range(1, HttpListenerLimits.MaximumSelectedAddresses)
             .Select(index => new HttpInterfaceAddressDto
@@ -613,10 +622,10 @@ public sealed partial class BridgeControlPanelTests
             LanEndpoints = interfaces.Select(item => $"http://{item.Address}:9101/mcp").ToArray(),
             AvailableInterfaces = interfaces
         };
-        var localePath = Path.Combine(Path.GetTempPath(), $"fiddler-mnemonics-{Guid.NewGuid():N}.json");
+        var localeDirectory = Path.Combine(Path.GetTempPath(), $"fiddler-mnemonics-{Guid.NewGuid():N}");
         try
         {
-            var store = new LocalePreferenceStore(localePath);
+            var store = new LocalePreferenceStore(localeDirectory);
             store.Save(locale);
             using var panel = new BridgeControlPanel(
                 new FakeHostControlClient { Service = status },
@@ -666,7 +675,7 @@ public sealed partial class BridgeControlPanelTests
         }
         finally
         {
-            if (File.Exists(localePath)) File.Delete(localePath);
+            if (Directory.Exists(localeDirectory)) Directory.Delete(localeDirectory, recursive: true);
         }
     });
 

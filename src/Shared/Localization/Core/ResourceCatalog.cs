@@ -7,6 +7,13 @@ namespace FiddlerClassicCLI.Localization;
 
 internal sealed class LocaleCatalog
 {
+    internal const string DefaultLocale = "en";
+
+    internal static readonly string[] SupportedLocales =
+    {
+        "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "it", "pl", "tr", "cs"
+    };
+
     private static readonly ConcurrentDictionary<string, ResourceManager> Managers = new();
     private static readonly HashSet<string> Catalogs = new HashSet<string>(typeof(LocaleCatalog).Assembly
         .GetManifestResourceNames().Where(name => name.StartsWith("FiddlerClassicCLI.Localization.", StringComparison.Ordinal)
@@ -15,19 +22,48 @@ internal sealed class LocaleCatalog
 
     internal LocaleCatalog(string locale)
     {
-        Locale = locale == "zh-CN" ? "zh-CN" : "en-US";
+        Locale = NormalizeOrDefault(locale);
     }
 
     internal string Locale { get; }
+
+    internal static string? TryNormalizeSupportedLocale(string? locale)
+    {
+        if (string.IsNullOrEmpty(locale)) return null;
+        foreach (var supported in SupportedLocales)
+            if (string.Equals(locale, supported, StringComparison.OrdinalIgnoreCase)) return supported;
+        return null;
+    }
+
+    internal static string NormalizeOrDefault(string? locale) => TryNormalizeSupportedLocale(locale) ?? DefaultLocale;
+
+    /// <summary>Returns a specific culture suitable for string.Format on both .NET Framework 4.8 and .NET 10.</summary>
+    internal static CultureInfo GetFormattingCulture(string locale) => NormalizeOrDefault(locale) switch
+    {
+        "zh-Hans" => CultureInfo.GetCultureInfo("zh-CN"),
+        "zh-Hant" => CultureInfo.GetCultureInfo("zh-TW"),
+        "ja" => CultureInfo.GetCultureInfo("ja-JP"),
+        "ko" => CultureInfo.GetCultureInfo("ko-KR"),
+        "de" => CultureInfo.GetCultureInfo("de-DE"),
+        "fr" => CultureInfo.GetCultureInfo("fr-FR"),
+        "es" => CultureInfo.GetCultureInfo("es-ES"),
+        "pt-BR" => CultureInfo.GetCultureInfo("pt-BR"),
+        "ru" => CultureInfo.GetCultureInfo("ru-RU"),
+        "it" => CultureInfo.GetCultureInfo("it-IT"),
+        "pl" => CultureInfo.GetCultureInfo("pl-PL"),
+        "tr" => CultureInfo.GetCultureInfo("tr-TR"),
+        "cs" => CultureInfo.GetCultureInfo("cs-CZ"),
+        _ => CultureInfo.GetCultureInfo("en-US")
+    };
 
     /// <summary>Formats a complete template, falling back to the English catalog for missing translations.</summary>
     /// <param name="key">The catalog prefix followed by the stable resource name.</param>
     /// <param name="args">Values inserted without modifying any captured evidence.</param>
     internal string Get(string key, params object?[] args)
     {
-        var value = Lookup(key, Locale) ?? Lookup(key, "en-US")
+        var value = Lookup(key, Locale) ?? Lookup(key, DefaultLocale)
             ?? throw new MissingManifestResourceException(key);
-        return args.Length == 0 ? value : string.Format(CultureInfo.GetCultureInfo(Locale), value, args);
+        return args.Length == 0 ? value : string.Format(GetFormattingCulture(Locale), value, args);
     }
 
     internal string FormatError(Exception error) => ResourceErrors.Localize(error, Locale);
@@ -52,11 +88,11 @@ internal static class ResourceText
     // This context belongs to CLI presentation, never to Fiddler's thread or global cultures.
     internal static string Locale
     {
-        get => SelectedLocale.Value ?? "en-US";
-        set => SelectedLocale.Value = value == "zh-CN" ? "zh-CN" : "en-US";
+        get => SelectedLocale.Value ?? LocaleCatalog.DefaultLocale;
+        set => SelectedLocale.Value = LocaleCatalog.NormalizeOrDefault(value);
     }
 
-    internal static string English(string key, params object?[] args) => new LocaleCatalog("en-US").Get(key, args);
+    internal static string English(string key, params object?[] args) => new LocaleCatalog(LocaleCatalog.DefaultLocale).Get(key, args);
     internal static string Current(string key, params object?[] args) => new LocaleCatalog(Locale).Get(key, args);
-    internal static bool HasKey(string key) => LocaleCatalog.Lookup(key, "en-US") is not null;
+    internal static bool HasKey(string key) => LocaleCatalog.Lookup(key, LocaleCatalog.DefaultLocale) is not null;
 }

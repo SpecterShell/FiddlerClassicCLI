@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliApp.FiddlerAppCommands.DetectOpenCloseOrRestartFiddlerClassic" xml:space="preserve"><value>Zjistí, otevře, zavře nebo restartuje samotný Fiddler Classic.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ListInstalledFiddlerExecutablesAndCurrentUser" xml:space="preserve"><value>Vypíše nainstalované spustitelné soubory Fiddleru a procesy aktuálního uživatele bez jejich spouštění.</value></data>
+  <data name="CliApp.FiddlerAppCommands.OpenFiddlerWithNoattachOrReportThe" xml:space="preserve"><value>Otevře Fiddler s parametrem -noattach nebo nahlásí běžící proces. Připravenost mostu ověřte samostatně příkazem status.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallyThenReopenWithNoattach" xml:space="preserve"><value>Řádně zavře Fiddler a poté jej znovu otevře s -noattach. Nejprve uložte zachycená data.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallySaveCapturesFirstNever" xml:space="preserve"><value>Řádně zavře Fiddler. Nejprve uložte zachycená data. Nikdy neukončuje proces násilně.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ConfirmPossibleLossOfUnsavedCapturesFiddler" xml:space="preserve"><value>Potvrdí možnou ztrátu neuložených zachycených dat. Dialogy Fiddleru vyžadují zásah uživatele.</value></data>
+  <data name="CliApp.FiddlerAppCommands.SelectOneFiddlerPIDOwnedByThis" xml:space="preserve"><value>Vybere jedno PID Fiddleru vlastněné tímto uživatelem v této relaci Windows.</value></data>
+  <data name="CliApp.FiddlerAppCommands.PIDMustBeAPositiveInteger" xml:space="preserve"><value>PID musí být kladné celé číslo.</value></data>
+  <data name="CliApp.FiddlerAppCommands.WaitForNormalExitInSeconds1" xml:space="preserve"><value>Čekání na řádné ukončení v sekundách (1-60, výchozí 10).</value></data>
+  <data name="CliApp.FiddlerAppCommands.PathAndPidCannotBeCombined" xml:space="preserve"><value>--path a --pid nelze kombinovat.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerUnsavedCapturesMayBeLost" xml:space="preserve"><value>Zavřít Fiddler? Neuložená zachycená data mohou být ztracena a aktivní zachytávání se zastaví. Nejprve uložte potřebné záznamy.</value></data>
+  <data name="CliApp.FiddlerAppCommands.AbsolutePathToAnInstalledFiddlerExe" xml:space="preserve"><value>Absolutní cesta k nainstalovanému souboru Fiddler.exe. Přepíše automatické vyhledání instalace.</value></data>
+  <data name="CliApp.FiddlerAppCommands.NoFiddlerInstallationFoundInKnownLocations" xml:space="preserve"><value>V běžných umístěních nebyla nalezena žádná instalace Fiddleru. Pro vlastní instalaci použijte --path.</value></data>
+  <data name="CliApp.FiddlerAppCommands.Installed" xml:space="preserve"><value>Nainstalováno: {0} ({1}, {2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerIsNotRunningForThisUser" xml:space="preserve"><value>Fiddler pro tohoto uživatele v této relaci Windows neběží.</value></data>
+  <data name="CliApp.FiddlerAppCommands.RunningPID" xml:space="preserve"><value>Běží: PID {0} {1} ({2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerPID" xml:space="preserve"><value>Fiddler {0}: PID {1} {2}</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerClosedNormally" xml:space="preserve"><value>Fiddler byl řádně zavřen.</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerWasAlreadyClosed" xml:space="preserve"><value>Fiddler již byl zavřen.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CheckStatusOrDoctorAfterFiddlerLoads" xml:space="preserve"><value>Po načtení Fiddleru ověřte připravenost mostu příkazem status nebo doctor.</value></data>
+  <data name="CliApp.UnknownVersion" xml:space="preserve"><value>neznámá verze</value></data>
+  <data name="CliApp.Supported" xml:space="preserve"><value>podporováno</value></data>
+  <data name="CliApp.Unsupported" xml:space="preserve"><value>nepodporováno</value></data>
+  <data name="CliApp.LaunchRequested" xml:space="preserve"><value>požádáno o spuštění s -noattach</value></data>
+  <data name="CliApp.AlreadyRunning" xml:space="preserve"><value>již běží</value></data>
+</root>

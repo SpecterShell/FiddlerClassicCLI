@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler 브리지가 올바르지 않은 응답을 반환했습니다.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>브리지 프로토콜 버전 {0}은(는) 지원되지 않습니다. 예상 버전은 {1}입니다.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeResponseDidNot" xml:space="preserve"><value>Fiddler 브리지 응답이 요청과 일치하지 않습니다.</value></data>
+  <data name="HostErrors.BridgeMessageCodec.ParseResponse.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler 브리지가 빈 페이로드를 반환했습니다.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TimedOutWaitingForFiddlerClassic" xml:space="preserve"><value>Fiddler Classic 응답 대기 시간이 초과되었습니다. Fiddler가 실행 중이고 브리지가 설치되어 있는지 확인하세요.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedMalformedJSON" xml:space="preserve"><value>Fiddler 브리지가 잘못된 형식의 JSON을 반환했습니다.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.SendAsync.TheFiddlerBridgeReturnedAnInvalid" xml:space="preserve"><value>Fiddler 브리지가 올바르지 않은 프레임을 반환했습니다.</value></data>
+  <data name="HostErrors.NamedPipeBridgeClient.Unavailable.FiddlerClassicIsUnavailableStartFiddler" xml:space="preserve"><value>Fiddler Classic을 사용할 수 없습니다. Fiddler를 시작하고 'fiddler-classic-cli doctor'로 브리지를 확인하세요.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.ExchangeAsync.TheNamedPipePeerClosedThe" xml:space="preserve"><value>명명된 파이프 피어가 응답 없이 연결을 닫았습니다.</value></data>
+  <data name="HostErrors.DaemonClient.Initialize.TheCurrentExecutablePathIsUnavailable" xml:space="preserve"><value>현재 실행 파일 경로를 확인할 수 없습니다.</value></data>
+  <data name="HostErrors.DaemonClient.EnsureStartedAsync.CouldNotStartTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI 데몬을 시작할 수 없습니다.</value></data>
+  <data name="HostErrors.DaemonClient.AcquireOfflineAccess.DaemonOwnershipIsUnavailableItMay" xml:space="preserve"><value>데몬 소유권을 확보할 수 없습니다. 상태 확인 중에 데몬이 시작되었을 수 있습니다. 작업을 다시 시도하세요.</value></data>
+  <data name="HostErrors.DaemonClient.StopAsync.TimedOutStoppingTheFiddlerClassic" xml:space="preserve"><value>Fiddler Classic CLI 데몬 중지 시간이 초과되었습니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI 데몬이 실행 중이 아닙니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendManagedHttpAsync.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>실행 중인 CLI 데몬이 현재 MCP HTTP 설정을 지원하지 않습니다. 호환되는 CLI와 브리지를 설치한 뒤 데몬을 중지하고 다시 시작하세요.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnInvalid" xml:space="preserve"><value>CLI 데몬이 올바르지 않은 응답을 반환했습니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.CLIDaemonProtocolVersionIsUnsupported" xml:space="preserve"><value>CLI 데몬 프로토콜 버전 {0}은(는) 지원되지 않습니다. 예상 버전은 {1}입니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonResponseDidNot" xml:space="preserve"><value>CLI 데몬 응답이 요청과 일치하지 않습니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheCLIDaemonReturnedAnEmpty" xml:space="preserve"><value>CLI 데몬이 빈 페이로드를 반환했습니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TimedOutWaitingForTheFiddler" xml:space="preserve"><value>Fiddler Classic CLI 데몬 응답 대기 시간이 초과되었습니다.</value></data>
+  <data name="HostErrors.DaemonClient.SendAsync.TheFiddlerClassicCLIDaemonIs" xml:space="preserve"><value>Fiddler Classic CLI 데몬을 사용할 수 없습니다. 'fiddler-classic-cli daemon stop'을 실행한 뒤 다시 시도하세요.</value></data>
+  <data name="HostErrors.DaemonClient.ConfigureShutdownAsync.TheRunningDaemonDoesNotSupport" xml:space="preserve"><value>실행 중인 데몬이 종료 설정을 지원하지 않습니다. CLI를 업데이트한 뒤 데몬을 중지하고 다시 시작하세요.</value></data>
+  <data name="HostErrors.DaemonServer.HandleConnectionAsync.TheCLIDaemonRequestIsInvalid" xml:space="preserve"><value>CLI 데몬 요청이 올바르지 않습니다.</value></data>
+  <data name="HostErrors.DaemonServer.ReadPayload.ThePayloadForIsInvalid" xml:space="preserve"><value>'{0}'의 페이로드가 올바르지 않습니다.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsInvalid" xml:space="preserve"><value>릴레이된 브리지 요청이 올바르지 않습니다.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.BridgeProtocolVersionIsUnsupportedExpected" xml:space="preserve"><value>브리지 프로토콜 버전 {0}은(는) 지원되지 않습니다. 예상 버전은 {1}입니다.</value></data>
+  <data name="HostErrors.DaemonServer.ValidateBridgeRequest.TheRelayedBridgeRequestIsMissing" xml:space="preserve"><value>릴레이된 브리지 요청에 요청 ID 또는 작업이 누락되었습니다.</value></data>
+  <data name="HostErrors.DaemonServer.CreateOwnershipPipe.DaemonOwnershipIsUnavailableAnotherDaemon" xml:space="preserve"><value>데몬 소유권을 확보할 수 없습니다. 다른 데몬이나 오프라인 구성 작업이 실행 중일 수 있습니다. 시작을 다시 시도하세요.</value></data>
+  <data name="HostErrors.HttpAdminClient.DeauthorizeClientAsync.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>HTTP 클라이언트의 권한을 해제하려면 명시적 확인이 필요합니다.</value></data>
+  <data name="HostErrors.HttpAdminClient.DisconnectAsync.NoManagedMCPHTTPConnectionsAre" xml:space="preserve"><value>활성 관리형 MCP HTTP 연결이 없습니다.</value></data>
+  <data name="HostErrors.HttpAdminClient.EnsureManagedHttp.TheRunningCLIDaemonDoesNot" xml:space="preserve"><value>실행 중인 CLI 데몬이 현재 MCP HTTP 설정을 지원하지 않습니다. 데몬을 중지하고 다시 시작하세요.</value></data>
+  <data name="HostErrors.HttpServiceManager.ConfigureAsync.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>바인딩, 포트 또는 인증을 변경하기 전에 관리형 MCP HTTP 서비스를 비활성화하세요.</value></data>
+  <data name="HostErrors.HttpServiceManager.EnableAsync.TheManagedMCPHTTPServiceCould" xml:space="preserve"><value>관리형 MCP HTTP 서비스를 시작할 수 없습니다: {0}</value></data>
+  <data name="HostErrors.HttpServiceManager.DisableAsync.DisablingTheManagedMCPHTTPService" xml:space="preserve"><value>관리형 MCP HTTP 서비스를 비활성화하면 활성 클라이언트의 연결이 끊어지므로 확인이 필요합니다.</value></data>
+  <data name="HostErrors.HttpServiceManager.DeauthorizeClient.DeauthorizingAnHTTPClientRequiresExplicit" xml:space="preserve"><value>HTTP 클라이언트의 권한을 해제하려면 명시적 확인이 필요합니다.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.DisconnectingAnHTTPConnectionRequiresExplicit" xml:space="preserve"><value>HTTP 연결을 끊으려면 명시적 확인이 필요합니다.</value></data>
+  <data name="HostErrors.HttpServiceManager.Disconnect.HTTPConnectionWasNotFound" xml:space="preserve"><value>HTTP 연결 '{0}'을(를) 찾을 수 없습니다.</value></data>
+  <data name="HostErrors.HttpServiceManager.StartUnsafeAsync.SelectedIPvAddressesAreUnavailableDisable" xml:space="preserve"><value>선택한 IPv4 주소를 사용할 수 없습니다: {0}. MCP HTTP를 비활성화하고 활성 로컬 주소를 선택하세요.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.UnsupportedHTTPAuthenticationMode" xml:space="preserve"><value>지원되지 않는 HTTP 인증 모드입니다.</value></data>
+  <data name="HostErrors.McpHost.StartHttpAsync.AtLeastOneLocalIPAddress" xml:space="preserve"><value>로컬 IP 주소를 하나 이상 지정해야 합니다.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderValuesCannotContainCROr" xml:space="preserve"><value>헤더 값에는 CR 또는 LF 문자를 포함할 수 없습니다.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderMustUseTheFormatName" xml:space="preserve"><value>{0}번째 헤더는 'Name: value' 형식이어야 합니다.</value></data>
+  <data name="HostErrors.RequestInput.ParseHeaders.HeaderNameIsInvalid" xml:space="preserve"><value>{0}번째 헤더 이름이 올바르지 않습니다.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyIsNotValid" xml:space="preserve"><value>요청 본문이 올바른 base64 형식이 아닙니다.</value></data>
+  <data name="HostErrors.RequestInput.ValidateBody.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>요청 본문은 {0}바이트를 초과할 수 없습니다.</value></data>
+  <data name="HostErrors.BridgeInstaller.OpenBridgeFile.UnknownBridgeArtifact" xml:space="preserve"><value>알 수 없는 브리지 아티팩트입니다.</value></data>
+  <data name="HostErrors.BridgeInstaller.FindSourceDirectory.BridgeArtifactsWereNotFoundUse" xml:space="preserve"><value>브리지 아티팩트를 찾을 수 없습니다. 게시된 배포판을 사용하거나 FiddlerClassicCLI.Bridge를 먼저 빌드하세요.</value></data>
+  <data name="HostErrors.BridgeInstaller.WriteHostLaunchRecord.TheCurrentFiddlerClassicCLIExecutable" xml:space="preserve"><value>현재 Fiddler Classic CLI 실행 파일 경로를 확인할 수 없습니다.</value></data>
+  <data name="HostErrors.ConfigFileLock.Acquire.TimedOutWaitingForAnotherCLI" xml:space="preserve"><value>다른 CLI 또는 데몬의 구성 업데이트 대기 시간이 초과되었습니다. 작업을 다시 시도하세요.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.ClientNameMustContainBetweenAnd" xml:space="preserve"><value>클라이언트 이름은 1자 이상 {0}자 이하이어야 합니다.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AtMostNamedHTTPClientsMay" xml:space="preserve"><value>명명된 HTTP 클라이언트는 최대 {0}개까지 승인할 수 있습니다.</value></data>
+  <data name="HostErrors.ConfigStore.AuthorizeClient.AnHTTPClientNamedAlreadyExists" xml:space="preserve"><value>이름이 '{0}'인 HTTP 클라이언트가 이미 존재합니다.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.ClientIDIsRequired" xml:space="preserve"><value>클라이언트 ID가 필요합니다.</value></data>
+  <data name="HostErrors.ConfigStore.DeauthorizeClient.AuthorizedHTTPClientWasNotFound" xml:space="preserve"><value>승인된 HTTP 클라이언트 '{0}'을(를) 찾을 수 없습니다.</value></data>
+  <data name="HostErrors.ConfigStore.ValidatePort.PortMustBeBetweenAnd" xml:space="preserve"><value>포트는 1에서 65535 사이여야 합니다.</value></data>
+  <data name="HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs" xml:space="preserve"><value>Fiddler Classic CLI 구성이 비어 있습니다.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheDefaultHTTPBearerTokenIs" xml:space="preserve"><value>기본 HTTP Bearer 토큰이 누락되었습니다.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheHTTPClientListExceedsEntries" xml:space="preserve"><value>HTTP 클라이언트 목록이 최대 {0}개 항목을 초과합니다.</value></data>
+  <data name="HostErrors.ConfigStore.Validate.TheAuthorizedHTTPClientConfigurationIs" xml:space="preserve"><value>승인된 HTTP 클라이언트 구성이 올바르지 않습니다.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureDaemonShutdown.SpecifyAShutdownModeOrIdle" xml:space="preserve"><value>종료 모드 또는 유휴 제한 시간을 지정하세요.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonShutdownModeMustBeNever" xml:space="preserve"><value>데몬 종료 모드는 never 또는 idle이어야 합니다.</value></data>
+  <data name="HostErrors.ConfigStore.ValidateDaemonShutdown.DaemonIdleTimeoutMustBeBetween" xml:space="preserve"><value>데몬 유휴 제한 시간은 1에서 {0}분 사이여야 합니다.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.SpecifyAtLeastOneHTTPService" xml:space="preserve"><value>HTTP 서비스 설정을 하나 이상 지정하세요.</value></data>
+  <data name="HostErrors.ConfigStore.ConfigureHttpService.DisableTheManagedMCPHTTPService" xml:space="preserve"><value>바인딩, 포트 또는 인증을 변경하기 전에 관리형 MCP HTTP 서비스를 비활성화하세요.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.TheDiagnosticDestinationAlreadyExistsChoose" xml:space="preserve"><value>진단 대상 파일이 이미 존재합니다. 새 파일 경로를 선택하세요.</value></data>
+  <data name="HostErrors.DiagnosticExportService.ExportAsync.CouldNotCreateTheDiagnosticFile" xml:space="preserve"><value>진단 파일을 만들 수 없습니다. 쓰기 가능한 기존 디렉터리의 새 파일 경로를 선택하세요.</value></data>
+  <data name="HostErrors.FiddlerAppService.Initialize.FiddlerApplicationCommandsRequireWindows" xml:space="preserve"><value>Fiddler 애플리케이션 명령은 Windows에서만 사용할 수 있습니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.UseATimeoutOfSecondsAnd" xml:space="preserve"><value>제한 시간은 1-60초, PID는 양수로 지정하세요. --pid와 --path는 함께 사용할 수 없습니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.ClosingOrRestartingFiddlerRequiresConfirmation" xml:space="preserve"><value>Fiddler를 종료하거나 다시 시작하려면 확인이 필요합니다. 캡처를 먼저 저장한 뒤 --yes를 사용하세요.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCannotAcceptANormalClose" xml:space="preserve"><value>Fiddler가 정상 종료 요청을 수락할 수 없습니다. Fiddler에 열려 있는 대화 상자를 처리한 뒤 다시 시도하세요. 프로세스는 강제 종료되지 않았습니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerHasNotExitedSaveOr" xml:space="preserve"><value>Fiddler가 종료되지 않았습니다. 대기 중인 대화 상자를 저장하거나 닫고 다시 시도하기 전에 app detect를 확인하세요. 새 프로세스는 시작되지 않았습니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.CloseAsync.FiddlerCouldNotCompleteTheLifecycle" xml:space="preserve"><value>Fiddler가 수명 주기 작업을 완료하지 못했습니다. 다시 시도하기 전에 app detect와 Fiddler 대화 상자를 확인하세요.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.FiddlerClassicWasNotFoundInstall" xml:space="preserve"><value>Fiddler Classic을 찾을 수 없습니다. 별도로 설치하거나 --path에 Fiddler.exe의 절대 경로를 지정하세요.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireInstallation.OnlyFiddlerClassicXAndX" xml:space="preserve"><value>Fiddler Classic 5.x 및 6.x 실행 파일만 지원됩니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.ThePIDIsNotAnAccessible" xml:space="preserve"><value>해당 PID는 이 Windows 세션에서 현재 사용자가 소유한 접근 가능한 Fiddler 프로세스가 아닙니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.SelectProcess.MoreThanOneFiddlerProcessIs" xml:space="preserve"><value>둘 이상의 Fiddler 프로세스가 실행 중입니다. app detect로 확인한 뒤 --pid로 하나를 지정하여 종료하거나 다시 시작하세요.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireSupported.TheRunningExecutableCouldNotBe" xml:space="preserve"><value>실행 중인 파일이 Fiddler Classic 5.x 또는 6.x인지 확인할 수 없습니다.</value></data>
+  <data name="HostErrors.FiddlerAppService.RequireMatchingPath.ADifferentFiddlerInstallationIsRunning" xml:space="preserve"><value>다른 Fiddler 설치가 실행 중입니다. 선택한 설치를 열기 전에 먼저 명시적으로 종료하세요.</value></data>
+  <data name="HostErrors.FiddlerAppService.Start.WindowsCouldNotLaunchFiddlerCheck" xml:space="preserve"><value>Windows에서 Fiddler를 시작할 수 없습니다. 실행 파일 경로와 권한을 확인하세요. 재시작 중이었다면 Fiddler가 이미 종료되었을 수 있습니다.</value></data>
+  <data name="HostErrors.FiddlerEnvironment.NormalizeExecutablePath.ThePathMustBeAnAbsolute" xml:space="preserve"><value>경로는 파일 이름이 Fiddler.exe인 절대 파일 경로여야 합니다.</value></data>
+  <data name="HostErrors.SessionExportService.ExportSingleAsync.FormatMustBeCurlOrRaw" xml:space="preserve"><value>형식은 'curl' 또는 'raw-http'여야 합니다.</value></data>
+  <data name="HostErrors.SessionExportService.ExportHarAsync.HAROutputMustBeAnAbsolute" xml:space="preserve"><value>HAR 출력은 .har로 끝나는 절대 경로여야 합니다.</value></data>
+  <data name="HostErrors.SessionExportService.CopyBodyAsync.TheFiddlerBridgeReturnedAnEmpty" xml:space="preserve"><value>Fiddler 브리지가 EOF 이전에 빈 본문 청크를 반환했습니다.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.BinaryRequestBodiesCannotBeRepresented" xml:space="preserve"><value>바이너리 요청 본문은 단일 cURL 명령으로 표현할 수 없습니다. --format raw-http를 사용하세요.</value></data>
+  <data name="HostErrors.SessionExportService.BuildCurl.RequestMetadataCannotBeRepresented" xml:space="preserve"><value>이 요청의 메서드, URL 또는 헤더는 단일 cURL 명령으로 안전하게 표현할 수 없습니다. --format raw-http를 사용하세요.</value></data>
+  <data name="HostErrors.SessionSummaryService.SummarizeAsync.TheFiddlerBridgeReturnedInvalidSession" xml:space="preserve"><value>Fiddler 브리지가 올바르지 않은 세션 목록 메타데이터를 반환했습니다.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.LimitMustBeBetweenAnd" xml:space="preserve"><value>제한 값은 1에서 {0} 사이여야 합니다.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionIDBoundsAreInvalid" xml:space="preserve"><value>세션 ID 범위가 올바르지 않습니다.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.DurationBoundsMustBeFiniteNonnegative" xml:space="preserve"><value>소요 시간 범위는 유한하고 0 이상이며 순서가 올바라야 합니다.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.BodySizeBoundsAreInvalid" xml:space="preserve"><value>본문 크기 범위가 올바르지 않습니다.</value></data>
+  <data name="HostErrors.SessionSummaryService.ValidateFilters.SessionSummariesSupportMetadataFiltersOnly" xml:space="preserve"><value>세션 요약은 메타데이터 필터만 지원합니다. 헤더 및 본문 검색은 지원되지 않습니다.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.TheFiddlerExecutablePathCouldNot" xml:space="preserve"><value>Fiddler 실행 파일 경로를 확인할 수 없습니다.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.GetProcesses.CannotVerifyAccessToAFiddler" xml:space="preserve"><value>Fiddler 프로세스에 대한 접근 권한을 확인할 수 없습니다. Fiddler와 동일한 Windows 사용자 및 권한 수준을 사용하세요.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.AcquireOperation.AnotherFiddlerAppCommandIsIn" xml:space="preserve"><value>다른 Fiddler app 명령이 진행 중이거나 해당 소유권 파이프에 접근할 수 없습니다. 완료된 후 다시 시도하세요.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.Start.WindowsDidNotReturnAFiddler" xml:space="preserve"><value>Windows가 Fiddler 프로세스 핸들을 반환하지 않았습니다.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheCurrentWindowsUserSIDIs" xml:space="preserve"><value>현재 Windows 사용자 SID를 확인할 수 없습니다.</value></data>
+  <data name="HostErrors.WindowsFiddlerAppPlatform.IsOwnedByCurrentUser.TheProcessOwnerSIDIsUnavailable" xml:space="preserve"><value>프로세스 소유자 SID를 확인할 수 없습니다.</value></data>
+  <data name="HostErrors.NamedPipeFrameClient.PipeOwnerMismatch" xml:space="preserve"><value>명명된 파이프 피어가 현재 Windows 사용자의 소유가 아닙니다.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidBodyChunk" xml:space="preserve"><value>Fiddler 브리지가 일관되지 않은 본문 청크 메타데이터를 반환했습니다.</value></data>
+  <data name="HostErrors.ChunkValidation.InvalidWebSocketChunk" xml:space="preserve"><value>Fiddler 브리지가 일관되지 않은 WebSocket 청크 메타데이터를 반환했습니다.</value></data>
+  <data name="HostErrors.StagedFileOutput.FileAlreadyExists" xml:space="preserve"><value>파일 '{0}'이(가) 이미 존재합니다.</value></data>
+  <data name="HostErrors.StagedFileOutput.PathHasNoParent" xml:space="preserve"><value>경로 '{0}'에 상위 디렉터리가 없습니다.</value></data>
+  <data name="HostErrors.StagedFileOutput.ReplacementFailedRetained" xml:space="preserve"><value>'{0}' 교체에 실패했습니다. 복구 가능한 복사본이 '{1}'에 유지되었습니다.</value></data>
+  <data name="HostErrors.BridgeInstaller.RollbackIncomplete" xml:space="preserve"><value>브리지 설치에 실패했고 롤백에서 모든 파일을 복원하지 못했습니다. 백업 아티팩트가 디스크에 유지되었습니다.</value></data>
+  <data name="HostErrors.BridgeInstaller.ReplacementRecoveryFailed" xml:space="preserve"><value>'{0}' 교체 및 자동 복원에 실패했습니다. 백업 복사본이 '{1}'에 유지되었습니다.</value></data>
+</root>

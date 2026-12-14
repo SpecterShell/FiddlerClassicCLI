@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession" xml:space="preserve"><value>Просмотр фреймов WebSocket, захваченных в сессии.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID" xml:space="preserve"><value>ID сессии WebSocket-туннеля Fiddler.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes" xml:space="preserve"><value>Показать метаданные фреймов WebSocket без байтов полезной нагрузки.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset" xml:space="preserve"><value>Смещение сообщений (с нуля).</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MaximumMessages11000" xml:space="preserve"><value>Максимум сообщений (1-1000).</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn" xml:space="preserve"><value>Записать полную полезную нагрузку фрейма WebSocket ограниченными фрагментами.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MessageIDReturnedByList" xml:space="preserve"><value>ID сообщения, возвращенный командой list.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.InitialPayloadByteOffset" xml:space="preserve"><value>Начальное смещение полезной нагрузки в байтах.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout" xml:space="preserve"><value>Путь к выходному файлу или '-' для stdout.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes" xml:space="preserve"><value>Записано байт полезной нагрузки WebSocket: {0}.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteBytesTo" xml:space="preserve"><value>Записано {0} байт в {1}</value></data>
+  <data name="CliSession.SessionWebSocketCommands.SessionWebSocketMessageS" xml:space="preserve"><value>Сессия {0}: сообщений WebSocket: {1}</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumSessionIDInclusive" xml:space="preserve"><value>Минимальный ID сессии (включительно).</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumSessionIDInclusive" xml:space="preserve"><value>Максимальный ID сессии (включительно).</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPMethod" xml:space="preserve"><value>Точный HTTP-метод.</value></data>
+  <data name="CliSession.SessionFilterOptions.HostSubstring" xml:space="preserve"><value>Подстрока хоста.</value></data>
+  <data name="CliSession.SessionFilterOptions.FullURLSubstring" xml:space="preserve"><value>Подстрока полного URL.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactStatusCode" xml:space="preserve"><value>Точный код состояния.</value></data>
+  <data name="CliSession.SessionFilterOptions.ResponseContentTypeSubstring" xml:space="preserve"><value>Подстрока Content-Type ответа.</value></data>
+  <data name="CliSession.SessionFilterOptions.ClientProcessSubstring" xml:space="preserve"><value>Подстрока процесса клиента.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName" xml:space="preserve"><value>Точное имя заголовка запроса или ответа.</value></data>
+  <data name="CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring" xml:space="preserve"><value>Подстрока значения заголовка запроса или ответа.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumDurationInMilliseconds" xml:space="preserve"><value>Минимальная длительность в миллисекундах.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumDurationInMilliseconds" xml:space="preserve"><value>Максимальная длительность в миллисекундах.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>Точный протокол HTTP, например HTTP/1.1.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumCombinedBodyBytes" xml:space="preserve"><value>Минимальный суммарный размер тел в байтах.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumCombinedBodyBytes" xml:space="preserve"><value>Максимальный суммарный размер тел в байтах.</value></data>
+  <data name="CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions" xml:space="preserve"><value>Включать только прерванные сессии или HTTP 400+.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions" xml:space="preserve"><value>Исключить прерванные сессии и HTTP 400+.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactUTF8BytesInABounded" xml:space="preserve"><value>Точная последовательность байтов UTF-8 в ограниченном префиксе тела.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse" xml:space="preserve"><value>Направление поиска по телу: request или response.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession" xml:space="preserve"><value>Максимум байт префикса тела для поиска на сессию (1-1048576).</value></data>
+  <data name="CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe" xml:space="preserve"><value>Нельзя объединять --errors-only и --successful-only.</value></data>
+  <data name="CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Недопустимые границы идентификатора сессии.</value></data>
+  <data name="CliSession.SessionFilterOptions.DurationBoundsAreInvalid" xml:space="preserve"><value>Недопустимые границы длительности.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Недопустимые границы размера тела.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1" xml:space="preserve"><value>Размер поиска по телу должен быть от 1 до {0} байт.</value></data>
+  <data name="CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions" xml:space="preserve"><value>Просмотр и управление захваченными сессиями Fiddler.</value></data>
+  <data name="CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies" xml:space="preserve"><value>Показать захваченные сессии без заголовков и тел.</value></data>
+  <data name="CliSession.SessionCommands.MaximumResults11000" xml:space="preserve"><value>Максимум результатов (1-1000).</value></data>
+  <data name="CliSession.SessionCommands.SortByAscendingSessionID" xml:space="preserve"><value>Сортировать по возрастанию ID сессии.</value></data>
+  <data name="CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost" xml:space="preserve"><value>Агрегировать страницу метаданных по хосту, статусу, размеру тел и времени.</value></data>
+  <data name="CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated" xml:space="preserve"><value>Возвращено {0} из {1} совпадений (лимит {2}, усечено: {3}).</value></data>
+  <data name="CliSession.SessionCommands.CapturedBodyBytesRequestResponse" xml:space="preserve"><value>Байты захваченных тел: запрос {0}, ответ {1}.</value></data>
+  <data name="CliSession.SessionCommands.Host" xml:space="preserve"><value>Хост {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.Status" xml:space="preserve"><value>Статус {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95" xml:space="preserve"><value>Завершенные замеры: {0}, мс мин {1}, медиана {2}, p95 {3}, макс {4}.</value></data>
+  <data name="CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount" xml:space="preserve"><value>Отслеживать новые завершенные сессии до тайм-аута, счетчика или отмены.</value></data>
+  <data name="CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe" xml:space="preserve"><value>Исключительный курсор ID сессии. По умолчанию текущая последняя сессия.</value></data>
+  <data name="CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches" xml:space="preserve"><value>Остановиться после указанного числа совпадений. Ноль означает наблюдение до тайм-аута.</value></data>
+  <data name="CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession" xml:space="preserve"><value>Выводить по одному объекту JSON на каждую совпавшую сессию.</value></data>
+  <data name="CliSession.SessionCommands.CountCannotBeNegative" xml:space="preserve"><value>Количество не может быть отрицательным.</value></data>
+  <data name="CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout" xml:space="preserve"><value>Показать метаданные и точные заголовки сессии без тел.</value></data>
+  <data name="CliSession.SessionCommands.FiddlerSessionID" xml:space="preserve"><value>ID сессии Fiddler.</value></data>
+  <data name="CliSession.SessionCommands.WriteACompleteRawRequestOrResponse" xml:space="preserve"><value>Записать полное необработанное тело запроса или ответа фрагментами.</value></data>
+  <data name="CliSession.SessionCommands.BodyDirectionRequestOrResponse" xml:space="preserve"><value>Направление тела: request или response.</value></data>
+  <data name="CliSession.SessionCommands.WroteBytes" xml:space="preserve"><value>Записано байт: {0}.</value></data>
+  <data name="CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody" xml:space="preserve"><value>Сравнить две захваченные сессии без вывода содержимого тел.</value></data>
+  <data name="CliSession.SessionCommands.MatchedShowing" xml:space="preserve"><value>Совпадений: {0}, показано: {1}</value></data>
+  <data name="CliSession.SessionCommands.ComparedSessionsAndDifferenceS" xml:space="preserve"><value>Сравнение сессий {0} и {1}: отличий: {2}</value></data>
+  <data name="CliSession.SessionCommands.Left" xml:space="preserve"><value>  слева:  {0}</value></data>
+  <data name="CliSession.SessionCommands.Right" xml:space="preserve"><value>  справа: {0}</value></data>
+  <data name="CliSession.SessionCommands.Session" xml:space="preserve"><value>Сессия: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.Request" xml:space="preserve"><value>Запрос: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Response" xml:space="preserve"><value>Ответ: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Process" xml:space="preserve"><value>Процесс: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.BodiesRequestBytesResponseBytes" xml:space="preserve"><value>Тела: запрос={0} байт ответ={1} байт</value></data>
+  <data name="CliSession.SessionCommands.RequestHeaders" xml:space="preserve"><value>Заголовки запроса</value></data>
+  <data name="CliSession.SessionCommands.ResponseHeaders" xml:space="preserve"><value>Заголовки ответа</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyClearAllSessionsFromFiddler" xml:space="preserve"><value>Безвозвратно очистить все сессии в Fiddler.</value></data>
+  <data name="CliSession.SessionActionCommands.ClearAllCapturedFiddlerSessions" xml:space="preserve"><value>Очистить все захваченные сессии Fiddler?</value></data>
+  <data name="CliSession.SessionActionCommands.ClearedSessions" xml:space="preserve"><value>Очищено сессий: {0}.</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyRemoveOnlyTheSpecifiedSessions" xml:space="preserve"><value>Безвозвратно удалить только указанные сессии.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToRemove" xml:space="preserve"><value>ID сессий для удаления.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveCapturedFiddlerSessions" xml:space="preserve"><value>Удалить захваченные сессии Fiddler ({0})?</value></data>
+  <data name="CliSession.SessionActionCommands.RemovedSessions" xml:space="preserve"><value>Удалено сессий: {0}.</value></data>
+  <data name="CliSession.SessionActionCommands.SaveSessionsToAnAbsoluteSazArchive" xml:space="preserve"><value>Сохранить сессии в архив .saz по абсолютному пути.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteDestinationSazPath" xml:space="preserve"><value>Абсолютный путь к целевому файлу .saz.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToSaveOmitToSave" xml:space="preserve"><value>ID сессий для сохранения. Не указывайте, чтобы сохранить все.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingArchive" xml:space="preserve"><value>Разрешить замену существующего архива.</value></data>
+  <data name="CliSession.SessionActionCommands.ConfirmArchiveReplacementWithoutPrompting" xml:space="preserve"><value>Подтвердить замену архива без запроса.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingArchive" xml:space="preserve"><value>Заменить существующий архив '{0}'?</value></data>
+  <data name="CliSession.SessionActionCommands.SavedSessionsTo" xml:space="preserve"><value>Сохранено сессий: {0}, путь: {1}</value></data>
+  <data name="CliSession.SessionActionCommands.LoadSessionsFromAnAbsoluteSazArchive" xml:space="preserve"><value>Загрузить сессии из архива .saz по абсолютному пути.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteSourceSazPath" xml:space="preserve"><value>Абсолютный путь к исходному файлу .saz.</value></data>
+  <data name="CliSession.SessionActionCommands.LoadedSessionsFrom" xml:space="preserve"><value>Загружено сессий: {0} из {1}</value></data>
+  <data name="CliSession.SessionActionCommands.QueueReplayOfACapturedSessionThrough" xml:space="preserve"><value>Поставить в очередь повтор захваченной сессии через Fiddler.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveConditionalRequestHeadersBeforeReplay" xml:space="preserve"><value>Удалить условные заголовки запроса перед повтором.</value></data>
+  <data name="CliSession.SessionActionCommands.WaitForTheResultingCompletedSession" xml:space="preserve"><value>Дождаться завершенной сессии результата.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportSensitiveCapturedEvidenceAsCURLRaw" xml:space="preserve"><value>Экспортировать конфиденциальные захваченные данные в cURL, raw HTTP или HAR.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDForCurlOrRawHttp" xml:space="preserve"><value>ID сессии для curl или raw-http. Для HAR не указывается.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportFormatCurlRawHttpOrHar" xml:space="preserve"><value>Формат экспорта: curl, raw-http или har.</value></data>
+  <data name="CliSession.SessionActionCommands.DestinationPathOrForSingleSessionOutput" xml:space="preserve"><value>Путь назначения или '-' для вывода одной сессии.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingOutputFile" xml:space="preserve"><value>Разрешить замену существующего выходного файла.</value></data>
+  <data name="CliSession.SessionActionCommands.MaximumHAREntries11000" xml:space="preserve"><value>Максимум записей HAR (1-1000).</value></data>
+  <data name="CliSession.SessionActionCommands.HARExportOmitsSessionIdCurlAnd" xml:space="preserve"><value>Экспорт HAR не принимает session-id. Для curl и raw-http требуется session-id.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingExport" xml:space="preserve"><value>Заменить существующий файл экспорта '{0}'?</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionAs" xml:space="preserve"><value>Экспортировано сессий: {0}, формат: {1}.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionSAsTo" xml:space="preserve"><value>Экспортировано сессий: {0}, формат: {1}, путь: {2}</value></data>
+  <data name="CliSession.RequestCommands.ComposeRequestsThroughFiddler" xml:space="preserve"><value>Формировать и отправлять запросы через Fiddler.</value></data>
+  <data name="CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>Поставить в очередь HTTP- или HTTPS-запрос через Fiddler.</value></data>
+  <data name="CliSession.RequestCommands.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>Абсолютный http или https URL.</value></data>
+  <data name="CliSession.RequestCommands.HTTPMethod" xml:space="preserve"><value>HTTP-метод.</value></data>
+  <data name="CliSession.RequestCommands.HeaderInNameValueFormRepeatAs" xml:space="preserve"><value>Заголовок в формате 'Name: value'. Можно указывать несколько раз.</value></data>
+  <data name="CliSession.RequestCommands.UTF8RequestBody" xml:space="preserve"><value>Тело запроса в UTF-8.</value></data>
+  <data name="CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB" xml:space="preserve"><value>Файл бинарного тела запроса, не более 4 MiB.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody" xml:space="preserve"><value>Мост Fiddler вернул пустой фрагмент тела до EOF.</value></data>
+  <data name="CliSession.CliActions.BodyAndBodyFileCannotBeCombined" xml:space="preserve"><value>Нельзя объединять --body и --body-file.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyFileWasNotFound" xml:space="preserve"><value>Файл тела запроса не найден.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>Тело запроса не может превышать {0} байт.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket" xml:space="preserve"><value>Мост Fiddler вернул пустой фрагмент WebSocket до EOF.</value></data>
+  <data name="CliSession.CapturedSession" xml:space="preserve"><value>Захвачено как сессия {0}: {1} {2}</value></data>
+  <data name="CliSession.RequestWaitTimedOut" xml:space="preserve"><value>Запрос принят. Истек тайм-аут ожидания соответствующей завершенной сессии.</value></data>
+  <data name="CliSession.Unknown" xml:space="preserve"><value>неизвестно</value></data>
+</root>

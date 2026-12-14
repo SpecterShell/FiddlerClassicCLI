@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostDiagnostics.ProtocolMismatch" xml:space="preserve"><value>Nainstalujte odpovídající verze CLI a mostu a poté dotčený proces výslovně restartujte.</value></data>
+  <data name="HostDiagnostics.Timeout" xml:space="preserve"><value>Opakujte export diagnostiky a ověřte, že dotčený proces odpovídá.</value></data>
+  <data name="HostDiagnostics.ListenerUnavailable" xml:space="preserve"><value>Zkontrolujte režim vazby a port MCP HTTP a poté zkuste posluchač výslovně znovu povolit.</value></data>
+  <data name="HostDiagnostics.DaemonUnavailable" xml:space="preserve"><value>Zkontrolujte stav démona a v případě potřeby jej výslovně restartujte.</value></data>
+  <data name="HostDiagnostics.FiddlerUnavailable" xml:space="preserve"><value>Zkontrolujte instalaci Fiddler Classic a mostu a v případě potřeby Fiddler výslovně spusťte nebo restartujte.</value></data>
+  <data name="HostDiagnostics.InvalidStatusResponse" xml:space="preserve"><value>Stavová odpověď byla neplatná. Ověřte, že nainstalované verze CLI a mostu souhlasí.</value></data>
+  <data name="HostDiagnostics.ProbeConflict" xml:space="preserve"><value>Stavová sonda narazila na konflikt. Opakujte pokus po dokončení aktuální operace dotčeného procesu.</value></data>
+  <data name="HostDiagnostics.ComponentNotFound" xml:space="preserve"><value>Požadovaná diagnostická součást nebyla nalezena. Ověřte instalaci CLI a mostu.</value></data>
+  <data name="HostDiagnostics.UnexpectedConfirmation" xml:space="preserve"><value>Stavová sonda jen pro čtení neočekávaně vyžadovala potvrzení. Ověřte, že verze CLI a mostu souhlasí.</value></data>
+  <data name="HostDiagnostics.CollectionFailed" xml:space="preserve"><value>Shromáždění diagnostiky selhalo. Ověřte instalaci a opakujte export.</value></data>
+  <data name="HostDiagnostics.InvalidOutputPath" xml:space="preserve"><value>Výstup diagnostiky musí být absolutní cesta k běžnému souboru. Stdout, zařízení a alternativní datové proudy jsou odmítnuty.</value></data>
+  <data name="HostDiagnostics.ConnectionDisconnected" xml:space="preserve"><value>Odpojeno správcem Fiddler Classic CLI.</value></data>
+  <data name="HostDiagnostics.CredentialDeauthorized" xml:space="preserve"><value>Přihlašovací údaj klienta HTTP byl odvolán.</value></data>
+  <data name="HostDiagnostics.HttpServiceStopping" xml:space="preserve"><value>Spravovaná služba MCP HTTP se zastavuje.</value></data>
+  <data name="HostDiagnostics.UnknownEndpoint" xml:space="preserve"><value>neznámý</value></data>
+  <data name="HostDiagnostics.McpListening" xml:space="preserve"><value>Fiddler Classic MCP naslouchá na http://127.0.0.1:{0}/mcp</value></data>
+</root>

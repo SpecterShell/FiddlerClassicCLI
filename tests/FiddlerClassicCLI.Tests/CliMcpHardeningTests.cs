@@ -95,10 +95,10 @@ public sealed class CliMcpHardeningTests : IDisposable
     }
 
     [Theory]
-    [InlineData("en-US", "--jsonl")]
-    [InlineData("zh-CN", "--jsonl")]
-    [InlineData("en-US", "--json")]
-    [InlineData("zh-CN", "--json")]
+    [InlineData("en", "--jsonl")]
+    [InlineData("zh-Hans", "--jsonl")]
+    [InlineData("en", "--json")]
+    [InlineData("zh-Hans", "--json")]
     public void WatchEmitsCompactCamelCaseJsonLinesUnderBothLocalesAndSwitches(string locale, string switchFlag)
     {
         var waitCalls = 0;
@@ -272,10 +272,10 @@ public sealed class CliMcpHardeningTests : IDisposable
     }
 
     [Theory]
-    [InlineData("en-US", true)]
-    [InlineData("en-US", false)]
-    [InlineData("zh-CN", true)]
-    [InlineData("zh-CN", false)]
+    [InlineData("en", true)]
+    [InlineData("en", false)]
+    [InlineData("zh-Hans", true)]
+    [InlineData("zh-Hans", false)]
     public void MalformedHeadersNeverLeakCredentialMaterialInCliOrJsonStderr(string locale, bool json)
     {
         const string secret = "SYNTHETIC_HEADER_SECRET_77";

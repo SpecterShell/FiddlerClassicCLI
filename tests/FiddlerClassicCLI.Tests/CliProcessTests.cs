@@ -105,7 +105,7 @@ public sealed partial class CliProcessTests
     /// </summary>
     /// <param name="arguments">The complete CLI argument string.</param>
     /// <param name="locale">An explicit locale so children never read the user's presentation preference.</param>
-    private static async Task<ProcessResult> RunCli(string arguments, string locale = "en-US")
+    private static async Task<ProcessResult> RunCli(string arguments, string locale = "en")
     {
         var executable = HostExecutable.Resolve();
         var startInfo = new ProcessStartInfo(executable, "--locale=" + locale + " " + arguments)

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Cli.DaemonShutdownCommands.SetAutomaticDaemonShutdownDoesNotStart" xml:space="preserve"><value>Configura l'arresto automatico del daemon. Non avvia un daemon fermo.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownPolicyNeverManualOnlyDefaultOr" xml:space="preserve"><value>Criterio di arresto: never (solo manuale, predefinito) o idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.ShutdownRequiresNeverOrIdle" xml:space="preserve"><value>--shutdown richiede never o idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutInMinutes1Default30" xml:space="preserve"><value>Timeout di inattività in minuti (1-{0}, predefinito 30). Usato con il criterio idle.</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleMinutesMustBeBetween1And" xml:space="preserve"><value>--idle-minutes deve essere compreso tra 1 e {0}.</value></data>
+  <data name="Cli.DaemonShutdownCommands.SpecifyShutdownOrIdleMinutes" xml:space="preserve"><value>Specifica --shutdown o --idle-minutes.</value></data>
+  <data name="Cli.DaemonShutdownCommands.AutomaticShutdown" xml:space="preserve"><value>Arresto automatico: {0}</value></data>
+  <data name="Cli.DaemonShutdownCommands.IdleTimeoutMinutes" xml:space="preserve"><value>Timeout inattività: {0} minuti</value></data>
+  <data name="Cli.CommandFactory.UnofficialCLIAndMCPServerForFiddler" xml:space="preserve"><value>CLI non ufficiale e server MCP per Fiddler Classic 5.x e 6.x su Windows.</value></data>
+  <data name="Cli.CommandFactory.WriteMachineReadableJSON" xml:space="preserve"><value>Scrive output JSON leggibile da macchina.</value></data>
+  <data name="Cli.CommandFactory.CheckFiddlerBridgeProcessPipeAndConfiguration" xml:space="preserve"><value>Controlla lo stato di Fiddler, bridge, processo, pipe e configurazione.</value></data>
+  <data name="Cli.CommandFactory.WriteMetadataOnlyDiagnosticsToANew" xml:space="preserve"><value>Scrive la diagnostica di soli metadati in un nuovo file assoluto senza avviare il daemon.</value></data>
+  <data name="Cli.CommandFactory.DiagnosticReport" xml:space="preserve"><value>Report diagnostico: {0}</value></data>
+  <data name="Cli.CommandFactory.CouldNotCreateTheDiagnosticFileChoose" xml:space="preserve"><value>Impossibile creare il file diagnostico. Scegli un nuovo file in una directory esistente e scrivibile.</value></data>
+  <data name="Cli.CommandFactory.ShowFiddlerInstallationBridgeProxyAndSession" xml:space="preserve"><value>Mostra lo stato di installazione di Fiddler, bridge, proxy e sessioni.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsAttachedAsTheWindowsSystem" xml:space="preserve"><value>Fiddler è collegato come proxy di sistema di Windows.</value></data>
+  <data name="Cli.CommandFactory.FiddlerIsDetachedFromTheWindowsSystem" xml:space="preserve"><value>Fiddler è scollegato dal proxy di sistema di Windows. Il traffico instradato esplicitamente può comunque raggiungere la porta proxy in ascolto.</value></data>
+  <data name="Cli.CommandFactory.InstallOrRemoveTheFiddlerExtensionBridge" xml:space="preserve"><value>Installa o rimuove il bridge dell'estensione Fiddler.</value></data>
+  <data name="Cli.CommandFactory.CopyBridgeAssembliesIntoTheCurrentUser" xml:space="preserve"><value>Copia gli assembly del bridge nella directory Fiddler Scripts dell'utente corrente.</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalledRestartFiddlerClassicToLoad" xml:space="preserve"><value>Bridge installato. Riavvia Fiddler Classic per caricarlo.</value></data>
+  <data name="Cli.CommandFactory.RemoveBridgeAssembliesFromTheCurrentUser" xml:space="preserve"><value>Rimuove gli assembly del bridge dalla directory Fiddler Scripts dell'utente corrente.</value></data>
+  <data name="Cli.CommandFactory.UninstallTheFiddlerClassicBridge" xml:space="preserve"><value>Disinstallare il bridge Fiddler Classic?</value></data>
+  <data name="Cli.CommandFactory.RemovedBridgeFiles" xml:space="preserve"><value>Rimossi {0} file del bridge.</value></data>
+  <data name="Cli.CommandFactory.ManageThePersistentCLIBackgroundProcess" xml:space="preserve"><value>Gestisce il processo persistente in background della CLI.</value></data>
+  <data name="Cli.CommandFactory.StartTheCLIDaemonIfItIs" xml:space="preserve"><value>Avvia il daemon CLI se non è già in esecuzione.</value></data>
+  <data name="Cli.CommandFactory.ShowCLIDaemonProcessAndPipeStatus" xml:space="preserve"><value>Mostra lo stato del processo e della pipe del daemon CLI.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonIsNotRunning" xml:space="preserve"><value>Il daemon CLI non è in esecuzione.</value></data>
+  <data name="Cli.CommandFactory.StopTheCLIDaemonAndItsMCP" xml:space="preserve"><value>Ferma il daemon CLI e il relativo listener MCP HTTP. Le operazioni attive potrebbero interrompersi. Le impostazioni salvate e Fiddler restano invariati.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonStopped" xml:space="preserve"><value>Daemon CLI fermato.</value></data>
+  <data name="Cli.CommandFactory.CLIDaemonWasNotRunning" xml:space="preserve"><value>Il daemon CLI non era in esecuzione.</value></data>
+  <data name="Cli.CommandFactory.RunTheCLIDaemonInTheForeground" xml:space="preserve"><value>Esegue il daemon CLI in primo piano.</value></data>
+  <data name="Cli.CommandFactory.ManageLocalHostConfiguration" xml:space="preserve"><value>Gestisce la configurazione locale dell'host.</value></data>
+  <data name="Cli.CommandFactory.ShowOrRotateTheHTTPMCPBearer" xml:space="preserve"><value>Mostra o ruota il token bearer MCP HTTP.</value></data>
+  <data name="Cli.CommandFactory.PrintTheHTTPMCPBearerToken" xml:space="preserve"><value>Stampa il token bearer MCP HTTP.</value></data>
+  <data name="Cli.CommandFactory.GenerateAndStoreANewHTTPMCP" xml:space="preserve"><value>Genera e salva un nuovo token bearer MCP HTTP.</value></data>
+  <data name="Cli.CommandFactory.FiddlerInstalled" xml:space="preserve"><value>Fiddler installato: {0} {1}</value></data>
+  <data name="Cli.CommandFactory.FiddlerRunning" xml:space="preserve"><value>Fiddler attivo:     {0} {1}</value></data>
+  <data name="Cli.CommandFactory.BridgeInstalled" xml:space="preserve"><value>Bridge installato:  {0}</value></data>
+  <data name="Cli.CommandFactory.BridgeConnected" xml:space="preserve"><value>Bridge connesso:    {0}</value></data>
+  <data name="Cli.CommandFactory.SystemProxy" xml:space="preserve"><value>Proxy di sistema:   {0}</value></data>
+  <data name="Cli.CommandFactory.ProxyListening" xml:space="preserve"><value>Proxy in ascolto:   {0} {1}</value></data>
+  <data name="Cli.CommandFactory.HTTPSDecryption" xml:space="preserve"><value>Decritt. HTTPS:     {0}</value></data>
+  <data name="Cli.CommandFactory.SessionsComplete" xml:space="preserve"><value>Sessioni:           {0} ({1} completate)</value></data>
+  <data name="Cli.CommandFactory.CLIDaemon" xml:space="preserve"><value>Daemon CLI:         {0}</value></data>
+  <data name="Cli.CommandFactory.ProcessPID" xml:space="preserve"><value>Processo:           PID {0}</value></data>
+  <data name="Cli.CommandFactory.Started" xml:space="preserve"><value>Avviato:            {0}</value></data>
+  <data name="Cli.CommandFactory.Pipe" xml:space="preserve"><value>Pipe:               {0}</value></data>
+  <data name="Cli.CommandFactory.HostVersion" xml:space="preserve"><value>Versione host:      {0}</value></data>
+  <data name="Cli.CommandFactory.ActiveOperations" xml:space="preserve"><value>Operazioni attive:  {0}</value></data>
+  <data name="Cli.CommandFactory.IdleSeconds" xml:space="preserve"><value>Inattività:         {0:0} secondi</value></data>
+  <data name="Cli.CliActions.WindowsIsRequired" xml:space="preserve"><value>È richiesto Windows.</value></data>
+  <data name="Cli.CliActions.FiddlerClassicWasNotFound" xml:space="preserve"><value>Fiddler Classic non trovato.</value></data>
+  <data name="Cli.CliActions.VersionUnavailable" xml:space="preserve"><value>Versione non disponibile.</value></data>
+  <data name="Cli.CliActions.FiddlerIsNotRunning" xml:space="preserve"><value>Fiddler non è in esecuzione.</value></data>
+  <data name="Cli.CliActions.NamedPipeConnected" xml:space="preserve"><value>Named pipe connessa.</value></data>
+  <data name="Cli.CliActions.StartOrRestartFiddlerAfterInstallingThe" xml:space="preserve"><value>Avvia o riavvia Fiddler dopo aver installato il bridge.</value></data>
+  <data name="Cli.Error" xml:space="preserve"><value>Errore [{0}]: {1}</value></data>
+  <data name="Cli.ConfirmationPrompt" xml:space="preserve"><value>{0} [y/N] </value></data>
+  <data name="Cli.WaitTimeout" xml:space="preserve"><value>Timeout di attesa o inattività in secondi (1-60).</value></data>
+  <data name="Cli.Range" xml:space="preserve"><value>{0} deve essere compreso tra {1} e {2}.</value></data>
+  <data name="Cli.RangeWithUnit" xml:space="preserve"><value>{0} deve essere compreso tra {1} e {2} {3}.</value></data>
+  <data name="Cli.RangeLabel.Timeout" xml:space="preserve"><value>Timeout</value></data>
+  <data name="Cli.RangeLabel.Port" xml:space="preserve"><value>Porta</value></data>
+  <data name="Cli.RangeLabel.Limit" xml:space="preserve"><value>Limite</value></data>
+  <data name="Cli.RangeLabel.Hold" xml:space="preserve"><value>Attesa</value></data>
+  <data name="Cli.RangeLabel.Latency" xml:space="preserve"><value>Latenza</value></data>
+  <data name="Cli.Unit.seconds" xml:space="preserve"><value>secondi</value></data>
+  <data name="Cli.CaptureGroup" xml:space="preserve"><value>Collega o scollega Fiddler Classic solo come proxy di sistema di Windows. Un proxy Fiddler in esecuzione continua a ricevere traffico inviato esplicitamente alla sua porta indipendentemente dal collegamento.</value></data>
+  <data name="Cli.CaptureStart" xml:space="preserve"><value>Collega Fiddler Classic solo come proxy di sistema di Windows. Un proxy Fiddler in esecuzione continua a ricevere traffico inviato esplicitamente alla sua porta indipendentemente dal collegamento.</value></data>
+  <data name="Cli.CaptureStop" xml:space="preserve"><value>Scollega Fiddler Classic solo dal proxy di sistema di Windows. Un proxy Fiddler in esecuzione continua a ricevere traffico inviato esplicitamente alla sua porta indipendentemente dal collegamento.</value></data>
+  <data name="Cli.LocaleOption" xml:space="preserve"><value>Lingua di visualizzazione: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr o cs. Sostituisce la preferenza salvata per questa esecuzione.</value></data>
+  <data name="Cli.LocaleGroup" xml:space="preserve"><value>Gestisce la lingua dell'applicazione senza avviare il daemon.</value></data>
+  <data name="Cli.LocaleShow" xml:space="preserve"><value>Mostra la preferenza salvata e la lingua di visualizzazione effettiva.</value></data>
+  <data name="Cli.LocaleSet" xml:space="preserve"><value>Salva la preferenza di lingua dell'applicazione per le esecuzioni future.</value></data>
+  <data name="Cli.LocalePreference" xml:space="preserve"><value>Preferenza di lingua: system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr o cs (senza distinzione tra maiuscole e minuscole).</value></data>
+  <data name="Cli.LocaleResult" xml:space="preserve"><value>Preferenza lingua: {0}
+Lingua effettiva:  {1}</value></data>
+  <data name="Cli.WindowsOnly" xml:space="preserve"><value>fiddler-classic-cli supporta solo Windows.</value></data>
+  <data name="Cli.Running" xml:space="preserve"><value>in esecuzione</value></data>
+  <data name="Cli.Stopped" xml:space="preserve"><value>fermo</value></data>
+  <data name="Cli.Port" xml:space="preserve"><value>porta {0}</value></data>
+  <data name="Cli.Pass" xml:space="preserve"><value>OK</value></data>
+  <data name="Cli.Fail" xml:space="preserve"><value>ERR</value></data>
+  <data name="Cli.Column.ID" xml:space="preserve"><value>ID</value></data>
+  <data name="Cli.Column.METHOD" xml:space="preserve"><value>METODO</value></data>
+  <data name="Cli.Column.STATUS" xml:space="preserve"><value>STATO</value></data>
+  <data name="Cli.Column.PROCESS" xml:space="preserve"><value>PROCESSO</value></data>
+  <data name="Cli.Column.DIRECTION" xml:space="preserve"><value>DIREZIONE</value></data>
+  <data name="Cli.Column.OPCODE" xml:space="preserve"><value>OPCODE</value></data>
+  <data name="Cli.Column.BYTES" xml:space="preserve"><value>BYTE</value></data>
+  <data name="Cli.Column.FINAL" xml:space="preserve"><value>FINALE</value></data>
+  <data name="Cli.Column.TIMESTAMP" xml:space="preserve"><value>DATA/ORA</value></data>
+  <data name="Cli.Column.ACTIVE" xml:space="preserve"><value>ATTIVE</value></data>
+  <data name="Cli.Column.LASTSEEN" xml:space="preserve"><value>ULTIMO ACCESSO</value></data>
+  <data name="Cli.Column.NAME" xml:space="preserve"><value>NOME</value></data>
+  <data name="Cli.Column.STATE" xml:space="preserve"><value>STATO</value></data>
+  <data name="Cli.Column.REQUESTS" xml:space="preserve"><value>RICHIESTE</value></data>
+  <data name="Cli.Column.REMOTE" xml:space="preserve"><value>REMOTO</value></data>
+  <data name="Cli.Column.URL" xml:space="preserve"><value>URL</value></data>
+  <data name="Cli.Column.CLIENTS" xml:space="preserve"><value>CLIENT</value></data>
+  <data name="Cli.DoctorLine" xml:space="preserve"><value>{0,-4} {1,-20} {2}</value></data>
+  <data name="Cli.DoctorCheck.windows" xml:space="preserve"><value>windows</value></data>
+  <data name="Cli.DoctorCheck.fiddler-installed" xml:space="preserve"><value>fiddler-installed</value></data>
+  <data name="Cli.DoctorCheck.fiddler-supported-version" xml:space="preserve"><value>fiddler-supported-version</value></data>
+  <data name="Cli.DoctorCheck.bridge-installed" xml:space="preserve"><value>bridge-installed</value></data>
+  <data name="Cli.DoctorCheck.fiddler-running" xml:space="preserve"><value>fiddler-running</value></data>
+  <data name="Cli.DoctorCheck.bridge-connected" xml:space="preserve"><value>bridge-connected</value></data>
+  <data name="Cli.DoctorCheck.token-file" xml:space="preserve"><value>token-file</value></data>
+  <data name="Cli.ConfirmationRequired" xml:space="preserve"><value>È richiesta conferma. Usa --yes in modalità non interattiva.</value></data>
+  <data name="Cli.ConfirmWithoutPrompting" xml:space="preserve"><value>Conferma senza chiedere.</value></data>
+  <data name="Cli.ConfirmReplacementWithoutPrompting" xml:space="preserve"><value>Conferma la sostituzione senza chiedere.</value></data>
+  <data name="Cli.HelpOptionDescription" xml:space="preserve"><value>Mostra la guida e le informazioni sull'uso.</value></data>
+  <data name="Cli.VersionOptionDescription" xml:space="preserve"><value>Mostra le informazioni sulla versione.</value></data>
+</root>

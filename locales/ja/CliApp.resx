@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliApp.FiddlerAppCommands.DetectOpenCloseOrRestartFiddlerClassic" xml:space="preserve"><value>Fiddler Classic 本体の検出、起動、終了、再起動を行います。</value></data>
+  <data name="CliApp.FiddlerAppCommands.ListInstalledFiddlerExecutablesAndCurrentUser" xml:space="preserve"><value>何も起動せずに、インストール済みの Fiddler 実行ファイルと現在のユーザーのプロセスを一覧表示します。</value></data>
+  <data name="CliApp.FiddlerAppCommands.OpenFiddlerWithNoattachOrReportThe" xml:space="preserve"><value>-noattach を付けて Fiddler を起動するか、既存プロセスを報告します。ブリッジの準備状態は status で別途確認してください。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallyThenReopenWithNoattach" xml:space="preserve"><value>Fiddler を通常終了した後、-noattach で再起動します。先にキャプチャを保存してください。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallySaveCapturesFirstNever" xml:space="preserve"><value>Fiddler を通常終了します。先にキャプチャを保存してください。プロセスを強制終了することはありません。</value></data>
+  <data name="CliApp.FiddlerAppCommands.ConfirmPossibleLossOfUnsavedCapturesFiddler" xml:space="preserve"><value>未保存キャプチャが失われる可能性を確認します。Fiddler のダイアログにはユーザー操作が必要です。</value></data>
+  <data name="CliApp.FiddlerAppCommands.SelectOneFiddlerPIDOwnedByThis" xml:space="preserve"><value>この Windows セッション内で現在のユーザーが所有する Fiddler PID を 1 つ選択します。</value></data>
+  <data name="CliApp.FiddlerAppCommands.PIDMustBeAPositiveInteger" xml:space="preserve"><value>PID は正の整数で指定してください。</value></data>
+  <data name="CliApp.FiddlerAppCommands.WaitForNormalExitInSeconds1" xml:space="preserve"><value>通常終了の待機時間 (秒、1-60、既定 10)。</value></data>
+  <data name="CliApp.FiddlerAppCommands.PathAndPidCannotBeCombined" xml:space="preserve"><value>--path と --pid は同時に指定できません。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerUnsavedCapturesMayBeLost" xml:space="preserve"><value>Fiddler を終了しますか？未保存のキャプチャが失われ、進行中のキャプチャは停止します。必要な証跡を先に保存してください。</value></data>
+  <data name="CliApp.FiddlerAppCommands.AbsolutePathToAnInstalledFiddlerExe" xml:space="preserve"><value>インストール済み Fiddler.exe の絶対パス。自動検出を上書きします。</value></data>
+  <data name="CliApp.FiddlerAppCommands.NoFiddlerInstallationFoundInKnownLocations" xml:space="preserve"><value>既知の場所に Fiddler のインストールが見つかりません。カスタム インストールには --path を使用してください。</value></data>
+  <data name="CliApp.FiddlerAppCommands.Installed" xml:space="preserve"><value>インストール済: {0} ({1}、{2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerIsNotRunningForThisUser" xml:space="preserve"><value>この Windows セッションでは、このユーザーの Fiddler は実行されていません。</value></data>
+  <data name="CliApp.FiddlerAppCommands.RunningPID" xml:space="preserve"><value>実行中: PID {0} {1} ({2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerPID" xml:space="preserve"><value>Fiddler {0}: PID {1} {2}</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerClosedNormally" xml:space="preserve"><value>Fiddler は正常に終了しました。</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerWasAlreadyClosed" xml:space="preserve"><value>Fiddler は既に終了していました。</value></data>
+  <data name="CliApp.FiddlerAppCommands.CheckStatusOrDoctorAfterFiddlerLoads" xml:space="preserve"><value>Fiddler の読み込み完了後、status または doctor でブリッジの準備状態を確認してください。</value></data>
+  <data name="CliApp.UnknownVersion" xml:space="preserve"><value>バージョン不明</value></data>
+  <data name="CliApp.Supported" xml:space="preserve"><value>サポート対象</value></data>
+  <data name="CliApp.Unsupported" xml:space="preserve"><value>サポート対象外</value></data>
+  <data name="CliApp.LaunchRequested" xml:space="preserve"><value>-noattach で起動を要求</value></data>
+  <data name="CliApp.AlreadyRunning" xml:space="preserve"><value>既に実行中</value></data>
+</root>

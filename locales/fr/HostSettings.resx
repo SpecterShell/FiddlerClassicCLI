@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>Le mode de liaison doit être 'loopback', 'all' ou 'selected'.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>Le mode de démarrage doit être 'enabled', 'disabled' ou 'last-state'.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>Le mode d'authentification doit être 'required', 'non-loopback' ou 'none'.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Sélectionnez au maximum {0} adresses IPv4 d'écoute.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Les adresses explicites nécessitent le mode de liaison 'selected'.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Choisissez au moins une adresse IPv4 pour le mode de liaison 'selected'.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Les adresses sélectionnées doivent être des adresses IPv4 unicast uniques en notation décimale pointée.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>L'accès MCP HTTP distant nécessite une confirmation explicite. Les jetons bearer transitent sans chiffrement et peuvent être réutilisés s'ils sont interceptés sur le réseau.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>L'accès MCP HTTP sans authentification nécessite une confirmation explicite. Tout client pouvant joindre l'écouteur peut lire le trafic capturé et utiliser toutes les actions MCP sans jeton.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Jeton CLI par défaut</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Bouclage</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Carte réseau</value></data>
+</root>

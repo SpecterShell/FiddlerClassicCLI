@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>L'opération du pont Fiddler a échoué.</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>L'opération du démon CLI a échoué.</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>La version de protocole {0} n'est pas prise en charge. Version attendue : {1}.</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>La version de protocole du démon CLI {0} n'est pas prise en charge. Version attendue : {1}.</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>L'ID de requête du démon CLI est requis.</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>Le démon CLI est en cours d'arrêt. Redémarrez-le pour continuer.</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>Méthode de démon CLI inconnue '{0}'.</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Délai dépassé en attendant Fiddler Classic. Vérifiez que Fiddler est lancé et que le pont est installé.</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic n'est pas disponible. Démarrez Fiddler et vérifiez le pont avec 'fiddler-classic-cli doctor'.</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>Le démon CLI en cours d'exécution ({0}) ne prend pas en charge les paramètres MCP HTTP actuels. Installez la CLI et le pont correspondants, puis exécutez 'fiddler-classic-cli daemon stop' et redémarrez Fiddler.</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Délai dépassé lors du démarrage du démon Fiddler Classic CLI. Le processus lancé s'est terminé avec le code {0}. Exécutez 'fiddler-classic-cli daemon status' pour le diagnostic.</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Délai dépassé lors du démarrage du démon Fiddler Classic CLI. Exécutez 'fiddler-classic-cli daemon status' pour le diagnostic.</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>Le démon CLI en cours d'exécution doit être redémarré pour gérer MCP HTTP.</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>La session {0} a été mise en file d'attente pour relecture.</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>{0} {1} a été mise en file d'attente.</value></data>
+</root>

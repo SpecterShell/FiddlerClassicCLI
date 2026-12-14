@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>Režim vazby musí být 'loopback', 'all' nebo 'selected'.</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>Režim spuštění musí být 'enabled', 'disabled' nebo 'last-state'.</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>Režim ověřování musí být 'required', 'non-loopback' nebo 'none'.</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>Vyberte nejvýše {0} adres IPv4 pro naslouchání.</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>Výslovné adresy vyžadují režim vazby 'selected'.</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>Pro režim vazby 'selected' vyberte alespoň jednu adresu IPv4.</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>Vybrané adresy musí být jedinečné směrovatelné adresy IPv4 v tečkovém desítkovém zápisu.</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>Vzdálený přístup MCP HTTP vyžaduje výslovné potvrzení. Přístupové tokeny se přenášejí bez šifrování a při zachycení v síti je lze znovu použít.</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>Neověřený přístup MCP HTTP vyžaduje výslovné potvrzení. Každý klient, který dosáhne na posluchač, může číst zachycený provoz a používat všechny akce MCP bez tokenu.</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>Výchozí token CLI</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>Loopback</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>Síťový adaptér</value></data>
+</root>

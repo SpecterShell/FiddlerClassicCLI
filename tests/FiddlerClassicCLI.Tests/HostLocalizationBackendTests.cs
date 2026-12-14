@@ -20,7 +20,7 @@ public sealed class HostLocalizationBackendTests : IDisposable
     [Fact]
     public void ListenerValidationPreservesCodeAndInvariantArguments()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var error = Assert.Throws<HttpAdministrationException>(() => HttpListenerSettings.Validate(new HostConfiguration
         {
             HttpBindAddresses = new string[HttpListenerLimits.MaximumSelectedAddresses + 1]
@@ -33,7 +33,7 @@ public sealed class HostLocalizationBackendTests : IDisposable
         Assert.Equal("HostSettings.TooManyListenerAddresses", identity.ResourceKey);
         Assert.NotNull(identity.MessageArguments);
         Assert.Equal(["16"], identity.MessageArguments!);
-        Assert.Equal("最多选择 16 个 IPv4 监听地址。", ResourceErrors.Localize(error, "zh-CN"));
+        Assert.Equal("最多选择 16 个 IPv4 监听地址。", ResourceErrors.Localize(error, "zh-Hans"));
     }
 
     [Theory]
@@ -41,7 +41,7 @@ public sealed class HostLocalizationBackendTests : IDisposable
     [InlineData(HttpAuthenticationModes.None, "HostSettings.AnonymousExposureWarning")]
     public void ExposureWarningsCarryConfirmationIdentity(string authenticationMode, string key)
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var error = HttpListenerSettings.ExposureWarning(new HostConfiguration
         {
             HttpAuthenticationMode = authenticationMode
@@ -52,14 +52,14 @@ public sealed class HostLocalizationBackendTests : IDisposable
         Assert.Equal(ErrorCodes.ConfirmationRequired, error.Code);
         Assert.Equal(key, identity.ResourceKey);
         Assert.Equal(ResourceText.English(key), error.Message);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get(key), ResourceErrors.Localize(error, "zh-CN"));
-        Assert.NotEqual(error.Message, ResourceErrors.Localize(error, "zh-CN"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get(key), ResourceErrors.Localize(error, "zh-Hans"));
+        Assert.NotEqual(error.Message, ResourceErrors.Localize(error, "zh-Hans"));
     }
 
     [Fact]
     public async Task DiagnosticGuidanceTranslatesWithoutExpandingJsonOrCopyingPeerErrors()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         const string secret = "SYNTHETIC_PEER_ERROR_SENTINEL";
         var service = new DiagnosticExportService(
             _ => throw ResourceErrors.Attach(new BridgeClientException(ErrorCodes.Timeout, secret),
@@ -71,8 +71,8 @@ public sealed class HostLocalizationBackendTests : IDisposable
         Assert.Equal("HostDiagnostics.Timeout", error.ResourceKey);
         Assert.Null(error.MessageArguments);
         Assert.Equal("Retry the diagnostic export and check that the affected process is responsive.", error.Message);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get(error.ResourceKey!), error.Display());
-        Assert.Equal(error.Message, error.Display("en-US"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get(error.ResourceKey!), error.Display());
+        Assert.Equal(error.Message, error.Display("en"));
 
         var json = JsonSerializer.Serialize(report, new JsonSerializerOptions(JsonSerializerDefaults.Web));
         Assert.DoesNotContain(secret, json);
@@ -87,15 +87,15 @@ public sealed class HostLocalizationBackendTests : IDisposable
     {
         var error = new DiagnosticError("status", ErrorCodes.Internal, "Original English guidance.");
 
-        Assert.Equal(error.Message, error.Display("zh-CN"));
-        Assert.Equal(error.Message, (error with { ResourceKey = "HostDiagnostics.Missing" }).Display("zh-CN"));
-        Assert.Equal(error.Message, (error with { ResourceKey = new string('x', 257) }).Display("zh-CN"));
+        Assert.Equal(error.Message, error.Display("zh-Hans"));
+        Assert.Equal(error.Message, (error with { ResourceKey = "HostDiagnostics.Missing" }).Display("zh-Hans"));
+        Assert.Equal(error.Message, (error with { ResourceKey = new string('x', 257) }).Display("zh-Hans"));
     }
 
     [Fact]
     public async Task InvalidDiagnosticDestinationCarriesIdentityBeforeProbing()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var service = new DiagnosticExportService(
             _ => throw new InvalidOperationException("Unexpected status probe."),
             _ => throw new InvalidOperationException("Unexpected daemon probe."));
@@ -107,7 +107,7 @@ public sealed class HostLocalizationBackendTests : IDisposable
         Assert.Equal("outputPath", error.ParamName);
         Assert.Equal("HostDiagnostics.InvalidOutputPath", identity.ResourceKey);
         Assert.StartsWith(ResourceText.English(identity.ResourceKey!), error.Message);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get(identity.ResourceKey!), ResourceErrors.Localize(error, "zh-CN"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get(identity.ResourceKey!), ResourceErrors.Localize(error, "zh-Hans"));
     }
 
     [Theory]
@@ -116,7 +116,7 @@ public sealed class HostLocalizationBackendTests : IDisposable
     [InlineData("all", "HostDiagnostics.HttpServiceStopping")]
     public async Task ConnectionAbortReasonsRetainEnglishAndCarryIdentity(string action, string key)
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var registry = new HttpConnectionRegistry();
         await using var connection = new RecordingConnection();
         await registry.TrackAsync(connection, context =>
@@ -137,14 +137,14 @@ public sealed class HostLocalizationBackendTests : IDisposable
 
         Assert.Equal(key, identity.ResourceKey);
         Assert.Equal(ResourceText.English(key), error.Message);
-        Assert.Equal(new LocaleCatalog("zh-CN").Get(key), ResourceErrors.Localize(error, "zh-CN"));
+        Assert.Equal(new LocaleCatalog("zh-Hans").Get(key), ResourceErrors.Localize(error, "zh-Hans"));
         Assert.Equal(0, registry.Count);
     }
 
     [Fact]
     public void ProjectOwnedLabelsAndSchemaDescriptionsStayEnglish()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         var adapters = new[]
         {
             new HttpEndpointResolver.Adapter(OperationalStatus.Up, NetworkInterfaceType.Ethernet,
@@ -169,7 +169,7 @@ public sealed class HostLocalizationBackendTests : IDisposable
     [Fact]
     public void ListeningNoticeHasHumanAndCanonicalFormatsWithTheSameEndpoint()
     {
-        ResourceText.Locale = "zh-CN";
+        ResourceText.Locale = "zh-Hans";
         Assert.Equal("Fiddler Classic MCP 正在监听 http://127.0.0.1:8877/mcp",
             ResourceText.Current("HostDiagnostics.McpListening", 8877));
         Assert.Equal("Fiddler Classic MCP listening on http://127.0.0.1:8877/mcp",

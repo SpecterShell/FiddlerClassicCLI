@@ -1,4 +1,4 @@
-// Persists managed HTTP settings and credentials with current-user filesystem permissions.
+// Persists managed HTTP settings, credentials, and locale preference with current-user filesystem permissions.
 using FiddlerClassicCLI.Localization;
 using System.Security.Cryptography;
 using System.Text;
@@ -178,7 +178,26 @@ internal sealed partial class ConfigStore
         using var document = JsonDocument.Parse(File.ReadAllText(ConfigPath));
         var existing = document.RootElement.Deserialize<HostConfiguration>(JsonOptions)
             ?? throw ResourceErrors.Attach(new InvalidDataException(ResourceText.English("HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs")), "HostErrors.ConfigStore.GetOrCreateUnsafe.TheFiddlerClassicCLIConfigurationIs");
-        var changed = Normalize(existing);
+        var changed = false;
+        if (document.RootElement.ValueKind == JsonValueKind.Object
+            && !document.RootElement.TryGetProperty(nameof(HostConfiguration.Locale), out _))
+        {
+            foreach (var property in document.RootElement.EnumerateObject())
+            {
+                if (string.Equals(property.Name, nameof(HostConfiguration.Locale), StringComparison.OrdinalIgnoreCase))
+                {
+                    if (property.Value.ValueKind == JsonValueKind.String)
+                    {
+                        existing.Locale = property.Value.GetString() ?? "system";
+                    }
+
+                    changed = true;
+                    break;
+                }
+            }
+        }
+
+        changed |= Normalize(existing);
         // Preserve an explicit earlier preference without retaining the superseded field in new writes.
         if (!document.RootElement.TryGetProperty(nameof(HostConfiguration.HttpAuthenticationMode), out _)
             && document.RootElement.TryGetProperty("HttpRequireAuthentication", out var legacyAuthentication))
@@ -246,7 +265,30 @@ internal sealed partial class ConfigStore
             changed = true;
         }
 
+        var normalizedLocale = NormalizeLocaleOrDefault(configuration.Locale);
+        if (!string.Equals(configuration.Locale, normalizedLocale, StringComparison.Ordinal))
+        {
+            configuration.Locale = normalizedLocale;
+            changed = true;
+        }
+
         return changed;
+    }
+
+    private static string NormalizeLocaleOrDefault(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return "system";
+        }
+
+        var trimmed = value.Trim();
+        if (string.Equals(trimmed, "system", StringComparison.OrdinalIgnoreCase))
+        {
+            return "system";
+        }
+
+        return LocaleCatalog.TryNormalizeSupportedLocale(trimmed) ?? "system";
     }
 
     private static void Validate(HostConfiguration configuration)
@@ -317,6 +359,7 @@ internal sealed class HostConfiguration
     public string HttpStartupMode { get; set; } = HttpStartupModes.LastState;
     public string HttpAuthenticationMode { get; set; } = HttpAuthenticationModes.NonLoopback;
     public List<AuthorizedHttpClientConfiguration> AuthorizedHttpClients { get; set; } = new();
+    public string Locale { get; set; } = "system";
 }
 
 internal sealed class AuthorizedHttpClientConfiguration

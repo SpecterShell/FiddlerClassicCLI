@@ -53,6 +53,47 @@ public sealed class ConfigAndAuthTests : IDisposable
         Assert.Equal(HttpStartupModes.LastState, configuration.HttpStartupMode);
         Assert.Empty(configuration.HttpBindAddresses);
         Assert.False(string.IsNullOrWhiteSpace(configuration.HttpDefaultTokenCreatedAtUtc));
+        Assert.Equal("system", configuration.Locale);
+    }
+
+    [Fact]
+    public void ConfigStoreAndLocalePreferenceStoreShareConfigJsonWithoutClobberingFields()
+    {
+        var localeStore = new FiddlerClassicCLI.Localization.LocalePreferenceStore(_directory);
+        localeStore.Save("pt-BR");
+
+        var configStore = new ConfigStore(_directory);
+        var hydrated = configStore.GetOrCreate();
+        Assert.Equal("pt-BR", hydrated.Locale);
+        Assert.False(string.IsNullOrWhiteSpace(hydrated.HttpBearerToken));
+
+        configStore.ConfigureHttpService(new ConfigureHttpServiceRequest { Port = 9155 });
+        var authorized = configStore.AuthorizeClient("Locale companion");
+        var expectedToken = configStore.GetOrCreate().HttpBearerToken;
+
+        localeStore.Save("de");
+        Assert.Equal("de", localeStore.Read());
+
+        var reloaded = configStore.GetOrCreate();
+        Assert.Equal("de", reloaded.Locale);
+        Assert.Equal(9155, reloaded.HttpPort);
+        Assert.Equal(expectedToken, reloaded.HttpBearerToken);
+        Assert.Single(reloaded.AuthorizedHttpClients, client => client.ClientId == authorized.Client.ClientId);
+
+        // Invalid saved Locale values normalize safely back to "system".
+        File.WriteAllText(
+            configStore.ConfigPath,
+            """
+            {
+              "Locale": "invalid-locale",
+              "HttpPort": 9155,
+              "HttpBearerToken": "existing-secret"
+            }
+            """);
+        var normalized = new ConfigStore(_directory).GetOrCreate();
+        Assert.Equal("system", normalized.Locale);
+        Assert.Equal(9155, normalized.HttpPort);
+        Assert.Equal("existing-secret", normalized.HttpBearerToken);
     }
 
     [Fact]

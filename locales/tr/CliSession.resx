@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession" xml:space="preserve"><value>Bir oturumda yakalanan WebSocket çerçevelerini inceler.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID" xml:space="preserve"><value>Fiddler WebSocket tünel oturumu kimliği.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes" xml:space="preserve"><value>WebSocket çerçeve üstverilerini yük baytları olmadan listeler.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset" xml:space="preserve"><value>Sıfır tabanlı ileti başlangıç konumu.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MaximumMessages11000" xml:space="preserve"><value>En fazla ileti sayısı (1-1000).</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn" xml:space="preserve"><value>Tam bir WebSocket çerçeve yükünü sınırlı parçalar halinde yazar.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MessageIDReturnedByList" xml:space="preserve"><value>list tarafından döndürülen ileti kimliği.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.InitialPayloadByteOffset" xml:space="preserve"><value>Başlangıç yük bayt konumu.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout" xml:space="preserve"><value>Çıktı dosyası yolu veya stdout için '-'.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes" xml:space="preserve"><value>{0} bayt WebSocket yükü yazıldı.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteBytesTo" xml:space="preserve"><value>{0} bayt {1} konumuna yazıldı</value></data>
+  <data name="CliSession.SessionWebSocketCommands.SessionWebSocketMessageS" xml:space="preserve"><value>Oturum {0}: {1} WebSocket iletisi</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumSessionIDInclusive" xml:space="preserve"><value>En düşük oturum kimliği, dahil.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumSessionIDInclusive" xml:space="preserve"><value>En yüksek oturum kimliği, dahil.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPMethod" xml:space="preserve"><value>Tam HTTP yöntemi.</value></data>
+  <data name="CliSession.SessionFilterOptions.HostSubstring" xml:space="preserve"><value>Ana bilgisayar alt dizesi.</value></data>
+  <data name="CliSession.SessionFilterOptions.FullURLSubstring" xml:space="preserve"><value>Tam URL alt dizesi.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactStatusCode" xml:space="preserve"><value>Tam durum kodu.</value></data>
+  <data name="CliSession.SessionFilterOptions.ResponseContentTypeSubstring" xml:space="preserve"><value>Yanıt içerik türü alt dizesi.</value></data>
+  <data name="CliSession.SessionFilterOptions.ClientProcessSubstring" xml:space="preserve"><value>İstemci işlemi alt dizesi.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName" xml:space="preserve"><value>Tam istek veya yanıt üstbilgi adı.</value></data>
+  <data name="CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring" xml:space="preserve"><value>İstek veya yanıt üstbilgi değeri alt dizesi.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumDurationInMilliseconds" xml:space="preserve"><value>Milisaniye cinsinden en kısa süre.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumDurationInMilliseconds" xml:space="preserve"><value>Milisaniye cinsinden en uzun süre.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>HTTP/1.1 gibi tam HTTP protokolü.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumCombinedBodyBytes" xml:space="preserve"><value>En küçük birleşik gövde baytı.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumCombinedBodyBytes" xml:space="preserve"><value>En büyük birleşik gövde baytı.</value></data>
+  <data name="CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions" xml:space="preserve"><value>Yalnızca iptal edilen veya HTTP 400+ oturumları dahil eder.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions" xml:space="preserve"><value>İptal edilen ve HTTP 400+ oturumları hariç tutar.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactUTF8BytesInABounded" xml:space="preserve"><value>Sınırlı bir gövde önekinde tam UTF-8 baytları.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse" xml:space="preserve"><value>Gövde arama yönü: request veya response.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession" xml:space="preserve"><value>Oturum başına aranan en fazla gövde öneki baytı (1-1048576).</value></data>
+  <data name="CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe" xml:space="preserve"><value>--errors-only ve --successful-only birlikte kullanılamaz.</value></data>
+  <data name="CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid" xml:space="preserve"><value>Oturum kimliği sınırları geçersiz.</value></data>
+  <data name="CliSession.SessionFilterOptions.DurationBoundsAreInvalid" xml:space="preserve"><value>Süre sınırları geçersiz.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid" xml:space="preserve"><value>Gövde boyutu sınırları geçersiz.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1" xml:space="preserve"><value>Gövde arama bayt sayısı 1 ile {0} arasında olmalıdır.</value></data>
+  <data name="CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions" xml:space="preserve"><value>Yakalanan Fiddler oturumlarını inceler ve yönetir.</value></data>
+  <data name="CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies" xml:space="preserve"><value>Yakalanan oturumları üstbilgiler veya gövdeler olmadan listeler.</value></data>
+  <data name="CliSession.SessionCommands.MaximumResults11000" xml:space="preserve"><value>En fazla sonuç (1-1000).</value></data>
+  <data name="CliSession.SessionCommands.SortByAscendingSessionID" xml:space="preserve"><value>Artan oturum kimliğine göre sıralar.</value></data>
+  <data name="CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost" xml:space="preserve"><value>Sınırlı üstveri sayfasını ana bilgisayar, durum, yakalanan gövde baytları ve zamanlamaya göre özetler.</value></data>
+  <data name="CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated" xml:space="preserve"><value>{1} eşleşmeden {0} tanesi döndürüldü (sınır {2}, kesildi: {3}).</value></data>
+  <data name="CliSession.SessionCommands.CapturedBodyBytesRequestResponse" xml:space="preserve"><value>Yakalanan gövde baytları: istek {0}, yanıt {1}.</value></data>
+  <data name="CliSession.SessionCommands.Host" xml:space="preserve"><value>Ana bilgisayar {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.Status" xml:space="preserve"><value>Durum {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95" xml:space="preserve"><value>Tamamlanan zamanlama örnekleri: {0}, ms en az {1}, medyan {2}, p95 {3}, en çok {4}.</value></data>
+  <data name="CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount" xml:space="preserve"><value>Zaman aşımı, sayı veya iptale kadar yeni tamamlanan oturumları izler.</value></data>
+  <data name="CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe" xml:space="preserve"><value>Hariç tutulan oturum kimliği imleci. Varsayılan olarak mevcut en yeni oturumdur.</value></data>
+  <data name="CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches" xml:space="preserve"><value>Bu kadar eşleşmeden sonra durur. Sıfır, zaman aşımına kadar izler.</value></data>
+  <data name="CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession" xml:space="preserve"><value>Eşleşen her oturum için bir JSON nesnesi yazar.</value></data>
+  <data name="CliSession.SessionCommands.CountCannotBeNegative" xml:space="preserve"><value>Sayı negatif olamaz.</value></data>
+  <data name="CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout" xml:space="preserve"><value>Oturum üstverilerini ve tam üstbilgileri gövdeler olmadan gösterir.</value></data>
+  <data name="CliSession.SessionCommands.FiddlerSessionID" xml:space="preserve"><value>Fiddler oturum kimliği.</value></data>
+  <data name="CliSession.SessionCommands.WriteACompleteRawRequestOrResponse" xml:space="preserve"><value>Tam bir ham istek veya yanıt gövdesini parçalar halinde yazar.</value></data>
+  <data name="CliSession.SessionCommands.BodyDirectionRequestOrResponse" xml:space="preserve"><value>Gövde yönü: request veya response.</value></data>
+  <data name="CliSession.SessionCommands.WroteBytes" xml:space="preserve"><value>{0} bayt yazıldı.</value></data>
+  <data name="CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody" xml:space="preserve"><value>Yakalanan iki oturumu gövde içeriğini göstermeden karşılaştırır.</value></data>
+  <data name="CliSession.SessionCommands.MatchedShowing" xml:space="preserve"><value>Eşleşen {0}, gösterilen {1}</value></data>
+  <data name="CliSession.SessionCommands.ComparedSessionsAndDifferenceS" xml:space="preserve"><value>{0} ve {1} numaralı oturumlar karşılaştırıldı: {2} fark</value></data>
+  <data name="CliSession.SessionCommands.Left" xml:space="preserve"><value>  sol:   {0}</value></data>
+  <data name="CliSession.SessionCommands.Right" xml:space="preserve"><value>  sağ:   {0}</value></data>
+  <data name="CliSession.SessionCommands.Session" xml:space="preserve"><value>Oturum: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.Request" xml:space="preserve"><value>İstek: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Response" xml:space="preserve"><value>Yanıt: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Process" xml:space="preserve"><value>İşlem: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.BodiesRequestBytesResponseBytes" xml:space="preserve"><value>Gövdeler: istek={0} bayt yanıt={1} bayt</value></data>
+  <data name="CliSession.SessionCommands.RequestHeaders" xml:space="preserve"><value>İstek üstbilgileri</value></data>
+  <data name="CliSession.SessionCommands.ResponseHeaders" xml:space="preserve"><value>Yanıt üstbilgileri</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyClearAllSessionsFromFiddler" xml:space="preserve"><value>Fiddler'daki tüm oturumları kalıcı olarak temizler.</value></data>
+  <data name="CliSession.SessionActionCommands.ClearAllCapturedFiddlerSessions" xml:space="preserve"><value>Yakalanan tüm Fiddler oturumları temizlensin mi?</value></data>
+  <data name="CliSession.SessionActionCommands.ClearedSessions" xml:space="preserve"><value>{0} oturum temizlendi.</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyRemoveOnlyTheSpecifiedSessions" xml:space="preserve"><value>Yalnızca belirtilen oturumları kalıcı olarak kaldırır.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToRemove" xml:space="preserve"><value>Kaldırılacak oturum kimlikleri.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveCapturedFiddlerSessions" xml:space="preserve"><value>Yakalanan {0} Fiddler oturumu kaldırılsın mı?</value></data>
+  <data name="CliSession.SessionActionCommands.RemovedSessions" xml:space="preserve"><value>{0} oturum kaldırıldı.</value></data>
+  <data name="CliSession.SessionActionCommands.SaveSessionsToAnAbsoluteSazArchive" xml:space="preserve"><value>Oturumları mutlak bir .saz arşiv yoluna kaydeder.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteDestinationSazPath" xml:space="preserve"><value>Mutlak hedef .saz yolu.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToSaveOmitToSave" xml:space="preserve"><value>Kaydedilecek oturum kimlikleri. Tümünü kaydetmek için boş bırakın.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingArchive" xml:space="preserve"><value>Var olan bir arşivin değiştirilmesine izin verir.</value></data>
+  <data name="CliSession.SessionActionCommands.ConfirmArchiveReplacementWithoutPrompting" xml:space="preserve"><value>Sormadan arşiv değiştirmeyi onaylar.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingArchive" xml:space="preserve"><value>Var olan '{0}' arşivi değiştirilsin mi?</value></data>
+  <data name="CliSession.SessionActionCommands.SavedSessionsTo" xml:space="preserve"><value>{0} oturum {1} konumuna kaydedildi</value></data>
+  <data name="CliSession.SessionActionCommands.LoadSessionsFromAnAbsoluteSazArchive" xml:space="preserve"><value>Oturumları mutlak bir .saz arşiv yolundan yükler.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteSourceSazPath" xml:space="preserve"><value>Mutlak kaynak .saz yolu.</value></data>
+  <data name="CliSession.SessionActionCommands.LoadedSessionsFrom" xml:space="preserve"><value>{1} konumundan {0} oturum yüklendi</value></data>
+  <data name="CliSession.SessionActionCommands.QueueReplayOfACapturedSessionThrough" xml:space="preserve"><value>Yakalanan bir oturumu Fiddler üzerinden yeniden oynatmak için kuyruğa alır.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveConditionalRequestHeadersBeforeReplay" xml:space="preserve"><value>Yeniden oynatmadan önce koşullu istek üstbilgilerini kaldırır.</value></data>
+  <data name="CliSession.SessionActionCommands.WaitForTheResultingCompletedSession" xml:space="preserve"><value>Oluşan tamamlanmış oturumu bekler.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportSensitiveCapturedEvidenceAsCURLRaw" xml:space="preserve"><value>Hassas yakalanan kanıtları cURL, ham HTTP veya HAR olarak dışa aktarır.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDForCurlOrRawHttp" xml:space="preserve"><value>curl veya raw-http için oturum kimliği. HAR için boş bırakın.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportFormatCurlRawHttpOrHar" xml:space="preserve"><value>Dışa aktarma biçimi: curl, raw-http veya har.</value></data>
+  <data name="CliSession.SessionActionCommands.DestinationPathOrForSingleSessionOutput" xml:space="preserve"><value>Hedef yol veya tek oturum çıktısı için '-'.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingOutputFile" xml:space="preserve"><value>Var olan bir çıktı dosyasının değiştirilmesine izin verir.</value></data>
+  <data name="CliSession.SessionActionCommands.MaximumHAREntries11000" xml:space="preserve"><value>En fazla HAR girdisi (1-1000).</value></data>
+  <data name="CliSession.SessionActionCommands.HARExportOmitsSessionIdCurlAnd" xml:space="preserve"><value>HAR dışa aktarma session-id almaz. curl ve raw-http için session-id gereklidir.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingExport" xml:space="preserve"><value>Var olan '{0}' dışa aktarımı değiştirilsin mi?</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionAs" xml:space="preserve"><value>{0} oturum {1} olarak dışa aktarıldı.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionSAsTo" xml:space="preserve"><value>{0} oturum {1} olarak {2} konumuna dışa aktarıldı</value></data>
+  <data name="CliSession.RequestCommands.ComposeRequestsThroughFiddler" xml:space="preserve"><value>Fiddler üzerinden istekler oluşturur.</value></data>
+  <data name="CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>Fiddler üzerinden bir HTTP veya HTTPS isteğini kuyruğa alır.</value></data>
+  <data name="CliSession.RequestCommands.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>Mutlak http veya https URL'si.</value></data>
+  <data name="CliSession.RequestCommands.HTTPMethod" xml:space="preserve"><value>HTTP yöntemi.</value></data>
+  <data name="CliSession.RequestCommands.HeaderInNameValueFormRepeatAs" xml:space="preserve"><value>'Ad: değer' biçiminde üstbilgi. Gerektikçe tekrarlayın.</value></data>
+  <data name="CliSession.RequestCommands.UTF8RequestBody" xml:space="preserve"><value>UTF-8 istek gövdesi.</value></data>
+  <data name="CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB" xml:space="preserve"><value>İkili istek gövdesi dosyası, en fazla 4 MiB.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody" xml:space="preserve"><value>Fiddler köprüsü EOF öncesinde boş bir gövde parçası döndürdü.</value></data>
+  <data name="CliSession.CliActions.BodyAndBodyFileCannotBeCombined" xml:space="preserve"><value>--body ve --body-file birlikte kullanılamaz.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyFileWasNotFound" xml:space="preserve"><value>İstek gövdesi dosyası bulunamadı.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>İstek gövdesi {0} baytı aşamaz.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket" xml:space="preserve"><value>Fiddler köprüsü EOF öncesinde boş bir WebSocket parçası döndürdü.</value></data>
+  <data name="CliSession.CapturedSession" xml:space="preserve"><value>{0} numaralı oturum olarak yakalandı: {1} {2}</value></data>
+  <data name="CliSession.RequestWaitTimedOut" xml:space="preserve"><value>İstek kabul edildi. Eşleşen tamamlanmış oturum beklenirken zaman aşımı oluştu.</value></data>
+  <data name="CliSession.Unknown" xml:space="preserve"><value>bilinmiyor</value></data>
+</root>

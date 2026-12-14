@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} yalnızca harf, rakam, nokta, alt çizgi ve tire içerebilir.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>{0} çerçeve uzunluğu izin verilen aralığın dışında.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Çerçeve yükü geçerli UTF-8 değil.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>{0} çerçeve uzunluğu izin verilen aralığın dışında.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Giden çerçeve yükü geçerli UTF-8 olarak kodlanamıyor.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>Çerçeve tamamlanmadan akış sona erdi.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME yalnızca harf, rakam, nokta, alt çizgi ve tire içerebilir.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>Arşiv yolu mutlak olmalıdır.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>Arşiv yolu geçersiz.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>Arşiv yolu .saz uzantısını kullanmalıdır.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>Arşiv bulunamadı: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>Arşiv dizini bulunamadı: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>AutoResponder yolu mutlak olmalıdır.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>AutoResponder yolu geçersiz.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>AutoResponder yolu .farx uzantısını kullanmalıdır.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>AutoResponder dosyası bulunamadı: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>AutoResponder dizini bulunamadı: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>'{0}' üstbilgi adı geçersiz.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>'{0}' üstbilgisi satır sonu içeriyor.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>'{0}' üstbilgisi izin verilmeyen bir denetim karakteri içeriyor.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>Gövde geçerli bir base64 değil.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>Gövdeler en fazla {0} bayt ile sınırlıdır.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>İstek gereklidir.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>HTTP yöntemi geçersiz.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>URL mutlak bir HTTP veya HTTPS adresi olmalıdır.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Fiddler-Encoding köprü tarafından ayrılmıştır.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>İstek gövdesi geçerli bir base64 değil.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>İstek gövdeleri en fazla {0} bayt ile sınırlıdır.</value></data>
+</root>

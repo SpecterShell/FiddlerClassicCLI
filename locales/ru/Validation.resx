@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Validation.DaemonPipeNames.Validate.MayContainOnlyLettersDigitsPeriods" xml:space="preserve"><value>{0} может содержать только буквы, цифры, точки, символы подчеркивания и дефисы.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Длина кадра {0} выходит за допустимые пределы.</value></data>
+  <data name="Validation.FrameCodec.ReadAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Полезная нагрузка кадра не является корректным UTF-8.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameLengthIsOutsideTheAllowed" xml:space="preserve"><value>Длина кадра {0} выходит за допустимые пределы.</value></data>
+  <data name="Validation.FrameCodec.WriteAsync.FrameContainsInvalidUtf8" xml:space="preserve"><value>Исходящая полезная нагрузка кадра не может быть закодирована в корректный UTF-8.</value></data>
+  <data name="Validation.FrameCodec.ReadExactlyAsync.TheStreamEndedBeforeTheFrame" xml:space="preserve"><value>Поток завершился до окончания кадра.</value></data>
+  <data name="Validation.PipeNames.ForCurrentUser.FIDDLERCLASSICPIPENAMEMayContain" xml:space="preserve"><value>FIDDLER_CLASSIC_PIPE_NAME может содержать только буквы, цифры, точки, символы подчеркивания и дефисы.</value></data>
+  <data name="Validation.ArchiveAbsolute" xml:space="preserve"><value>Путь к архиву должен быть абсолютным.</value></data>
+  <data name="Validation.ArchiveInvalid" xml:space="preserve"><value>Недопустимый путь к архиву.</value></data>
+  <data name="Validation.ArchiveExtension" xml:space="preserve"><value>Путь к архиву должен иметь расширение .saz.</value></data>
+  <data name="Validation.ArchiveNotFound" xml:space="preserve"><value>Архив не найден: {0}</value></data>
+  <data name="Validation.ArchiveDirectoryNotFound" xml:space="preserve"><value>Каталог архива не найден: {0}</value></data>
+  <data name="Validation.RulesAbsolute" xml:space="preserve"><value>Путь AutoResponder должен быть абсолютным.</value></data>
+  <data name="Validation.RulesInvalid" xml:space="preserve"><value>Недопустимый путь AutoResponder.</value></data>
+  <data name="Validation.RulesExtension" xml:space="preserve"><value>Путь AutoResponder должен иметь расширение .farx.</value></data>
+  <data name="Validation.RulesNotFound" xml:space="preserve"><value>Файл AutoResponder не найден: {0}</value></data>
+  <data name="Validation.RulesDirectoryNotFound" xml:space="preserve"><value>Каталог AutoResponder не найден: {0}</value></data>
+  <data name="Validation.HeaderName" xml:space="preserve"><value>Недопустимое имя заголовка '{0}'.</value></data>
+  <data name="Validation.HeaderLineBreak" xml:space="preserve"><value>Заголовок '{0}' содержит перенос строки.</value></data>
+  <data name="Validation.HeaderControlChar" xml:space="preserve"><value>Заголовок '{0}' содержит недопустимый управляющий символ.</value></data>
+  <data name="Validation.BodyBase64" xml:space="preserve"><value>Тело не является корректным base64.</value></data>
+  <data name="Validation.BodyLimit" xml:space="preserve"><value>Размер тела ограничен {0} байтами.</value></data>
+  <data name="Validation.RequestRequired" xml:space="preserve"><value>Требуется запрос.</value></data>
+  <data name="Validation.RequestMethod" xml:space="preserve"><value>Недопустимый HTTP-метод.</value></data>
+  <data name="Validation.RequestUrl" xml:space="preserve"><value>URL должен быть абсолютным HTTP или HTTPS URL.</value></data>
+  <data name="Validation.ReservedEncoding" xml:space="preserve"><value>Заголовок Fiddler-Encoding зарезервирован мостом.</value></data>
+  <data name="Validation.RequestBase64" xml:space="preserve"><value>Тело запроса не является корректным base64.</value></data>
+  <data name="Validation.RequestLimit" xml:space="preserve"><value>Размер тела запроса ограничен {0} байтами.</value></data>
+</root>

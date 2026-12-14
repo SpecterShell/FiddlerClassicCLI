@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Panel.Access.Name" xml:space="preserve"><value>存取權限</value></data>
+  <data name="Panel.Access.Text" xml:space="preserve"><value>存取權限</value></data>
+  <data name="Panel.ActiveConnections.Name" xml:space="preserve"><value>作用中連線</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Name" xml:space="preserve"><value>作用中連線</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Text" xml:space="preserve"><value>作用中連線</value></data>
+  <data name="Panel.ApplyHttpTitle" xml:space="preserve"><value>套用 MCP HTTP 設定</value></data>
+  <data name="Panel.ApplyLanguage.Name" xml:space="preserve"><value>套用語言</value></data>
+  <data name="Panel.ApplyLanguage.Text" xml:space="preserve"><value>套用語言(&amp;G)</value></data>
+  <data name="Panel.ApplyLanguageHint" xml:space="preserve"><value>儲存語言偏好並立即更新此面板。</value></data>
+  <data name="Panel.ApplyListenerSettings.Name" xml:space="preserve"><value>套用監聽設定</value></data>
+  <data name="Panel.ApplyListenerSettings.Text" xml:space="preserve"><value>套用(&amp;A)</value></data>
+  <data name="Panel.Authentication.Name" xml:space="preserve"><value>驗證</value></data>
+  <data name="Panel.Authentication.Text" xml:space="preserve"><value>驗證(&amp;A)</value></data>
+  <data name="Panel.AuthenticationInstructions.Name" xml:space="preserve"><value>驗證說明</value></data>
+  <data name="Panel.AuthenticationInstructions.Text" xml:space="preserve"><value>預設僅驗證非回環連線。當連線兩端皆使用回環位址時，不需提供 Bearer 權杖；其他連線必須驗證。選擇「所有連線皆須驗證」也會驗證回環連線。「不驗證」會讓所有可連線至監聽埠的用戶端取得完整 MCP 權限。變更此設定前，請先停用 MCP HTTP。</value></data>
+  <data name="Panel.AuthenticationNonLoopback" xml:space="preserve"><value>僅驗證非回環連線</value></data>
+  <data name="Panel.AuthenticationNonLoopbackWarning" xml:space="preserve"><value>連線兩端皆使用回環位址時，無需驗證即可取得完整 MCP 權限。其他連線需要提供 Bearer 權杖。</value></data>
+  <data name="Panel.AuthenticationNone" xml:space="preserve"><value>不驗證</value></data>
+  <data name="Panel.AuthenticationNoneWarning" xml:space="preserve"><value>驗證已停用。任何可連線至監聽埠的用戶端皆擁有完整 MCP 權限。</value></data>
+  <data name="Panel.AuthenticationRequired" xml:space="preserve"><value>所有連線皆須驗證</value></data>
+  <data name="Panel.AuthenticationWarning.Name" xml:space="preserve"><value>驗證警告</value></data>
+  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>匿名</value></data>
+  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>已授權</value></data>
+  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>混合</value></data>
+  <data name="Panel.Authorization.pending" xml:space="preserve"><value>待驗證</value></data>
+  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>已拒絕</value></data>
+  <data name="Panel.AuthorizeClient.Name" xml:space="preserve"><value>授權用戶端</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Name" xml:space="preserve"><value>授權 HTTP 用戶端</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Text" xml:space="preserve"><value>授權用戶端(&amp;U)</value></data>
+  <data name="Panel.AuthorizeTitle" xml:space="preserve"><value>授權 MCP HTTP 用戶端</value></data>
+  <data name="Panel.AuthorizedClients.Name" xml:space="preserve"><value>已授權用戶端</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Name" xml:space="preserve"><value>已授權用戶端</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Text" xml:space="preserve"><value>已授權用戶端</value></data>
+  <data name="Panel.BearerToken.Name" xml:space="preserve"><value>Bearer 權杖</value></data>
+  <data name="Panel.Bind.Name" xml:space="preserve"><value>監聽位址</value></data>
+  <data name="Panel.Bind.Text" xml:space="preserve"><value>監聽位址(&amp;B)</value></data>
+  <data name="Panel.BindChoice.all" xml:space="preserve"><value>所有位址</value></data>
+  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>僅回環位址</value></data>
+  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>所選位址</value></data>
+  <data name="Panel.Bridge.Name" xml:space="preserve"><value>橋接擴充</value></data>
+  <data name="Panel.Bridge.Text" xml:space="preserve"><value>橋接擴充</value></data>
+  <data name="Panel.BridgeListenerError.Name" xml:space="preserve"><value>橋接監聽錯誤</value></data>
+  <data name="Panel.BridgeListenerStatus.Name" xml:space="preserve"><value>橋接監聽狀態</value></data>
+  <data name="Panel.BridgePipePath.Name" xml:space="preserve"><value>橋接管道路徑</value></data>
+  <data name="Panel.BridgeState.Listening" xml:space="preserve"><value>監聽中</value></data>
+  <data name="Panel.BridgeState.Retrying" xml:space="preserve"><value>重試中</value></data>
+  <data name="Panel.BridgeState.Starting" xml:space="preserve"><value>啟動中</value></data>
+  <data name="Panel.BridgeState.Stopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Panel.BridgeState.Unavailable" xml:space="preserve"><value>無法使用</value></data>
+  <data name="Panel.BridgeVersion" xml:space="preserve"><value>橋接擴充：{0}</value></data>
+  <data name="Panel.CancelAuthorization.Name" xml:space="preserve"><value>取消授權</value></data>
+  <data name="Panel.ClientActive" xml:space="preserve"><value>作用中</value></data>
+  <data name="Panel.ClientCreatedUTC" xml:space="preserve"><value>建立時間 (UTC)</value></data>
+  <data name="Panel.ClientID" xml:space="preserve"><value>ID</value></data>
+  <data name="Panel.ClientLastseenUTC" xml:space="preserve"><value>最後存取 (UTC)</value></data>
+  <data name="Panel.ClientName" xml:space="preserve"><value>名稱</value></data>
+  <data name="Panel.ClientName.Name" xml:space="preserve"><value>用戶端名稱</value></data>
+  <data name="Panel.ClientNamePrompt" xml:space="preserve"><value>用戶端名稱（1 至 64 個字元）</value></data>
+  <data name="Panel.ClientNamePrompt.Name" xml:space="preserve"><value>用戶端名稱提示</value></data>
+  <data name="Panel.ClipboardBusy" xml:space="preserve"><value>剪貼簿忙碌中，請重試。</value></data>
+  <data name="Panel.CloseTokenDialog.Name" xml:space="preserve"><value>關閉權杖對話方塊</value></data>
+  <data name="Panel.ComponentVersions.Name" xml:space="preserve"><value>元件版本</value></data>
+  <data name="Panel.ConfiguredHostVersion" xml:space="preserve"><value>已設定的主程式：{0}</value></data>
+  <data name="Panel.ConfirmStopDaemon" xml:space="preserve"><value>要停止背景程式並關閉 MCP HTTP 嗎？進行中的操作可能中斷，已派發的操作可能已經完成。Fiddler 會保持開啟，已儲存的設定也會保留。</value></data>
+  <data name="Panel.ConnectionActive" xml:space="preserve"><value>作用中</value></data>
+  <data name="Panel.ConnectionAuthorization" xml:space="preserve"><value>授權狀態</value></data>
+  <data name="Panel.ConnectionClients" xml:space="preserve"><value>用戶端</value></data>
+  <data name="Panel.ConnectionConnectedUTC" xml:space="preserve"><value>連線時間 (UTC)</value></data>
+  <data name="Panel.ConnectionConnectionID" xml:space="preserve"><value>連線 ID</value></data>
+  <data name="Panel.ConnectionLastactivityUTC" xml:space="preserve"><value>最後活動 (UTC)</value></data>
+  <data name="Panel.ConnectionRemoteendpoint" xml:space="preserve"><value>遠端端點</value></data>
+  <data name="Panel.ConnectionRequests" xml:space="preserve"><value>請求數</value></data>
+  <data name="Panel.Copied" xml:space="preserve"><value>已複製！</value></data>
+  <data name="Panel.Copy" xml:space="preserve"><value>複製(&amp;C)</value></data>
+  <data name="Panel.CopyBearerToken.Name" xml:space="preserve"><value>複製 Bearer 權杖</value></data>
+  <data name="Panel.CopyBridgePipePath.Name" xml:space="preserve"><value>複製橋接管道路徑</value></data>
+  <data name="Panel.CopyBridgePipePath.Text" xml:space="preserve"><value>複製橋接管道(&amp;I)</value></data>
+  <data name="Panel.CopyDaemonPipePath.Name" xml:space="preserve"><value>複製背景管道路徑</value></data>
+  <data name="Panel.CopyDaemonPipePath.Text" xml:space="preserve"><value>複製背景管道(&amp;D)</value></data>
+  <data name="Panel.CopyHint" xml:space="preserve"><value>複製到剪貼簿。</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Name" xml:space="preserve"><value>複製回環端點</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Text" xml:space="preserve"><value>複製(&amp;C)</value></data>
+  <data name="Panel.Daemon.Name" xml:space="preserve"><value>背景程式</value></data>
+  <data name="Panel.Daemon.Text" xml:space="preserve"><value>背景程式</value></data>
+  <data name="Panel.DaemonIdleTimeoutInMinutes.Name" xml:space="preserve"><value>背景程式閒置逾時（分鐘）</value></data>
+  <data name="Panel.DaemonPipeError.Name" xml:space="preserve"><value>背景管道錯誤</value></data>
+  <data name="Panel.DaemonPipePath.Name" xml:space="preserve"><value>背景管道路徑</value></data>
+  <data name="Panel.DaemonPipeStatus.Name" xml:space="preserve"><value>背景管道狀態</value></data>
+  <data name="Panel.DaemonPipeStatus.Text" xml:space="preserve"><value>尚未檢查</value></data>
+  <data name="Panel.DaemonProcessID.Name" xml:space="preserve"><value>背景程式 PID</value></data>
+  <data name="Panel.DaemonProcessID.Text" xml:space="preserve"><value>未知</value></data>
+  <data name="Panel.DaemonResponding" xml:space="preserve"><value>正常回應</value></data>
+  <data name="Panel.DaemonRunning" xml:space="preserve"><value>執行中。閒置：{0} 秒。進行中操作：{1}。</value></data>
+  <data name="Panel.DaemonSettings.Name" xml:space="preserve"><value>背景程式設定</value></data>
+  <data name="Panel.DaemonSettings.Text" xml:space="preserve"><value>背景程式</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Name" xml:space="preserve"><value>背景程式關閉說明</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>「永不自動關閉」會讓背景程式持續執行，直到手動停止。「閒置時關閉」會在指定時間內沒有 CLI 工作或已受理的 MCP 請求時停止背景程式。狀態重新整理與閒置連線不會重設計時器。進行中的操作會先完成才自動關閉。停止背景程式也會關閉 MCP HTTP，Fiddler 與已儲存的設定不受影響。</value></data>
+  <data name="Panel.DaemonShutdownMode.Name" xml:space="preserve"><value>背景程式關閉模式</value></data>
+  <data name="Panel.DaemonShutdownReconnect" xml:space="preserve"><value>已要求關閉背景程式。如需重新連線，請在「設定」中啟動背景程式。</value></data>
+  <data name="Panel.DaemonShutdownRequested" xml:space="preserve"><value>已要求關閉背景程式</value></data>
+  <data name="Panel.DaemonShutdownStart" xml:space="preserve"><value>已要求關閉。需要時請啟動背景程式。</value></data>
+  <data name="Panel.DaemonState.Name" xml:space="preserve"><value>背景程式狀態</value></data>
+  <data name="Panel.DaemonStoppedReported" xml:space="preserve"><value>已停止（背景程式回報）</value></data>
+  <data name="Panel.DaemonTimedOut" xml:space="preserve"><value>已逾時（狀態未知）</value></data>
+  <data name="Panel.DaemonUnavailableStart" xml:space="preserve"><value>背景程式無法使用。請啟動背景程式以建立連線。</value></data>
+  <data name="Panel.DaemonUnavailableState" xml:space="preserve"><value>無法使用（狀態未知）</value></data>
+  <data name="Panel.DaemonUpdateShutdown" xml:space="preserve"><value> 請更新 CLI 並重新啟動背景程式，以設定自動關閉功能。</value></data>
+  <data name="Panel.DeauthorizeConfirm" xml:space="preserve"><value>要撤銷用戶端 '{0}' 的授權並中斷其作用中連線嗎？已派發的操作可能已經完成。</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Name" xml:space="preserve"><value>撤銷所選 HTTP 用戶端授權</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Text" xml:space="preserve"><value>撤銷授權(&amp;Z)</value></data>
+  <data name="Panel.DeauthorizeTitle" xml:space="preserve"><value>撤銷 MCP HTTP 用戶端授權</value></data>
+  <data name="Panel.DialogCancel" xml:space="preserve"><value>取消(&amp;N)</value></data>
+  <data name="Panel.DialogClose" xml:space="preserve"><value>關閉(&amp;L)</value></data>
+  <data name="Panel.DialogOk" xml:space="preserve"><value>確定(&amp;O)</value></data>
+  <data name="Panel.DisableAuthenticationTitle" xml:space="preserve"><value>停用 MCP HTTP 驗證</value></data>
+  <data name="Panel.DisableDisconnect" xml:space="preserve"><value>停用 MCP HTTP 將中斷作用中的用戶端連線。已派發的操作可能已經完成。</value></data>
+  <data name="Panel.DisableHttpTitle" xml:space="preserve"><value>停用 MCP HTTP</value></data>
+  <data name="Panel.Disabled" xml:space="preserve"><value>已停用</value></data>
+  <data name="Panel.DisconnectConfirm" xml:space="preserve"><value>要中斷 MCP HTTP 連線 '{0}' 嗎？已派發的操作可能已經完成。</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Name" xml:space="preserve"><value>中斷所選 HTTP 連線</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Text" xml:space="preserve"><value>中斷連線(&amp;N)</value></data>
+  <data name="Panel.DisconnectTitle" xml:space="preserve"><value>中斷 MCP HTTP 用戶端</value></data>
+  <data name="Panel.Documentation.Name" xml:space="preserve"><value>說明文件</value></data>
+  <data name="Panel.Documentation.Text" xml:space="preserve"><value>說明文件</value></data>
+  <data name="Panel.DocumentationLink.Name" xml:space="preserve"><value>說明文件連結</value></data>
+  <data name="Panel.DocumentationLink.Text" xml:space="preserve"><value>說明文件</value></data>
+  <data name="Panel.EnableHttpTitle" xml:space="preserve"><value>啟用 MCP HTTP</value></data>
+  <data name="Panel.EnableMCPHTTPService.Name" xml:space="preserve"><value>啟用 MCP HTTP 服務</value></data>
+  <data name="Panel.EnableMCPHTTPService.Text" xml:space="preserve"><value>啟用 MCP HTTP(&amp;E)</value></data>
+  <data name="Panel.EnabledStopped" xml:space="preserve"><value>已啟用，已停止</value></data>
+  <data name="Panel.FiddlerClassicCLIManagement.Name" xml:space="preserve"><value>Fiddler Classic CLI 管理</value></data>
+  <data name="Panel.FiddlerVersion" xml:space="preserve"><value>Fiddler Classic：{0}</value></data>
+  <data name="Panel.HttpTitle" xml:space="preserve"><value>MCP HTTP</value></data>
+  <data name="Panel.IdleMin.Name" xml:space="preserve"><value>閒置（分鐘）</value></data>
+  <data name="Panel.IdleMin.Text" xml:space="preserve"><value>閒置（分鐘）(&amp;M)</value></data>
+  <data name="Panel.InterfaceAddress" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Panel.InterfaceUnavailable" xml:space="preserve"><value>無法使用</value></data>
+  <data name="Panel.LANEndpointHints.Name" xml:space="preserve"><value>區域網路端點提示</value></data>
+  <data name="Panel.LanActive" xml:space="preserve"><value>作用中網路卡的 IPv4 URL（最多 8 個）。</value></data>
+  <data name="Panel.LanAvailabilityName" xml:space="preserve"><value>區域網路位址可用狀態</value></data>
+  <data name="Panel.LanCopyHint" xml:space="preserve"><value>將此區域網路 MCP HTTP URL 複製到剪貼簿。</value></data>
+  <data name="Panel.LanCopyName" xml:space="preserve"><value>複製區域網路端點 {0}</value></data>
+  <data name="Panel.LanCopyText" xml:space="preserve"><value>複製(&amp;{0})</value></data>
+  <data name="Panel.LanCopyTextNoMnemonic" xml:space="preserve"><value>複製 {0}</value></data>
+  <data name="Panel.LanEmpty" xml:space="preserve"><value>未回報區域網路 IPv4 URL。</value></data>
+  <data name="Panel.LanEndpointName" xml:space="preserve"><value>區域網路端點 {0}</value></data>
+  <data name="Panel.LanSelected" xml:space="preserve"><value>所選 IPv4 URL（最多 {0} 個）。</value></data>
+  <data name="Panel.LanguageCaption.Name" xml:space="preserve"><value>語言</value></data>
+  <data name="Panel.LanguageCaption.Text" xml:space="preserve"><value>語言(&amp;L)</value></data>
+  <data name="Panel.LanguageChoice.system" xml:space="preserve"><value>跟隨系統</value></data>
+  <data name="Panel.LanguageChoice.en" xml:space="preserve"><value>English</value></data>
+  <data name="Panel.LanguageChoice.zh-Hans" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Panel.LanguageChoice.zh-Hant" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="Panel.LanguageChoice.ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="Panel.LanguageChoice.ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="Panel.LanguageChoice.de" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Panel.LanguageChoice.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Panel.LanguageChoice.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Panel.LanguageChoice.pt-BR" xml:space="preserve"><value>Português (Brasil)</value></data>
+  <data name="Panel.LanguageChoice.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Panel.LanguageChoice.it" xml:space="preserve"><value>Italiano</value></data>
+  <data name="Panel.LanguageChoice.pl" xml:space="preserve"><value>Polski</value></data>
+  <data name="Panel.LanguageChoice.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Panel.LanguageChoice.cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="Panel.LanguageGroup.Name" xml:space="preserve"><value>語言設定</value></data>
+  <data name="Panel.LanguageGroup.Text" xml:space="preserve"><value>語言</value></data>
+  <data name="Panel.LanguageHint" xml:space="preserve"><value>選擇面板語言。「跟隨系統」會使用 Windows 顯示語言。</value></data>
+  <data name="Panel.LinkFailed" xml:space="preserve"><value>無法開啟連結：{0}</value></data>
+  <data name="Panel.ListenerBindMode.Name" xml:space="preserve"><value>監聽位址模式</value></data>
+  <data name="Panel.ListenerPort.Name" xml:space="preserve"><value>監聽連接埠</value></data>
+  <data name="Panel.ListeningOn" xml:space="preserve"><value>正在監聽 {0}</value></data>
+  <data name="Panel.LogBridgeFailed" xml:space="preserve"><value>[FiddlerClassicCLI] 橋接擴充啟動失敗：{0}</value></data>
+  <data name="Panel.LogBridgeStarting" xml:space="preserve"><value>[FiddlerClassicCLI] 橋接擴充正在 {0} 啟動。</value></data>
+  <data name="Panel.LogUiFailed" xml:space="preserve"><value>[FiddlerClassicCLI] 管理介面載入失敗：{0}</value></data>
+  <data name="Panel.Loopback.Name" xml:space="preserve"><value>回環位址</value></data>
+  <data name="Panel.Loopback.Text" xml:space="preserve"><value>回環位址</value></data>
+  <data name="Panel.LoopbackEndpoint.Name" xml:space="preserve"><value>回環端點</value></data>
+  <data name="Panel.MCP.Name" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCP.Text" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCPAddresses.Name" xml:space="preserve"><value>MCP 位址</value></data>
+  <data name="Panel.MCPAddresses.Text" xml:space="preserve"><value>MCP 位址</value></data>
+  <data name="Panel.MCPAuthenticationMode.Name" xml:space="preserve"><value>MCP 驗證模式</value></data>
+  <data name="Panel.MCPServiceControls.Name" xml:space="preserve"><value>MCP 服務控制項</value></data>
+  <data name="Panel.MCPSettings.Name" xml:space="preserve"><value>MCP 設定</value></data>
+  <data name="Panel.MCPSettings.Text" xml:space="preserve"><value>MCP 設定</value></data>
+  <data name="Panel.MCPStartupMode.Name" xml:space="preserve"><value>MCP 啟動模式</value></data>
+  <data name="Panel.ManagementSections.Name" xml:space="preserve"><value>管理分頁</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Name" xml:space="preserve"><value>具名管道存取限制</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Text" xml:space="preserve"><value>僅限目前 Windows 使用者</value></data>
+  <data name="Panel.NamedPipeProtocolVersions.Name" xml:space="preserve"><value>具名管道通訊協定版本</value></data>
+  <data name="Panel.NamedPipeProtocols" xml:space="preserve"><value>橋接 v{0}，背景程式 v{1}</value></data>
+  <data name="Panel.NamedPipes.Name" xml:space="preserve"><value>具名管道</value></data>
+  <data name="Panel.NamedPipes.Text" xml:space="preserve"><value>具名管道</value></data>
+  <data name="Panel.NotChecked" xml:space="preserve"><value>尚未檢查</value></data>
+  <data name="Panel.NotConfigured" xml:space="preserve"><value>未設定</value></data>
+  <data name="Panel.OneTimeTokenInstructions.Name" xml:space="preserve"><value>一次性權杖說明</value></data>
+  <data name="Panel.PID.Name" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PID.Text" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PanelLanguage.Name" xml:space="preserve"><value>面板語言</value></data>
+  <data name="Panel.Port.Name" xml:space="preserve"><value>連接埠</value></data>
+  <data name="Panel.Port.Text" xml:space="preserve"><value>連接埠(&amp;P)</value></data>
+  <data name="Panel.ProductTitle" xml:space="preserve"><value>Fiddler Classic CLI</value></data>
+  <data name="Panel.ProjectLink.Name" xml:space="preserve"><value>專案連結</value></data>
+  <data name="Panel.ProjectLink.Text" xml:space="preserve"><value>專案</value></data>
+  <data name="Panel.ProtocolVersion" xml:space="preserve"><value>通訊協定：{0}（橋接通訊協定 {1}）</value></data>
+  <data name="Panel.Protocols.Name" xml:space="preserve"><value>通訊協定</value></data>
+  <data name="Panel.Protocols.Text" xml:space="preserve"><value>通訊協定</value></data>
+  <data name="Panel.RefreshNamedPipes.Name" xml:space="preserve"><value>重新整理具名管道</value></data>
+  <data name="Panel.RefreshNamedPipes.Text" xml:space="preserve"><value>重新整理管道(&amp;S)</value></data>
+  <data name="Panel.RefreshServiceStatus.Name" xml:space="preserve"><value>重新整理服務狀態</value></data>
+  <data name="Panel.RefreshServiceStatus.Text" xml:space="preserve"><value>重新整理(&amp;R)</value></data>
+  <data name="Panel.RemoteAccessConfirm" xml:space="preserve"><value>遠端 MCP HTTP 會以明文傳送 Bearer 憑證。任何監看網路的人皆可重複使用這些憑證來讀取擷取流量及執行修改流量的操作。要繼續嗎？</value></data>
+  <data name="Panel.RestartHttpConfirm" xml:space="preserve"><value>套用這些設定將重新啟動 MCP HTTP 並中斷作用中的用戶端連線。已派發的操作可能已經完成。要繼續嗎？</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Name" xml:space="preserve"><value>更換預設 CLI 權杖</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Text" xml:space="preserve"><value>更換預設權杖(&amp;T)</value></data>
+  <data name="Panel.RotateDefaultConfirm" xml:space="preserve"><value>要更換預設 CLI 權杖並中斷使用該權杖的作用中連線嗎？已派發的操作可能已經完成。</value></data>
+  <data name="Panel.RotateDefaultTitle" xml:space="preserve"><value>更換預設 CLI 權杖</value></data>
+  <data name="Panel.RunningDaemonVersion" xml:space="preserve"><value>執行中的背景程式：{0}</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Name" xml:space="preserve"><value>儲存背景程式關閉原則</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Text" xml:space="preserve"><value>儲存原則(&amp;P)</value></data>
+  <data name="Panel.SaveLanguageFailed" xml:space="preserve"><value>無法儲存語言偏好：{0}</value></data>
+  <data name="Panel.SaveMCPSettings.Name" xml:space="preserve"><value>儲存 MCP 設定</value></data>
+  <data name="Panel.SaveMCPSettings.Text" xml:space="preserve"><value>儲存設定(&amp;V)</value></data>
+  <data name="Panel.SecretCopyHint" xml:space="preserve"><value>將此一次性 Bearer 權杖複製到剪貼簿。</value></data>
+  <data name="Panel.SecretInstructions" xml:space="preserve"><value>已授權 {0}。請立即複製此權杖，之後將無法再次顯示。</value></data>
+  <data name="Panel.SecretTitle" xml:space="preserve"><value>已授權的 MCP HTTP 用戶端</value></data>
+  <data name="Panel.SelectIpv4" xml:space="preserve"><value>套用監聽設定前，請至少選擇一個 IPv4 位址。</value></data>
+  <data name="Panel.SelectedIPv4Interfaces.Name" xml:space="preserve"><value>所選 IPv4 介面</value></data>
+  <data name="Panel.ServiceError.Name" xml:space="preserve"><value>服務錯誤</value></data>
+  <data name="Panel.Settings.Name" xml:space="preserve"><value>設定</value></data>
+  <data name="Panel.Settings.Text" xml:space="preserve"><value>設定</value></data>
+  <data name="Panel.Shutdown.Name" xml:space="preserve"><value>關閉模式</value></data>
+  <data name="Panel.Shutdown.Text" xml:space="preserve"><value>關閉模式(&amp;U)</value></data>
+  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>閒置時關閉</value></data>
+  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>永不自動關閉</value></data>
+  <data name="Panel.StartDaemon.Name" xml:space="preserve"><value>啟動背景程式</value></data>
+  <data name="Panel.StartDaemon.Text" xml:space="preserve"><value>啟動背景程式(&amp;D)</value></data>
+  <data name="Panel.Startup.Name" xml:space="preserve"><value>啟動</value></data>
+  <data name="Panel.Startup.Text" xml:space="preserve"><value>啟動(&amp;S)</value></data>
+  <data name="Panel.StartupAccessTitle" xml:space="preserve"><value>MCP HTTP 啟動存取權限</value></data>
+  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>停用</value></data>
+  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>啟用</value></data>
+  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>上次狀態</value></data>
+  <data name="Panel.StartupInstructions.Name" xml:space="preserve"><value>啟動說明</value></data>
+  <data name="Panel.StartupInstructions.Text" xml:space="preserve"><value>選擇在 Fiddler 載入或背景程式啟動時，啟用 MCP HTTP、停用 MCP HTTP，或沿用上次儲存的狀態。</value></data>
+  <data name="Panel.StatusUnavailable" xml:space="preserve"><value>狀態無法使用</value></data>
+  <data name="Panel.StopDaemon.Name" xml:space="preserve"><value>停止背景程式</value></data>
+  <data name="Panel.StopDaemon.Text" xml:space="preserve"><value>停止背景程式(&amp;O)</value></data>
+  <data name="Panel.StopDaemonTitle" xml:space="preserve"><value>停止背景程式</value></data>
+  <data name="Panel.TokenLabel" xml:space="preserve"><value>權杖(&amp;T)</value></data>
+  <data name="Panel.TokenLabel.Name" xml:space="preserve"><value>權杖標籤</value></data>
+  <data name="Panel.UnauthenticatedAccessConfirm" xml:space="preserve"><value>MCP HTTP 驗證已停用。任何可連線至監聽埠的用戶端皆可完整存取擷取流量並執行修改流量的操作，且請求不會加密傳輸。要繼續嗎？</value></data>
+  <data name="Panel.Unavailable" xml:space="preserve"><value>無法使用</value></data>
+  <data name="Panel.UnavailableVersion" xml:space="preserve"><value>無法使用</value></data>
+  <data name="Panel.Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Panel.UnknownVersion" xml:space="preserve"><value>未知</value></data>
+  <data name="Panel.Versions.Name" xml:space="preserve"><value>版本</value></data>
+  <data name="Panel.Versions.Text" xml:space="preserve"><value>版本</value></data>
+  <data name="Panel.applyHint" xml:space="preserve"><value>套用監聽位址與連接埠。已啟用的服務將使用這些設定重新啟動。</value></data>
+  <data name="Panel.applyPreferencesHint" xml:space="preserve"><value>儲存啟動與驗證設定。停用驗證或允許遠端存取隨啟動自動開啟需要確認。</value></data>
+  <data name="Panel.authenticationModeHint" xml:space="preserve"><value>要求所有連線提供 Bearer 權杖、僅非回環連線需要（預設），或不驗證。回環豁免要求連線兩端皆使用回環位址。變更此設定前，請先停用服務。</value></data>
+  <data name="Panel.authorizeHint" xml:space="preserve"><value>授權具名用戶端並一次性顯示新權杖。</value></data>
+  <data name="Panel.copyBridgePipeHint" xml:space="preserve"><value>將完整的橋接具名管道位址複製到剪貼簿。</value></data>
+  <data name="Panel.copyDaemonPipeHint" xml:space="preserve"><value>將完整的背景程式具名管道位址複製到剪貼簿。</value></data>
+  <data name="Panel.copyEndpointHint" xml:space="preserve"><value>將回環 MCP HTTP URL 複製到剪貼簿。</value></data>
+  <data name="Panel.deauthorizeHint" xml:space="preserve"><value>撤銷所選用戶端的授權並中斷其作用中連線。預設權杖將會更換。</value></data>
+  <data name="Panel.disconnectHint" xml:space="preserve"><value>中斷所選傳輸連線。已派發的操作可能已經完成。</value></data>
+  <data name="Panel.enabledHint" xml:space="preserve"><value>啟用或停用 MCP HTTP。遠端存取、無驗證模式及中斷作用中用戶端連線皆需要確認。</value></data>
+  <data name="Panel.idleMinutesHint" xml:space="preserve"><value>自動關閉前的閒置分鐘數（1 至 10080）。進行中的操作會阻止自動關閉。</value></data>
+  <data name="Panel.interfacesHint" xml:space="preserve"><value>最多選擇 {0} 個本機 IPv4 位址。網路卡無法使用時，已儲存的位址仍會列出。</value></data>
+  <data name="Panel.refreshHint" xml:space="preserve"><value>重新整理服務狀態、已授權用戶端、連線與診斷資訊。</value></data>
+  <data name="Panel.refreshPipesHint" xml:space="preserve"><value>檢查具名管道狀態，不會啟動背景程式或變更監聽設定。</value></data>
+  <data name="Panel.rotateDefaultHint" xml:space="preserve"><value>更換預設 CLI 權杖並中斷使用該權杖的連線。</value></data>
+  <data name="Panel.saveShutdownHint" xml:space="preserve"><value>儲存自動關閉設定。套用原則時會重新啟動閒置計時器。</value></data>
+  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>「永不自動關閉」停用自動關閉。「閒置時關閉」使用下方逾時時間。兩種模式皆可隨時手動停止。</value></data>
+  <data name="Panel.startDaemonHint" xml:space="preserve"><value>啟動或重新連線至背景程式。新啟動時會套用已儲存的 MCP 啟動原則。</value></data>
+  <data name="Panel.startupHint" xml:space="preserve"><value>選擇在 Fiddler 載入或背景程式啟動時，啟用、停用 MCP HTTP，或沿用上次儲存的狀態。</value></data>
+  <data name="Panel.stopDaemonHint" xml:space="preserve"><value>確認後停止背景程式與 MCP HTTP。Fiddler 會保持開啟。</value></data>
+  <data name="Panel.DiscardListenerSettings.Name" xml:space="preserve"><value>捨棄監聽變更</value></data>
+  <data name="Panel.DiscardListenerSettings.Text" xml:space="preserve"><value>捨棄(&amp;D)</value></data>
+  <data name="Panel.discardListenerHint" xml:space="preserve"><value>還原未儲存的綁定模式、介面與連接埠變更。</value></data>
+  <data name="Panel.DiscardMCPSettings.Name" xml:space="preserve"><value>捨棄 MCP 設定變更</value></data>
+  <data name="Panel.DiscardMCPSettings.Text" xml:space="preserve"><value>捨棄設定(&amp;C)</value></data>
+  <data name="Panel.discardPreferencesHint" xml:space="preserve"><value>還原未儲存的啟動與驗證變更。</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Name" xml:space="preserve"><value>捨棄背景程式關閉原則變更</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Text" xml:space="preserve"><value>捨棄原則(&amp;R)</value></data>
+  <data name="Panel.discardShutdownHint" xml:space="preserve"><value>還原未儲存的背景程式關閉模式與閒置逾時變更。</value></data>
+  <data name="Panel.PendingEditsNotice.Name" xml:space="preserve"><value>未儲存變更通知</value></data>
+  <data name="Panel.PendingEditsBlockEnable" xml:space="preserve"><value>啟用 MCP HTTP 前，請先套用或捨棄待處理的監聽或驗證變更。</value></data>
+  <data name="Panel.SelectedIPv4Count.Name" xml:space="preserve"><value>已選 IPv4 數量</value></data>
+  <data name="Panel.SelectedIpv4Count" xml:space="preserve"><value>已選：{0} / {1}</value></data>
+  <data name="Panel.SelectedIpv4LimitReached" xml:space="preserve"><value>已選：{0} / {1}（已達上限）</value></data>
+  <data name="Panel.StaleStatusNotice.Name" xml:space="preserve"><value>過期狀態通知</value></data>
+  <data name="Panel.StaleStatusHint" xml:space="preserve"><value>目前顯示的是上次已知狀態；MCP HTTP 服務狀態暫時無法取得。</value></data>
+</root>

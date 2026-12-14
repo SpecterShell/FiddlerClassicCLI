@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliSession.SessionWebSocketCommands.InspectWebSocketFramesCapturedInASession" xml:space="preserve"><value>세션에서 캡처된 WebSocket 프레임을 검사합니다.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.FiddlerWebSocketTunnelSessionID" xml:space="preserve"><value>Fiddler WebSocket 터널 세션 ID.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ListWebSocketFrameMetadataWithoutPayloadBytes" xml:space="preserve"><value>페이로드 바이트 없이 WebSocket 프레임 메타데이터를 나열합니다.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.ZeroBasedMessageOffset" xml:space="preserve"><value>0부터 시작하는 메시지 오프셋.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MaximumMessages11000" xml:space="preserve"><value>최대 메시지 수(1-1000).</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WriteACompleteWebSocketFramePayloadIn" xml:space="preserve"><value>전체 WebSocket 프레임 페이로드를 제한된 청크 단위로 기록합니다.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.MessageIDReturnedByList" xml:space="preserve"><value>list에서 반환된 메시지 ID.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.InitialPayloadByteOffset" xml:space="preserve"><value>초기 페이로드 바이트 오프셋.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.OutputFilePathOrForStdout" xml:space="preserve"><value>출력 파일 경로 또는 stdout용 '-'.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteWebSocketPayloadBytes" xml:space="preserve"><value>WebSocket 페이로드 {0}바이트를 기록했습니다.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.WroteBytesTo" xml:space="preserve"><value>{0}바이트를 {1}에 기록했습니다.</value></data>
+  <data name="CliSession.SessionWebSocketCommands.SessionWebSocketMessageS" xml:space="preserve"><value>세션 {0}: WebSocket 메시지 {1}개</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumSessionIDInclusive" xml:space="preserve"><value>최소 세션 ID(포함).</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumSessionIDInclusive" xml:space="preserve"><value>최대 세션 ID(포함).</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPMethod" xml:space="preserve"><value>정확한 HTTP 메서드.</value></data>
+  <data name="CliSession.SessionFilterOptions.HostSubstring" xml:space="preserve"><value>호스트 부분 문자열.</value></data>
+  <data name="CliSession.SessionFilterOptions.FullURLSubstring" xml:space="preserve"><value>전체 URL 부분 문자열.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactStatusCode" xml:space="preserve"><value>정확한 상태 코드.</value></data>
+  <data name="CliSession.SessionFilterOptions.ResponseContentTypeSubstring" xml:space="preserve"><value>응답 Content-Type 부분 문자열.</value></data>
+  <data name="CliSession.SessionFilterOptions.ClientProcessSubstring" xml:space="preserve"><value>클라이언트 프로세스 부분 문자열.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactRequestOrResponseHeaderName" xml:space="preserve"><value>정확한 요청 또는 응답 헤더 이름.</value></data>
+  <data name="CliSession.SessionFilterOptions.RequestOrResponseHeaderValueSubstring" xml:space="preserve"><value>요청 또는 응답 헤더 값 부분 문자열.</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumDurationInMilliseconds" xml:space="preserve"><value>최소 소요 시간(밀리초).</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumDurationInMilliseconds" xml:space="preserve"><value>최대 소요 시간(밀리초).</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactHTTPProtocolSuchAsHTTP1" xml:space="preserve"><value>정확한 HTTP 프로토콜(예: HTTP/1.1).</value></data>
+  <data name="CliSession.SessionFilterOptions.MinimumCombinedBodyBytes" xml:space="preserve"><value>최소 합산 본문 바이트 수.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumCombinedBodyBytes" xml:space="preserve"><value>최대 합산 본문 바이트 수.</value></data>
+  <data name="CliSession.SessionFilterOptions.IncludeOnlyAbortedOrHTTP400Sessions" xml:space="preserve"><value>중단되었거나 HTTP 400+인 세션만 포함합니다.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExcludeAbortedAndHTTP400Sessions" xml:space="preserve"><value>중단되었거나 HTTP 400+인 세션을 제외합니다.</value></data>
+  <data name="CliSession.SessionFilterOptions.ExactUTF8BytesInABounded" xml:space="preserve"><value>제한된 본문 접두사 내의 정확한 UTF-8 바이트 문자열.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchDirectionRequestOrResponse" xml:space="preserve"><value>본문 검색 방향: request 또는 response.</value></data>
+  <data name="CliSession.SessionFilterOptions.MaximumBodyPrefixBytesSearchedPerSession" xml:space="preserve"><value>세션당 검색할 최대 본문 접두사 바이트 수(1-1048576).</value></data>
+  <data name="CliSession.SessionFilterOptions.ErrorsOnlyAndSuccessfulOnlyCannotBe" xml:space="preserve"><value>--errors-only와 --successful-only는 함께 사용할 수 없습니다.</value></data>
+  <data name="CliSession.SessionFilterOptions.SessionIDBoundsAreInvalid" xml:space="preserve"><value>세션 ID 범위가 올바르지 않습니다.</value></data>
+  <data name="CliSession.SessionFilterOptions.DurationBoundsAreInvalid" xml:space="preserve"><value>소요 시간 범위가 올바르지 않습니다.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySizeBoundsAreInvalid" xml:space="preserve"><value>본문 크기 범위가 올바르지 않습니다.</value></data>
+  <data name="CliSession.SessionFilterOptions.BodySearchBytesMustBeBetween1" xml:space="preserve"><value>본문 검색 바이트 수는 1에서 {0} 사이여야 합니다.</value></data>
+  <data name="CliSession.SessionCommands.InspectAndManageCapturedFiddlerSessions" xml:space="preserve"><value>캡처된 Fiddler 세션을 검사하고 관리합니다.</value></data>
+  <data name="CliSession.SessionCommands.ListCapturedSessionsWithoutHeadersOrBodies" xml:space="preserve"><value>헤더와 본문 없이 캡처된 세션을 나열합니다.</value></data>
+  <data name="CliSession.SessionCommands.MaximumResults11000" xml:space="preserve"><value>최대 결과 수(1-1000).</value></data>
+  <data name="CliSession.SessionCommands.SortByAscendingSessionID" xml:space="preserve"><value>세션 ID 오름차순으로 정렬합니다.</value></data>
+  <data name="CliSession.SessionCommands.AggregateTheBoundedMetadataPageByHost" xml:space="preserve"><value>제한된 메타데이터 페이지를 호스트, 상태, 캡처된 본문 바이트 및 타이밍별로 집계합니다.</value></data>
+  <data name="CliSession.SessionCommands.ReturnedOfMatchesLimitTruncated" xml:space="preserve"><value>일치 항목 {1}개 중 {0}개 반환(제한 {2}, 잘림: {3}).</value></data>
+  <data name="CliSession.SessionCommands.CapturedBodyBytesRequestResponse" xml:space="preserve"><value>캡처된 본문 바이트: 요청 {0}, 응답 {1}.</value></data>
+  <data name="CliSession.SessionCommands.Host" xml:space="preserve"><value>호스트 {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.Status" xml:space="preserve"><value>상태 {0}: {1}</value></data>
+  <data name="CliSession.SessionCommands.CompletedTimingSamplesMsMinMedianP95" xml:space="preserve"><value>완료 타이밍 샘플: {0}, ms 최소 {1}, 중앙값 {2}, p95 {3}, 최대 {4}.</value></data>
+  <data name="CliSession.SessionCommands.WatchNewlyCompletedSessionsUntilTimeoutCount" xml:space="preserve"><value>제한 시간, 개수 또는 취소 시까지 새로 완료된 세션을 감시합니다.</value></data>
+  <data name="CliSession.SessionCommands.ExclusiveSessionIDCursorDefaultsToThe" xml:space="preserve"><value>배타적 세션 ID 커서. 기본값은 현재 최신 세션입니다.</value></data>
+  <data name="CliSession.SessionCommands.StopAfterThisManyMatchesZeroWatches" xml:space="preserve"><value>지정한 수만큼 일치하면 중지합니다. 0은 제한 시간까지 감시합니다.</value></data>
+  <data name="CliSession.SessionCommands.WriteOneJSONObjectPerMatchedSession" xml:space="preserve"><value>일치하는 세션마다 JSON 객체 하나를 출력합니다.</value></data>
+  <data name="CliSession.SessionCommands.CountCannotBeNegative" xml:space="preserve"><value>개수는 음수일 수 없습니다.</value></data>
+  <data name="CliSession.SessionCommands.ShowSessionMetadataAndExactHeadersWithout" xml:space="preserve"><value>본문 없이 세션 메타데이터와 원본 헤더를 표시합니다.</value></data>
+  <data name="CliSession.SessionCommands.FiddlerSessionID" xml:space="preserve"><value>Fiddler 세션 ID.</value></data>
+  <data name="CliSession.SessionCommands.WriteACompleteRawRequestOrResponse" xml:space="preserve"><value>전체 원시 요청 또는 응답 본문을 청크 단위로 기록합니다.</value></data>
+  <data name="CliSession.SessionCommands.BodyDirectionRequestOrResponse" xml:space="preserve"><value>본문 방향: request 또는 response.</value></data>
+  <data name="CliSession.SessionCommands.WroteBytes" xml:space="preserve"><value>{0}바이트를 기록했습니다.</value></data>
+  <data name="CliSession.SessionCommands.CompareTwoCapturedSessionsWithoutDisplayingBody" xml:space="preserve"><value>본문 내용을 표시하지 않고 캡처된 두 세션을 비교합니다.</value></data>
+  <data name="CliSession.SessionCommands.MatchedShowing" xml:space="preserve"><value>일치 {0}개, 표시 {1}개</value></data>
+  <data name="CliSession.SessionCommands.ComparedSessionsAndDifferenceS" xml:space="preserve"><value>세션 {0}과(와) {1} 비교: 차이점 {2}개</value></data>
+  <data name="CliSession.SessionCommands.Left" xml:space="preserve"><value>  왼쪽:   {0}</value></data>
+  <data name="CliSession.SessionCommands.Right" xml:space="preserve"><value>  오른쪽: {0}</value></data>
+  <data name="CliSession.SessionCommands.Session" xml:space="preserve"><value>세션: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.Request" xml:space="preserve"><value>요청: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Response" xml:space="preserve"><value>응답: {0} {1}</value></data>
+  <data name="CliSession.SessionCommands.Process" xml:space="preserve"><value>프로세스: {0} ({1})</value></data>
+  <data name="CliSession.SessionCommands.BodiesRequestBytesResponseBytes" xml:space="preserve"><value>본문: 요청={0}바이트 응답={1}바이트</value></data>
+  <data name="CliSession.SessionCommands.RequestHeaders" xml:space="preserve"><value>요청 헤더</value></data>
+  <data name="CliSession.SessionCommands.ResponseHeaders" xml:space="preserve"><value>응답 헤더</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyClearAllSessionsFromFiddler" xml:space="preserve"><value>Fiddler에서 모든 세션을 영구적으로 지웁니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ClearAllCapturedFiddlerSessions" xml:space="preserve"><value>캡처된 모든 Fiddler 세션을 지울까요?</value></data>
+  <data name="CliSession.SessionActionCommands.ClearedSessions" xml:space="preserve"><value>세션 {0}개를 지웠습니다.</value></data>
+  <data name="CliSession.SessionActionCommands.PermanentlyRemoveOnlyTheSpecifiedSessions" xml:space="preserve"><value>지정한 세션만 영구적으로 제거합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToRemove" xml:space="preserve"><value>제거할 세션 ID 목록.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveCapturedFiddlerSessions" xml:space="preserve"><value>캡처된 Fiddler 세션 {0}개를 제거할까요?</value></data>
+  <data name="CliSession.SessionActionCommands.RemovedSessions" xml:space="preserve"><value>세션 {0}개를 제거했습니다.</value></data>
+  <data name="CliSession.SessionActionCommands.SaveSessionsToAnAbsoluteSazArchive" xml:space="preserve"><value>절대 경로의 .saz 아카이브에 세션을 저장합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteDestinationSazPath" xml:space="preserve"><value>대상 .saz 파일의 절대 경로.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDsToSaveOmitToSave" xml:space="preserve"><value>저장할 세션 ID 목록. 생략하면 모두 저장합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingArchive" xml:space="preserve"><value>기존 아카이브 교체를 허용합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ConfirmArchiveReplacementWithoutPrompting" xml:space="preserve"><value>프롬프트 없이 아카이브 교체를 확인합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingArchive" xml:space="preserve"><value>기존 아카이브 '{0}'을(를) 덮어쓸까요?</value></data>
+  <data name="CliSession.SessionActionCommands.SavedSessionsTo" xml:space="preserve"><value>세션 {0}개를 {1}에 저장했습니다.</value></data>
+  <data name="CliSession.SessionActionCommands.LoadSessionsFromAnAbsoluteSazArchive" xml:space="preserve"><value>절대 경로의 .saz 아카이브에서 세션을 불러옵니다.</value></data>
+  <data name="CliSession.SessionActionCommands.AbsoluteSourceSazPath" xml:space="preserve"><value>원본 .saz 파일의 절대 경로.</value></data>
+  <data name="CliSession.SessionActionCommands.LoadedSessionsFrom" xml:space="preserve"><value>{1}에서 세션 {0}개를 불러왔습니다.</value></data>
+  <data name="CliSession.SessionActionCommands.QueueReplayOfACapturedSessionThrough" xml:space="preserve"><value>Fiddler를 통해 캡처된 세션의 재전송을 대기열에 추가합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.RemoveConditionalRequestHeadersBeforeReplay" xml:space="preserve"><value>재전송 전에 조건부 요청 헤더를 제거합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.WaitForTheResultingCompletedSession" xml:space="preserve"><value>결과로 완료된 세션을 대기합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportSensitiveCapturedEvidenceAsCURLRaw" xml:space="preserve"><value>민감한 캡처 증거 데이터를 cURL, 원시 HTTP 또는 HAR로 내보냅니다.</value></data>
+  <data name="CliSession.SessionActionCommands.SessionIDForCurlOrRawHttp" xml:space="preserve"><value>curl 또는 raw-http용 세션 ID. HAR에서는 생략합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportFormatCurlRawHttpOrHar" xml:space="preserve"><value>내보내기 형식: curl, raw-http 또는 har.</value></data>
+  <data name="CliSession.SessionActionCommands.DestinationPathOrForSingleSessionOutput" xml:space="preserve"><value>대상 경로 또는 단일 세션 출력용 '-'.</value></data>
+  <data name="CliSession.SessionActionCommands.AllowReplacingAnExistingOutputFile" xml:space="preserve"><value>기존 출력 파일 교체를 허용합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.MaximumHAREntries11000" xml:space="preserve"><value>최대 HAR 항목 수(1-1000).</value></data>
+  <data name="CliSession.SessionActionCommands.HARExportOmitsSessionIdCurlAnd" xml:space="preserve"><value>HAR 내보내기는 session-id를 생략해야 합니다. curl과 raw-http는 session-id가 필요합니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ReplaceExistingExport" xml:space="preserve"><value>기존 내보내기 파일 '{0}'을(를) 덮어쓸까요?</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionAs" xml:space="preserve"><value>세션 {0}을(를) {1} 형식으로 내보냈습니다.</value></data>
+  <data name="CliSession.SessionActionCommands.ExportedSessionSAsTo" xml:space="preserve"><value>세션 {0}개를 {1} 형식으로 {2}에 내보냈습니다.</value></data>
+  <data name="CliSession.RequestCommands.ComposeRequestsThroughFiddler" xml:space="preserve"><value>Fiddler를 통해 요청을 작성하고 전송합니다.</value></data>
+  <data name="CliSession.RequestCommands.QueueAnHTTPOrHTTPSRequestThrough" xml:space="preserve"><value>Fiddler를 통해 HTTP 또는 HTTPS 요청을 대기열에 추가합니다.</value></data>
+  <data name="CliSession.RequestCommands.AbsoluteHttpOrHttpsURL" xml:space="preserve"><value>절대 http 또는 https URL.</value></data>
+  <data name="CliSession.RequestCommands.HTTPMethod" xml:space="preserve"><value>HTTP 메서드.</value></data>
+  <data name="CliSession.RequestCommands.HeaderInNameValueFormRepeatAs" xml:space="preserve"><value>'Name: value' 형식의 헤더. 필요에 따라 반복 지정할 수 있습니다.</value></data>
+  <data name="CliSession.RequestCommands.UTF8RequestBody" xml:space="preserve"><value>UTF-8 요청 본문.</value></data>
+  <data name="CliSession.RequestCommands.BinaryRequestBodyFileMaximum4MiB" xml:space="preserve"><value>바이너리 요청 본문 파일(최대 4 MiB).</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyBody" xml:space="preserve"><value>Fiddler 브리지가 EOF 이전에 빈 본문 청크를 반환했습니다.</value></data>
+  <data name="CliSession.CliActions.BodyAndBodyFileCannotBeCombined" xml:space="preserve"><value>--body와 --body-file은 함께 사용할 수 없습니다.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyFileWasNotFound" xml:space="preserve"><value>요청 본문 파일을 찾을 수 없습니다.</value></data>
+  <data name="CliSession.CliActions.TheRequestBodyCannotExceedBytes" xml:space="preserve"><value>요청 본문은 {0}바이트를 초과할 수 없습니다.</value></data>
+  <data name="CliSession.CliActions.TheFiddlerBridgeReturnedAnEmptyWebSocket" xml:space="preserve"><value>Fiddler 브리지가 EOF 이전에 빈 WebSocket 청크를 반환했습니다.</value></data>
+  <data name="CliSession.CapturedSession" xml:space="preserve"><value>세션 {0}(으)로 캡처됨: {1} {2}</value></data>
+  <data name="CliSession.RequestWaitTimedOut" xml:space="preserve"><value>요청이 수락되었습니다. 일치하는 완료 세션 대기 시간이 초과되었습니다.</value></data>
+  <data name="CliSession.Unknown" xml:space="preserve"><value>알 수 없음</value></data>
+</root>

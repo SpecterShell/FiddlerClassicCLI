@@ -23,7 +23,7 @@ Skips installing the agent skill with pnpx, pnpm, npx, or corepack.
 Writes the shared installer's structured installation receipt to stdout.
 
 .PARAMETER Locale
-Uses system, en-US, or zh-CN for human output without saving a preference.
+Uses system or a supported locale code (en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr, cs) for human output without saving a preference.
 #>
 [CmdletBinding()]
 param(

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Locale.InvalidPreference" xml:space="preserve"><value>Jazyk musí být system, en, zh-Hans, zh-Hant, ja, ko, de, fr, es, pt-BR, ru, it, pl, tr nebo cs.</value></data>
+  <data name="Locale.PathHasNoParent" xml:space="preserve"><value>Cílová cesta nemá nadřazený adresář.</value></data>
+  <data name="Locale.UserSidUnavailable" xml:space="preserve"><value>SID aktuálního uživatele Windows není dostupné.</value></data>
+</root>

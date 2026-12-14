@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Transport.BridgeOperationFailed" xml:space="preserve"><value>Fiddler köprü işlemi başarısız oldu.</value></data>
+  <data name="Transport.DaemonOperationFailed" xml:space="preserve"><value>CLI daemon işlemi başarısız oldu.</value></data>
+  <data name="Transport.BridgeProtocolMismatch" xml:space="preserve"><value>Protokol sürümü {0} desteklenmiyor. Beklenen: {1}.</value></data>
+  <data name="Transport.DaemonProtocolMismatch" xml:space="preserve"><value>CLI daemon protokol sürümü {0} desteklenmiyor. Beklenen: {1}.</value></data>
+  <data name="Transport.DaemonRequestIdRequired" xml:space="preserve"><value>CLI daemon istek kimliği gereklidir.</value></data>
+  <data name="Transport.DaemonShuttingDown" xml:space="preserve"><value>CLI daemon kapanıyor. Devam etmek için yeniden başlatın.</value></data>
+  <data name="Transport.UnknownDaemonMethod" xml:space="preserve"><value>Bilinmeyen CLI daemon yöntemi: '{0}'.</value></data>
+  <data name="Transport.BridgeTimeout" xml:space="preserve"><value>Fiddler Classic beklenirken zaman aşımı oluştu. Fiddler'ın çalıştığını ve köprünün kurulu olduğunu doğrulayın.</value></data>
+  <data name="Transport.BridgeUnavailable" xml:space="preserve"><value>Fiddler Classic kullanılamıyor. Fiddler'ı başlatın ve 'fiddler-classic-cli doctor' ile köprüyü doğrulayın.</value></data>
+  <data name="Transport.DaemonCapability" xml:space="preserve"><value>Çalışan CLI daemon ({0}) geçerli MCP HTTP ayarlarını desteklemiyor. Uyumlu CLI ve köprüyü kurun, ardından 'fiddler-classic-cli daemon stop' çalıştırıp Fiddler'ı yeniden başlatın.</value></data>
+  <data name="Transport.DaemonStartExited" xml:space="preserve"><value>Fiddler Classic CLI daemon başlatılırken zaman aşımı oluştu. Başlatılan işlem {0} koduyla çıktı. Tanılama için 'fiddler-classic-cli daemon status' çalıştırın.</value></data>
+  <data name="Transport.DaemonStartTimeout" xml:space="preserve"><value>Fiddler Classic CLI daemon başlatılırken zaman aşımı oluştu. Tanılama için 'fiddler-classic-cli daemon status' çalıştırın.</value></data>
+  <data name="Transport.DaemonRestartRequired" xml:space="preserve"><value>MCP HTTP'yi yönetmek için çalışan CLI daemon'un yeniden başlatılması gerekiyor.</value></data>
+  <data name="Transport.SessionQueued" xml:space="preserve"><value>{0} numaralı oturum yeniden oynatma için kuyruğa alındı.</value></data>
+  <data name="Transport.RequestQueued" xml:space="preserve"><value>{0} {1} kuyruğa alındı.</value></data>
+</root>

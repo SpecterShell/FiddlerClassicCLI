@@ -66,11 +66,11 @@ try {
     Copy-Item -LiteralPath (Join-Path $releaseRoot 'fiddler-classic-cli.exe') -Destination $standalone
     $version = Invoke-IsolatedProcess '--version'
     if ($version -notmatch '^\d+\.\d+\.\d+') { throw 'The standalone version response is invalid.' }
-    $help = Invoke-IsolatedProcess @('--help', '--locale', 'en-US')
+    $help = Invoke-IsolatedProcess @('--help', '--locale', 'en')
     if ($help -notmatch 'Usage:' -or $help -notmatch 'fiddler-classic-cli') {
         throw 'The standalone help response is invalid.'
     }
-    $localizedHelp = Invoke-IsolatedProcess @('config', 'locale', '--help', '--locale', 'zh-CN')
+    $localizedHelp = Invoke-IsolatedProcess @('config', 'locale', '--help', '--locale', 'zh-Hans')
     if ($localizedHelp -notmatch '[\u4e00-\u9fff]' -or $localizedHelp -notmatch '--locale') {
         throw 'The standalone executable did not load its Chinese help catalogs.'
     }
@@ -126,7 +126,7 @@ try {
     # A complete development checkout supplies data catalogs without any network request.
     Copy-Item -LiteralPath "$PSScriptRoot/../locales" -Destination (Join-Path $localCheckout 'locales') -Recurse
     $localArguments = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $localInstaller,
-        '-InstallDirectory', $installDirectory, '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Json', '-Locale', 'en-US')
+        '-InstallDirectory', $installDirectory, '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Json', '-Locale', 'en')
     try {
         $null = Invoke-IsolatedProcess -Arguments $localArguments -Executable $powershell
         throw 'The development installer accepted a missing local publish output.'
@@ -138,7 +138,7 @@ try {
     Copy-Item -LiteralPath $standalone -Destination (Join-Path $localPublish 'fiddler-classic-cli.exe')
     try {
         $null = Invoke-IsolatedProcess -Arguments @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-            '-File', $localInstaller, '-InstallDirectory', 'relative-path', '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Locale', 'en-US') -Executable $powershell
+            '-File', $localInstaller, '-InstallDirectory', 'relative-path', '-NoPathUpdate', '-SkipBridge', '-SkipSkills', '-Locale', 'en') -Executable $powershell
         throw 'The development installer did not propagate the shared installer failure.'
     }
     catch {

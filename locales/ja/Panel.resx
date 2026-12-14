@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Panel.Access.Name" xml:space="preserve"><value>アクセス</value></data>
+  <data name="Panel.Access.Text" xml:space="preserve"><value>アクセス</value></data>
+  <data name="Panel.ActiveConnections.Name" xml:space="preserve"><value>アクティブ接続</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Name" xml:space="preserve"><value>アクティブ接続</value></data>
+  <data name="Panel.ActiveConnectionsGroup.Text" xml:space="preserve"><value>アクティブ接続</value></data>
+  <data name="Panel.ApplyHttpTitle" xml:space="preserve"><value>MCP HTTP 設定の適用</value></data>
+  <data name="Panel.ApplyLanguage.Name" xml:space="preserve"><value>言語を適用</value></data>
+  <data name="Panel.ApplyLanguage.Text" xml:space="preserve"><value>言語を適用(&amp;G)</value></data>
+  <data name="Panel.ApplyLanguageHint" xml:space="preserve"><value>言語設定を保存し、このパネルを即座に更新します。</value></data>
+  <data name="Panel.ApplyListenerSettings.Name" xml:space="preserve"><value>リスナー設定を適用</value></data>
+  <data name="Panel.ApplyListenerSettings.Text" xml:space="preserve"><value>適用(&amp;A)</value></data>
+  <data name="Panel.Authentication.Name" xml:space="preserve"><value>認証</value></data>
+  <data name="Panel.Authentication.Text" xml:space="preserve"><value>認証(&amp;A)</value></data>
+  <data name="Panel.AuthenticationInstructions.Name" xml:space="preserve"><value>認証の説明</value></data>
+  <data name="Panel.AuthenticationInstructions.Text" xml:space="preserve"><value>既定は「非ループバックのみ」です。両端がループバック アドレスの接続は Bearer トークン不要で、それ以外の接続は認証が必要です。「すべて必須」はループバック接続も認証します。「認証なし」は到達可能なすべてのクライアントに完全な MCP アクセスを許可します。この設定を変更する前に MCP HTTP を無効にしてください。</value></data>
+  <data name="Panel.AuthenticationNonLoopback" xml:space="preserve"><value>非ループバックのみ</value></data>
+  <data name="Panel.AuthenticationNonLoopbackWarning" xml:space="preserve"><value>両端がループバック アドレスの接続は認証なしで完全な MCP アクセスを持ちます。その他の接続には Bearer トークンが必要です。</value></data>
+  <data name="Panel.AuthenticationNone" xml:space="preserve"><value>認証なし</value></data>
+  <data name="Panel.AuthenticationNoneWarning" xml:space="preserve"><value>認証が無効です。リスナーに到達できるすべてのクライアントが完全な MCP アクセスを持ちます。</value></data>
+  <data name="Panel.AuthenticationRequired" xml:space="preserve"><value>すべて必須</value></data>
+  <data name="Panel.AuthenticationWarning.Name" xml:space="preserve"><value>認証の警告</value></data>
+  <data name="Panel.Authorization.anonymous" xml:space="preserve"><value>匿名</value></data>
+  <data name="Panel.Authorization.authorized" xml:space="preserve"><value>承認済み</value></data>
+  <data name="Panel.Authorization.mixed" xml:space="preserve"><value>混在</value></data>
+  <data name="Panel.Authorization.pending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Panel.Authorization.rejected" xml:space="preserve"><value>拒否</value></data>
+  <data name="Panel.AuthorizeClient.Name" xml:space="preserve"><value>クライアント承認</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Name" xml:space="preserve"><value>HTTP クライアントを承認</value></data>
+  <data name="Panel.AuthorizeHTTPClient.Text" xml:space="preserve"><value>クライアント承認(&amp;U)</value></data>
+  <data name="Panel.AuthorizeTitle" xml:space="preserve"><value>MCP HTTP クライアントの承認</value></data>
+  <data name="Panel.AuthorizedClients.Name" xml:space="preserve"><value>承認済みクライアント</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Name" xml:space="preserve"><value>承認済みクライアント</value></data>
+  <data name="Panel.AuthorizedClientsGroup.Text" xml:space="preserve"><value>承認済みクライアント</value></data>
+  <data name="Panel.BearerToken.Name" xml:space="preserve"><value>Bearer トークン</value></data>
+  <data name="Panel.Bind.Name" xml:space="preserve"><value>バインド</value></data>
+  <data name="Panel.Bind.Text" xml:space="preserve"><value>バインド(&amp;B)</value></data>
+  <data name="Panel.BindChoice.all" xml:space="preserve"><value>すべて</value></data>
+  <data name="Panel.BindChoice.loopback" xml:space="preserve"><value>ループバック</value></data>
+  <data name="Panel.BindChoice.selected" xml:space="preserve"><value>選択したアドレス</value></data>
+  <data name="Panel.Bridge.Name" xml:space="preserve"><value>ブリッジ</value></data>
+  <data name="Panel.Bridge.Text" xml:space="preserve"><value>ブリッジ</value></data>
+  <data name="Panel.BridgeListenerError.Name" xml:space="preserve"><value>ブリッジ リスナー エラー</value></data>
+  <data name="Panel.BridgeListenerStatus.Name" xml:space="preserve"><value>ブリッジ リスナー状態</value></data>
+  <data name="Panel.BridgePipePath.Name" xml:space="preserve"><value>ブリッジ パイプ パス</value></data>
+  <data name="Panel.BridgeState.Listening" xml:space="preserve"><value>リッスン中</value></data>
+  <data name="Panel.BridgeState.Retrying" xml:space="preserve"><value>再試行中</value></data>
+  <data name="Panel.BridgeState.Starting" xml:space="preserve"><value>起動中</value></data>
+  <data name="Panel.BridgeState.Stopped" xml:space="preserve"><value>停止</value></data>
+  <data name="Panel.BridgeState.Unavailable" xml:space="preserve"><value>利用不可</value></data>
+  <data name="Panel.BridgeVersion" xml:space="preserve"><value>ブリッジ: {0}</value></data>
+  <data name="Panel.CancelAuthorization.Name" xml:space="preserve"><value>承認をキャンセル</value></data>
+  <data name="Panel.ClientActive" xml:space="preserve"><value>アクティブ</value></data>
+  <data name="Panel.ClientCreatedUTC" xml:space="preserve"><value>作成日時 (UTC)</value></data>
+  <data name="Panel.ClientID" xml:space="preserve"><value>ID</value></data>
+  <data name="Panel.ClientLastseenUTC" xml:space="preserve"><value>最終アクセス (UTC)</value></data>
+  <data name="Panel.ClientName" xml:space="preserve"><value>名前</value></data>
+  <data name="Panel.ClientName.Name" xml:space="preserve"><value>クライアント名</value></data>
+  <data name="Panel.ClientNamePrompt" xml:space="preserve"><value>クライアント名 (1 から 64 文字)</value></data>
+  <data name="Panel.ClientNamePrompt.Name" xml:space="preserve"><value>クライアント名の入力案内</value></data>
+  <data name="Panel.ClipboardBusy" xml:space="preserve"><value>クリップボードが使用中です。再試行してください。</value></data>
+  <data name="Panel.CloseTokenDialog.Name" xml:space="preserve"><value>トークン ダイアログを閉じる</value></data>
+  <data name="Panel.ComponentVersions.Name" xml:space="preserve"><value>コンポーネント バージョン</value></data>
+  <data name="Panel.ConfiguredHostVersion" xml:space="preserve"><value>設定済みホスト: {0}</value></data>
+  <data name="Panel.ConfirmStopDaemon" xml:space="preserve"><value>デーモンを停止して MCP HTTP を終了しますか？実行中の操作は中断される可能性があり、送信済みの操作は既に完了している場合があります。Fiddler は開いたまま維持され、保存済みの設定は保持されます。</value></data>
+  <data name="Panel.ConnectionActive" xml:space="preserve"><value>実行中</value></data>
+  <data name="Panel.ConnectionAuthorization" xml:space="preserve"><value>承認状態</value></data>
+  <data name="Panel.ConnectionClients" xml:space="preserve"><value>クライアント</value></data>
+  <data name="Panel.ConnectionConnectedUTC" xml:space="preserve"><value>接続日時 (UTC)</value></data>
+  <data name="Panel.ConnectionConnectionID" xml:space="preserve"><value>接続 ID</value></data>
+  <data name="Panel.ConnectionLastactivityUTC" xml:space="preserve"><value>最終アクティビティ (UTC)</value></data>
+  <data name="Panel.ConnectionRemoteendpoint" xml:space="preserve"><value>リモート エンドポイント</value></data>
+  <data name="Panel.ConnectionRequests" xml:space="preserve"><value>リクエスト数</value></data>
+  <data name="Panel.Copied" xml:space="preserve"><value>コピーしました！</value></data>
+  <data name="Panel.Copy" xml:space="preserve"><value>コピー(&amp;C)</value></data>
+  <data name="Panel.CopyBearerToken.Name" xml:space="preserve"><value>Bearer トークンをコピー</value></data>
+  <data name="Panel.CopyBridgePipePath.Name" xml:space="preserve"><value>ブリッジ パイプ パスをコピー</value></data>
+  <data name="Panel.CopyBridgePipePath.Text" xml:space="preserve"><value>ブリッジをコピー(&amp;I)</value></data>
+  <data name="Panel.CopyDaemonPipePath.Name" xml:space="preserve"><value>デーモン パイプ パスをコピー</value></data>
+  <data name="Panel.CopyDaemonPipePath.Text" xml:space="preserve"><value>デーモンをコピー(&amp;D)</value></data>
+  <data name="Panel.CopyHint" xml:space="preserve"><value>クリップボードにコピーします。</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Name" xml:space="preserve"><value>ループバック エンドポイントをコピー</value></data>
+  <data name="Panel.CopyLoopbackEndpoint.Text" xml:space="preserve"><value>コピー(&amp;C)</value></data>
+  <data name="Panel.Daemon.Name" xml:space="preserve"><value>デーモン</value></data>
+  <data name="Panel.Daemon.Text" xml:space="preserve"><value>デーモン</value></data>
+  <data name="Panel.DaemonIdleTimeoutInMinutes.Name" xml:space="preserve"><value>デーモンのアイドル タイムアウト (分)</value></data>
+  <data name="Panel.DaemonPipeError.Name" xml:space="preserve"><value>デーモン パイプ エラー</value></data>
+  <data name="Panel.DaemonPipePath.Name" xml:space="preserve"><value>デーモン パイプ パス</value></data>
+  <data name="Panel.DaemonPipeStatus.Name" xml:space="preserve"><value>デーモン パイプ状態</value></data>
+  <data name="Panel.DaemonPipeStatus.Text" xml:space="preserve"><value>未確認</value></data>
+  <data name="Panel.DaemonProcessID.Name" xml:space="preserve"><value>デーモン プロセス ID</value></data>
+  <data name="Panel.DaemonProcessID.Text" xml:space="preserve"><value>不明</value></data>
+  <data name="Panel.DaemonResponding" xml:space="preserve"><value>応答中</value></data>
+  <data name="Panel.DaemonRunning" xml:space="preserve"><value>実行中。アイドル: {0} 秒。実行中の操作: {1}。</value></data>
+  <data name="Panel.DaemonSettings.Name" xml:space="preserve"><value>デーモン設定</value></data>
+  <data name="Panel.DaemonSettings.Text" xml:space="preserve"><value>デーモン</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Name" xml:space="preserve"><value>デーモン終了の説明</value></data>
+  <data name="Panel.DaemonShutdownInstructions.Text" xml:space="preserve"><value>「自動終了しない」は手動で停止するまでデーモンを実行し続けます。「アイドル時に終了」は CLI 処理や受付済み MCP リクエストがない期間が続くと停止します。状態更新やアイドル接続ではタイマーはリセットされません。実行中の操作は自動終了前に完了します。停止すると MCP HTTP も終了します。Fiddler と保存済み設定は維持されます。</value></data>
+  <data name="Panel.DaemonShutdownMode.Name" xml:space="preserve"><value>デーモン終了モード</value></data>
+  <data name="Panel.DaemonShutdownReconnect" xml:space="preserve"><value>デーモンの終了を要求しました。再接続するには「設定」の「デーモン起動」を使用してください。</value></data>
+  <data name="Panel.DaemonShutdownRequested" xml:space="preserve"><value>デーモンの終了を要求しました</value></data>
+  <data name="Panel.DaemonShutdownStart" xml:space="preserve"><value>終了を要求しました。必要に応じて「デーモン起動」を使用してください。</value></data>
+  <data name="Panel.DaemonState.Name" xml:space="preserve"><value>デーモン状態</value></data>
+  <data name="Panel.DaemonStoppedReported" xml:space="preserve"><value>停止 (報告済み)</value></data>
+  <data name="Panel.DaemonTimedOut" xml:space="preserve"><value>タイムアウト (状態不明)</value></data>
+  <data name="Panel.DaemonUnavailableStart" xml:space="preserve"><value>デーモンを利用できません。「デーモン起動」で接続してください。</value></data>
+  <data name="Panel.DaemonUnavailableState" xml:space="preserve"><value>利用不可 (状態不明)</value></data>
+  <data name="Panel.DaemonUpdateShutdown" xml:space="preserve"><value> 自動終了を設定するには、CLI を更新してデーモンを再起動してください。</value></data>
+  <data name="Panel.DeauthorizeConfirm" xml:space="preserve"><value>クライアント '{0}' の承認を取り消し、アクティブな接続を切断しますか？送信済みの操作は既に完了している場合があります。</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Name" xml:space="preserve"><value>選択した HTTP クライアントの承認を取消</value></data>
+  <data name="Panel.DeauthorizeSelectedHTTPClient.Text" xml:space="preserve"><value>承認取消(&amp;Z)</value></data>
+  <data name="Panel.DeauthorizeTitle" xml:space="preserve"><value>MCP HTTP クライアントの承認取消</value></data>
+  <data name="Panel.DialogCancel" xml:space="preserve"><value>キャンセル(&amp;N)</value></data>
+  <data name="Panel.DialogClose" xml:space="preserve"><value>閉じる(&amp;L)</value></data>
+  <data name="Panel.DialogOk" xml:space="preserve"><value>OK(&amp;O)</value></data>
+  <data name="Panel.DisableAuthenticationTitle" xml:space="preserve"><value>MCP HTTP 認証の無効化</value></data>
+  <data name="Panel.DisableDisconnect" xml:space="preserve"><value>MCP HTTP を無効にするとアクティブなクライアントが切断されます。送信済みの操作は既に完了している場合があります。</value></data>
+  <data name="Panel.DisableHttpTitle" xml:space="preserve"><value>MCP HTTP の無効化</value></data>
+  <data name="Panel.Disabled" xml:space="preserve"><value>無効</value></data>
+  <data name="Panel.DisconnectConfirm" xml:space="preserve"><value>MCP HTTP 接続 '{0}' を切断しますか？送信済みの操作は既に完了している場合があります。</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Name" xml:space="preserve"><value>選択した HTTP 接続を切断</value></data>
+  <data name="Panel.DisconnectSelectedHTTPConnection.Text" xml:space="preserve"><value>切断(&amp;N)</value></data>
+  <data name="Panel.DisconnectTitle" xml:space="preserve"><value>MCP HTTP クライアントの切断</value></data>
+  <data name="Panel.Documentation.Name" xml:space="preserve"><value>ドキュメント</value></data>
+  <data name="Panel.Documentation.Text" xml:space="preserve"><value>ドキュメント</value></data>
+  <data name="Panel.DocumentationLink.Name" xml:space="preserve"><value>ドキュメント リンク</value></data>
+  <data name="Panel.DocumentationLink.Text" xml:space="preserve"><value>ドキュメント</value></data>
+  <data name="Panel.EnableHttpTitle" xml:space="preserve"><value>MCP HTTP の有効化</value></data>
+  <data name="Panel.EnableMCPHTTPService.Name" xml:space="preserve"><value>MCP HTTP サービスを有効化</value></data>
+  <data name="Panel.EnableMCPHTTPService.Text" xml:space="preserve"><value>MCP HTTP を有効化(&amp;E)</value></data>
+  <data name="Panel.EnabledStopped" xml:space="preserve"><value>有効・停止中</value></data>
+  <data name="Panel.FiddlerClassicCLIManagement.Name" xml:space="preserve"><value>Fiddler Classic CLI 管理</value></data>
+  <data name="Panel.FiddlerVersion" xml:space="preserve"><value>Fiddler Classic: {0}</value></data>
+  <data name="Panel.HttpTitle" xml:space="preserve"><value>MCP HTTP</value></data>
+  <data name="Panel.IdleMin.Name" xml:space="preserve"><value>アイドル (分)</value></data>
+  <data name="Panel.IdleMin.Text" xml:space="preserve"><value>アイドル(分)(&amp;M)</value></data>
+  <data name="Panel.InterfaceAddress" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Panel.InterfaceUnavailable" xml:space="preserve"><value>利用不可</value></data>
+  <data name="Panel.LANEndpointHints.Name" xml:space="preserve"><value>LAN エンドポイント ヒント</value></data>
+  <data name="Panel.LanActive" xml:space="preserve"><value>アクティブなアダプターの IPv4 URL (最大 8 件)。</value></data>
+  <data name="Panel.LanAvailabilityName" xml:space="preserve"><value>LAN アドレスの可用性</value></data>
+  <data name="Panel.LanCopyHint" xml:space="preserve"><value>この LAN MCP HTTP URL をクリップボードにコピーします。</value></data>
+  <data name="Panel.LanCopyName" xml:space="preserve"><value>LAN エンドポイント {0} をコピー</value></data>
+  <data name="Panel.LanCopyText" xml:space="preserve"><value>コピー(&amp;{0})</value></data>
+  <data name="Panel.LanCopyTextNoMnemonic" xml:space="preserve"><value>コピー {0}</value></data>
+  <data name="Panel.LanEmpty" xml:space="preserve"><value>LAN IPv4 URL は検出されませんでした。</value></data>
+  <data name="Panel.LanEndpointName" xml:space="preserve"><value>LAN エンドポイント {0}</value></data>
+  <data name="Panel.LanSelected" xml:space="preserve"><value>選択済み IPv4 URL (最大 {0} 件)。</value></data>
+  <data name="Panel.LanguageCaption.Name" xml:space="preserve"><value>言語</value></data>
+  <data name="Panel.LanguageCaption.Text" xml:space="preserve"><value>言語(&amp;L)</value></data>
+  <data name="Panel.LanguageChoice.system" xml:space="preserve"><value>システム</value></data>
+  <data name="Panel.LanguageChoice.en" xml:space="preserve"><value>English</value></data>
+  <data name="Panel.LanguageChoice.zh-Hans" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Panel.LanguageChoice.zh-Hant" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="Panel.LanguageChoice.ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="Panel.LanguageChoice.ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="Panel.LanguageChoice.de" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Panel.LanguageChoice.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Panel.LanguageChoice.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Panel.LanguageChoice.pt-BR" xml:space="preserve"><value>Português (Brasil)</value></data>
+  <data name="Panel.LanguageChoice.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Panel.LanguageChoice.it" xml:space="preserve"><value>Italiano</value></data>
+  <data name="Panel.LanguageChoice.pl" xml:space="preserve"><value>Polski</value></data>
+  <data name="Panel.LanguageChoice.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Panel.LanguageChoice.cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="Panel.LanguageGroup.Name" xml:space="preserve"><value>言語設定</value></data>
+  <data name="Panel.LanguageGroup.Text" xml:space="preserve"><value>言語</value></data>
+  <data name="Panel.LanguageHint" xml:space="preserve"><value>パネルの言語を選択します。「システム」は Windows の表示言語に従います。</value></data>
+  <data name="Panel.LinkFailed" xml:space="preserve"><value>リンクを開けませんでした: {0}</value></data>
+  <data name="Panel.ListenerBindMode.Name" xml:space="preserve"><value>リスナー バインド モード</value></data>
+  <data name="Panel.ListenerPort.Name" xml:space="preserve"><value>リスナー ポート</value></data>
+  <data name="Panel.ListeningOn" xml:space="preserve"><value>{0} でリッスン中</value></data>
+  <data name="Panel.LogBridgeFailed" xml:space="preserve"><value>[FiddlerClassicCLI] ブリッジの起動に失敗しました: {0}</value></data>
+  <data name="Panel.LogBridgeStarting" xml:space="preserve"><value>[FiddlerClassicCLI] {0} でブリッジを起動しています。</value></data>
+  <data name="Panel.LogUiFailed" xml:space="preserve"><value>[FiddlerClassicCLI] 管理 UI の読み込みに失敗しました: {0}</value></data>
+  <data name="Panel.Loopback.Name" xml:space="preserve"><value>ループバック</value></data>
+  <data name="Panel.Loopback.Text" xml:space="preserve"><value>ループバック</value></data>
+  <data name="Panel.LoopbackEndpoint.Name" xml:space="preserve"><value>ループバック エンドポイント</value></data>
+  <data name="Panel.MCP.Name" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCP.Text" xml:space="preserve"><value>MCP</value></data>
+  <data name="Panel.MCPAddresses.Name" xml:space="preserve"><value>MCP アドレス</value></data>
+  <data name="Panel.MCPAddresses.Text" xml:space="preserve"><value>MCP アドレス</value></data>
+  <data name="Panel.MCPAuthenticationMode.Name" xml:space="preserve"><value>MCP 認証モード</value></data>
+  <data name="Panel.MCPServiceControls.Name" xml:space="preserve"><value>MCP サービス コントロール</value></data>
+  <data name="Panel.MCPSettings.Name" xml:space="preserve"><value>MCP 設定</value></data>
+  <data name="Panel.MCPSettings.Text" xml:space="preserve"><value>MCP 設定</value></data>
+  <data name="Panel.MCPStartupMode.Name" xml:space="preserve"><value>MCP 起動モード</value></data>
+  <data name="Panel.ManagementSections.Name" xml:space="preserve"><value>管理セクション</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Name" xml:space="preserve"><value>名前付きパイプのアクセス制限</value></data>
+  <data name="Panel.NamedPipeAccessRestrictions.Text" xml:space="preserve"><value>現在の Windows ユーザーのみ</value></data>
+  <data name="Panel.NamedPipeProtocolVersions.Name" xml:space="preserve"><value>名前付きパイプ プロトコル バージョン</value></data>
+  <data name="Panel.NamedPipeProtocols" xml:space="preserve"><value>ブリッジ v{0}、デーモン v{1}</value></data>
+  <data name="Panel.NamedPipes.Name" xml:space="preserve"><value>名前付きパイプ</value></data>
+  <data name="Panel.NamedPipes.Text" xml:space="preserve"><value>名前付きパイプ</value></data>
+  <data name="Panel.NotChecked" xml:space="preserve"><value>未確認</value></data>
+  <data name="Panel.NotConfigured" xml:space="preserve"><value>未設定</value></data>
+  <data name="Panel.OneTimeTokenInstructions.Name" xml:space="preserve"><value>ワンタイム トークンの説明</value></data>
+  <data name="Panel.PID.Name" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PID.Text" xml:space="preserve"><value>PID</value></data>
+  <data name="Panel.PanelLanguage.Name" xml:space="preserve"><value>パネル言語</value></data>
+  <data name="Panel.Port.Name" xml:space="preserve"><value>ポート</value></data>
+  <data name="Panel.Port.Text" xml:space="preserve"><value>ポート(&amp;P)</value></data>
+  <data name="Panel.ProductTitle" xml:space="preserve"><value>Fiddler Classic CLI</value></data>
+  <data name="Panel.ProjectLink.Name" xml:space="preserve"><value>プロジェクト リンク</value></data>
+  <data name="Panel.ProjectLink.Text" xml:space="preserve"><value>プロジェクト</value></data>
+  <data name="Panel.ProtocolVersion" xml:space="preserve"><value>プロトコル: {0} (ブリッジ プロトコル {1})</value></data>
+  <data name="Panel.Protocols.Name" xml:space="preserve"><value>プロトコル</value></data>
+  <data name="Panel.Protocols.Text" xml:space="preserve"><value>プロトコル</value></data>
+  <data name="Panel.RefreshNamedPipes.Name" xml:space="preserve"><value>名前付きパイプを更新</value></data>
+  <data name="Panel.RefreshNamedPipes.Text" xml:space="preserve"><value>パイプ更新(&amp;S)</value></data>
+  <data name="Panel.RefreshServiceStatus.Name" xml:space="preserve"><value>サービス状態を更新</value></data>
+  <data name="Panel.RefreshServiceStatus.Text" xml:space="preserve"><value>更新(&amp;R)</value></data>
+  <data name="Panel.RemoteAccessConfirm" xml:space="preserve"><value>リモート MCP HTTP は Bearer 資格情報を暗号化せずに送信します。ネットワークを傍受した第三者が再利用し、キャプチャ済みトラフィックの閲覧やトラフィック変更操作を実行できる可能性があります。続行しますか？</value></data>
+  <data name="Panel.RestartHttpConfirm" xml:space="preserve"><value>これらの設定を適用すると MCP HTTP が再起動され、アクティブなクライアントが切断されます。送信済みの操作は既に完了している場合があります。続行しますか？</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Name" xml:space="preserve"><value>デフォルト CLI トークンを更新</value></data>
+  <data name="Panel.RotateDefaultCLIToken.Text" xml:space="preserve"><value>既定トークン更新(&amp;T)</value></data>
+  <data name="Panel.RotateDefaultConfirm" xml:space="preserve"><value>デフォルト CLI トークンを更新し、そのトークンを使用中のアクティブな接続を切断しますか？送信済みの操作は既に完了している場合があります。</value></data>
+  <data name="Panel.RotateDefaultTitle" xml:space="preserve"><value>デフォルト CLI トークンの更新</value></data>
+  <data name="Panel.RunningDaemonVersion" xml:space="preserve"><value>実行中デーモン: {0}</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Name" xml:space="preserve"><value>デーモン終了ポリシーを保存</value></data>
+  <data name="Panel.SaveDaemonShutdownPolicy.Text" xml:space="preserve"><value>ポリシー保存(&amp;P)</value></data>
+  <data name="Panel.SaveLanguageFailed" xml:space="preserve"><value>言語設定を保存できませんでした: {0}</value></data>
+  <data name="Panel.SaveMCPSettings.Name" xml:space="preserve"><value>MCP 設定を保存</value></data>
+  <data name="Panel.SaveMCPSettings.Text" xml:space="preserve"><value>設定を保存(&amp;V)</value></data>
+  <data name="Panel.SecretCopyHint" xml:space="preserve"><value>このワンタイム Bearer トークンをクリップボードにコピーします。</value></data>
+  <data name="Panel.SecretInstructions" xml:space="preserve"><value>{0} を承認しました。今すぐこのトークンをコピーしてください。再表示はできません。</value></data>
+  <data name="Panel.SecretTitle" xml:space="preserve"><value>承認済み MCP HTTP クライアント</value></data>
+  <data name="Panel.SelectIpv4" xml:space="preserve"><value>リスナー設定を適用する前に、IPv4 アドレスを少なくとも 1 つ選択してください。</value></data>
+  <data name="Panel.SelectedIPv4Interfaces.Name" xml:space="preserve"><value>選択済み IPv4 インターフェイス</value></data>
+  <data name="Panel.ServiceError.Name" xml:space="preserve"><value>サービス エラー</value></data>
+  <data name="Panel.Settings.Name" xml:space="preserve"><value>設定</value></data>
+  <data name="Panel.Settings.Text" xml:space="preserve"><value>設定</value></data>
+  <data name="Panel.Shutdown.Name" xml:space="preserve"><value>自動終了</value></data>
+  <data name="Panel.Shutdown.Text" xml:space="preserve"><value>自動終了(&amp;U)</value></data>
+  <data name="Panel.ShutdownChoice.idle" xml:space="preserve"><value>アイドル時に終了</value></data>
+  <data name="Panel.ShutdownChoice.never" xml:space="preserve"><value>自動終了しない</value></data>
+  <data name="Panel.StartDaemon.Name" xml:space="preserve"><value>デーモン起動</value></data>
+  <data name="Panel.StartDaemon.Text" xml:space="preserve"><value>デーモン起動(&amp;D)</value></data>
+  <data name="Panel.Startup.Name" xml:space="preserve"><value>起動</value></data>
+  <data name="Panel.Startup.Text" xml:space="preserve"><value>起動(&amp;S)</value></data>
+  <data name="Panel.StartupAccessTitle" xml:space="preserve"><value>MCP HTTP 起動時アクセス</value></data>
+  <data name="Panel.StartupChoice.disabled" xml:space="preserve"><value>無効</value></data>
+  <data name="Panel.StartupChoice.enabled" xml:space="preserve"><value>有効</value></data>
+  <data name="Panel.StartupChoice.last-state" xml:space="preserve"><value>前回の状態</value></data>
+  <data name="Panel.StartupInstructions.Name" xml:space="preserve"><value>起動の説明</value></data>
+  <data name="Panel.StartupInstructions.Text" xml:space="preserve"><value>Fiddler の読み込み時およびデーモン起動時に、MCP HTTP を有効、無効、または前回保存した状態のどれで開始するかを選択します。</value></data>
+  <data name="Panel.StatusUnavailable" xml:space="preserve"><value>状態を取得できません</value></data>
+  <data name="Panel.StopDaemon.Name" xml:space="preserve"><value>デーモン停止</value></data>
+  <data name="Panel.StopDaemon.Text" xml:space="preserve"><value>デーモン停止(&amp;O)</value></data>
+  <data name="Panel.StopDaemonTitle" xml:space="preserve"><value>デーモンの停止</value></data>
+  <data name="Panel.TokenLabel" xml:space="preserve"><value>トークン(&amp;T)</value></data>
+  <data name="Panel.TokenLabel.Name" xml:space="preserve"><value>トークン ラベル</value></data>
+  <data name="Panel.UnauthenticatedAccessConfirm" xml:space="preserve"><value>MCP HTTP の認証が無効です。リスナーに到達できるすべてのクライアントがキャプチャ済みトラフィックの閲覧とトラフィック変更操作を実行できます。リクエストは暗号化されずに送信されます。続行しますか？</value></data>
+  <data name="Panel.Unavailable" xml:space="preserve"><value>利用不可</value></data>
+  <data name="Panel.UnavailableVersion" xml:space="preserve"><value>利用不可</value></data>
+  <data name="Panel.Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Panel.UnknownVersion" xml:space="preserve"><value>不明</value></data>
+  <data name="Panel.Versions.Name" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Panel.Versions.Text" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Panel.applyHint" xml:space="preserve"><value>リスナーのアドレスとポートを適用します。有効なサービスはこの設定で再起動します。</value></data>
+  <data name="Panel.applyPreferencesHint" xml:space="preserve"><value>起動および認証設定を保存します。認証の無効化やリモート自動起動には確認が必要です。</value></data>
+  <data name="Panel.authenticationModeHint" xml:space="preserve"><value>全接続、非ループバック接続のみ (既定)、または認証なしから Bearer トークン要件を選択します。ループバック例外は両端がループバック アドレスの場合のみ有効です。変更前にサービスを無効にしてください。</value></data>
+  <data name="Panel.authorizeHint" xml:space="preserve"><value>名前付きクライアントを承認し、新しいトークンを一度だけ表示します。</value></data>
+  <data name="Panel.copyBridgePipeHint" xml:space="preserve"><value>ブリッジの完全な名前付きパイプ アドレスをクリップボードにコピーします。</value></data>
+  <data name="Panel.copyDaemonPipeHint" xml:space="preserve"><value>デーモンの完全な名前付きパイプ アドレスをクリップボードにコピーします。</value></data>
+  <data name="Panel.copyEndpointHint" xml:space="preserve"><value>ループバック MCP HTTP URL をクリップボードにコピーします。</value></data>
+  <data name="Panel.deauthorizeHint" xml:space="preserve"><value>選択したクライアントの承認を取り消し、アクティブな接続を切断します。既定トークンは更新されます。</value></data>
+  <data name="Panel.disconnectHint" xml:space="preserve"><value>選択したトランスポート接続を切断します。送信済みの操作は既に完了している場合があります。</value></data>
+  <data name="Panel.enabledHint" xml:space="preserve"><value>MCP HTTP を有効または無効にします。リモート アクセス、認証なしモード、およびアクティブ クライアント切断には確認が必要です。</value></data>
+  <data name="Panel.idleMinutesHint" xml:space="preserve"><value>自動終了までの無操作時間 (1 から 10080 分)。実行中の操作がある間は自動終了しません。</value></data>
+  <data name="Panel.interfacesHint" xml:space="preserve"><value>ローカル IPv4 アドレスを最大 {0} 個選択します。アダプターが利用不可でも保存済みアドレスは一覧に残ります。</value></data>
+  <data name="Panel.refreshHint" xml:space="preserve"><value>サービス状態、承認済みクライアント、接続、診断情報を更新します。</value></data>
+  <data name="Panel.refreshPipesHint" xml:space="preserve"><value>デーモンを起動したりリスナーを変更したりせずに名前付きパイプの状態を確認します。</value></data>
+  <data name="Panel.rotateDefaultHint" xml:space="preserve"><value>デフォルト CLI トークンを置き換え、そのトークンを使用中の接続を切断します。</value></data>
+  <data name="Panel.saveShutdownHint" xml:space="preserve"><value>自動終了設定を保存します。ポリシー適用時にアイドル タイマーが再開されます。</value></data>
+  <data name="Panel.shutdownModeHint" xml:space="preserve"><value>「自動終了しない」は自動終了を無効にします。「アイドル時に終了」は下のタイムアウトを使用します。手動終了はいつでも利用できます。</value></data>
+  <data name="Panel.startDaemonHint" xml:space="preserve"><value>デーモンを起動または再接続します。新規起動時には保存済みの MCP 起動ポリシーが適用されます。</value></data>
+  <data name="Panel.startupHint" xml:space="preserve"><value>Fiddler の読み込み時またはデーモン起動時に、MCP HTTP を有効、無効、または前回保存した状態のどれで開始するかを選択します。</value></data>
+  <data name="Panel.stopDaemonHint" xml:space="preserve"><value>確認後にデーモンと MCP HTTP を停止します。Fiddler は開いたまま維持されます。</value></data>
+  <data name="Panel.DiscardListenerSettings.Name" xml:space="preserve"><value>リスナー編集を破棄</value></data>
+  <data name="Panel.DiscardListenerSettings.Text" xml:space="preserve"><value>破棄(&amp;D)</value></data>
+  <data name="Panel.discardListenerHint" xml:space="preserve"><value>未保存のバインド モード、インターフェイス、ポートの変更を元に戻します。</value></data>
+  <data name="Panel.DiscardMCPSettings.Name" xml:space="preserve"><value>MCP 設定の編集を破棄</value></data>
+  <data name="Panel.DiscardMCPSettings.Text" xml:space="preserve"><value>設定を破棄(&amp;C)</value></data>
+  <data name="Panel.discardPreferencesHint" xml:space="preserve"><value>未保存の起動および認証の変更を元に戻します。</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Name" xml:space="preserve"><value>デーモン終了ポリシーの編集を破棄</value></data>
+  <data name="Panel.DiscardDaemonShutdownPolicy.Text" xml:space="preserve"><value>ポリシー破棄(&amp;R)</value></data>
+  <data name="Panel.discardShutdownHint" xml:space="preserve"><value>未保存のデーモン終了モードおよびアイドル タイムアウトの変更を元に戻します。</value></data>
+  <data name="Panel.PendingEditsNotice.Name" xml:space="preserve"><value>未保存変更の通知</value></data>
+  <data name="Panel.PendingEditsBlockEnable" xml:space="preserve"><value>MCP HTTP を有効にする前に、保留中のリスナーまたは認証の変更を適用または破棄してください。</value></data>
+  <data name="Panel.SelectedIPv4Count.Name" xml:space="preserve"><value>選択済み IPv4 件数</value></data>
+  <data name="Panel.SelectedIpv4Count" xml:space="preserve"><value>選択済み: {0} / {1}</value></data>
+  <data name="Panel.SelectedIpv4LimitReached" xml:space="preserve"><value>選択済み: {0} / {1} (上限に達しました)</value></data>
+  <data name="Panel.StaleStatusNotice.Name" xml:space="preserve"><value>古い状態の通知</value></data>
+  <data name="Panel.StaleStatusHint" xml:space="preserve"><value>最後に取得した状態を表示しています。MCP HTTP サービスの状態は現在取得できません。</value></data>
+</root>

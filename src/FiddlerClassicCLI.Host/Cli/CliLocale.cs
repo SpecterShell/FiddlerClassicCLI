@@ -76,8 +76,8 @@ internal static class CliLocale
         var uiCulture = CultureInfo.CurrentUICulture;
         try
         {
-            ResourceText.Locale = "en-US";
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+            ResourceText.Locale = LocaleCatalog.DefaultLocale;
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(LocaleCatalog.DefaultLocale);
             var canonical = CommandFactory.Create(actions, daemon, localeStore: store).Parse(arguments, ParserConfiguration);
             return CliOutput.Error(new BridgeClientException(ErrorCodes.InvalidRequest,
                 string.Join(Environment.NewLine, canonical.Errors.Select(error => error.Message))), json: true);

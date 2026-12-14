@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CliApp.FiddlerAppCommands.DetectOpenCloseOrRestartFiddlerClassic" xml:space="preserve"><value>Fiddler Classic'i algılar, açar, kapatır veya yeniden başlatır.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ListInstalledFiddlerExecutablesAndCurrentUser" xml:space="preserve"><value>Hiçbir şey başlatmadan kurulu Fiddler yürütülebilir dosyalarını ve geçerli kullanıcı işlemlerini listeler.</value></data>
+  <data name="CliApp.FiddlerAppCommands.OpenFiddlerWithNoattachOrReportThe" xml:space="preserve"><value>Fiddler'ı -noattach ile açar veya mevcut işlemi bildirir. Köprü hazırlığı için status komutunu ayrıca kontrol edin.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallyThenReopenWithNoattach" xml:space="preserve"><value>Fiddler'ı normal şekilde kapatır, ardından -noattach ile yeniden açar. Önce yakalamaları kaydedin.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerNormallySaveCapturesFirstNever" xml:space="preserve"><value>Fiddler'ı normal şekilde kapatır. Önce yakalamaları kaydedin. İşlemi asla zorla sonlandırmaz.</value></data>
+  <data name="CliApp.FiddlerAppCommands.ConfirmPossibleLossOfUnsavedCapturesFiddler" xml:space="preserve"><value>Kaydedilmemiş yakalamaların olası kaybını onaylar. Fiddler iletişim kutuları kullanıcı etkileşimi gerektirir.</value></data>
+  <data name="CliApp.FiddlerAppCommands.SelectOneFiddlerPIDOwnedByThis" xml:space="preserve"><value>Bu Windows oturumunda bu kullanıcıya ait bir Fiddler PID'i seçer.</value></data>
+  <data name="CliApp.FiddlerAppCommands.PIDMustBeAPositiveInteger" xml:space="preserve"><value>PID pozitif bir tam sayı olmalıdır.</value></data>
+  <data name="CliApp.FiddlerAppCommands.WaitForNormalExitInSeconds1" xml:space="preserve"><value>Saniye cinsinden normal çıkış bekleme süresi (1-60, varsayılan 10).</value></data>
+  <data name="CliApp.FiddlerAppCommands.PathAndPidCannotBeCombined" xml:space="preserve"><value>--path ve --pid birlikte kullanılamaz.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CloseFiddlerUnsavedCapturesMayBeLost" xml:space="preserve"><value>Fiddler kapatılsın mı? Kaydedilmemiş yakalamalar kaybolabilir ve etkin yakalama durur. Gerekli kanıtları önce kaydedin.</value></data>
+  <data name="CliApp.FiddlerAppCommands.AbsolutePathToAnInstalledFiddlerExe" xml:space="preserve"><value>Kurulu bir Fiddler.exe dosyasının mutlak yolu. Otomatik kurulum bulmayı geçersiz kılar.</value></data>
+  <data name="CliApp.FiddlerAppCommands.NoFiddlerInstallationFoundInKnownLocations" xml:space="preserve"><value>Bilinen konumlarda Fiddler kurulumu bulunamadı. Özel kurulum için --path kullanın.</value></data>
+  <data name="CliApp.FiddlerAppCommands.Installed" xml:space="preserve"><value>Kurulu: {0} ({1}, {2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerIsNotRunningForThisUser" xml:space="preserve"><value>Fiddler bu Windows oturumunda bu kullanıcı için çalışmıyor.</value></data>
+  <data name="CliApp.FiddlerAppCommands.RunningPID" xml:space="preserve"><value>Çalışıyor: PID {0} {1} ({2})</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerPID" xml:space="preserve"><value>Fiddler {0}: PID {1} {2}</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerClosedNormally" xml:space="preserve"><value>Fiddler normal şekilde kapandı.</value></data>
+  <data name="CliApp.FiddlerAppCommands.FiddlerWasAlreadyClosed" xml:space="preserve"><value>Fiddler zaten kapalıydı.</value></data>
+  <data name="CliApp.FiddlerAppCommands.CheckStatusOrDoctorAfterFiddlerLoads" xml:space="preserve"><value>Köprü hazırlığını doğrulamak için Fiddler yüklendikten sonra status veya doctor komutunu çalıştırın.</value></data>
+  <data name="CliApp.UnknownVersion" xml:space="preserve"><value>bilinmeyen sürüm</value></data>
+  <data name="CliApp.Supported" xml:space="preserve"><value>destekleniyor</value></data>
+  <data name="CliApp.Unsupported" xml:space="preserve"><value>desteklenmiyor</value></data>
+  <data name="CliApp.LaunchRequested" xml:space="preserve"><value>-noattach ile başlatma istendi</value></data>
+  <data name="CliApp.AlreadyRunning" xml:space="preserve"><value>zaten çalışıyor</value></data>
+</root>

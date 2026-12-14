@@ -8,8 +8,8 @@ namespace FiddlerClassicCLI.Tests;
 public sealed partial class CliProcessTests
 {
     [Theory]
-    [InlineData("en-US", "Manage the application language")]
-    [InlineData("zh-CN", "管理应用程序语言")]
+    [InlineData("en", "Manage the application language")]
+    [InlineData("zh-Hans", "管理应用程序语言")]
     public async Task StandaloneLocaleHelpUsesTheInvocationOverride(string locale, string expected)
     {
         var result = await RunCli("config locale --help", locale);
@@ -22,7 +22,7 @@ public sealed partial class CliProcessTests
     [Fact]
     public async Task StandaloneChineseJsonParserFailureRemainsEnglishAndKeepsStdoutEmpty()
     {
-        var result = await RunCli("sessions body 1 --output - --json", "zh-CN");
+        var result = await RunCli("sessions body 1 --output - --json", "zh-Hans");
         Assert.Equal(ExitCodes.Usage, result.ExitCode);
         Assert.True(string.IsNullOrWhiteSpace(result.StandardOutput));
         using var document = JsonDocument.Parse(result.StandardError);
@@ -35,7 +35,7 @@ public sealed partial class CliProcessTests
     [Fact]
     public async Task StandaloneColonLocaleLocalizesBuiltInDescriptionsAndLibraryHeadings()
     {
-        var result = await RunCli("--locale:zh-CN --help");
+        var result = await RunCli("--locale:zh-Hans --help");
         Assert.Equal(0, result.ExitCode);
         Assert.Contains("用法:", result.StandardOutput, StringComparison.Ordinal);
         Assert.Contains("显示帮助和用法信息。", result.StandardOutput, StringComparison.Ordinal);
@@ -51,7 +51,7 @@ public sealed partial class CliProcessTests
     [InlineData("--json=invalid", true)]
     public async Task StandaloneJsonOptionValuesSelectTheParserErrorFormat(string option, bool json)
     {
-        var result = await RunCli("sessions show " + option, "zh-CN");
+        var result = await RunCli("sessions show " + option, "zh-Hans");
         Assert.Equal(ExitCodes.Usage, result.ExitCode);
         Assert.True(string.IsNullOrWhiteSpace(result.StandardOutput));
         if (json)
@@ -77,7 +77,7 @@ public sealed partial class CliProcessTests
     [InlineData("config locale show --locale --json", true)]
     public async Task MissingValuesPreserveJsonDiagnosticIntent(string arguments, bool json)
     {
-        var result = await RunCli(arguments, "zh-CN");
+        var result = await RunCli(arguments, "zh-Hans");
         Assert.Equal(ExitCodes.Usage, result.ExitCode);
         Assert.True(string.IsNullOrWhiteSpace(result.StandardOutput));
         if (json)

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HostSettings.InvalidBindMode" xml:space="preserve"><value>バインド モードは 'loopback'、'all'、または 'selected' で指定してください。</value></data>
+  <data name="HostSettings.InvalidStartupMode" xml:space="preserve"><value>起動モードは 'enabled'、'disabled'、または 'last-state' で指定してください。</value></data>
+  <data name="HostSettings.InvalidAuthenticationMode" xml:space="preserve"><value>認証モードは 'required'、'non-loopback'、または 'none' で指定してください。</value></data>
+  <data name="HostSettings.TooManyListenerAddresses" xml:space="preserve"><value>IPv4 リスナー アドレスは最大 {0} 個まで選択できます。</value></data>
+  <data name="HostSettings.ExplicitAddressesRequireSelected" xml:space="preserve"><value>明示的なアドレス指定には 'selected' バインド モードが必要です。</value></data>
+  <data name="HostSettings.SelectedAddressRequired" xml:space="preserve"><value>'selected' バインド モードでは IPv4 アドレスを少なくとも 1 つ選択してください。</value></data>
+  <data name="HostSettings.InvalidSelectedAddress" xml:space="preserve"><value>選択するアドレスは、重複しないドット区切り 10 進表記の IPv4 ユニキャスト アドレスで指定してください。</value></data>
+  <data name="HostSettings.RemoteExposureWarning" xml:space="preserve"><value>リモート MCP HTTP アクセスには明示的な確認が必要です。Bearer 資格情報は暗号化されずに送信されるため、ネットワーク上で傍受されると再利用される可能性があります。</value></data>
+  <data name="HostSettings.AnonymousExposureWarning" xml:space="preserve"><value>未認証 MCP HTTP アクセスには明示的な確認が必要です。リスナーに到達できるすべてのクライアントがトークンなしでキャプチャ済みトラフィックを読み取り、すべての MCP 操作を実行できます。</value></data>
+  <data name="HostSettings.DefaultClientName" xml:space="preserve"><value>デフォルト CLI トークン</value></data>
+  <data name="HostSettings.LoopbackAdapterName" xml:space="preserve"><value>ループバック</value></data>
+  <data name="HostSettings.NetworkAdapterName" xml:space="preserve"><value>ネットワーク アダプター</value></data>
+</root>

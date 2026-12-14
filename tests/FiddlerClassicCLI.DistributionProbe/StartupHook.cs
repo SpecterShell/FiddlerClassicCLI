@@ -56,9 +56,14 @@ internal static class StartupHook
         Console.WriteLine("DISTRIBUTION_ASSETS_OK");
     }
 
-    /// <summary>Reads both compiled catalogs directly from a bundled host or embedded bridge assembly.</summary>
+    private static readonly string[] SupportedLocales =
+    [
+        "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "it", "pl", "tr", "cs"
+    ];
+
+    /// <summary>Reads all compiled locale catalogs directly from a bundled host or embedded bridge assembly.</summary>
     /// <param name="assembly">The exact assembly whose bytes were verified by the distribution probe.</param>
-    /// <param name="key">A stable resource present in both locales.</param>
+    /// <param name="key">A stable resource present in all locales.</param>
     /// <param name="manifestOnly">Read bridge resources without resolving its Telerik assembly attributes.</param>
     private static void VerifyCatalogs(Assembly assembly, string key, bool manifestOnly = false)
     {
@@ -68,20 +73,24 @@ internal static class StartupHook
             var name = "FiddlerClassicCLI.Localization." + locale + "." + catalog;
             if (!manifestOnly)
                 return new ResourceManager(name, assembly).GetString(key, CultureInfo.InvariantCulture)
-                    ?? throw new InvalidOperationException("A bundled locale key is missing.");
+                    ?? throw new InvalidOperationException($"A bundled locale key is missing for '{locale}'.");
             // ResourceManager inspects assembly attributes, which require Fiddler in the bridge's process.
             // This host-only probe verifies compiled bridge data without shipping or loading Telerik files.
             using var stream = assembly.GetManifestResourceStream(name + ".resources")
-                ?? throw new InvalidOperationException("A bundled bridge catalog is missing.");
+                ?? throw new InvalidOperationException($"A bundled bridge catalog is missing for '{locale}'.");
             using var reader = new ResourceReader(stream);
             foreach (System.Collections.DictionaryEntry entry in reader)
                 if (entry.Key is string resourceKey && resourceKey == key && entry.Value is string value) return value;
-            throw new InvalidOperationException("A bundled bridge locale key is missing.");
+            throw new InvalidOperationException($"A bundled bridge locale key is missing for '{locale}'.");
         }
-        var english = Lookup("en-US");
-        var chinese = Lookup("zh-CN");
-        if (string.IsNullOrWhiteSpace(english) || !chinese.Any(value => value is >= '\u4e00' and <= '\u9fff'))
-            throw new InvalidOperationException("The bundled English or Chinese catalog is unavailable.");
+        foreach (var locale in SupportedLocales)
+        {
+            var value = Lookup(locale);
+            if (string.IsNullOrWhiteSpace(value))
+                throw new InvalidOperationException($"The bundled '{locale}' catalog is unavailable.");
+            if (locale == "zh-Hans" && !value.Any(character => character is >= '\u4e00' and <= '\u9fff'))
+                throw new InvalidOperationException("The bundled Simplified Chinese catalog is unavailable.");
+        }
     }
 
     /// <summary>Checks a nonempty asset and optionally extracts it for tests of the shipped bridge.</summary>
